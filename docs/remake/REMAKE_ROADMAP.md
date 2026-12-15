@@ -1,0 +1,30 @@
+# Remake roadmap
+
+Management map for the original R0–R9 scope. Origin: `REMAKE_PLAN_R0_R9_ORIGINAL.md` (Downloads original, hash in evidence). Owner decisions and Technical Contract resolve conflicts; this document does not silently approve every original draft choice.
+
+## Dependencies, ID scope and acceptance
+
+| Stage | Spec8-phase mapping | Exact scope / denominator | Exit requirement and rollback |
+|---|---|---|---|
+| R0 baseline |1 | Entire baseline manifest2186files; source/assets/spec/evidence; rights inventory | Verify archive and manifest; no deletion authority. Restore into a separate location from baseline tag/ZIP |
+| R1 reconciliation/contracts |1 | File00–11 +4 governance docs; REC register; cast/state/network contracts | Owner decisions synchronized, unresolved scoped gates explicit; do not call all design accepted. Restore documentation checkpoint |
+| R2 clean runtime |2 | Catalog17 schools/68 skills/17 passives; player persistence; cast lifecycle; passive A/B/C/D fixtures; current Last Stand and Phoenix adapters | Framework+build+runtime evidence; normal dedicated server and2realclients; restart/recovery evidence. Missing skill handlers remain explicit. Store/world snapshot needed for rollback |
+| R3 first playable loop |2–3 | **One** school, one weapon, one enemy, one reward, onboarding/NPC/mana/unlock/cooldown/HUD; exact selected IDs must be approved in stage manifest before code | Normal controls→combat→reward→save→continue, no debug-command dependency. Sample validates loop only; no216-item/68-skill completion |
+| R4 five mechanics |3 | `fire_spark_slash`, `water_jet_needle`, `earth_bulwark_wall`, `wind_slipstream_dash`, `fire_meteor_cataclysm` | Typed selection/execution/geometry/timeline/events; authorized fixture for Core3+Elemental4 Meteor; cancel/no double spend; second client observes |
+| R5 presentation |— (supports3/8) | Same five skill IDs plus their essential telegraphs/HUD dependencies | Real-event VFX, motion/alignment/lifecycle; particle/server/mesh/frame metrics separate;150/400 and one50%OR throttle. Revert callbacks+render resources as one set |
+| R6 magic/equipment |3–5 | Remaining63active IDs; all17passive IDs/reactions; all28weapon IDs; equipment/infusion scope from matrix, **all38infusions** acrossR6/R7 | Per-ID behavior/assets/VFX/MP acceptance; reuse only after review. No fallback/placeholder. Exact batch manifest before code |
+| R7 production/survival |4–6 | All216item acquisition requirements (includes weapons/tools/armor/modules, do not add them again);17tools;10armor groups/19listed protective item IDs;19functionalblocks;5modules;38infusion forge/apply/remove recipes;4professions/36perks/economy | Full state machines/automation/unload/restart/transactions perID, not one sample machine. Keep inventory+store snapshot before schema or recipe changes |
+| R8 world/encounters |6–7 |7ore families/11ore block variants;8Overworld biomes+1arena biome; dimension;12combat entities incl2worldbosses/3beasts; structure/master table and4Vanilla modifications; NPC/quest/loot IDs not yet fully allocated remain explicit gates | Per-ID worldgen/encounter/AI/reward/ownership/arena recovery + seed evidence. No invented IDs to close denominator; preserve union of designed content |
+| R9 release/legacy removal |8 | Entire accepted content matrix, release artifact,10spec release gates | No required placeholder/unmapped content; actual MP/soak/performance; dynamic consumer audit and exact deletion manifest before any removal. Baseline/assets/world backups retained |
+
+R2 instruments cost from the start. Official total budget<=3.50ms/tick at20players+100machines cannot be certified from an empty foundation; workload execution depends on the actual content later. The acceptance register must show this dependency, never generate a fake machine benchmark to close it.
+
+## Expansion work packages — scheduling proposal, not a new scope decision
+
+Seven candidate batches cover17schools without dropping an ID: (fire,water,earth), (wind,plant,lightning), (ice,metal,poison), (light,shadow,sound), (blood,gravity), (spatial,chrono), (chaos). R4 skills are regression references; do not count them again among63remaining. Each batch includes its skills/passive/reactions/equipment-event/VFX tests. Estimate6–8batch review cycles, not calendar promises; actual capacity follows the five-skill measurements.
+
+Production should proceed ore/acquisition→recipe→full processing machine→durable inventory/unload→power/pylon→modules→forging/infusions→professions/economy. World scope follows explicit design IDs and the content manifest, not a headline14structures misread as14new registry IDs. The technical table's rift/arena infrastructure stays tracked even if excluded from a headline count.
+
+## Changes to original draft that have authority
+
+World-new scope is OAD-R1A-08; protected68legacyJSON stay unchanged until a separately approved per-skill conversion; six independent contract axes supersede the draft's overloaded target_type shortcut. OAD-R2-02 removes Last Stand from fatal priority. OAD-R2-03 corrects35→38, preserving all designed infusions. OAD-R2-04 moves product naming to domains. Evidence states in Master Index replace the draft equation UNIT_TESTED=STATIC/BUILD. No R3 work starts merely because R2 compile/tests pass.

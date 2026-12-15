@@ -1,4 +1,5 @@
 package com.arcanaworld.client;
+import com.arcanaworld.runtime.ArcanaRuntime;
 
 import com.arcanaworld.ArcanaWorld;
 import com.arcanaworld.client.gui.ArcanaHubScreen;
@@ -46,8 +47,8 @@ public final class ArcanaWorldClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        if (com.arcanaworld.remake.RemakeBootstrap.enabled()) {
-            RemakeClient.initialize();
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) {
+            RuntimeProtocolClient.initialize();
             return;
         }
         VfxPerformanceConfig.load(MinecraftClient.getInstance());

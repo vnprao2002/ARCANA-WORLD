@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Owner-approved infusion catalog metadata",
+  "type": "array",
+  "minItems": 38,
+  "maxItems": 38,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "group",
+      "slot_cost",
+      "catalyst",
+      "effect",
+      "limits",
+      "test_requirement",
+      "execution_status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "enum": [
+          "arcanaworld:arcane_sharpness",
+          "arcanaworld:armor_breaker",
+          "arcanaworld:executioner",
+          "arcanaworld:critical_focus",
+          "arcanaworld:combo_resonance",
+          "arcanaworld:ignis_infusion",
+          "arcanaworld:tidal_infusion",
+          "arcanaworld:terran_infusion",
+          "arcanaworld:gale_infusion",
+          "arcanaworld:storm_infusion",
+          "arcanaworld:cryo_infusion",
+          "arcanaworld:umbral_infusion",
+          "arcanaworld:radiant_infusion",
+          "arcanaworld:bulwark",
+          "arcanaworld:blast_dampener",
+          "arcanaworld:elemental_ward",
+          "arcanaworld:impact_absorption",
+          "arcanaworld:last_stand",
+          "arcanaworld:swiftslash",
+          "arcanaworld:windstep",
+          "arcanaworld:featherfall_arcana",
+          "arcanaworld:phase_grip",
+          "arcanaworld:momentum",
+          "arcanaworld:magnetic_pull",
+          "arcanaworld:auto_smelting",
+          "arcanaworld:ore_sense",
+          "arcanaworld:eternal_temper",
+          "arcanaworld:harvesting",
+          "arcanaworld:piercing_arcana",
+          "arcanaworld:ballistic_stability",
+          "arcanaworld:quick_reload",
+          "arcanaworld:ricochet",
+          "arcanaworld:explosive_payload",
+          "arcanaworld:mana_efficiency",
+          "arcanaworld:mana_conduit",
+          "arcanaworld:rift_hunter",
+          "arcanaworld:beast_tamer",
+          "arcanaworld:magitech_affinity"
+        ]
+      },
+      "group": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      "slot_cost": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2
+      },
+      "catalyst": {
+        "type": "string",
+        "minLength": 1
+      },
+      "effect": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limits": {
+        "type": "string",
+        "minLength": 1
+      },
+      "test_requirement": {
+        "type": "string",
+        "minLength": 1
+      },
+      "execution_status": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # R1B — Technical Contract, Arcana World remake
 
+> **Historical contract snapshot:** Current functional specification is `TECHNICAL_CONTRACT.md` and its domain specs. OAD-R2-02/03/04 supersede rescue/count/naming clauses. This retained file is not the active implementation entrypoint.
+
 Ngày 2026-12-15. Status: **DESIGN_REVIEW_READY_WITH_EXPLICIT_GATES**. Đây là hợp đồng triển khai, chưa có gameplay implementation hay runtime acceptance. Owner authority: OAD-R1A-01..08 trong Decision Log. R1A checkpoint được ghi trong báo cáo nghiệm thu riêng.
 
 ## TC-01 — Registry và content identity
@@ -73,9 +75,9 @@ Cooldown clock: persisted mod logical tick counter tăng ở server ticks, khôn
 
 Damage pipeline giữ Vanilla authoritative mitigation: validate source/PvP/claim → attack eligibility/shield → các defense/armor/enchantment/resistance/absorption theo Vanilla → xác định final health damage → fatal decision → rescue hoặc actual death. Custom modifiers phải gắn đúng stage và không chạy hai lần. R2 phải trace mapped1.21.1 damage/totem call sites để chọn injection; chưa khóa tên method/injection tại HEAD bằng suy đoán.
 
-Nếu final damage không lethal thì không reserve/consume rescue. Shield chặn hoặc absorption hấp thụ đủ không kích hoạt Phoenix. Custom resource shield và Vanilla shield phải được định nghĩa riêng nếu bổ sung; R1B không thêm shield mechanic mới. Priority Light900s → LastStand180s → Phoenix900s → TotemVanilla. Chọn nguồn sẵn sàng đầu tiên, commit duy nhất nguồn đó,grace200ticks; bỏ qua downstream consumption. Grace chặn cứu tiếp chứ không block damage. Totem giữ eligible hand/bypass/effects/consumption Vanilla, không đưa vào inventory scan tùy ý hay gắn ICD900s. Khi grace đang chạy phải bảo đảm fallback Vanilla không cứu lần hai trái lock; cần regression với Vanilla totem hook ở R2, không thay totem behavior ngoài owner-approved lock.
+Nếu final damage không lethal thì không reserve/consume rescue. Shield chặn hoặc absorption hấp thụ đủ không kích hoạt Phoenix. Custom resource shield và Vanilla shield phải được định nghĩa riêng nếu bổ sung; R1B không thêm shield mechanic mới. **OAD-R2-02 supersedes prior priority:** Light900s → Phoenix900s → TotemVanilla → Death. Last Stand không phải nguồn cứu mạng: sau damage nonfatal, HP crossing >=20% xuống <20%MaxHP mới cấp shield15%MaxHP/80ticks/ICD3600ticks qua typed component trên giáp; không stack/refresh/resetICD bởi unequip/dimension/reconnect/restart. Shield riêng hấp thụ sau armor/effects và trước Vanilla absorption/health, không ghi đè potion absorption. Không trigger từ HP sau rescue. Chọn nguồn sẵn sàng đầu tiên, commit duy nhất nguồn đó,grace200ticks; bỏ qua downstream consumption. Grace chặn cứu tiếp chứ không block damage. Totem giữ eligible hand/bypass/effects/consumption Vanilla, không đưa vào inventory scan tùy ý hay gắn ICD900s. Khi grace đang chạy phải bảo đảm fallback Vanilla không cứu lần hai trái lock; cần regression với Vanilla totem hook ở R2, không thay totem behavior ngoài owner-approved lock.
 
-Phoenix30%HP,consume1successful only; **OAD-R2-01 Owner Approved 2026-12-15:** eligible main inventory hoặc hai tay, không cần slot phụ kiện. Không scan armor/accessory hoặc displayname. Không trừ item ở validate hoặc khi Light/LastStand đã cứu. TBD-PHX-SLOT đã được đóng bằng quyết định này.
+Phoenix30%HP,consume1successful only; **OAD-R2-01 Owner Approved 2026-12-15:** eligible main inventory hoặc hai tay, không cần slot phụ kiện. Không scan armor/accessory hoặc displayname. Không trừ item ở validate hoặc khi Light đã cứu. TBD-PHX-SLOT đã được đóng bằng quyết định này.
 
 Insurance transaction nhận unique `deathEventId`; stored receipt gồm cost,balances,penalty result. DOWNED không tạo death receipt. Ordinary death enabled+credits>=500 → debit once và insured EXP loss0; không đủ tiền → ordinary penalty. Giá500 STARTING_VALUE. Actual DEAD trong arena có thể gọi cùng death transaction theo policy nhưng phạm vi bảo hiểm arena còn **TBD-INS-ARENA**: đề xuất bảo hiểm chỉ EXP-loss, không revive/re-entry/refund/reward; cần owner duyệt trước arena implementation. Không tự coi death penalty đúng vì transaction debit đạt.
 
@@ -119,3 +121,26 @@ R2 minimum: negative registry/reload tests; persistence roundtrip/restart clock;
 | R9 release | All product gates | Packaged artifact+soak+MP+performance | Không xóa baseline/source assets; compatibility declared |
 
 R1B đủ để review và lập R2A; chưa bắt đầu R2 trong lượt này. Còn các product TBD ghi ở TC06 và mapping chi tiết skill cần thực hiện trước module tương ứng. Không tuyên bố toàn bộ architecture đã owner-approved chỉ vì tám gameplay decisions đã duyệt.
+
+## TC-11 — OAD-R2-02 và completion audit
+
+### OAD-R2-02 — Last Stand là shield phòng thủ, không phải cứu mạng (Owner Approved, 2026-12-15)
+
+Nguồn: quyết định trực tiếp của Owner trong chat R2 Completion Audit, ngày 2026-12-15.
+Supersedes phần Last Stand của OAD-R1A-06, File 02 §6.2, File 03 §2.1,
+File 04 §5.3 C5, Architecture §4.2, Technical Contract TC-06 và các mô tả trái tương ứng.
+
+- Chỉ kích hoạt sau sát thương khi HP đi từ **>=20% xuống <20% Max HP** và người chơi vẫn sống.
+- Shield = **15% Max HP**, tồn tại **80 ticks / 4 giây**, ICD riêng **3600 ticks / 180 giây**.
+- Không hồi sinh, giữ 1 HP, hủy sát thương chí tử, cộng dồn hoặc làm mới trong ICD.
+- Tháo giáp, đổi dimension, reconnect và restart không reset ICD. Dùng persisted logical ticks.
+- Chỉ nhận typed infusion component trên giáp đang mặc, không display name.
+- Shield đã có hấp thụ sát thương sau armor/effects, trước Vanilla absorption và HP;
+  lượng shield riêng không ghi đè absorption của potion/Totem. Đây là thứ tự kỹ thuật hiện thực hóa absorption, không thêm nguồn cứu mạng.
+- Fatal chain chính thức: **Light Passive → Phoenix → Vanilla Totem → Death**.
+  Light/Phoenix giữ ICD riêng900s; Totem theo Vanilla; rescue grace200ticks giữ nguyên và không phải bất tử.
+  Shield không tạo hoặc tiêu rescue grace, không phát sinh từ HP sau hồi sinh.
+
+Quyết định đóng REC-31 về thiết kế; không tự đóng runtime, multiplayer, persistence/crash hay performance gates.
+
+Handshake revalidation dùng server-issued connection lease gắn session/revision/dimension; mỗi reload/dimension/reconnect phải ACK mới, stale intent bị reject. Store221 optional Last Stand fields default0 khi thiếu ở save R2 trước quyết định; values có mặt phải validate. Ghi NBT qua temp+force+atomic replace, backup previous; corrupt load quarantine-copy và fail closed, không auto-restore hoặc default. Đây là atomicity một file, không cam kết atomic transaction cùng Vanilla inventory.

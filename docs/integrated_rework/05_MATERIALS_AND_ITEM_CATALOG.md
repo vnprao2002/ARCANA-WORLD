@@ -1,10 +1,12 @@
 # ARCANA WORLD — DANH MỤC QUẶNG NGUYÊN TỐ, NGUYÊN LIỆU, 216 VẬT PHẨM QUY CHUẨN & MA TRẬN PHỤ THUỘC (05_MATERIALS_AND_ITEM_CATALOG)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Improvement Spec Synchronized (`IMP-012`, `IMP-015`, `IMP-016`, `IMP-018`, `IMP-019`)  
@@ -511,7 +513,7 @@ Bảng dưới đây chuẩn hóa đầy đủ **14 cột bắt buộc** theo M�
 
 - **Quần xã & Tầng địa chất sinh quặng (`ore_ember_deep` vs `ore_ember_barrens_exposed`):** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md` và `./10_BIOMES_CATALOG.md`.
 - **Chu trình máy móc tinh luyện, Năng lượng & 5 Mô-đun nâng cấp:** Tham chiếu `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
-- **Trang bị đầu ra (28 Vũ khí, 17 Công cụ, 10 Bộ giáp) & Bảng 35 Phụ gia Enchant (`eternal_temper`):** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+- **Trang bị đầu ra (28 Vũ khí, 17 Công cụ, 10 Bộ giáp) & Bảng 38 Phụ gia Enchant (`eternal_temper`):** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
 - **Quái vật rơi nguyên liệu & Hệ thống Linh Thú (`healing_totem_collar` cap `15 HP/min`):** Tham chiếu `./08_ENTITIES_MOBS_AND_BEAST_TAMING.md`.
 - **Perk nghề nghiệp tăng sản lượng khai thác/bào chế & Quy tắc Bão hòa Mana `30.0s`:** Tham chiếu `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md` và `./09_PROFESSIONS_AND_SKILL_TREES.md`.
 

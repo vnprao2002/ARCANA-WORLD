@@ -1,10 +1,12 @@
 # ARCANA WORLD — ĐẶC TẢ KỸ THUẬT KHỐI CHỨC NĂNG, MÁY MÓC MAGITECH, MÔ-ĐUN NÂNG CẤP & HẠ TẦNG ĐÔ THỊ (06_BLOCKS_AND_MAGITECH_MACHINES)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Improvement Spec Synchronized (`IMP-013`, `IMP-014`, `IMP-015`)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -312,7 +314,7 @@ Khi người chơi lắp 1 hoặc 2 mô-đun khác loại vào `Upgrade Slots [0
 ## 7. LIÊN KẾT PHỤ THUỘC CHÉO (CROSS-DOCUMENT DEPENDENCIES)
 
 - **Quy tắc Anti-AFK, Trần Giảm Chi Phí Mana `40%` & Trần OOC Regen `+150%`:** Tham chiếu `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`.
-- **Quy trình Rèn Nhiệt Độ, Máy trạng thái `magitech_anvil` & 35 Phụ gia Enchant:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+- **Quy trình Rèn Nhiệt Độ, Máy trạng thái `magitech_anvil` & 38 Phụ gia Enchant:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
 - **Danh mục 216 Vật phẩm, Bản vẽ chế tạo máy (`blueprint_*`), Linh kiện & 5 Mô-đun nâng cấp:** Tham chiếu `./05_MATERIALS_AND_ITEM_CATALOG.md`.
 - **Công trình đặt máy móc tự nhiên (Hunter HQ, Awakening Institute, Research Station):** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md`.
 

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "arcanaworld:arcane_sharpness",
+    "group": "A",
+    "slot_cost": 1,
+    "catalyst": "`flame_forged_ingot` (023)",
+    "effect": "Tăng `+12%` sát thương vật lý cơ bản.",
+    "limits": "Loại trừ `minecraft:sharpness`, `smite`, `bane_of_arthropods`, `executioner`.",
+    "test_requirement": "INFUSION-ARCANE_SHARPNESS",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:armor_breaker",
+    "group": "A",
+    "slot_cost": 1,
+    "catalyst": "`trial_heavy_ingot` (027)",
+    "effect": "Tăng `+12%` hiệu quả xuyên giáp vật lý.",
+    "limits": "Tuân thủ `Armor Pen Cap 40%`.",
+    "test_requirement": "INFUSION-ARMOR_BREAKER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:executioner",
+    "group": "A",
+    "slot_cost": 1,
+    "catalyst": "`raw_umbral_iron` (013)",
+    "effect": "Tăng `+20%` sát thương lên mục tiêu có `< 30% HP`.",
+    "limits": "Loại trừ `arcane_sharpness`, `minecraft:sharpness`.",
+    "test_requirement": "INFUSION-EXECUTIONER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:critical_focus",
+    "group": "A",
+    "slot_cost": 1,
+    "catalyst": "`radiant_sunstone_shard` (018)",
+    "effect": "Tăng `+15%` sát thương đòn nhảy chém chí mạng / bắn chuẩn.",
+    "limits": "Không vượt trần Crit Multiplier `1.75x`.",
+    "test_requirement": "INFUSION-CRITICAL_FOCUS",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:combo_resonance",
+    "group": "A",
+    "slot_cost": 1,
+    "catalyst": "`resonance_microchip` (030)",
+    "effect": "Mỗi đòn trúng liên tiếp tăng `+4%` dmg (tối đa `+16%`), reset sau `2.0s`.",
+    "limits": "Chỉ dùng cho vũ khí `Fast Combo`.",
+    "test_requirement": "INFUSION-COMBO_RESONANCE",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:ignis_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`rune_fire_infusion` (186) / `raw_ember` (007)",
+    "effect": "Tăng `+12%` sát thương kỹ năng Hỏa; đòn đánh gắn Burn nhẹ.",
+    "limits": "Loại trừ các `*_infusion` nguyên tố khác và `minecraft:fire_aspect`.",
+    "test_requirement": "INFUSION-IGNIS_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:tidal_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`abyssal_pearl_cluster` (017)",
+    "effect": "Tăng `+12%` sát thương Thủy; đòn thứ 4 gắn `Wet` `3.0s` (`ICD: 6s`).",
+    "limits": "Loại trừ các `*_infusion` nguyên tố khác.",
+    "test_requirement": "INFUSION-TIDAL_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:terran_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`rune_terran_ward` (187) / `raw_terran` (009)",
+    "effect": "Tăng `+12%` sát thương Thổ và tăng nhẹ lực Stagger.",
+    "limits": "Loại trừ các `*_infusion` nguyên tố khác.",
+    "test_requirement": "INFUSION-TERRAN_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:gale_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`rune_gale_swiftness` (188) / `raw_gale_quartz` (011)",
+    "effect": "Tăng `+12%` sát thương Phong và `+5%` tốc chạy khi cầm.",
+    "limits": "Loại trừ `*_infusion` khác; tuân thủ `Move Speed Cap +35%`.",
+    "test_requirement": "INFUSION-GALE_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:storm_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`raw_storm_crystal` (012)",
+    "effect": "Tăng `+12%` sát thương Lôi; đòn đánh có `20%` giật `4.0 Dmg` (`ICD: 4s`).",
+    "limits": "Loại trừ `*_infusion` khác; không tăng tốc độ tích Voltage nội tại.",
+    "test_requirement": "INFUSION-STORM_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:cryo_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`glacium_ice_crystal` (020)",
+    "effect": "Tăng `+12%` sát thương Băng; làm chậm `15%` trong `1.5s`.",
+    "limits": "Loại trừ `*_infusion` khác; tuân thủ Boss Diminishing CC.",
+    "test_requirement": "INFUSION-CRYO_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:umbral_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`raw_umbral_iron` (013)",
+    "effect": "Tăng `+12%` sát thương Ám; tăng `+8%` dmg trong bóng tối.",
+    "limits": "Loại trừ `*_infusion` khác; không tạo tàng hình hoàn toàn.",
+    "test_requirement": "INFUSION-UMBRAL_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:radiant_infusion",
+    "group": "B",
+    "slot_cost": 1,
+    "catalyst": "`radiant_sunstone_shard` (018)",
+    "effect": "Tăng `+12%` sát thương Quang và `+15%` sát thương lên Undead.",
+    "limits": "Loại trừ `*_infusion` khác và `minecraft:smite`; không giảm ICD của `light_last_bastion`.",
+    "test_requirement": "INFUSION-RADIANT_INFUSION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:bulwark",
+    "group": "C",
+    "slot_cost": 1,
+    "catalyst": "`terran_dense_plate` (025)",
+    "effect": "Tăng `+1.5 Armor` và giảm `5%` sát thương vật lý nhận vào.",
+    "limits": "Loại trừ `minecraft:protection`; chịu `Resistance Cap 75%`.",
+    "test_requirement": "INFUSION-BULWARK",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:blast_dampener",
+    "group": "C",
+    "slot_cost": 1,
+    "catalyst": "`mutated_resin_polymer` (033)",
+    "effect": "Giảm `20%` sát thương từ các vụ nổ.",
+    "limits": "Loại trừ `minecraft:blast_protection`.",
+    "test_requirement": "INFUSION-BLAST_DAMPENER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:elemental_ward",
+    "group": "C",
+    "slot_cost": 1,
+    "catalyst": "`anti_magnetic_mesh` (040)",
+    "effect": "Giảm `20%` sát thương từ **1 nguyên tố đã chọn khi rèn**.",
+    "limits": "Loại trừ `minecraft:fire_protection`; không kháng tất cả nguyên tố cùng lúc.",
+    "test_requirement": "INFUSION-ELEMENTAL_WARD",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:impact_absorption",
+    "group": "C",
+    "slot_cost": 1,
+    "catalyst": "`hydraulic_piston_arm` (029)",
+    "effect": "Giảm `25%` sát thương từ 1 đòn đánh nặng `>= 15 Dmg` (`ICD: 12.0s`).",
+    "limits": "Có ICD `12.0s`, không chồng nhiều mảnh giáp.",
+    "test_requirement": "INFUSION-IMPACT_ABSORPTION",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:last_stand",
+    "group": "C",
+    "slot_cost": 2,
+    "catalyst": "`stabilized_energy_core` (028)",
+    "effect": "Sau sát thương: HP từ `>=20%` xuống `<20% Max HP` và vẫn sống → shield `15% Max HP`, `4.0s`, ICD `180s`.",
+    "limits": "**OAD-R2-02:** Không cứu chí tử/giữ1HP; typed component trên giáp; không stack/refresh trong ICD; ICD giữ qua unequip/dimension/reconnect/restart.",
+    "test_requirement": "INFUSION-LAST_STAND",
+    "execution_status": "LAST_STAND_ONLY"
+  },
+  {
+    "id": "arcanaworld:swiftslash",
+    "group": "D",
+    "slot_cost": 1,
+    "catalyst": "`gale_copper_ingot` (024)",
+    "effect": "Tăng `+12%` tốc độ đánh trong `3.0s` sau khi lướt hoặc hạ 1 mục tiêu.",
+    "limits": "Tuân thủ `Attack Speed Cap +40%`.",
+    "test_requirement": "INFUSION-SWIFTSLASH",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:windstep",
+    "group": "D",
+    "slot_cost": 1,
+    "catalyst": "`rune_gale_swiftness` (188)",
+    "effect": "Tăng `+8%` tốc độ di chuyển cơ bản.",
+    "limits": "Tuân thủ `Move Speed Cap +35%`.",
+    "test_requirement": "INFUSION-WINDSTEP",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:featherfall_arcana",
+    "group": "D",
+    "slot_cost": 1,
+    "catalyst": "`raw_gale_quartz` (011)",
+    "effect": "Giảm `25%` sát thương rơi ngã.",
+    "limits": "Loại trừ `minecraft:feather_falling`.",
+    "test_requirement": "INFUSION-FEATHERFALL_ARCANA",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:phase_grip",
+    "group": "D",
+    "slot_cost": 1,
+    "catalyst": "`spatial_crystal_shard` (014)",
+    "effect": "Không bị trượt trên băng và di chuyển nhanh hơn `25%` trên bùn/cát linh hồn.",
+    "limits": "Loại trừ `minecraft:soul_speed`; không đi xuyên qua block.",
+    "test_requirement": "INFUSION-PHASE_GRIP",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:momentum",
+    "group": "D",
+    "slot_cost": 1,
+    "catalyst": "`superconductor_ribbon` (038)",
+    "effect": "Chạy liên tục `3.0s` giúp đòn đánh/kỹ năng đầu tiên tăng `+10%` dmg.",
+    "limits": "Reset ngay khi đứng yên hoặc bị khống chế.",
+    "test_requirement": "INFUSION-MOMENTUM",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:magnetic_pull",
+    "group": "E",
+    "slot_cost": 1,
+    "catalyst": "`magnetic_lodestone_core` (021)",
+    "effect": "Hút vật phẩm rơi từ khối vừa đào trong bán kính `4.5 blocks`.",
+    "limits": "Không hút vật phẩm trong vùng cấm/Claim người khác.",
+    "test_requirement": "INFUSION-MAGNETIC_PULL",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:auto_smelting",
+    "group": "E",
+    "slot_cost": 1,
+    "catalyst": "`soul_cinder_coal` (019)",
+    "effect": "Tự động nung quặng/cát/đất sét hợp lệ khi đào.",
+    "limits": "Loại trừ `minecraft:silk_touch`; không nhân đôi sản lượng; tốn thêm `1 Durability`.",
+    "test_requirement": "INFUSION-AUTO_SMELTING",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:ore_sense",
+    "group": "E",
+    "slot_cost": 1,
+    "catalyst": "`resonance_microchip` (030)",
+    "effect": "Khi đào đá có `20%` phát xung báo nếu có quặng quý trong bán kính `5m` (`ICD: 10s`).",
+    "limits": "Không nhìn xuyên toàn bộ hầm ngục.",
+    "test_requirement": "INFUSION-ORE_SENSE",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:eternal_temper",
+    "group": "E",
+    "slot_cost": 2,
+    "catalyst": "`synthetic_dragon_leather` (037)",
+    "effect": "**`IMP-012`:** Giảm `60%` tỉ lệ mất độ bền; giữ lại vật phẩm ở `1 Durability` khi hỏng.",
+    "limits": "Phụ gia: `synthetic_dragon_leather`. Trần giảm hao mòn tối đa `75%`.",
+    "test_requirement": "INFUSION-ETERNAL_TEMPER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:harvesting",
+    "group": "E",
+    "slot_cost": 1,
+    "catalyst": "`raw_verdant` (010)",
+    "effect": "Tăng `+25%` sản lượng hạt giống/thảo dược khi thu hoạch cây đã chín.",
+    "limits": "Không thu hoạch cây chưa trưởng thành.",
+    "test_requirement": "INFUSION-HARVESTING",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:piercing_arcana",
+    "group": "F",
+    "slot_cost": 1,
+    "catalyst": "`tungsten_carbide_rod` (034)",
+    "effect": "Đạn/mũi tên xuyên thêm `+1` mục tiêu (sát thương mục tiêu 2 bằng `70%`).",
+    "limits": "Loại trừ `minecraft:piercing`, `ricochet` và `explosive_payload`.",
+    "test_requirement": "INFUSION-PIERCING_ARCANA",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:ballistic_stability",
+    "group": "F",
+    "slot_cost": 1,
+    "catalyst": "`gale_copper_ingot` (024)",
+    "effect": "Giảm `40%` độ rơi của đường đạn và giảm độ lệch khi di chuyển bắn.",
+    "limits": "Không biến đạn thành tự dẫn đường (Auto-hit).",
+    "test_requirement": "INFUSION-BALLISTIC_STABILITY",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:quick_reload",
+    "group": "F",
+    "slot_cost": 1,
+    "catalyst": "`hydraulic_piston_arm` (029)",
+    "effect": "Giảm `25%` thời gian nạp đạn của Nỏ và Súng Magitech.",
+    "limits": "Loại trừ `minecraft:quick_charge`.",
+    "test_requirement": "INFUSION-QUICK_RELOAD",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:ricochet",
+    "group": "F",
+    "slot_cost": 1,
+    "catalyst": "`spatial_crystal_shard` (014)",
+    "effect": "Đạn trúng mục tiêu có thể nảy sang `1` mục tiêu thứ hai trong `4.0m` (`50%` dmg).",
+    "limits": "Loại trừ `piercing_arcana`.",
+    "test_requirement": "INFUSION-RICOCHET",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:explosive_payload",
+    "group": "F",
+    "slot_cost": 2,
+    "catalyst": "`flame_forged_ingot` (023)",
+    "effect": "Đạn trúng đích tạo vụ nổ nhỏ bán kính `2.0m` gây thêm `5.0 Dmg` (`ICD: 4.0s`).",
+    "limits": "Loại trừ `piercing_arcana`. **Không phá hủy block công trình.**",
+    "test_requirement": "INFUSION-EXPLOSIVE_PAYLOAD",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:mana_efficiency",
+    "group": "G",
+    "slot_cost": 1,
+    "catalyst": "`raw_aquamarine` (008)",
+    "effect": "Giảm `8%` Mana Cost của kỹ năng ma pháp.",
+    "limits": "Chịu **`Global Mana Cost Reduction Cap 40%`**.",
+    "test_requirement": "INFUSION-MANA_EFFICIENCY",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:mana_conduit",
+    "group": "G",
+    "slot_cost": 1,
+    "catalyst": "`arcane_conductive_wire` (031)",
+    "effect": "Đòn đánh trúng kẻ địch hồi `3.0 Mana` (`ICD: 3.0s`, tối đa `45 Mana/phút`).",
+    "limits": "Không kích hoạt trên `spirit_training_dummy`.",
+    "test_requirement": "INFUSION-MANA_CONDUIT",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:rift_hunter",
+    "group": "G",
+    "slot_cost": 1,
+    "catalyst": "`chaos_fleck_dust` (022)",
+    "effect": "Tăng `+15%` sát thương lên quái vật sinh ra từ Cổng Vết Nứt.",
+    "limits": "Không tăng sát thương lên quái thường hoặc PvP.",
+    "test_requirement": "INFUSION-RIFT_HUNTER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:beast_tamer",
+    "group": "G",
+    "slot_cost": 1,
+    "catalyst": "`biological_matrix_gel` (039)",
+    "effect": "Tăng `+20%` tốc độ thuần hóa và tăng `+15%` hiệu quả thức ăn cho Linh Thú.",
+    "limits": "Không bỏ qua điều kiện máu `< 25% HP` khi bắt Linh Thú.",
+    "test_requirement": "INFUSION-BEAST_TAMER",
+    "execution_status": "NOT_IMPLEMENTED"
+  },
+  {
+    "id": "arcanaworld:magitech_affinity",
+    "group": "G",
+    "slot_cost": 1,
+    "catalyst": "`resonance_microchip` (030)",
+    "effect": "Cầm công cụ giúp thao tác sửa chữa/bảo trì máy móc giảm `25%` chi phí linh kiện.",
+    "limits": "Không làm tăng công suất máy vô hạn.",
+    "test_requirement": "INFUSION-MAGITECH_AFFINITY",
+    "execution_status": "NOT_IMPLEMENTED"
+  }
+]

@@ -1,20 +1,56 @@
 # ARCANA WORLD — NHẬT KÝ QUYẾT ĐỊNH THIẾT KẾ, TRUY VẾT LỊCH SỬ & CỔNG QUYẾT ĐỊNH TBD (DESIGN_DECISION_LOG)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 **Design Status:** Owner Approved cho OAD-R1A-01..08; các TBD phụ được theo dõi riêng.
 **Parameter Status:** FINAL / STARTING_VALUE / TBD theo từng quyết định.
 **Implementation Status:** DOC_RECONCILED; gameplay chưa triển khai theo contract mới.
 
 ## R1A — Owner Approved, 2026-12-15
 
+### OAD-R2-03 — Giữ toàn bộ 38 infusion ID (Owner Approved, 2026-12-15)
+
+Owner chọn giữ đầy đủ **A5+B8+C5+D5+E5+F5+G5 = 38 ID** đang được mô tả trong File04 §5.3.
+Supersedes tổng đếm35 trong các bản tổng hợp cũ, không loại bất kỳ ID nào.
+Mỗi ID cần effect/condition/formula/cap/interaction và test requirement riêng; metadata không đồng nghĩa execution hoàn tất.
+Khi danh mục khác lệch tổng, bảo toàn mọi nội dung đã thiết kế và lập conflict; không tự cắt ID để khớp headline.
+
+### OAD-R2-04 — Tên theo chức năng và domain (Owner Approved, 2026-12-15)
+
+Source/resource/tài liệu đặc tả lâu dài đặt tên theo trách nhiệm, không theo phase.
+Java PascalCase; method/field camelCase; constant UPPER_SNAKE_CASE; package lowercase;
+resource lowercase_snake_case theo Fabric. Không tự đổi registry/save/network identity hoặc asset được bảo vệ.
+R0–R9 chỉ dùng cho báo cáo lịch sử, tracker, evidence, branch/tag. Không xóa tài liệu gốc.
+Quy chuẩn hiện hành: `docs/remake/NAMING_AND_PROJECT_STRUCTURE_STANDARD.md` từ repository root.
+
+### OAD-R2-02 — Last Stand là shield phòng thủ, không phải cứu mạng (Owner Approved, 2026-12-15)
+
+Nguồn: quyết định trực tiếp của Owner trong chat R2 Completion Audit, ngày 2026-12-15.
+Supersedes phần Last Stand của OAD-R1A-06, File 02 §6.2, File 03 §2.1,
+File 04 §5.3 C5, Architecture §4.2, Technical Contract TC-06 và các mô tả trái tương ứng.
+
+- Chỉ kích hoạt sau sát thương khi HP đi từ **>=20% xuống <20% Max HP** và người chơi vẫn sống.
+- Shield = **15% Max HP**, tồn tại **80 ticks / 4 giây**, ICD riêng **3600 ticks / 180 giây**.
+- Không hồi sinh, giữ 1 HP, hủy sát thương chí tử, cộng dồn hoặc làm mới trong ICD.
+- Tháo giáp, đổi dimension, reconnect và restart không reset ICD. Dùng persisted logical ticks.
+- Chỉ nhận typed infusion component trên giáp đang mặc, không display name.
+- Shield đã có hấp thụ sát thương sau armor/effects, trước Vanilla absorption và HP;
+  lượng shield riêng không ghi đè absorption của potion/Totem. Đây là thứ tự kỹ thuật hiện thực hóa absorption, không thêm nguồn cứu mạng.
+- Fatal chain chính thức: **Light Passive → Phoenix → Vanilla Totem → Death**.
+  Light/Phoenix giữ ICD riêng900s; Totem theo Vanilla; rescue grace200ticks giữ nguyên và không phải bất tử.
+  Shield không tạo hoặc tiêu rescue grace, không phát sinh từ HP sau hồi sinh.
+
+Quyết định đóng REC-31 về thiết kế; không tự đóng runtime, multiplayer, persistence/crash hay performance gates.
+
 ### OAD-R2-01 — Phoenix eligible slots (Owner Approved, 2026-12-15)
 
 Owner chọn trong chat: **Trong túi đồ hoặc hai tay; không cần slot phụ kiện**. Eligible là main inventory (gồm ô main-hand đang chọn) và offhand; không suy armor/accessory là slot hợp lệ. `FINAL` cho eligibility; giữ OAD-R1A-01: hồi30%MaxHP,consume1charm khi thực sự kích hoạt,ICDriêng900s,không consume khi nguồn trước cứu. Supersedes TBD-PHX-SLOT; không thay các gate arena/recall. Runtime tìm exact registryID, không dùng tên hiển thị.
 
-R1B technical design: `docs/remake/R1B_TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
+R1B technical design: `docs/remake/TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 
 ### Quyết định Owner và precedence
 
@@ -27,7 +63,7 @@ Nguồn: yêu cầu trực tiếp trong chat ngày 2026-12-15, attachment `09240
 | OAD-R1A-03 | Life Insurance | FINAL mechanics / STARTING_VALUE price | 500 Arcana Credits mỗi tử trận được bảo hiểm; atomic debit đúng một lần; không đủ tiền áp dụng penalty thường. Phạm vi ordinary death vs arena death xem TC-06; không trừ ở DOWNED. Giá có thể cân bằng lại theo gameplay evidence. |
 | OAD-R1A-04 | Dual Spirit Beast | FINAL | Rift Stalker Lv100; hai vai trò khác nhau; shared budget1.35x, mỗi thú67.5% HP/Damage. Summon/recall không được tạo thêm HP hoặc hồi máu miễn phí. |
 | OAD-R1A-05 | Arena co-op | FINAL approved behavior / TBD unresolved policy | ALIVE/DOWNED/DEAD/OBSERVER; xử lý rescue trước DOWNED. Một teammate revive thành công mỗi thành viên mỗi arena session; 3.5s,35%MaxMana người cứu, trở lại40%MaxHP. DOWNED không là actual death; DEAD cấm re-entry session; Solo giữ nguyên. Timeout/wipe/disconnect/penalty/reward cần contract rõ; các giá trị mới chưa duyệt để TBD. |
-| OAD-R1A-06 | Atomic lifesaving | FINAL | Light Passive→Last Stand→Phoenix→Vanilla Totem; khóa chung200ticks/10s, ICDriêng từng nguồn (Light900s,LastStand180s,Phoenix900s; không áp ICD900s cho Totem). Khóa không phải bất tử. Bảo toàn cooldown qua respawn,reconnect,dimension,restart. Final damage/armor/absorption/shield/Vanilla Totem/Phoenix slot xem TC-06; không thay Vanilla ngoài phạm vi được duyệt. |
+| OAD-R1A-06 | Atomic lifesaving | PARTIALLY SUPERSEDED BY OAD-R2-02 | Current: Light Passive→Phoenix→Vanilla Totem→Death; grace200ticks không bất tử; Light/Phoenix ICD900s, Totem Vanilla. Last Stand là shield riêng ICD180s, không tham gia fatal rescue. Giữ persistence qua lifecycle. Lịch sử nguyên bản xem git6edfb34. |
 | OAD-R1A-07 | Taming | FINAL timing / existing conditions retained | 2.5s mặc định,1.5s với perk; giữ điều kiện HP/giới hạn hiện hành. Command24/36 blocks khác recall128 blocks và teleport policy; không suy đồng nhất các range. |
 | OAD-R1A-08 | Save scope | APPROVED SCOPE | Ưu tiên world mới; remake hiện tại không yêu cầu triển khai migration save cũ; không xóa world/baseline/asset nguồn/alias. Release chưa cam kết tương thích save cũ. Save schema và network protocol là hai contract độc lập. |
 
@@ -73,8 +109,8 @@ Bảng dưới đây ghi nhận đầy đủ 12 trường truy vết chuẩn cho
 | **`IMP-007`**<br>`LOCKED (FINAL)` | **Vấn đề:** Văn bản cũ ghi "16 vũ khí" nhưng bảng có 19 vũ khí.<br>**Phương án:** (A) Xóa 3 vũ khí về 16; (B) Giữ nguyên 19 vũ khí gốc và sửa số đếm. | **Chọn (B):** Bảo toàn toàn bộ **19 vũ khí gốc** (đối chiếu registry ID trong File 04/05; bỏ tham chiếu dải số thứ tự đã sai), không xóa hay đổi ID cũ. | Thay thế con số lỗi "16 vũ khí" ở bản `v2.0.0`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `05`, `11` | `WPN-TEST-01` |
 | **`IMP-008`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Kho vũ khí thiếu các dòng Thương, Kích, Song Đao, Quyền Giáp, Nỏ, Súng Trường/Tán Xạ, Pháp Khí.<br>**Phương án:** Thêm 9 vũ khí mới phủ đủ 10 Archetypes. | **Chốt tổng số `28 Vũ khí` (`19 gốc + 9 mới`, Items `195`–`203`)** phủ kín **10 Mandatory Archetypes** (`Fast Combo`, `Heavy Impact`, `Reach & Zoning`, `Ranged Precision`, `Ranged Burst`, `Defensive Counter`, `Mobility`, `Crowd Control`, `Utility / Capture`, `Spell Catalyst`). *(Đã đồng bộ sửa lỗi ghi 27 thành 28 trên toàn bộ tài liệu theo `A-01`).* | Thay thế con số tạm "27 vũ khí" ở một số bảng tổng quan cũ (`A-01`). | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `00`, `02`, `03`, `05`, `ARCH` | `WPN-TEST-01`..`04` |
 | **`IMP-009`**<br>`LOCKED (FINAL)` | **Vấn đề:** Thiếu công cụ xây dựng, thu hoạch, dò Vết Nứt; nguy cơ phá block diện rộng gây lag/phá Claim.<br>**Phương án:** Mở rộng lên 17 công cụ kèm giới hạn cứng. | **Chốt `17 Công cụ sinh tồn` (`9 gốc + 8 mới`, Items `204`–`211`)**. Mọi công cụ diện rộng giới hạn cứng `9–32 blocks/lần`, kiểm tra quyền Claim, bỏ qua `BlockEntity`, không tải chunk mới và tốn độ bền/Mana. | Thay thế danh mục 9 công cụ cũ chưa có giới hạn Claim. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `05`, `11` | `WPN-TEST-04` |
-| **`IMP-010`**<br>`LOCKED (FINAL)` | **Vấn đề:** Xóa bàn Enchanting Vanilla làm mất giá trị kinh nghiệm và sách phù phép Minecraft.<br>**Phương án:** Mô hình Hybrid Enchanting. | **Giữ nguyên 100% Bàn Enchanting Vanilla** cho phù phép gốc + Bổ sung **35 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** khảm trên `magitech_anvil` (tối đa 1–3 khe tùy Tier). | Thay thế `v1.0-REPLACE-VANILLA-ENCHANTING`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`..`08` |
-| **`IMP-011`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Phụ gia Enchant thiếu quy tắc xung khắc, dễ cộng dồn vượt trần.<br>**Phương án:** Thiết lập Compatibility & Exclusivity Matrix. | Mọi phụ gia trong 35 Enchant phải khai báo **Compatibility Matrix**, **Mutually Exclusive** (kể cả với Enchant Vanilla tương đương như `sharpness` vs `arcane_sharpness`), **Slot Cost (1–2 khe)** và chịu kiểm soát bởi **6 Global Combat Caps**. | Thay thế danh mục 13 phụ gia tự do cộng dồn cũ. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`, `WPN-TEST-06` |
+| **`IMP-010`**<br>`LOCKED (FINAL)` | **Vấn đề:** Xóa bàn Enchanting Vanilla làm mất giá trị kinh nghiệm và sách phù phép Minecraft.<br>**Phương án:** Mô hình Hybrid Enchanting. | **Giữ nguyên 100% Bàn Enchanting Vanilla** cho phù phép gốc + Bổ sung **38 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** khảm trên `magitech_anvil` (tối đa 1–3 khe tùy Tier). | Thay thế `v1.0-REPLACE-VANILLA-ENCHANTING`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`..`08` |
+| **`IMP-011`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Phụ gia Enchant thiếu quy tắc xung khắc, dễ cộng dồn vượt trần.<br>**Phương án:** Thiết lập Compatibility & Exclusivity Matrix. | Mọi phụ gia trong 38 Enchant phải khai báo **Compatibility Matrix**, **Mutually Exclusive** (kể cả với Enchant Vanilla tương đương như `sharpness` vs `arcane_sharpness`), **Slot Cost (1–2 khe)** và chịu kiểm soát bởi **6 Global Combat Caps**. | Thay thế danh mục 13 phụ gia tự do cộng dồn cũ. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`, `WPN-TEST-06` |
 | **`IMP-012`**<br>`LOCKED (FINAL)` | **Vấn đề:** `synthetic_dragon_leather` cấp `100% Unbreakable` làm hỏng kinh tế sửa chữa/rèn ở cuối game.<br>**Phương án:** Thay bằng giảm hao mòn có trần. | **Bãi bỏ hoàn toàn `100% Unbreakable`.** Thay bằng phụ gia **`arcanaworld:eternal_temper`** (`2 Slots`): giảm **`60%` xác suất mất độ bền** (tổng kết hợp với `unbreaking` bị cắt trần cứng ở **`75%`**) và giữ trang bị ở trạng thái `Damaged (1 Durability)` khi hỏng để sửa chữa. | Thay thế `v2.0-UNBREAKABLE-DRAGON-LEATHER`. | **SSOT:** [04_WEAPONS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) & [05_MATERIALS...](./05_MATERIALS_AND_ITEM_CATALOG.md)<br>**Dep:** `08`, `11` | `WPN-TEST-07` |
 | **`IMP-013`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Cộng dồn giảm Mana từ nhiều nguồn gây spam kỹ năng `0 Mana`; spam thuốc hồi Mana liên tục.<br>**Phương án:** Khóa trần toàn cục & cửa sổ bão hòa thuốc. | 1. **Global Mana Cost Reduction Cap = `40%`** (cộng tuyến tính trước khi áp trần).<br>2. **Quy tắc Bão Hòa Viên Nén Mana (`instant_mana_capsule` — `A-03`):** Cooldown nhóm `6.0s`; trong **cửa sổ `30.0 giây` (`600 ticks`)** trên Server: Viên 1 & 2 hồi **`100%` (`60 Mana`)**, Viên 3 & 4 hồi **`50%` (`30 Mana`)**, Viên 5+ hồi **`25%` (`15 Mana`)**. | Thay thế cộng dồn giảm Mana không trần và đồng bộ mô tả lệch `15s` vs `30s` (`A-03`). | **SSOT:** [02_CORE_SYSTEMS...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md)<br>**Dep:** `05`, `06`, `09`, `ARCH` | `MANA-TEST-01`..`04` |
 | **`IMP-014`**<br>`LOCKED (FINAL)` | **Vấn đề:** Đặt nhiều `mana_pylon_node`, `meditation_mat`, `incense`, `gathering_qi_beacon` cạnh nhau để nhân hồi Mana/giảm Mana trong chiến đấu.<br>**Phương án:** Cấm cộng dồn khối cùng loại & tách bán kính Pylon. | 1. **Out-of-Combat (OOC) Regen Bonus Cap = `+150%`**; các khối cùng loại **không cộng dồn** (chỉ lấy `max()`).<br>2. `mana_pylon_node` tách bạch **`24.0m` Cấp điện máy móc** (`30.0m` với Kỹ Sư) và **`16.0m` Hồi Mana OOC cho người chơi**; cấm tự động chunk-load.<br>3. `gathering_qi_beacon` (`-20%` Mana) **chỉ có hiệu lực khi Ngoài Giao Tranh (OOC) hoặc đánh `spirit_training_dummy`**. | Thay thế bán kính đơn của Pylon và hiệu ứng Beacon trong giao tranh. | **SSOT:** [02_CORE...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) & [06_BLOCKS...](./06_BLOCKS_AND_MAGITECH_MACHINES.md)<br>**Dep:** `09`, `ARCH` | `MC-TEST-04` |

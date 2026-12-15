@@ -1,5 +1,7 @@
 # Arcana World — R0: baseline và kiểm kê
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Ngày làm việc: **2026-12-15, Asia/Bangkok**. Run ID: `R0-2026-12-15-01`.
 
 ## Phạm vi và trạng thái

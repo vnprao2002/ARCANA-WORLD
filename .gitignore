@@ -7,3 +7,6 @@ tools/
 run-r2-server/
 run-r2-client/
 run-r2-gametest/
+run-runtime-server/
+run-runtime-client/
+run-runtime-gametest/

@@ -28,13 +28,13 @@ loom {
         }
         server {
             if (project.findProperty('arcanaworld_runtime') == 'remake') {
-                runDir 'run-r2-server'
+                runDir 'run-runtime-server'
                 programArgs '--nogui'
-                if (project.findProperty('arcanaworld_r2_smoke') == 'true') property 'arcanaworld.r2.smoke', 'true'
+                if (project.findProperty('arcanaworld_server_smoke') == 'true') property 'arcanaworld.validation.smoke', 'true'
             }
         }
         client {
-            if (project.findProperty('arcanaworld_runtime') == 'remake') runDir 'run-r2-client'
+            if (project.findProperty('arcanaworld_runtime') == 'remake') runDir 'run-runtime-client'
             programArgs "--username", "ArcanaPlayer"
             if (visualQaEnabled) {
                 property "arcanaworld.visualqa", "true"
@@ -51,20 +51,20 @@ loom {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
-        if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
+        if (project.findProperty('arcanaworld_gametest') == 'true') {
             arcanaworld_r2_tests { sourceSet sourceSets.gametest }
         }
     }
-    if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
+    if (project.findProperty('arcanaworld_gametest') == 'true') {
         runs {
-            r2GameTest {
+            runtimeGameTest {
                 server()
                 source sourceSets.gametest
-                name 'R2 dedicated GameTest'
-                runDir 'run-r2-gametest'
+                name 'Runtime dedicated GameTest'
+                runDir 'run-runtime-gametest'
                 property 'arcanaworld.runtime', 'remake'
                 property 'fabric-api.gametest', 'true'
-                property 'fabric-api.gametest.report-file', 'reports/r2-gametest-results.xml'
+                property 'fabric-api.gametest.report-file', 'reports/runtime-gametest-results.xml'
             }
         }
     }
@@ -90,8 +90,8 @@ sourceSets {
     }
 }
 
-if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
-    tasks.named('runR2GameTest') { dependsOn tasks.named('gametestClasses') }
+if (project.findProperty('arcanaworld_gametest') == 'true') {
+    tasks.named('runRuntimeGameTest') { dependsOn tasks.named('gametestClasses') }
 }
 
 test {

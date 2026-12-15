@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "arcanaworld_r2_tests",
   "version": "1.0.0",
-  "name": "Arcana R2 development GameTests",
+  "name": "Arcana runtime development GameTests",
   "environment": "server",
-  "entrypoints": {"fabric-gametest": ["com.arcanaworld.remake.RemakeGameTests"]},
+  "entrypoints": {"fabric-gametest": ["com.arcanaworld.validation.RuntimeGameTest"]},
   "depends": {"arcanaworld": "*", "fabric-gametest-api-v1": "*"}
 }

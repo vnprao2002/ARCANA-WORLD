@@ -1,5 +1,7 @@
 # R2 — Pre-implementation manifest
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Authority: R1B TC01..10; OAD-R1A01..08. R2 triển khai foundation, không triển khai5skill handlers thuộcR4 hoặc policyPhoenix-slot/arena/beast còn gated.
 
 Architecture choice: profile `remake` chạy qua bootstrap riêng và early-return cả client/common entrypoints; profile `legacy` giữ baseline hiện có. Mỗi process chỉ chạy một profile; không fallback giữa hai engine. Default legacy được giữ cho world hiện tại; dùng `-Parcanaworld_runtime=remake` cho world testR2. Legacy mixin damage/inventory bỏ qua khi remake active. Không xóa consumer legacy trước migrationR4/R6.

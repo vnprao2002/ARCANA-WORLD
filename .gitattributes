@@ -1,0 +1,3 @@
+# Evidence preserves the original source whitespace, including Markdown hard breaks.
+docs/remake/reaudit-evidence/*.diff -whitespace
+docs/remake/REMAKE_PLAN_R0_R9_ORIGINAL.md -whitespace

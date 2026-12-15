@@ -1300,7 +1300,7 @@ AI không được ghi `PASS` cho test chưa chạy, không được tự giải
 
 ## P0 — Phải sửa trước khi giao AI triển khai
 
-- [x] Đồng bộ số vũ khí (**28 Vũ khí thuộc 10 Archetypes**) và mọi số tổng hợp (**216 Vật phẩm**, **19 Máy móc/Khối chức năng**, **35 Phụ gia Magitech**).
+- [x] Đồng bộ số vũ khí (**28 Vũ khí thuộc 10 Archetypes**) và mọi số tổng hợp (**216 Vật phẩm**, **19 Máy móc/Khối chức năng**, **38 Phụ gia Magitech**).
 - [x] Sửa Ember Ore ID/range trong Architecture (`arcanaworld:ore_ember_deep` ở $Y = -64 \rightarrow -16$ và `arcanaworld:ore_ember_barrens_exposed` ở $Y = -16 \rightarrow +40$).
 - [x] Chốt quy tắc Mana consumable saturation (Cửa sổ `30.0s`, `CD: 6.0s`: Viên 1–2 hồi `100%` = `60 Mana`, Viên 3–4 hồi `50%` = `30 Mana`, Viên 5+ hồi `25%` = `15 Mana`).
 - [x] Chốt Stance cooldown (`6.0s–8.0s`: `metal` `6s`, `sound` `6s`, `gravity` `7s`, `shadow` `8s`) và cập nhật báo cáo.

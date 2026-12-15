@@ -9,7 +9,7 @@
 
 ## 0. TỔNG QUAN KIẾN TRÚC LỘ TRÌNH & ĐỒ THỊ PHỤ THUỘC KỸ THUẬT (PHASE DEPENDENCY ARCHITECTURE)
 
-Toàn bộ dự án được chia thành **12 Phase (Phase 0 đến Phase 11)** bao phủ đầy đủ 20 nhóm công việc kỹ thuật từ dọn dẹp kho mã nguồn, tái cấu trúc 14 package chuẩn, hệ thống dữ liệu người chơi 3 trục, 17 hệ ma pháp (17 nội tại + 68 kỹ năng chủ động), kiến trúc VFX 3D đa lớp, 28 vũ khí + 17 công cụ + 10 bộ giáp, 216 vật phẩm + 35 phụ gia Magitech, 19 máy móc + 5 mô-đun nâng cấp, 12 thực thể + 2 World Boss 3-Phase + 3 Linh Thú (`1.35x`), 4 nghề nghiệp + NPC 3-Tab + Kinh tế 4 Phe, Worldgen 8 Biome (`<=12%`) + Đấu trường `rift_arena`, cho đến hoàn thiện GUI/HUD/Radial Wheel và nghiệm thu Multiplayer `20 TPS`.
+Toàn bộ dự án được chia thành **12 Phase (Phase 0 đến Phase 11)** bao phủ đầy đủ 20 nhóm công việc kỹ thuật từ dọn dẹp kho mã nguồn, tái cấu trúc 14 package chuẩn, hệ thống dữ liệu người chơi 3 trục, 17 hệ ma pháp (17 nội tại + 68 kỹ năng chủ động), kiến trúc VFX 3D đa lớp, 28 vũ khí + 17 công cụ + 10 bộ giáp, 216 vật phẩm + 38 phụ gia Magitech, 19 máy móc + 5 mô-đun nâng cấp, 12 thực thể + 2 World Boss 3-Phase + 3 Linh Thú (`1.35x`), 4 nghề nghiệp + NPC 3-Tab + Kinh tế 4 Phe, Worldgen 8 Biome (`<=12%`) + Đấu trường `rift_arena`, cho đến hoàn thiện GUI/HUD/Radial Wheel và nghiệm thu Multiplayer `20 TPS`.
 
 ### 0.1. Sơ Đồ Thứ Tự Phụ Thuộc Chặt Chẽ Giữa 12 Phase
 
@@ -54,7 +54,7 @@ flowchart TD
 2. **Vì sao `Phase 1` phải chạy trước `Phase 2`:** Class `ArcanaServerState.java` hiện tại là một "God Class" `1,849 dòng` giữ 16 biến `static Map<UUID, ...>` vi phạm trực tiếp Mục 3.2 `SYSTEM_ARCHITECTURE.md`. Phải thiết lập bộ khung 14 package chuẩn (`registry`, `data`, `component`, `mana`, `magic`, `combat`, `enchant`, `entity`, `spiritbeast`, `machine`, `profession`, `worldgen`, `network`, `config`), bộ nạp dữ liệu JSON (`SimpleSynchronousResourceReloadListener`), hệ thống `ArcanaDataMigration` (`LEGACY_ID_ALIASES`, `schema_version: 220`) và `PacketRateLimiter` trước khi viết bất kỳ logic nghiệp vụ nào.
 3. **Vì sao `Phase 2` phải chạy trước `Phase 3, 5`:** Cả Hệ thống Kỹ năng Ma pháp (Phase 3) lẫn Vũ khí Bậc cao (Phase 5) đều phụ thuộc trực tiếp vào **3 Trục Tiến Trình Độc Lập** (`CoreRealm 1..6`, `ElementalRealm 1..4`, `SchoolMastery 1..1000`), bộ điều tiết `ManaEconomyManager` (`Mana Cost Reduction Cap = 40%`, `OOC Regen Cap = +150%`, `instant_mana_capsule` cửa sổ bão hòa `30.0s`), `CombatStateTracker` (`8.0s`) và `LifesavingPriorityResolver` (Chuỗi ưu tiên cứu mạng nguyên tử 4 bước).
 4. **Vì sao `Phase 3` phải chạy trước `Phase 4`:** Client VFX (`Phase 4`) tuân thủ nguyên tắc **100% Server-Authoritative**: Client chỉ dựng hình khi nhận gói tin `s2c_spawn_procedural_vfx` từ `SkillExecutionEngine` kèm thông số hình học chuẩn (`CastTargetContext`, `range_meters`, `hitbox_dimensions`, `duration_ticks`) của 68 kỹ năng trong `Phase 3`.
-5. **Vì sao `Phase 5` và `Phase 6` phải chạy trước `Phase 7, 8, 9`:** Các máy móc Magitech (Phase 7), Linh Thú/Boss (Phase 8) và Nghề nghiệp/NPC (Phase 9) cần toàn bộ **216 định danh vật phẩm (`001`–`216`)**, `ComponentType<T>` trên `ItemStack` (`forging_heat`, `arcana_infusions`, `machine_modules`, `spirit_beast_record`), 28 Vũ khí, 17 Công cụ, 10 Bộ giáp và 35 Phụ gia Magitech (`eternal_temper`) đã được đăng ký vào `Registries.ITEM`.
+5. **Vì sao `Phase 5` và `Phase 6` phải chạy trước `Phase 7, 8, 9`:** Các máy móc Magitech (Phase 7), Linh Thú/Boss (Phase 8) và Nghề nghiệp/NPC (Phase 9) cần toàn bộ **216 định danh vật phẩm (`001`–`216`)**, `ComponentType<T>` trên `ItemStack` (`forging_heat`, `arcana_infusions`, `machine_modules`, `spirit_beast_record`), 28 Vũ khí, 17 Công cụ, 10 Bộ giáp và 38 Phụ gia Magitech (`eternal_temper`) đã được đăng ký vào `Registries.ITEM`.
 6. **Vì sao `Phase 7` và `Phase 8` phải chạy trước `Phase 10`:** Worldgen (Phase 10) cần 7 loại Quặng, 19 Khối chức năng (như `mana_pylon_node`, `anomaly_containment_vault` đặt trong cấu trúc), 12 Thực thể quái/Boss (`ember_zombie`, `void_stalker`, `flame_serpent_sovereign`, `entropy_sovereign`) để gắn vào Spawn Pool của 8 Quần xã dị biến, 10 Dungeon Custom và phiên đấu `arcanaworld:rift_arena`.
 7. **Vì sao `Phase 11` đặt ở cuối cùng:** Giao diện `ArcanaHubScreen`, `ManaHudRenderer`, `SkillBarRenderer`, `RadialWheelOverlay` và bộ kiểm thử tích hợp Multiplayer (`20 TPS`, `<= 3.50 ms/tick`) cần toàn bộ dữ liệu từ Phase 0–10 để hiển thị trọn vẹn và chạy đủ 5 tầng kiểm chứng (`DOC`, `STATIC`, `BUILD`, `RUNTIME`, `MULTIPLAYER`).
 
@@ -662,16 +662,16 @@ Chuyển đổi các vật phẩm vũ khí, công cụ và giáp đang đăng k�
 ## PHASE 6: FULL 216 ITEMS CATALOG (`001`–`216`), CRAFTING MATRIX & 35 HYBRID MAGITECH INFUSIONS
 
 ### 1. Objective
-Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đầy đủ **216 Vật Phẩm Quy Chuẩn (`001`–`216`)** khớp 100% với Ma trận Phụ thuộc 14 cột của File `05`, chuyển đổi 38 file ảnh `.jpg` `1024×1024` trong `assets/texture/items/` sang PNG pixel-art `32×32` có nền trong suốt, xây dựng toàn bộ công thức chế tạo (Crafting / Smelting / Machine Recipes), và triển khai hệ thống **Hybrid Enchanting** kết hợp Bàn Enchant Vanilla với **35 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** cùng cơ chế **`arcanaworld:eternal_temper`** (`60%` giữ độ bền, trần toàn cục `75%`, hỏng về trạng thái `1 Durability` thay vì vỡ mất trang bị).
+Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đầy đủ **216 Vật Phẩm Quy Chuẩn (`001`–`216`)** khớp 100% với Ma trận Phụ thuộc 14 cột của File `05`, chuyển đổi 38 file ảnh `.jpg` `1024×1024` trong `assets/texture/items/` sang PNG pixel-art `32×32` có nền trong suốt, xây dựng toàn bộ công thức chế tạo (Crafting / Smelting / Machine Recipes), và triển khai hệ thống **Hybrid Enchanting** kết hợp Bàn Enchant Vanilla với **38 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** cùng cơ chế **`arcanaworld:eternal_temper`** (`60%` giữ độ bền, trần toàn cục `75%`, hỏng về trạng thái `1 Durability` thay vì vỡ mất trang bị).
 
 ### 2. Scope
-- Package `com.arcanaworld.registry`: `ArcanaItems` (đủ 216 định danh vật phẩm `001`–`216`), `ArcanaInfusions` (35 Phụ gia Magitech).
+- Package `com.arcanaworld.registry`: `ArcanaItems` (đủ 216 định danh vật phẩm `001`–`216`), `ArcanaInfusions` (38 Phụ gia Magitech).
 - Package `com.arcanaworld.enchant`: `MagitechInfusionManager`, `EnchantCompatibilityValidator`, `EternalTemperDurabilityHandler`.
 - Package `com.arcanaworld.datagen`: Sinh tự động JSON Recipes, Item Models và Item Tags cho toàn bộ 216 vật phẩm.
 
 ### 3. Source Documents (`docs/integrated_rework/...`)
 - `05_MATERIALS_AND_ITEM_CATALOG.md` (Toàn bộ 216 Items `001`–`216` & Ma trận phụ thuộc 14 cột)
-- `04_WEAPONS_TOOLS_FORGING_ENCHANTING.md` (Mục 5, 6, 7 — Hybrid Enchanting, 35 Phụ gia Magitech, Compatibility Matrix, `eternal_temper`)
+- `04_WEAPONS_TOOLS_FORGING_ENCHANTING.md` (Mục 5, 6, 7 — Hybrid Enchanting, 38 Phụ gia Magitech, Compatibility Matrix, `eternal_temper`)
 - `11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md` (Phần VI, Mục 7.1, `IMP-010`, `IMP-011`, `IMP-012`, `IMP-019`)
 - Báo cáo kiểm toán tài nguyên: `asset_tc.md` (Mục 2.8.E — 38 file `.jpg` chưa chuyển đổi)
 
@@ -697,8 +697,8 @@ Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đ�
 ### 8. New Classes/Packages Required
 - **`com.arcanaworld.enchant`:**
   - `InfusionDefinition.java`: Record chứa `id`, `group` (7 nhóm: `OFFENSIVE`, `ELEMENTAL`, `DEFENSIVE`, `MOBILITY`, `UTILITY`, `RANGED`, `SPECIALIZED`), `slotCost` (`1` hoặc `2` khe; trần cứng mỗi trang bị là `3 khe`), `maxLevel`, `allowedCategories`, `mutuallyExclusiveIds`, `vanillaConflicts`.
-  - `EnchantCompatibilityValidator.java`: Kiểm tra ma trận tương thích giữa 35 Phụ gia Magitech và Enchant Vanilla (ngăn cộng dồn hai hiệu ứng cùng loại vượt trần `GlobalCombatCapValidator`, kiểm tra tổng `slotCost <= maxSlots`).
-  - `MagitechInfusionManager.java`: Đọc/ghi `arcanaworld:arcana_infusions` (`ComponentType`) trên `ItemStack`, thực thi hiệu ứng của đủ **35 Phụ gia Magitech** trên Server.
+  - `EnchantCompatibilityValidator.java`: Kiểm tra ma trận tương thích giữa 38 Phụ gia Magitech và Enchant Vanilla (ngăn cộng dồn hai hiệu ứng cùng loại vượt trần `GlobalCombatCapValidator`, kiểm tra tổng `slotCost <= maxSlots`).
+  - `MagitechInfusionManager.java`: Đọc/ghi `arcanaworld:arcana_infusions` (`ComponentType`) trên `ItemStack`, thực thi hiệu ứng của đủ **38 Phụ gia Magitech** trên Server.
   - `EternalTemperDurabilityHandler.java`: Thực thi **`arcanaworld:eternal_temper` (`IMP-012`)**:
     - Giảm `60%` xác suất tiêu hao độ bền khi sử dụng; khi kết hợp với `Unbreaking` của Vanilla, tổng xác suất giữ độ bền bị khóa cứng ở trần **`75%` (`Hard Cap`)**.
     - Khi độ bền trang bị giảm về `1 Durability`, chặn sự kiện vỡ biến mất item và chuyển trang bị sang trạng thái **`Damaged (1 Durability)`** (vô hiệu hóa chỉ số chiến đấu và hiệu ứng phụ gia cho đến khi được sửa chữa trên đe).
@@ -715,7 +715,7 @@ Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đ�
 - Lưu trữ (Archive) 20 file `*_alt.jpg` và 38 file `.jpg` gốc trong `d:\rpg-mod\assets\texture\items\` sau khi đã xuất bản chuẩn PNG `32×32 RGBA` vào `src/main/resources/`.
 
 ### 12. Dependencies
-- Phụ thuộc hoàn tất **Phase 5** (28 Vũ khí, 17 Công cụ, 10 Bộ giáp đã có class trang bị để gắn `ComponentType` và kiểm tra `EnchantCompatibilityValidator`). Phải hoàn thành trước **Phase 7** (Máy móc Magitech cần đủ 216 Items, 5 Modules và 35 Infusions).
+- Phụ thuộc hoàn tất **Phase 5** (28 Vũ khí, 17 Công cụ, 10 Bộ giáp đã có class trang bị để gắn `ComponentType` và kiểm tra `EnchantCompatibilityValidator`). Phải hoàn thành trước **Phase 7** (Máy móc Magitech cần đủ 216 Items, 5 Modules và 38 Infusions).
 
 ### 13. Risks & Mitigations
 - **Rủi ro:** Vật phẩm có công thức chế tạo nhưng thiếu nguồn rơi nguyên liệu hoặc tạo vòng lặp nguyên liệu vô hạn (Item Dependency Loop).
@@ -724,7 +724,7 @@ Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đ�
 ### 14. Acceptance Criteria
 - `Registries.ITEM` đăng ký đủ chính xác **216 Vật phẩm (`001`–`216`)** dưới namespace `arcanaworld:`.
 - Bàn Enchanting của Vanilla vẫn hoạt động bình thường 100%, không bị ghi đè hay mất `minecraft:enchantments`.
-- Đủ **35 Phụ gia Magitech thuộc 7 nhóm** hoạt động đúng `Compatibility Matrix`, `Mutually Exclusive`, `Slot Cost` (trần cứng 3 khe) và `Global Caps`.
+- Đủ **38 Phụ gia Magitech thuộc 7 nhóm** hoạt động đúng `Compatibility Matrix`, `Mutually Exclusive`, `Slot Cost` (trần cứng 3 khe) và `Global Caps`.
 - Trang bị có `eternal_temper` giữ độ bền đúng xác suất (`60%`, trần `75%` khi đi cùng Unbreaking) và dừng ở `1 Durability (Damaged)` khi hỏng, không bao giờ biến mất.
 
 ### 15. Test Plan
@@ -735,14 +735,14 @@ Mở rộng danh mục vật phẩm từ `104 dummy items` hiện tại lên đ�
   - `ITEM-AUDIT-01`: Kiểm tra tự động 216 Registry IDs, JSON models, textures và recipes.
 
 ### 16. Deliverables
-- `ArcanaItems` (216 Items), 216 Item Models & Textures `32×32`, `ArcanaInfusions` (35 Phụ gia Magitech), `EnchantCompatibilityValidator`, `EternalTemperDurabilityHandler` và bộ kiểm thử `WPN-TEST-05..07`.
+- `ArcanaItems` (216 Items), 216 Item Models & Textures `32×32`, `ArcanaInfusions` (38 Phụ gia Magitech), `EnchantCompatibilityValidator`, `EternalTemperDurabilityHandler` và bộ kiểm thử `WPN-TEST-05..07`.
 
 #### Danh Sách Task & Subtask Chi Tiết (Phase 6)
 - **`TASK-P6-01`: Đăng ký đủ 216 Vật phẩm (`001`–`216`) & Chuyển đổi bộ Texture `32×32 RGBA`**
   - `Subtask P6-01.1`: Mở rộng `ArcanaItems.java` từ 104 lên đủ 216 vật phẩm với đúng `maxCount`, `rarity` và lớp hành vi (Đan dược, Thực phẩm, Phụ kiện, Thẻ/Token, Linh Hạch, Mô-đun máy).
   - `Subtask P6-01.2`: Chuyển đổi 38 file `.jpg` sang `.png` `32×32 RGBA` trong suốt và tạo đủ sprite/model JSON cho các vật phẩm còn thiếu.
   - `Subtask P6-01.3`: Sinh toàn bộ JSON Recipes chuẩn 1.21.1 (`data/arcanaworld/recipe/`) khớp Ma trận Phụ thuộc 14 cột.
-- **`TASK-P6-02`: Triển khai Hệ thống Hybrid Enchanting (35 Phụ gia Magitech thuộc 7 Nhóm)**
+- **`TASK-P6-02`: Triển khai Hệ thống Hybrid Enchanting (38 Phụ gia Magitech thuộc 7 Nhóm)**
   - `Subtask P6-02.1`: Viết `InfusionDefinition.java`, `EnchantCompatibilityValidator.java` và tạo 35 file JSON trong `data/arcanaworld/infusions/`.
   - `Subtask P6-02.2`: Lập trình `MagitechInfusionManager.java` thực thi hiệu ứng của 7 nhóm (`Offensive`, `Elemental`, `Defensive`, `Mobility`, `Utility`, `Ranged`, `Specialized`).
 - **`TASK-P6-03`: Triển khai `EternalTemperDurabilityHandler` (`60%` / Trần `75%` / `1 Durability Damaged`)**
@@ -796,7 +796,7 @@ Nâng cấp `ArcanaMachineRegistry.java` từ 6 khối tĩnh không có `BlockEn
     - Không tiêu thụ năng lượng khi ở trạng thái `IDLE`, `PAUSED_*` hoặc `DISABLED_BY_REDSTONE`; bảo toàn `progressTicks` và `heatLevel` khi mất điện hoặc `ChunkUnload` (chống nhân đôi vật phẩm).
   - `PylonNetworkManager.java`: Quản lý mạng lưới `mana_pylon_node` theo sự kiện đặt/phá khối (`Event-based caching`, không quét tìm Pylon mỗi tick, giữ ngân sách `<= 0.70 ms/tick`), tách rõ **Bán kính cấp năng lượng máy = `24.0m`** và **Bán kính hồi Mana OOC cho người chơi = `16.0m` (`+100%`, không cộng dồn nhiều trụ)**.
   - `LocalSprinklerScheduler.java`: Thực thi `magitech_sprinkler` mỗi `100 ticks` (`5.0s`) với độ lệch pha `(pos.asLong() % 100)` để rải đều tải Server (`<= 0.20 ms/tick`), chọn tối đa **`16 cây trồng chưa trưởng thành`** trong vùng `9×9` để tăng 1 bậc sinh trưởng cục bộ (**tuyệt đối không chạm vào `randomTickSpeed` toàn thế giới**).
-  - `MagitechAnvilQTEHandler.java`: Xử lý rèn phôi kim loại (`forging_heat` `1200°C–1500°C`) và khảm 35 Phụ gia Magitech qua gói tin `c2s_anvil_hammer_strike`. Đảm bảo **An toàn Nguyên tử (`Atomic Safety`)**: nếu người chơi đập trượt QTE hoặc đóng GUI giữa chừng, chỉ giảm chất lượng cộng thêm hoặc mất phụ liệu tiêu hao, **tuyệt đối không bao giờ làm nổ mất vũ khí/trang bị gốc**.
+  - `MagitechAnvilQTEHandler.java`: Xử lý rèn phôi kim loại (`forging_heat` `1200°C–1500°C`) và khảm 38 Phụ gia Magitech qua gói tin `c2s_anvil_hammer_strike`. Đảm bảo **An toàn Nguyên tử (`Atomic Safety`)**: nếu người chơi đập trượt QTE hoặc đóng GUI giữa chừng, chỉ giảm chất lượng cộng thêm hoặc mất phụ liệu tiêu hao, **tuyệt đối không bao giờ làm nổ mất vũ khí/trang bị gốc**.
   - `SpiritTrainingDummyBlockEntity` / `Entity`: Hình nộm kiểm thử sát thương hiển thị DPS cửa sổ `10s` và `30s`, được gắn cờ chặn tích điểm `Type D Charge`, chặn hút máu và chặn cộng EXP Mastery.
 
 ### 9. New Assets Required
@@ -812,7 +812,7 @@ Nâng cấp `ArcanaMachineRegistry.java` từ 6 khối tĩnh không có `BlockEn
   - Thêm `"parent": "minecraft:block/block"`, `"particle"` và khối `"display"` (với `gui` scale `[0.4, 0.4, 0.4]`, translation `[0, -2.5, 0]` cho các máy cao 2 block) vào cả 6 model máy để không bị tràn khung kho đồ.
 
 ### 12. Dependencies
-- Phụ thuộc hoàn tất **Phase 6** (216 Items, 5 Modules, 35 Infusions). Phải hoàn thành trước **Phase 8** (`beast_stasis_pod` hồi sinh Linh Thú) và **Phase 9** (`arcana_terminal`, `bulletin_board_terminal`).
+- Phụ thuộc hoàn tất **Phase 6** (216 Items, 5 Modules, 38 Infusions). Phải hoàn thành trước **Phase 8** (`beast_stasis_pod` hồi sinh Linh Thú) và **Phase 9** (`arcana_terminal`, `bulletin_board_terminal`).
 
 ### 13. Risks & Mitigations
 - **Rủi ro:** Đặt 100 máy Magitech và 20 `magitech_sprinkler` hoạt động cùng lúc kèm Hopper gây tụt TPS hoặc nhân đôi vật phẩm khi chunk unload.
@@ -1200,7 +1200,7 @@ Hoàn thiện toàn bộ lớp trải nghiệm người dùng phía Client (`Arc
   - `NpcThreeTabScreen.java` (Giao diện 3-Tab của NPC: Mua/Bán, Dịch vụ Nghề Solo, Hợp đồng).
 
 ### 9. New Assets Required
-- Cập nhật đầy đủ 100% khóa dịch thuật trong `src/main/resources/assets/arcanaworld/lang/en_us.json` và `vi_vn.json` cho 17 Hệ, 17 Nội tại, 68 Kỹ năng, 216 Vật phẩm, 35 Phụ gia Magitech, 19 Khối chức năng, 12 Thực thể, 4 Nghề, 4 Thế lực và 9 Quần xã (tuân thủ Glossary: dùng từ **`Linh Thú` / `Spirit Beast`**, không dùng từ `Pet`).
+- Cập nhật đầy đủ 100% khóa dịch thuật trong `src/main/resources/assets/arcanaworld/lang/en_us.json` và `vi_vn.json` cho 17 Hệ, 17 Nội tại, 68 Kỹ năng, 216 Vật phẩm, 38 Phụ gia Magitech, 19 Khối chức năng, 12 Thực thể, 4 Nghề, 4 Thế lực và 9 Quần xã (tuân thủ Glossary: dùng từ **`Linh Thú` / `Spirit Beast`**, không dùng từ `Pet`).
 
 ### 10. Existing Assets to Preserve
 - `textures/gui/hud-bars.png`, `textures/gui/skill-slot-atlas.png`, `textures/gui/cultivation-orb.png`, `textures/gui/realm-badges.png`.

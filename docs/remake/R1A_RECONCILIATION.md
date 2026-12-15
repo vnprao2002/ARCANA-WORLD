@@ -1,5 +1,7 @@
 # R1A — Sổ đối soát baseline Arcana World
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Ngày: **2026-12-15 (Asia/Bangkok)**. Baseline đối chiếu: tag `r0-baseline-2026-12-15`, commit `b7ccb36`; bàn giao R0 `1efee0b`.
 
 ## Kết quả và thẩm quyền

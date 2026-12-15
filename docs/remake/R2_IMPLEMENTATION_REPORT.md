@@ -1,5 +1,7 @@
 # R2 — Foundation implementation và validation
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Ngày2026-12-15. Branch `remake/r2-foundation`, parentR1B `ca66b3e`. Status **BUILD_VALIDATED / FOUNDATION_RUNTIME_VALIDATED / FULL_R2_ACCEPTANCE_PENDING**. Không triển khaiR3/R4 và không đánh dấu toàn bộR2 hoàn tất khi các gate dưới còn mở.
 
 ## Pre-implementation và reuse
