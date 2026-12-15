@@ -1,5 +1,32 @@
 # ARCANA WORLD — NHẬT KÝ QUYẾT ĐỊNH THIẾT KẾ, TRUY VẾT LỊCH SỬ & CỔNG QUYẾT ĐỊNH TBD (DESIGN_DECISION_LOG)
 
+**Design Status:** Owner Approved cho OAD-R1A-01..08; các TBD phụ được theo dõi riêng.
+**Parameter Status:** FINAL / STARTING_VALUE / TBD theo từng quyết định.
+**Implementation Status:** DOC_RECONCILED; gameplay chưa triển khai theo contract mới.
+
+## R1A — Owner Approved, 2026-12-15
+
+Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+
+### Quyết định Owner và precedence
+
+Nguồn: yêu cầu trực tiếp trong chat ngày 2026-12-15, attachment `092403b8-3cb3-4faa-af70-91a898577ed9`.
+
+| ID | Chủ đề | Status | Quyết định |
+|---|---|---|---|
+| OAD-R1A-01 | Phoenix | FINAL | 30% Max HP; tiêu hao đúng 1 bùa chỉ khi Phoenix kích hoạt thành công; ICD riêng 900s; không tiêu hao nếu nguồn ưu tiên cao hơn đã kích hoạt. |
+| OAD-R1A-02 | Healing Collar | FINAL | Bán kính 5 blocks, trần 15 HP/phút; nhiều aura không cộng dồn vượt trần. |
+| OAD-R1A-03 | Life Insurance | FINAL mechanics / STARTING_VALUE price | 500 Arcana Credits mỗi tử trận được bảo hiểm; atomic debit đúng một lần; không đủ tiền áp dụng penalty thường. Phạm vi ordinary death vs arena death xem TC-06; không trừ ở DOWNED. Giá có thể cân bằng lại theo gameplay evidence. |
+| OAD-R1A-04 | Dual Spirit Beast | FINAL | Rift Stalker Lv100; hai vai trò khác nhau; shared budget1.35x, mỗi thú67.5% HP/Damage. Summon/recall không được tạo thêm HP hoặc hồi máu miễn phí. |
+| OAD-R1A-05 | Arena co-op | FINAL approved behavior / TBD unresolved policy | ALIVE/DOWNED/DEAD/OBSERVER; xử lý rescue trước DOWNED. Một teammate revive thành công mỗi thành viên mỗi arena session; 3.5s,35%MaxMana người cứu, trở lại40%MaxHP. DOWNED không là actual death; DEAD cấm re-entry session; Solo giữ nguyên. Timeout/wipe/disconnect/penalty/reward cần contract rõ; các giá trị mới chưa duyệt để TBD. |
+| OAD-R1A-06 | Atomic lifesaving | FINAL | Light Passive→Last Stand→Phoenix→Vanilla Totem; khóa chung200ticks/10s, ICDriêng từng nguồn (Light900s,LastStand180s,Phoenix900s; không áp ICD900s cho Totem). Khóa không phải bất tử. Bảo toàn cooldown qua respawn,reconnect,dimension,restart. Final damage/armor/absorption/shield/Vanilla Totem/Phoenix slot xem TC-06; không thay Vanilla ngoài phạm vi được duyệt. |
+| OAD-R1A-07 | Taming | FINAL timing / existing conditions retained | 2.5s mặc định,1.5s với perk; giữ điều kiện HP/giới hạn hiện hành. Command24/36 blocks khác recall128 blocks và teleport policy; không suy đồng nhất các range. |
+| OAD-R1A-08 | Save scope | APPROVED SCOPE | Ưu tiên world mới; remake hiện tại không yêu cầu triển khai migration save cũ; không xóa world/baseline/asset nguồn/alias. Release chưa cam kết tương thích save cũ. Save schema và network protocol là hai contract độc lập. |
+
+Supersedes các mô tả cũ trái quyết định tương ứng. Những chi tiết chưa owner duyệt được tách thành TBD trong Technical Contract; không tự thay đổi tám quyết định trên.
+
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Full Traceability Decision Log (`IMP-001`..`IMP-020` + `A-01`..`A-10` Resolved)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  

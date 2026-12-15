@@ -1,5 +1,11 @@
 # ARCANA WORLD — ĐẶC TẢ QUÁI VẬT DỊ BIẾN, MINI-BOSS, WORLD BOSS 3-PHASE & LINH THÚ (08_ENTITIES_MOBS_AND_BEAST_TAMING)
 
+## R1A — Owner Approved, 2026-12-15
+
+Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-012`, `IMP-016`, `IMP-018`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
@@ -195,13 +201,13 @@ Người chơi sử dụng **Còi Linh Thú (`beast_whistle_caller` — Item 086
 1. **Trụ Cột 1 — Tiến Hóa Linh Thú (`Spirit Beast Evolution` tại Lv 50 bằng `beast_evolution_catalyst` — Item 077):**
    - **Vai trò:** Mở khóa hình thái trưởng thành 3D, mở khóa **1 Kỹ Năng Chủ Động (`Evolution Active Skill`)** và chỉ tăng mức chỉ số cơ bản vừa phải: **`+20% Max HP`** và **`+15% Base Damage`** (đã giảm từ mức `+50% HP / +35% Dmg` cũ).
 2. **Trụ Cột 2 — Nghề Nghiệp Thợ Săn Vết Nứt (`Rift Stalker Profession` — [09_PROFESSIONS_AND_SKILL_TREES.md](./09_PROFESSIONS_AND_SKILL_TREES.md)):**
-   - **Vai trò:** Chỉ cung cấp tiện ích bắt thú nhanh (`astral_taming_tether` `1.5s`), mở rộng tầm điều khiển còi (`beast_whistle_caller`), rút ngắn **`-30%` thời gian hồi sinh thú** trong `beast_stasis_pod` (`120s -> 84s`), và mở khóa **Chế Độ Song Thú (`Dual Spirit Beast Mode`)** ở Lv 71+.
+   - **Vai trò:** Chỉ cung cấp tiện ích bắt thú nhanh (`astral_taming_tether` `1.5s`), mở rộng tầm điều khiển còi (`beast_whistle_caller`), rút ngắn **`-30%` thời gian hồi sinh thú** trong `beast_stasis_pod` (`120s -> 84s`), và mở khóa **Chế Độ Song Thú (`Dual Spirit Beast Mode`)** ở Lv 100.
    - **Cấm cộng dồn chỉ số thô:** Nghề `Rift Stalker` **tuyệt đối không cộng thêm `% Max HP` hay `% Damage`** cho Linh Thú.
 3. **Trụ Cột 3 — Trang Bị Linh Thú (`Spirit Beast Equipment` — Tối đa 2 Khe: `1 Armor/Collar Slot` + `1 Enhancer Slot`):**
    - **Vai trò:** Định hình hướng xây dựng (Tank / DPS / Support) trong giới hạn **Trần Chỉ Số Linh Thú Toàn Cục (`Total Spirit Beast Bonus Cap`: tối đa `+45% Bonus HP`, `+35% Bonus Damage`, `14 Armor`)**:
      - `armored_beast_barding` (080 — Khe 1): `+8 Armor`, giảm `30%` sát thương AoE từ Boss lên Linh Thú.
      - `undead_phylactery_collar` (076 — Khe 1): Khi Linh Thú về `0 HP`, hóa dạng linh hồn chiến đấu thêm `6.0s` rồi tự động rút về `beast_capsule_storage` thay vì gục ngay (`ICD: 300s`).
-     - **`healing_totem_collar` (085 — Khe 1 — `LOCKED IMP-016`):** Hồi máu nhẹ cho Linh Thú và chủ nhân trong bán kính `5.0m` với **trần cứng tối đa `15 HP/phút` (`1.0 HP` mỗi `4.0s`)**, **không cộng dồn (Non-stackable)** nếu có nhiều Linh Thú cùng đeo, và bị giảm hiệu lực bởi các debuff giảm hồi máu trong giao tranh.
+     - **`healing_totem_collar` (085 — Khe 1 — `LOCKED IMP-016`):** Hồi máu nhẹ cho Linh Thú và chủ nhân trong bán kính `5 blocks` với **trần cứng tối đa `15 HP/phút` (`1.0 HP` mỗi `4.0s`)**, **không cộng dồn (Non-stackable)** nếu có nhiều Linh Thú cùng đeo, và bị giảm hiệu lực bởi các debuff giảm hồi máu trong giao tranh.
      - `thunder_beast_horn_enhancer` (081 — Khe 2): Đòn đánh của Linh Thú cộng thêm `3.5 Lightning Dmg`.
      - `shadow_stalker_pelt_dye` (082 — Khe 2): Giảm `40%` khả năng quái vật chuyển mục tiêu sang Linh Thú.
      - `venom_fang_capsule` (084 — Khe 2): Đòn cắn của Linh Thú gắn 1 tầng giảm `10%` giáp vật lý mục tiêu (không cộng dồn nhiều tầng).
@@ -210,7 +216,7 @@ Người chơi sử dụng **Còi Linh Thú (`beast_whistle_caller` — Item 086
 
 ### 5.5. Quy Tắc Chế Độ Song Thú: Ngân Sách Sức Mạnh Chung `1.35x` (`Dual Spirit Beast Shared Power Budget` — `LOCKED IMP-016`)
 
-Khi Đại Sư nghề `Rift Stalker` (Lv 71+) kích hoạt Perk *Song Thú Đồng Hành* để triệu hồi đồng thời **2 Linh Thú** ra chiến trường:
+Khi Đại Sư nghề `Rift Stalker` (Lv 100) kích hoạt Perk *Song Thú Đồng Hành* để triệu hồi đồng thời **2 Linh Thú** ra chiến trường:
 1. **Ngân sách sức mạnh chung `1.35x` (`67.5%` mỗi thú):** Tổng ngân sách sức mạnh của cả 2 Linh Thú được khóa ở mức **`1.35x`** so với 1 Linh Thú đơn lẻ. Cụ thể, mỗi Linh Thú trong `Chế Độ Song Thú` (`Dual Spirit Beast Mode`) hoạt động ở mức **`67.5%` Max HP** và **`67.5%` Tổng Sát Thương**.
 2. **Bắt buộc khác vai trò (`Distinct Role Requirement`):** Hai Linh Thú triệu hồi cùng lúc **bắt buộc phải thuộc 2 vai trò khác nhau** (ví dụ: 1 `TANK_VANGUARD` + 1 `MELEE_STRIKER` hoặc 1 `RANGED_SUPPORT`). Server từ chối triệu hồi con thứ 2 nếu trùng chủng loại/vai trò với con đang đứng trên sân.
 3. **Khôi phục chỉ số khi 1 trong 2 Linh Thú tử trận hoặc được thu hồi (`Single-Survivor Budget Restoration` — `FINAL`):**

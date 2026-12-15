@@ -1,5 +1,11 @@
 # ARCANA WORLD — TỔNG MỤC LỤC KIẾN TRÚC, QUY CHUẨN THUẬT NGỮ & LỘ TRÌNH TRIỂN KHAI (00_MASTER_INDEX)
 
+## R1A — Owner Approved, 2026-12-15
+
+Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Baseline (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
@@ -122,7 +128,7 @@ Mọi tài liệu, giao diện người dùng (UI/Tooltips) và chú thích mã 
 | **Nội Tại Ma Pháp** | **School Passive** | `ArcanaPassiveHandler` | Năng lực đặc trưng của hệ đang chọn (`activeSchool`), thuộc 1 trong 4 kiến trúc: `Type A (Always Active)`, `Type B (Manual Stance)`, `Type C (Conditional Reaction)`, `Type D (Accumulation)`. |
 | **Thế Chủ Động** | **Manual Stance** | `PassiveStance (Type B)` | Cơ chế chuyển đổi giữa 2 trạng thái có đánh đổi của 4 hệ Kim, Ám, Âm Thanh, Trọng Lực (`Cooldown: 6.0s–8.0s`, `0 Mana`, phím cấu hình `[TBD-02-04]`). |
 | **Linh Thú** | **Spirit Beast** | `SpiritBeastEntity` | Sinh vật dị năng được thuần hóa và đồng hành cùng người chơi (`shadow_panther`, `thunder_wolf`, `frost_hawk`). Không gọi là `Pet` trong văn bản người dùng. |
-| **Chế Độ Song Thú** | **Dual Spirit Beast Mode** | `DualSpiritBeastMode` | Trạng thái Đại Sư `Rift Stalker` (Lv 71+) triệu hồi đồng thời 2 Linh Thú khác vai trò với **Ngân Sách Sức Mạnh Chung `1.35x` (`67.5%` chỉ số mỗi con)**. |
+| **Chế Độ Song Thú** | **Dual Spirit Beast Mode** | `DualSpiritBeastMode` | Trạng thái Đại Sư `Rift Stalker` (Lv 100) triệu hồi đồng thời 2 Linh Thú khác vai trò với **Ngân Sách Sức Mạnh Chung `1.35x` (`67.5%` chỉ số mỗi con)**. |
 | **Phụ Gia Magitech** | **Magitech Infusion** | `ArcanaInfusion` | 35 phù phép công nghệ cao thuộc 7 nhóm được khảm trên `magitech_anvil` (tối đa 3 khe), hoạt động song song với Enchant Vanilla. |
 | **Tôi Luyện Vĩnh Hằng** | **Eternal Temper** | `arcanaworld:eternal_temper` | Phụ gia Magitech thay thế hoàn toàn `Unbreakable`: giảm `60%` xác suất hao độ bền (trần toàn cục `75%`) và giữ trang bị ở trạng thái `Damaged (1 Durability)` khi hỏng. |
 | **Trạng Thái Giao Tranh / Ngoài Giao Tranh** | **In-Combat / Out-of-Combat (OOC)** | `CombatState` | Người chơi vào `In-Combat` trong `8.0s` (`160 ticks`) khi gây/nhận sát thương hợp lệ; chỉ khi ở `OOC` mới nhận tốc độ hồi Mana OOC và buff từ Pylon/Mat/Incense/Beacon. |

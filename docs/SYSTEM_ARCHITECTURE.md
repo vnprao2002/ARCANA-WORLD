@@ -1,5 +1,11 @@
 # ARCANA WORLD — KIẾN TRÚC TỔNG THỂ HỆ THỐNG & KỸ THUẬT FABRIC 1.21.1 (SYSTEM_ARCHITECTURE)
 
+## R1A — Owner Approved, 2026-12-15
+
+Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Technical Architecture (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric Loader `>=0.16.0` · Fabric API `>=0.102.0+1.21.1` · Java 21  
@@ -140,7 +146,7 @@ Toàn bộ 17 nội tại kế thừa giao diện `ArcanaPassiveHandler` trên S
 Khi người chơi nhận đòn sát thương chiến đấu chí tử khiến $\text{HP} \le 0$ (ngoại trừ sát thương Void, `/kill` hoặc `outOfWorld`), Server xử lý trong một khối nguyên tử (`Atomic Priority Resolution`) — chỉ kích hoạt **duy nhất 1 cơ chế đầu tiên thỏa mãn** trong cùng 1 tick và đặt cờ khóa `lifesavingGraceLockEndTick = currentTick + 200` (`10.0s`):
 1. **Ưu tiên 1 — Nội tại hệ Quang (`arcanaworld:light_last_bastion`):** Nếu `activeSchool == LIGHT` và không trong `ICD 900.0s` $\rightarrow$ Giữ người chơi ở `10% Max HP`, kích hoạt `ICD 900.0s`.
 2. **Ưu tiên 2 — Phụ gia Giáp `arcanaworld:last_stand`:** Nếu mặc giáp có khảm `last_stand` và không trong `ICD 180.0s` $\rightarrow$ Tạo lá chắn `15% Max HP` trong `4.0s`, kích hoạt `ICD 180.0s`.
-3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu đeo trong ô phụ kiện và không trong `ICD 900.0s` $\rightarrow$ Hồi `25% Max HP`, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
+3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu nằm ở vị trí hợp lệ (TBD-PHX-SLOT: túi đồ hay ô phụ kiện chưa chốt) và không trong `ICD 900.0s` $\rightarrow$ Hồi `30% Max HP`, tiêu hao đúng 1 bùa chỉ khi nguồn này kích hoạt thành công, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
 4. **Ưu tiên 4 — `minecraft:totem_of_undying` của Vanilla:** Tiêu hủy 1 Totem trên tay theo cơ chế gốc của Minecraft.
 
 ### 4.3. Công Thức Sát Thương & Kinh Tế Mana Toàn Cục (`IMP-006`, `IMP-013`, `IMP-014`)

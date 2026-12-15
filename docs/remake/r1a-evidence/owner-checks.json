@@ -1,0 +1,82 @@
+[
+  {
+    "Id": "OAD-R1A-01",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-02",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-03",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-04",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-05",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-06",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-07",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "OAD-R1A-08",
+    "Passed": true,
+    "Scope": "Explicit owner decision row"
+  },
+  {
+    "Id": "PHX_RULE",
+    "Passed": true,
+    "Scope": "Catalog row: heal,consumption,source ICD; slot still TBD"
+  },
+  {
+    "Id": "PHX_ARCH",
+    "Passed": true,
+    "Scope": "Active architecture clause"
+  },
+  {
+    "Id": "COLLAR_RULE",
+    "Passed": true,
+    "Scope": "Catalog row, independent of appended decision summary"
+  },
+  {
+    "Id": "INSURANCE_PRICE",
+    "Passed": true,
+    "Scope": "Price correction in active death table"
+  },
+  {
+    "Id": "DUAL_UNLOCK",
+    "Passed": true,
+    "Scope": "No active Lv71 dual-unlock statement"
+  },
+  {
+    "Id": "ARENA_DOWNED",
+    "Passed": true,
+    "Scope": "State/death/reconnect clauses"
+  },
+  {
+    "Id": "TAMING_TIME",
+    "Passed": true,
+    "Scope": "Catalog taming row"
+  },
+  {
+    "Id": "NO_SHARED_900",
+    "Passed": true,
+    "Scope": "Positive shared-900 clause removed; negative prohibition allowed"
+  }
+]

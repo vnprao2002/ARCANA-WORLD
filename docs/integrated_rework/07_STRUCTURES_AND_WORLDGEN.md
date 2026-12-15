@@ -1,4 +1,10 @@
 # ARCANA WORLD — ĐẶC TẢ CẤU TRÚC THẾ GIỚI, HẦM NGỤC, VẾT NỨT & ĐẤU TRƯỜNG BOSS (07_STRUCTURES_AND_WORLDGEN)
+
+## R1A — Owner Approved, 2026-12-15
+
+Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-018`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -177,14 +183,14 @@ Các địa điểm này là **Biome Features** (không phải tòa nhà nhân t
      *(Cụ thể: 1 người = `100% HP`, 2 người = `135% HP`, 3 người = `170% HP`, 4 người = `205% HP`; sát thương đòn đánh của Boss tăng nhẹ $+10\% \times (N - 1)$ nhưng giữ nguyên tốc độ Telegraph).*
    - Chỉ số `HP_Boss(N)` được chốt lúc bước vào `IN_PROGRESS`; việc người chơi cố tình thoát ra vào lại giữa trận không làm giảm máu tối đa của Boss.
 4. **Xử Lý Khi 1 Thành Viên Tử Trận Giữa Lúc Đồng Đội Đang Chiến Đấu (`Mid-Fight Player Death Rule`):**
-   - Khi một thành viên bị hạ gục (`HP <= 0`) trong khi ít nhất 1 đồng đội vẫn còn sống trên sân đấu:
-     - Người chơi tử trận chuyển sang trạng thái **Linh Thể Quan Sát (`Arena Spectator Ghost`)** ngay bên trong `arcanaworld:rift_arena` (không thể gây sát thương, không hút aggro Boss, không dùng vật phẩm) để theo dõi đồng đội chiến đấu.
-     - Một đồng đội còn sống có thể đứng cạnh bia linh hồn của người chết và giữ chuột phải kênh **`3.5 giây` (tiêu hao `35% Max Mana` của người cứu và không bị ngắt bởi sát thương)** để hồi sinh đồng đội dậy với `40% HP` (tối đa **1 lần cứu / mỗi thành viên / mỗi trận**).
+   - Sau khi xử lý chuỗi cứu mạng hợp lệ, thành viên ALIVE nhận final lethal damage chuyển DOWNED nếu còn quyền được cứu trong phiên; khi đã dùng quyền cứu thì chuyển DEAD → OBSERVER. DOWNED không tính là tử trận thật. Bleedout timeout là TBD-ARENA-TIMEOUT.
+     - DOWNED không gây sát thương, không hút aggro Boss, không dùng vật phẩm. DEAD chuyển OBSERVER để theo dõi trận, không được tái nhập cùng phiên; không tự chuyển observer thành ALIVE khi reconnect.
+     - Đồng đội ALIVE cứu thành viên DOWNED bằng kênh **3.5 giây**, tiêu hao **35% Max Mana** của người cứu khi thành công, trả người được cứu về **40% Max HP**; tối đa **1 lần cứu thành công / thành viên / phiên**. Giữ quy tắc kênh không ngắt bởi sát thương; transaction idempotent, không trừ mana hai lần.
      - Nếu đồng đội còn sống tiêu diệt thành công Boss, thành viên đang ở trạng thái quan sát trong phòng vẫn được hồi sinh tự động và nhận đầy đủ phần thưởng của mình.
-     - Chỉ khi **tất cả thành viên trong phòng cùng gục (`Party Wipe`)**, phiên đấu mới chuyển sang `FAILED_WIPE`, đưa cả đội về `ReturnAnchor` sau `30 giây`.
+     - Chỉ khi **tất cả thành viên trong phòng cùng gục (`Party Wipe`)**, phiên đấu mới chuyển sang `FAILED_WIPE`, đưa cả đội về `ReturnAnchor` sau `30 giây`. Với mô hình mới, điều kiện wipe khi không còn ALIVE và cách kết thúc DOWNED còn lại cần chốt trong TBD-ARENA-WIPE; không giả định DOWNED đã là actual death.
 5. **Xử Lý Mất Kết Nối & Thời Gian Chờ Kết Nối Lại `120 Giây` (`Disconnect Grace Period`):**
    - Nếu một thành viên mất kết nối (Disconnect) khi trận đấu đang `IN_PROGRESS`:
-     - Nếu còn đồng đội đang chiến đấu: phiên đấu tiếp tục bình thường; người mất kết nối có **`120 giây` (`2400 ticks`)** để đăng nhập lại vào đúng phiên đấu (xuất hiện ở trạng thái bất tử ngắn `2.0s` tại rìa sàn đấu).
+     - Nếu còn đồng đội đang chiến đấu: phiên đấu tiếp tục bình thường; người mất kết nối có **`120 giây` (`2400 ticks`)** để đăng nhập lại vào đúng phiên đấu (xuất hiện ở trạng thái bất tử ngắn `2.0s` tại rìa sàn đấu). Trạng thái ALIVE/DOWNED/DEAD/OBSERVER và reviveUsed được giữ trong ledger; DEAD chỉ được trở lại quan sát, không reset quyền cứu hoặc tạo mạng mới.
      - Nếu người chơi đi **Solo (1 người)** bị mất kết nối giữa trận: `ArenaSession` đóng băng thực thể Boss (`NoAI + Invulnerable`) trong tối đa **`120 giây`**. Nếu người chơi kết nối lại trong `120 giây`, trận đấu tiếp tục; nếu quá `120 giây` không quay lại, phiên đấu tự hủy (`FAILED_WIPE`), đặt lại cổng Rift ngoài Overworld và đưa người chơi về `ReturnAnchor` ngay khi đăng nhập.
 6. **Phân Phối Chiến Lợi Phẩm Cá Nhân (`Instanced Per-Player Loot Distribution` — `FINAL`):**
    - Khi Boss bị hạ (`COMPLETED_LOOT_LOCKED`), rương thưởng `Arena Vault` giữa sân sinh bộ chiến lợi phẩm **độc lập cho từng UUID trong `partyMembers`** có đóng góp tối thiểu `5%` sát thương hoặc hỗ trợ/chịu đòn trong trận. Không ai có thể nhặt tranh phần thưởng của đồng đội.
