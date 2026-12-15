@@ -1,0 +1,11 @@
+{
+  "scenario": "mod_saved",
+  "charms": 1,
+  "phoenixCooldown": true,
+  "credits": 250,
+  "crossFileConsistent": false,
+  "receiptFixtureNotGameplayReward": true,
+  "receiptReplayNoSecondDebit": true,
+  "orphanPreparedFiles": 0,
+  "backupReadable": true
+}

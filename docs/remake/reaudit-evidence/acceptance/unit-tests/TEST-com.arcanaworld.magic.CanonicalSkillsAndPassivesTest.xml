@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:49" hostname="DESKTOP-KFVSADD" time="0.157">
+  <properties/>
+  <testcase name="Canonical Fire/Water IDs match the SSOT catalog exactly" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.006"/>
+  <testcase name="Canonical ultimates pass the Dual-Gate Slot 3 (Tier 4) validation" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.002"/>
+  <testcase name="Every one of the 17 canonical magic schools has at least 4 registered skills" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.034"/>
+  <testcase name="Type B Manual Stances enforce exact cooldowns (6s/6s/7s/8s) and Utility Lv 750 -1s reduction" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.016"/>
+  <testcase name="All 17 schools expose canonical tiers 1..4 with Tier 4 as the ultimate" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.001"/>
+  <testcase name="Gravity Ultimate gravity_event_horizon matches 03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md SSOT" classname="com.arcanaworld.magic.CanonicalSkillsAndPassivesTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

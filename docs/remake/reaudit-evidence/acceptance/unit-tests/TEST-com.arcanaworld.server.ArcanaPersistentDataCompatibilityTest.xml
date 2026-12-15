@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.server.ArcanaPersistentDataCompatibilityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:50" hostname="DESKTOP-KFVSADD" time="0.067">
+  <properties/>
+  <testcase name="testModernFixtureRoundTripPreservesActiveSchool()" classname="com.arcanaworld.server.ArcanaPersistentDataCompatibilityTest" time="0.034"/>
+  <testcase name="testLegacyFixtureRoundTripPreservesAllFieldsWithoutActiveSchool()" classname="com.arcanaworld.server.ArcanaPersistentDataCompatibilityTest" time="0.002"/>
+  <testcase name="testMalformedUuidGracefullyIgnored()" classname="com.arcanaworld.server.ArcanaPersistentDataCompatibilityTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

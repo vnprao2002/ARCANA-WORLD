@@ -1,0 +1,103 @@
+{
+  "UserDate": "2026-12-15 Asia/Bangkok",
+  "CodeRevision": "6340a9ed2852d0562be64a4121cba08d284ed4b1",
+  "SourceStatus": [],
+  "UnitSuites": 43,
+  "UnitTests": 213,
+  "UnitFailures": 0,
+  "UnitErrors": 0,
+  "BuildCommand": "gradle build runRuntimeGameTest -Parcanaworld_gametest=true -Parcanaworld_validation_run=passive_verified --offline --no-daemon",
+  "BuildExitCode": 0,
+  "MinecraftBoots": [
+    {
+      "Boot": "one",
+      "Tests": 20,
+      "Failures": 0,
+      "Witness": "SEEDED",
+      "Clock": 1238,
+      "Session": "44327728-d4ee-4ae0-a901-f3c60c75b720",
+      "FoundationEndTick": {
+        "Samples": 1239,
+        "MeanMs": 0.9078117029862793,
+        "MaxMs": 164.7024
+      }
+    },
+    {
+      "Boot": "two",
+      "Tests": 20,
+      "Failures": 0,
+      "Witness": "RESTORED",
+      "Clock": 1270,
+      "Session": "7da5d609-5ba5-4657-b135-3b2566ffa18d",
+      "FoundationEndTick": {
+        "Samples": 374,
+        "MeanMs": 0.4806935828877006,
+        "MaxMs": 46.299
+      }
+    }
+  ],
+  "EmbeddedActors": true,
+  "TestOnlyLeaseAcknowledgement": true,
+  "AbruptMinecraftCrashObservations": [
+    {
+      "scenario": "prepared",
+      "charms": 1,
+      "phoenixCooldown": false,
+      "credits": 750,
+      "crossFileConsistent": true,
+      "receiptFixtureNotGameplayReward": true,
+      "receiptReplayNoSecondDebit": true,
+      "orphanPreparedFiles": 1,
+      "backupReadable": true,
+      "explicitBackupRecoveryValidated": true
+    },
+    {
+      "scenario": "inventory_saved",
+      "charms": 0,
+      "phoenixCooldown": false,
+      "credits": 750,
+      "crossFileConsistent": false,
+      "receiptFixtureNotGameplayReward": true,
+      "receiptReplayNoSecondDebit": true,
+      "orphanPreparedFiles": 0,
+      "backupReadable": true
+    },
+    {
+      "scenario": "mod_saved",
+      "charms": 1,
+      "phoenixCooldown": true,
+      "credits": 250,
+      "crossFileConsistent": false,
+      "receiptFixtureNotGameplayReward": true,
+      "receiptReplayNoSecondDebit": true,
+      "orphanPreparedFiles": 0,
+      "backupReadable": true
+    },
+    {
+      "scenario": "committed",
+      "charms": 0,
+      "phoenixCooldown": true,
+      "credits": 250,
+      "crossFileConsistent": true,
+      "receiptFixtureNotGameplayReward": true,
+      "receiptReplayNoSecondDebit": true,
+      "orphanPreparedFiles": 0,
+      "backupReadable": true
+    }
+  ],
+  "CrossFileConsistency": "FAIL_OBSERVED",
+  "CrashSourceProvenance": "Crash observations were collected before the final passive configuration extraction. No per-crash whole-tree hash was captured; final source hashes are not proof those JVMs used the final complete tree. Re-run after coordination repair on a frozen revision.",
+  "DedicatedTwoRealClients": "BLOCKED_ENVIRONMENT",
+  "ClientRendering": "NOT_RUN",
+  "RealNetworkPerformance": "NOT_RUN",
+  "PersistenceIoLatency": "NOT_MEASURED",
+  "Official20Player100MachineWorkload": "DEFERRED_R7_R8_CONTENT_DEPENDENCY",
+  "ReleaseJarSHA256": "70afd464131fdc0dbffb37edda2f0e486a85d18d07645dc52735df64eb2754a2",
+  "ReleaseJarHarnessEntries": [],
+  "FullR2Acceptance": "PENDING",
+  "R3Started": false,
+  "ExcludedEarlyHarnessRuns": [
+    "acceptance_current: missing embedded player Vanilla save",
+    "acceptance_verified: recovery mixin package classloading failure"
+  ]
+}

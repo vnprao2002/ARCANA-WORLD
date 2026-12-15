@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.infusion.LastStandTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:48" hostname="DESKTOP-KFVSADD" time="0.206">
+  <properties/>
+  <testcase name="absorbsOnceExpiresAndCannotRefreshDuringIcd()" classname="com.arcanaworld.infusion.LastStandTest" time="0.018"/>
+  <testcase name="persistenceAndDeathDoNotResetIcdOrShareRescueGrace()" classname="com.arcanaworld.infusion.LastStandTest" time="0.117"/>
+  <testcase name="expiredShieldCannotAbsorbAfterRestart()" classname="com.arcanaworld.infusion.LastStandTest" time="0.015"/>
+  <testcase name="exactThresholdRequiresAliveDownwardCrossingAndEquipment()" classname="com.arcanaworld.infusion.LastStandTest" time="0.004"/>
+  <testcase name="typedInfusionRejectsDuplicatesAndOversizedLists()" classname="com.arcanaworld.infusion.LastStandTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

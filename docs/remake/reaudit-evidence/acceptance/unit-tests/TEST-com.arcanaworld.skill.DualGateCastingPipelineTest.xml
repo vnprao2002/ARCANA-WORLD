@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.skill.DualGateCastingPipelineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:50" hostname="DESKTOP-KFVSADD" time="0.038">
+  <properties/>
+  <testcase name="2. Auto-populating loadout for active school Fire under Dual-Gate progression" classname="com.arcanaworld.skill.DualGateCastingPipelineTest" time="0.0"/>
+  <testcase name="1. Dual-Gate Gate 1 (Core Realm) and Gate 2 (Elemental Tier) slot unlocking" classname="com.arcanaworld.skill.DualGateCastingPipelineTest" time="0.029"/>
+  <testcase name="3. Switching active school seamlessly switches Dual-Gate equipped skills" classname="com.arcanaworld.skill.DualGateCastingPipelineTest" time="0.001"/>
+  <testcase name="5. DualGateValidator rejects assigning mismatched schools or tiers" classname="com.arcanaworld.skill.DualGateCastingPipelineTest" time="0.002"/>
+  <testcase name="4. Loadout serialization and deserialization across all 5 slots" classname="com.arcanaworld.skill.DualGateCastingPipelineTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

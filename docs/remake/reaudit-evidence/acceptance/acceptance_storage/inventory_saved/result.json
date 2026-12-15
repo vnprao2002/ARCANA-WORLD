@@ -1,0 +1,11 @@
+{
+  "scenario": "inventory_saved",
+  "charms": 0,
+  "phoenixCooldown": false,
+  "credits": 750,
+  "crossFileConsistent": false,
+  "receiptFixtureNotGameplayReward": true,
+  "receiptReplayNoSecondDebit": true,
+  "orphanPreparedFiles": 0,
+  "backupReadable": true
+}

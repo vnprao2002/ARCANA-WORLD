@@ -1,0 +1,12 @@
+{
+  "scenario": "prepared",
+  "charms": 1,
+  "phoenixCooldown": false,
+  "credits": 750,
+  "crossFileConsistent": true,
+  "receiptFixtureNotGameplayReward": true,
+  "receiptReplayNoSecondDebit": true,
+  "orphanPreparedFiles": 1,
+  "backupReadable": true,
+  "explicitBackupRecoveryValidated": true
+}

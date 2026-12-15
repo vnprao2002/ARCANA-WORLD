@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.config.ArcanaDebugCommandTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:36" hostname="DESKTOP-KFVSADD" time="6.358">
+  <properties/>
+  <testcase name="testDebugCommandsRequireLevelTwoPermission()" classname="com.arcanaworld.config.ArcanaDebugCommandTest" time="6.358"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

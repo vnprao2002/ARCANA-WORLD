@@ -1,0 +1,11 @@
+{
+  "scenario": "committed",
+  "charms": 0,
+  "phoenixCooldown": true,
+  "credits": 250,
+  "crossFileConsistent": true,
+  "receiptFixtureNotGameplayReward": true,
+  "receiptReplayNoSecondDebit": true,
+  "orphanPreparedFiles": 0,
+  "backupReadable": true
+}
