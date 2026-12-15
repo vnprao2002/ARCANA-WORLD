@@ -12,6 +12,8 @@ public final class PlayerPersistentState extends PersistentState {
     public static final Type<PlayerPersistentState> TYPE=new Type<>(PlayerPersistentState::new,PlayerPersistentState::read,null);
     private PlayerStateStore store=new PlayerStateStore();
     private AtomicStoreFile.BeforeReplace beforeReplace=prepared->{};
+    private java.util.function.BooleanSupplier saveAllowed=()->true;
+    public void saveAllowed(java.util.function.BooleanSupplier guard){saveAllowed=java.util.Objects.requireNonNull(guard);}
     /** Storage checkpoint observer; errors propagate and never clear dirty state. */
     public void beforeReplace(AtomicStoreFile.BeforeReplace observer){beforeReplace=java.util.Objects.requireNonNull(observer);}
     public PlayerStateStore store(){return store;}
@@ -30,6 +32,7 @@ public final class PlayerPersistentState extends PersistentState {
     @Override public void save(File file,RegistryWrapper.WrapperLookup registries){
         if(!isDirty())return;
         try {
+            if(!saveAllowed.getAsBoolean())throw new IOException("Persistent save fenced by unresolved transaction");
             var root=new NbtCompound();root.put("data",writeNbt(new NbtCompound(),registries));
             root.putInt("DataVersion",net.minecraft.SharedConstants.getGameVersion().getSaveVersion().getId());
             var bytes=new ByteArrayOutputStream();net.minecraft.nbt.NbtIo.writeCompressed(root,bytes);
@@ -38,6 +41,11 @@ public final class PlayerPersistentState extends PersistentState {
             // Preserve dirty state and fail visibly; caller cannot mistake a failed save for success.
             throw new UncheckedIOException("R2 atomic save failed; current save retained",failure);
         }
+    }
+    public static byte[] encode(PlayerStateStore store,RegistryWrapper.WrapperLookup registries) throws IOException {
+        var snapshot=new PlayerPersistentState();snapshot.store=store;var root=new NbtCompound();root.put("data",snapshot.writeNbt(new NbtCompound(),registries));
+        root.putInt("DataVersion",net.minecraft.SharedConstants.getGameVersion().getSaveVersion().getId());
+        var bytes=new ByteArrayOutputStream();net.minecraft.nbt.NbtIo.writeCompressed(root,bytes);return bytes.toByteArray();
     }
     public static PlayerPersistentState read(NbtCompound tag,RegistryWrapper.WrapperLookup registries){
         if(!tag.contains("schema",net.minecraft.nbt.NbtElement.INT_TYPE)||!tag.contains("clock",net.minecraft.nbt.NbtElement.LONG_TYPE)||!tag.contains("players",net.minecraft.nbt.NbtElement.COMPOUND_TYPE))

@@ -1,33 +1,40 @@
-param([ValidateSet('prepared','inventory_saved','mod_saved','committed')][string]$Scenario='prepared',[string]$RunId=('run_'+(Get-Date -Format yyyyMMdd_HHmmss)))
+param([ValidatePattern('^[a-z0-9_]+$')][string]$Scenario='prepared',[ValidatePattern('^[a-z0-9_]+$')][string]$RunId=('run_'+(Get-Date -Format yyyyMMdd_HHmmss)))
 $ErrorActionPreference='Stop'
-if($RunId -notmatch '^[a-z0-9_]+$'){throw 'Invalid run ID'}
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $world=[IO.Path]::GetFullPath((Join-Path $root "run-recovery-validation/$RunId/$Scenario/world"))
 $intended=Join-Path $root 'run-recovery-validation'
 if(-not $world.StartsWith($intended+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'World outside disposable root'}
 if(Test-Path -LiteralPath $world){throw 'Require a fresh disposable scenario; no existing world will be deleted'}
+$dirty=& git -c "safe.directory=$root" status --porcelain -- src build.gradle
+if($dirty){throw 'Freeze source/build in a commit before crash testing'}
+$revision=& git -c "safe.directory=$root" rev-parse HEAD
 $run=Split-Path $world -Parent
-$output=Join-Path $root "docs/remake/reaudit-evidence/acceptance/$RunId/$Scenario"
+$output=Join-Path $root "docs/remake/reaudit-evidence/transactions/$RunId/$Scenario"
 New-Item -ItemType Directory -Path (Join-Path $run 'reports'),$output -Force | Out-Null
+Get-ChildItem (Join-Path $root 'src') -Recurse -File | Sort-Object FullName | ForEach-Object { [pscustomobject]@{Path=$_.FullName.Substring($root.Length+1).Replace('\','/');SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} } | Export-Csv (Join-Path $output 'source-hashes.csv') -NoTypeInformation -Encoding utf8
+[ordered]@{Revision=$revision;Scenario=$Scenario;RunId=$RunId;UserDate='2026-12-15 Asia/Bangkok';EmbeddedActors=$true} | ConvertTo-Json | Set-Content (Join-Path $output 'provenance.json')
 $gradle=Join-Path $root 'gradlew.bat'
 $common=@('runRecoveryValidation',"-Parcanaworld_recovery_scenario=$Scenario","-Parcanaworld_recovery_run=$RunId",'--offline','--no-daemon')
-$launch=Start-Process -FilePath $gradle -ArgumentList ($common+@('-Parcanaworld_recovery_phase=crash')) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $output 'crash-launch.log') -RedirectStandardError (Join-Path $output 'crash-launch-error.log')
-$marker=Join-Path $world 'recovery_checkpoint.json'
-$deadline=[DateTime]::UtcNow.AddMinutes(6)
-while(-not(Test-Path -LiteralPath $marker)){
-    if($launch.HasExited){throw "Recovery JVM exited before checkpoint: $($launch.ExitCode)"}
-    if([DateTime]::UtcNow -gt $deadline){throw 'Checkpoint timeout; no arbitrary process was terminated'}
-    Start-Sleep -Milliseconds 200
+$phases=@('crash');if($Scenario.StartsWith('recovery_')){$phases+=@('recover_crash')}
+foreach($phase in $phases){
+    $launch=Start-Process -FilePath $gradle -ArgumentList ($common+@("-Parcanaworld_recovery_phase=$phase")) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $output "$phase-launch.log") -RedirectStandardError (Join-Path $output "$phase-error.log")
+    $marker=Join-Path $world 'recovery_checkpoint.json';$deadline=[DateTime]::UtcNow.AddMinutes(6);$point=$null
+    while($true){
+        if(Test-Path -LiteralPath $marker){try{$candidate=Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json;if($candidate.pid -and $candidate.phase -eq $phase){$point=$candidate;break}}catch{}}
+        if($launch.HasExited){throw "Recovery JVM exited before $phase checkpoint: $($launch.ExitCode)"}
+        if([DateTime]::UtcNow -gt $deadline){throw 'Checkpoint timeout; no arbitrary process was terminated'}
+        Start-Sleep -Milliseconds 200
+    }
+    $target=Get-CimInstance Win32_Process -Filter "ProcessId = $($point.pid)"
+    if($target.Name -ne 'java.exe' -or $target.CommandLine -notmatch 'net.fabricmc.devlaunchinjector.Main'){throw 'Refusing unexpected process'}
+    Stop-Process -Id $point.pid -Force
+    $launch.WaitForExit(30000) | Out-Null
+    Copy-Item -LiteralPath $marker -Destination (Join-Path $output "checkpoint-$phase.json")
+    Copy-Item -LiteralPath (Join-Path $run 'logs/latest.log') -Destination (Join-Path $output "$phase-server.log")
 }
-$point=Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
-$target=Get-CimInstance Win32_Process -Filter "ProcessId = $($point.pid)"
-if($target.Name -ne 'java.exe' -or $target.CommandLine -notmatch 'net.fabricmc.devlaunchinjector.Main'){throw 'Refusing to terminate unexpected process'}
-Stop-Process -Id $point.pid -Force
-$launch.WaitForExit(30000) | Out-Null
-Copy-Item -LiteralPath $marker -Destination (Join-Path $output 'checkpoint.json')
-Copy-Item -LiteralPath (Join-Path $run 'logs/latest.log') -Destination (Join-Path $output 'abrupt-server.log')
 & $gradle @common '-Parcanaworld_recovery_phase=verify' *> (Join-Path $output 'restart-launch.log')
 if($LASTEXITCODE -ne 0){throw "Recovery verification exited $LASTEXITCODE"}
 Copy-Item -LiteralPath (Join-Path $world 'recovery_result.json') -Destination (Join-Path $output 'result.json')
 Copy-Item -LiteralPath (Join-Path $run 'reports/recovery-results.xml') -Destination (Join-Path $output 'restart-tests.xml')
+Get-ChildItem -LiteralPath $output -File | Where-Object Name -ne 'artifact-hashes.csv' | ForEach-Object {[pscustomobject]@{File=$_.Name;SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}} | Export-Csv (Join-Path $output 'artifact-hashes.csv') -NoTypeInformation -Encoding utf8
 Get-Content -LiteralPath (Join-Path $output 'result.json') -Raw

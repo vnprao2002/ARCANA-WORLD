@@ -11,6 +11,7 @@ public final class AtomicStoreFile {
     @FunctionalInterface public interface BeforeReplace { void run(Path prepared) throws IOException; }
     public static void write(Path target, byte[] data) throws IOException { write(target,data,p->{}); }
     public static void write(Path target, byte[] data, BeforeReplace before) throws IOException {
+        long ioStart=System.nanoTime();
         target=target.toAbsolutePath();Files.createDirectories(target.getParent());
         Path prepared=target.resolveSibling(target.getFileName()+".pending-"+UUID.randomUUID());
         try {
@@ -24,7 +25,7 @@ public final class AtomicStoreFile {
             before.run(prepared);
             // Refuse unsupported atomic moves; never truncate the only current save.
             replace(prepared,target);
-        } finally {Files.deleteIfExists(prepared);}
+        } finally {try{Files.deleteIfExists(prepared);}finally{LatencyMetrics.record("atomic_file_io",System.nanoTime()-ioStart);}}
     }
     private static void forceWrite(Path path,byte[] bytes) throws IOException {
         try(var channel=FileChannel.open(path,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE)) {

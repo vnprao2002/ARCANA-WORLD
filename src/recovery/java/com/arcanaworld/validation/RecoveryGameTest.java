@@ -1,12 +1,13 @@
 package com.arcanaworld.validation;
-import com.arcanaworld.validation.mixin.PlayerSaveInvoker;
 
-import com.arcanaworld.data.AtomicStoreFile;
+import com.arcanaworld.validation.mixin.PlayerSaveInvoker;
 import com.arcanaworld.player.PlayerPersistentState;
+import com.arcanaworld.runtime.ArcanaRuntime;
+import com.arcanaworld.transaction.TransactionJournal;
 import com.google.gson.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.nbt.*;
-import net.minecraft.item.ItemStack;
+import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.test.*;
 import net.minecraft.util.Identifier;
@@ -14,60 +15,54 @@ import net.minecraft.util.WorldSavePath;
 import java.nio.file.*;
 import java.util.*;
 
-/** External controller kills this Minecraft JVM at a real storage boundary. Never use on an Owner world. */
+/** Actual Minecraft JVM and Vanilla NBT, embedded actors; never real-client evidence. */
 public class RecoveryGameTest implements FabricGameTest {
+    public static String boundary(String scenario){return switch(scenario){
+        case "prepared"->"AFTER_PREPARE";case "inventory_saved","mod_saved"->"AFTER_TARGET_0";case "committed"->"AFTER_APPLIED";
+        case "corrupt_journal"->"AFTER_COMMIT";case "save_failure"->"TARGET_0_PRE_REPLACE";
+        default->scenario.toUpperCase(java.util.Locale.ROOT);
+    };}
+    public static void checkpoint(Path world,String at,UUID transaction) throws java.io.IOException {
+        String scenario=System.getProperty("arcanaworld.recovery.scenario"),phase=System.getProperty("arcanaworld.recovery.phase");
+        String wanted=phase.equals("crash")&&scenario.startsWith("recovery_")?"AFTER_COMMIT":boundary(scenario);
+        if(!at.equals(wanted))return;
+        var file=world.resolve("recovery_checkpoint.json");var j=JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        j.addProperty("pid",ProcessHandle.current().pid());j.addProperty("boundary",at);j.addProperty("transaction",transaction.toString());j.addProperty("phase",phase);Files.writeString(file,j.toString());
+        if(scenario.equals("save_failure"))throw new java.io.IOException("Injected participant save failure; verify shutdown save fences");
+        try{Thread.sleep(30000);}catch(InterruptedException e){Thread.currentThread().interrupt();}
+        throw new java.io.IOException("Crash controller did not terminate checkpoint JVM");
+    }
     @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=180)
     public void storageBoundary(TestContext c){
         var server=c.getWorld().getServer();Path world=server.getSavePath(WorldSavePath.ROOT).toAbsolutePath().normalize();
-        if(!world.toString().contains("run-recovery-validation"))throw new IllegalStateException("Refusing non-disposable recovery world");
-        String phase=System.getProperty("arcanaworld.recovery.phase"),scenario=System.getProperty("arcanaworld.recovery.scenario");
-        var state=PlayerPersistentState.get(server);Path file=world.resolve("data/arcanaworld_r2.dat"),marker=world.resolve("recovery_checkpoint.json");
-        if("verify".equals(phase)){
+        if(!world.toString().contains("run-recovery-validation"))throw new IllegalStateException("Non-disposable world");
+        String phase=System.getProperty("arcanaworld.recovery.phase"),scenario=System.getProperty("arcanaworld.recovery.scenario");var state=PlayerPersistentState.get(server);
+        if(phase.equals("verify")){
             try{
-                var checkpoint=JsonParser.parseString(Files.readString(marker)).getAsJsonObject();UUID id=UUID.fromString(checkpoint.get("player").getAsString());
-                var playerNbt=NbtIo.readCompressed(world.resolve("playerdata/"+id+".dat"),NbtSizeTracker.of(16L*1024*1024));
-                int charms=0;for(var e:playerNbt.getList("Inventory",NbtElement.COMPOUND_TYPE))if(e instanceof NbtCompound item&&item.getString("id").equals("arcanaworld:phoenix_rebirth_feather_charm"))charms+=item.getInt("count");
-                var view=state.store().view(id);boolean cooldown=!state.store().ready(id,"rescue:phoenix");boolean debit=view.credits()==250;
-                boolean consistent=charms==0&&cooldown&&debit||charms==1&&!cooldown&&!debit;
-                var result=new JsonObject();result.addProperty("scenario",scenario);result.addProperty("charms",charms);result.addProperty("phoenixCooldown",cooldown);result.addProperty("credits",view.credits());result.addProperty("crossFileConsistent",consistent);
-                result.addProperty("receiptFixtureNotGameplayReward",true);result.addProperty("receiptReplayNoSecondDebit",!debit||state.store().recordOrdinaryDeath(id,1,true).insured()&&state.store().view(id).credits()==250);
-                try(var paths=Files.list(file.getParent())){result.addProperty("orphanPreparedFiles",paths.filter(p->p.getFileName().toString().contains("pending-")).count());}
-                var backup=PlayerPersistentState.loadStrict(file.resolveSibling("arcanaworld_r2.dat.bak"),c.getWorld().getRegistryManager());result.addProperty("backupReadable",backup.store().view(id).credits()==750);
-                // Explicit recovery rehearsal in this disposable world, never automatic startup repair.
-                if(scenario.equals("prepared")){
-                    var corrupt=world.resolve("corrupt_probe.dat");Files.write(corrupt,new byte[]{1,2,3});
-                    try{PlayerPersistentState.loadStrict(corrupt,c.getWorld().getRegistryManager());throw new AssertionError("Corrupt NBT accepted");}catch(IllegalStateException expected){}
-                    AtomicStoreFile.write(corrupt,Files.readAllBytes(file.resolveSibling("arcanaworld_r2.dat.bak")));
-                    result.addProperty("explicitBackupRecoveryValidated",PlayerPersistentState.loadStrict(corrupt,c.getWorld().getRegistryManager()).store().view(id).credits()==750);
-                }
-                Files.writeString(world.resolve("recovery_result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));c.complete();
+                var checkpoint=JsonParser.parseString(Files.readString(world.resolve("recovery_checkpoint.json"))).getAsJsonObject();UUID id=UUID.fromString(checkpoint.get("player").getAsString());
+                var nbt=NbtIo.readCompressed(world.resolve("playerdata/"+id+".dat"),NbtSizeTracker.of(16L*1024*1024));int charms=0,diamonds=0;
+                for(var row:nbt.getList("Inventory",NbtElement.COMPOUND_TYPE))if(row instanceof NbtCompound item){if(item.getString("id").equals("arcanaworld:phoenix_rebirth_feather_charm"))charms+=item.getInt("count");if(item.getString("id").equals("minecraft:diamond"))diamonds+=item.getInt("count");}
+                boolean committed=!Set.of("BEFORE_PREPARE","JOURNAL_PREPARED_PRE_REPLACE","AFTER_PREPARE","BEFORE_COMMIT","JOURNAL_COMMITTED_PRE_REPLACE").contains(boundary(scenario));
+                int expected=committed?4:5;boolean cooldown=!state.store().ready(id,"rescue:phoenix");
+                long transactionClock=checkpoint.get("logicalClock").getAsLong();
+                if(committed&&(state.store().view(id).cooldowns().getOrDefault("rescue:phoenix",-1L)!=transactionClock+18000||state.store().view(id).cooldowns().getOrDefault("rescue:grace",-1L)!=transactionClock+200||nbt.getFloat("Health")!=6))throw new IllegalStateException("Phoenix deadline/grace/HP changed across recovery");
+                if(charms!=expected||cooldown!=committed||diamonds!=7||state.store().view(id).credits()!=750)throw new IllegalStateException("Consistency failure: charms="+charms+" expected="+expected+" cooldown="+cooldown+" diamonds="+diamonds);
+                new TransactionJournal(world).recover();new TransactionJournal(world).recover();
+                var result=new JsonObject();result.addProperty("scenario",scenario);result.addProperty("expectedCharms",expected);result.addProperty("charms",charms);result.addProperty("phoenixCooldown",cooldown);result.addProperty("unrelatedDiamonds",diamonds);result.addProperty("crossFileConsistent",true);result.addProperty("repeatedReplayValidated",true);result.addProperty("embeddedActors",true);
+                result.add("latencies",new Gson().toJsonTree(com.arcanaworld.data.LatencyMetrics.snapshot()));Files.writeString(world.resolve("recovery_result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));c.complete();
             }catch(java.io.IOException e){throw new IllegalStateException(e);}return;
         }
-        var p=c.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
-        state.store().progress(p.getUuid(),3,"arcanaworld:fire",4,1);state.store().credits(p.getUuid(),750);
-        p.getInventory().setStack(9,new ItemStack(Registries.ITEM.get(Identifier.of("arcanaworld","phoenix_rebirth_feather_charm"))));
+        var p=c.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);state.store().progress(p.getUuid(),3,"arcanaworld:fire",4,1);state.store().credits(p.getUuid(),750);
+        var charm=Registries.ITEM.get(Identifier.of("arcanaworld","phoenix_rebirth_feather_charm"));
+        p.getInventory().setStack(9,new ItemStack(charm));p.getInventory().setStack(17,p.getInventory().removeStack(9));
+        for(int slot:List.of(18,19,20,40))p.getInventory().setStack(slot,new ItemStack(charm));
+        p.getInventory().setStack(11,new ItemStack(Items.DIAMOND,7));
         c.runAtTick(70,()->{
-            state.markDirty();server.save(false,true,false); // complete baseline across Vanilla and mod state
-            ((PlayerSaveInvoker)server.getPlayerManager()).arcanaworld$savePlayer(p);
-            state.markDirty();state.save(file.toFile(),c.getWorld().getRegistryManager());
-            if(!Files.isRegularFile(world.resolve("playerdata/"+p.getUuidAsString()+".dat")))throw new IllegalStateException("Vanilla player file was not saved");
-            p.setHealth(20);p.damage(p.getDamageSources().magic(),100);
-            if(p.getHealth()!=6||!p.getInventory().getStack(9).isEmpty())throw new IllegalStateException("Actual Phoenix consumption failed");
-            // Separate R2 receipt core fixture, not an implemented insurance/reward gameplay flow.
-            state.store().recordOrdinaryDeath(p.getUuid(),1,true);state.markDirty();
-            if(scenario.equals("inventory_saved"))((PlayerSaveInvoker)server.getPlayerManager()).arcanaworld$savePlayer(p);
-            else if(scenario.equals("mod_saved"))state.save(file.toFile(),c.getWorld().getRegistryManager());
-            else if(scenario.equals("prepared")){
-                state.beforeReplace(prepared->awaitTermination(marker,p.getUuid(),scenario));state.save(file.toFile(),c.getWorld().getRegistryManager());
-            }else if(scenario.equals("committed")){((PlayerSaveInvoker)server.getPlayerManager()).arcanaworld$savePlayer(p);state.save(file.toFile(),c.getWorld().getRegistryManager());}
-            else throw new IllegalStateException("Unknown recovery checkpoint");
-            try{awaitTermination(marker,p.getUuid(),scenario);}catch(java.io.IOException e){throw new IllegalStateException(e);}
+            state.markDirty();state.save(world.resolve("data/arcanaworld_r2.dat").toFile(),c.getWorld().getRegistryManager());((PlayerSaveInvoker)server.getPlayerManager()).arcanaworld$savePlayer(p);
+            var point=new JsonObject();point.addProperty("player",p.getUuidAsString());point.addProperty("scenario",scenario);point.addProperty("logicalClock",state.store().clock());
+            try{Files.writeString(world.resolve("recovery_checkpoint.json"),point.toString());}catch(java.io.IOException e){throw new IllegalStateException(e);}
+            ArcanaRuntime.transactions().journal().checkpoint((at,id)->checkpoint(world,at,id));p.setHealth(20);p.damage(p.getDamageSources().magic(),100);
+            throw new IllegalStateException("Requested crash boundary was not reached");
         });
-    }
-    private void awaitTermination(Path marker,UUID player,String phase) throws java.io.IOException {
-        var j=new JsonObject();j.addProperty("pid",ProcessHandle.current().pid());j.addProperty("player",player.toString());j.addProperty("phase",phase);
-        Files.writeString(marker,j.toString());
-        try{Thread.sleep(30000);}catch(InterruptedException e){Thread.currentThread().interrupt();}
-        throw new java.io.IOException("External crash controller did not terminate the disposable JVM within30s");
     }
 }

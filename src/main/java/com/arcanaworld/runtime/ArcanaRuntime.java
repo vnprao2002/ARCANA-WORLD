@@ -42,9 +42,7 @@ public final class ArcanaRuntime {
         var selected=RescuePolicy.resolve(state.store(),p.getUuid(),1,1,false,!charm.isEmpty(),false);
         if(selected==RescuePolicy.Source.LIGHT){p.setHealth(p.getMaxHealth()*.10f);RescuePolicy.succeeded(state.store(),p.getUuid(),selected);state.markDirty();return 1;}
         if(selected==RescuePolicy.Source.PHOENIX){
-            charm.decrement(1);p.setHealth(p.getMaxHealth()*.30f);p.extinguish();
-            p.removeStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.BURN);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.POISON);
-            RescuePolicy.succeeded(state.store(),p.getUuid(),selected);state.markDirty();return 1;
+            transactions.rescue(p,charm);return 1;
         }
         return -1;
     }
@@ -74,6 +72,9 @@ public final class ArcanaRuntime {
     private static final ContentCatalog CONTENT=new ContentCatalog();
     private static CastService casts;private static PlayerPersistentState state;
     private static PassiveService passives;
+    private static com.arcanaworld.transaction.PhoenixTransactionCoordinator transactions;
+    public static com.arcanaworld.transaction.PhoenixTransactionCoordinator transactions(){return transactions;}
+    public static boolean transactionStorageFenced(){return transactions!=null&&transactions.fenced();}
     private static MinecraftServer runningServer;
     private static final Map<UUID,Long> pendingHello=new HashMap<>();
     private static final Map<UUID,HandshakeLease> leases=new HashMap<>();
@@ -117,7 +118,10 @@ public final class ArcanaRuntime {
             var data=server.getSavePath(WorldSavePath.ROOT).resolve("data");
             if(Files.exists(data.resolve("arcanaworld_players.dat")))throw new IllegalStateException("[R2] Legacy save detected; use a fresh remake world, no migration was performed");
             var manager=server.getOverworld().getPersistentStateManager();
+            var journal=new com.arcanaworld.transaction.TransactionJournal(server.getSavePath(WorldSavePath.ROOT));
+            try{journal.recover();}catch(IOException failed){throw new IllegalStateException("Transaction recovery failed closed; original files retained",failed);}
             state=PlayerPersistentState.loadStrict(data.resolve("arcanaworld_r2.dat"),server.getRegistryManager());
+            transactions=new com.arcanaworld.transaction.PhoenixTransactionCoordinator(journal,server,state);
             manager.set("arcanaworld_r2",state);
             casts=new CastService(CONTENT,state.store());pendingHello.clear();leases.clear();lastPacket.clear();lastSyncedMana.clear();
             passives=new PassiveService(server,state.store());
@@ -145,8 +149,8 @@ public final class ArcanaRuntime {
         ServerTickEvents.END_SERVER_TICK.register(server->{
             if(state==null||casts==null)return;long start=System.nanoTime();
             for(var p:server.getPlayerManager().getPlayerList())if(!p.isAlive()||p.hasStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.FREEZE))casts.cancel(p.getUuid());
-            state.store().tick(server.getPlayerManager().getPlayerList().stream().map(ServerPlayerEntity::getUuid).toList());casts.tick();
-            passives.tick();
+            state.store().tick(server.getPlayerManager().getPlayerList().stream().map(ServerPlayerEntity::getUuid).toList());long stateDone=System.nanoTime();casts.tick();long castsDone=System.nanoTime();
+            passives.tick();long passiveDone=System.nanoTime();
             for(var entry:List.copyOf(pendingHello.entrySet()))if(entry.getValue()<=state.store().clock()){
                 var p=server.getPlayerManager().getPlayer(entry.getKey());if(p!=null)p.networkHandler.disconnect(Text.literal("Arcana World requires remake protocol 1"));pendingHello.remove(entry.getKey());}
             // Event transport is bounded by actual accepted casts; no synthetic impacts or legacy rendering.
@@ -160,9 +164,16 @@ public final class ArcanaRuntime {
                 double mana=state.store().view(p.getUuid()).mana();if(Math.abs(mana-lastSyncedMana.getOrDefault(p.getUuid(),-1000.0))>=1||state.store().clock()%100==0)sendState(p);
             }
             state.markDirty();long elapsed=System.nanoTime()-start;tickNanos+=elapsed;totalTicks++;maxTickNanos=Math.max(maxTickNanos,elapsed);
+            com.arcanaworld.data.LatencyMetrics.record("foundation_end_tick",elapsed);
+            com.arcanaworld.data.LatencyMetrics.record("foundation_state",stateDone-start);
+            com.arcanaworld.data.LatencyMetrics.record("foundation_cast",castsDone-stateDone);
+            com.arcanaworld.data.LatencyMetrics.record("foundation_passive",passiveDone-castsDone);
+            com.arcanaworld.data.LatencyMetrics.record("foundation_transport",elapsed-(passiveDone-start));
+            if(elapsed>20_000_000)ArcanaWorld.LOGGER.warn("[PERF] spikeMs={} clock={} stateMs={} castMs={} passiveMs={} transportMs={} (instrumented section only)",elapsed/1e6,state.store().clock(),(stateDone-start)/1e6,(castsDone-stateDone)/1e6,(passiveDone-castsDone)/1e6,(elapsed-(passiveDone-start))/1e6);
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server->{if(passives!=null)server.getPlayerManager().getPlayerList().forEach(p->passives.reset(p,ResetReason.SERVER_STOP));if(casts!=null)casts.stop();if(state!=null)state.markDirty();
             ArcanaWorld.LOGGER.info("[R2] Tick metrics samples={} meanMs={} maxMs={} (foundation only; not 20-player/100-machine benchmark)",totalTicks,totalTicks==0?0:tickNanos/1e6/totalTicks,maxTickNanos/1e6);
+            ArcanaWorld.LOGGER.info("[PERSISTENCE-METRICS] {}",new Gson().toJson(com.arcanaworld.data.LatencyMetrics.snapshot()));
             casts=null;passives=null;state=null;runningServer=null;pendingHello.clear();leases.clear();lastPacket.clear();lastSyncedMana.clear();});
         CommandRegistrationCallback.EVENT.register((dispatcher,access,env)->dispatcher.register(literal("arcanar2").requires(s->s.hasPermissionLevel(2))
             .then(literal("status").executes(ctx->{ctx.getSource().sendFeedback(()->Text.literal("R2 revision="+CONTENT.current().revision()+" clock="+state.store().clock()+" mappedHandlers=0 (R4 gated)"),false);return 1;}))));

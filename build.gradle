@@ -80,7 +80,7 @@ loom {
     if (project.findProperty('arcanaworld_recovery_phase') != null) {
         def scenario = project.findProperty('arcanaworld_recovery_scenario') ?: 'prepared'
         def recoveryRun = project.findProperty('arcanaworld_recovery_run') ?: 'manual_validation'
-        if (!(scenario ==~ /[a-z_]+/)) throw new GradleException('Invalid recovery scenario directory')
+        if (!(scenario ==~ /[a-z0-9_]+/)) throw new GradleException('Invalid recovery scenario directory')
         if (!(recoveryRun ==~ /[a-z0-9_]+/)) throw new GradleException('Invalid recovery run directory')
         runs {
             recoveryValidation {
@@ -99,6 +99,24 @@ loom {
 
 repositories {
     // Loom supplies the Minecraft/Fabric repositories. Keep this block for future dependencies.
+}
+
+sourceSets.create('protocoltest') {
+    compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.main.compileClasspath + sourceSets.client.compileClasspath
+    runtimeClasspath += compileClasspath
+}
+if (project.findProperty('arcanaworld_protocol_probe') == 'true') {
+    loom.mods { arcanaworld_protocol_probe { sourceSet sourceSets.protocoltest } }
+}
+tasks.register('protocolProbeJar', Jar) {
+    from sourceSets.protocoltest.output
+    archiveClassifier = 'protocol-probe-dev'
+}
+tasks.register('remapProtocolProbeJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn tasks.named('protocolProbeJar')
+    inputFile = tasks.named('protocolProbeJar', Jar).flatMap { it.archiveFile }
+    archiveClassifier = 'protocol-probe'
+    addNestedDependencies = false
 }
 
 dependencies {

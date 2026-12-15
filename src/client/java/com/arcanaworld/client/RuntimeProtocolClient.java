@@ -14,11 +14,15 @@ public final class RuntimeProtocolClient {
     private static Map<String,JsonObject> catalog=Map.of();private static JsonObject ownerState=new JsonObject();
     public static int catalogSize(){return catalog.size();}
     public static JsonObject ownerState(){return ownerState.deepCopy();}
+    private static java.util.function.Consumer<JsonObject> diagnostics=message->{};
+    /** Read-only owner-local diagnostic observer; the optional dev probe supplies the implementation. */
+    public static void diagnostics(java.util.function.Consumer<JsonObject> observer){diagnostics=Objects.requireNonNull(observer);}
     public static void initialize(){
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{session=null;events=null;catalog=Map.of();pendingCatalog.clear();ownerState=new JsonObject();});
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client->{if(session!=null)estimatedTick++;});
         ClientPlayNetworking.registerGlobalReceiver(RuntimeMessage.S2C,(packet,context)->context.client().execute(()->{
             JsonObject hello=JsonParser.parseString(packet.json()).getAsJsonObject();
+            diagnostics.accept(hello.deepCopy());
             String kind=hello.get("kind").getAsString();
             if(kind.equals("catalog")){
                 if(hello.get("revision").getAsLong()!=revision)throw new IllegalStateException("Catalog revision mismatch");
