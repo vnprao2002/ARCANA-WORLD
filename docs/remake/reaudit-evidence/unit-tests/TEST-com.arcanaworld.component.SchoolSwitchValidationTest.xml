@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.component.SchoolSwitchValidationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:52:52" hostname="DESKTOP-KFVSADD" time="0.019">
+  <properties/>
+  <testcase name="testDualGateSlotUnlocksAcrossRealms()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.003"/>
+  <testcase name="testAwakenedSchoolSwitchSucceeds()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.001"/>
+  <testcase name="testCoreRealmNamesMatchSixStages()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.002"/>
+  <testcase name="testZeroAwakenedSchoolsPreventsSwitch()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.0"/>
+  <testcase name="testMaxFiveAwakenedSchoolsEnforced()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.0"/>
+  <testcase name="testSwitchCooldownDurationIsTenTicks()" classname="com.arcanaworld.component.SchoolSwitchValidationTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

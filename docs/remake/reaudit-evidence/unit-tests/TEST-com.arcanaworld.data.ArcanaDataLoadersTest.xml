@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.data.ArcanaDataLoadersTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:52:55" hostname="DESKTOP-KFVSADD" time="0.917">
+  <properties/>
+  <testcase name="testAll68CanonicalSkillJsonsParseAndMatchRegistry()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.299"/>
+  <testcase name="testParseInvalidJsonReturnsNullWithoutThrowing()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.012"/>
+  <testcase name="testParseValidJson()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.001"/>
+  <testcase name="testSoundsJsonUsesValidMinecraft1211SoundEvents()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.09"/>
+  <testcase name="testFourStageSfxEventsAndSoundsJsonCoverage()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.18"/>
+  <testcase name="testAll17CanonicalSchoolTranslationsExistAndNoDuplicates()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.175"/>
+  <testcase name="testLocalizationParityBetweenEnUsAndViVn()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.055"/>
+  <testcase name="testSkillDefinitionClampsToGlobalCaps()" classname="com.arcanaworld.data.ArcanaDataLoadersTest" time="0.011"/>
+  <system-out><![CDATA[[16:52:56] [Test worker/WARN]: [ARC-ERR-DATA-001] Invalid JSON in context test_invalid: java.io.EOFException: End of input at line 1 column 34 path $.unquoted_key
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

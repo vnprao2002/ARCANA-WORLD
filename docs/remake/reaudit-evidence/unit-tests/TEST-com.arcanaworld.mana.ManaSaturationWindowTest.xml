@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.mana.ManaSaturationWindowTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:52:59" hostname="DESKTOP-KFVSADD" time="0.018">
+  <properties/>
+  <testcase name="NBT serialization and deserialization preserves state" classname="com.arcanaworld.mana.ManaSaturationWindowTest" time="0.003"/>
+  <testcase name="Death resets window use count to 0" classname="com.arcanaworld.mana.ManaSaturationWindowTest" time="0.001"/>
+  <testcase name="Window automatically resets after 30.0s (600 ticks) from first use" classname="com.arcanaworld.mana.ManaSaturationWindowTest" time="0.001"/>
+  <testcase name="Capsule follows 6.0s group cooldown and 30.0s stepped saturation decay" classname="com.arcanaworld.mana.ManaSaturationWindowTest" time="0.002"/>
+  <testcase name="Master Apothecary flag increases capsule yield by +15%" classname="com.arcanaworld.mana.ManaSaturationWindowTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
