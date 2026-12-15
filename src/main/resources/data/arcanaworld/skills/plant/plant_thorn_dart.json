@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:plant_thorn_dart",
+  "school_id": "arcanaworld:plant",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 14,
+  "cooldown_seconds": 1.2,
+  "cast_ticks": 3,
+  "range_meters": 16.0,
+  "base_damage": 7.0,
+  "max_targets": 1,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:plant_thorn_dart",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.plant.windup",
+      "cast": "arcanaworld:skill.plant.cast",
+      "travel": "arcanaworld:skill.plant.travel",
+      "impact": "arcanaworld:skill.plant.impact"
+    }
+  }
+}

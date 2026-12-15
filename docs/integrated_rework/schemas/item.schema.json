@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanaworld.mod/schemas/item.schema.json",
+  "title": "Arcana World Item & Dependency Record",
+  "type": "object",
+  "required": [
+    "catalog_number",
+    "item_id",
+    "display_name_vi",
+    "display_name_en",
+    "tier",
+    "category",
+    "source",
+    "recipe_or_input",
+    "machine_required",
+    "output_uses",
+    "progression_stage",
+    "rarity",
+    "stack_size",
+    "tradeable",
+    "renewable",
+    "required_for_progression"
+  ],
+  "properties": {
+    "catalog_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 216
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^arcanaworld:[a-z0-9_]+$"
+    },
+    "display_name_vi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "CURRENCY_FACTION",
+        "RAW_ORE",
+        "ANOMALY_MINERAL",
+        "MAGITECH_ALLOY",
+        "COMPONENT",
+        "MACHINE_MODULE",
+        "FUNCTIONAL_BLOCK",
+        "BREAKTHROUGH_CATALYST",
+        "CONSUMABLE_SUPPLY",
+        "SPIRIT_BEAST_ITEM",
+        "CURIO_ACCESSORY",
+        "WEAPON",
+        "SURVIVAL_TOOL",
+        "ARMOR_PIECE",
+        "BLUEPRINT_MOLD"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "recipe_or_input": {
+      "type": "string"
+    },
+    "machine_required": {
+      "type": "string"
+    },
+    "output_uses": {
+      "type": "string"
+    },
+    "progression_stage": {
+      "type": "string",
+      "enum": [
+        "EARLY",
+        "MID",
+        "LATE",
+        "ENDGAME",
+        "QUEST_ONLY",
+        "BOSS_EXCLUSIVE"
+      ]
+    },
+    "rarity": {
+      "type": "string",
+      "enum": [
+        "COMMON",
+        "UNCOMMON",
+        "RARE",
+        "EPIC",
+        "LEGENDARY"
+      ]
+    },
+    "stack_size": {
+      "type": "integer",
+      "enum": [
+        1,
+        16,
+        64
+      ]
+    },
+    "max_durability": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "tradeable": {
+      "type": "boolean"
+    },
+    "renewable": {
+      "type": "boolean"
+    },
+    "required_for_progression": {
+      "type": "boolean"
+    }
+  }
+}

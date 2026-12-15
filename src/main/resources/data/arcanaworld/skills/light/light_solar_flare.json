@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:light_solar_flare",
+  "school_id": "arcanaworld:light",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "CONTROL",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 72,
+  "cooldown_seconds": 15.0,
+  "cast_ticks": 10,
+  "range_meters": 16.0,
+  "base_damage": 18.5,
+  "max_targets": 10,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:light_solar_flare",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.light.windup",
+      "cast": "arcanaworld:skill.light.cast",
+      "travel": "arcanaworld:skill.light.travel",
+      "impact": "arcanaworld:skill.light.impact"
+    }
+  }
+}

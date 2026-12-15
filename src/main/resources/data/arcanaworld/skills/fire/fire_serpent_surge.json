@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:fire_serpent_surge",
+  "school_id": "arcanaworld:fire",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 70,
+  "cooldown_seconds": 14.0,
+  "cast_ticks": 8,
+  "range_meters": 22.0,
+  "base_damage": 21.0,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:fire_serpent_surge",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.fire.windup",
+      "cast": "arcanaworld:skill.fire.cast",
+      "travel": "arcanaworld:skill.fire.travel",
+      "impact": "arcanaworld:skill.fire.impact"
+    }
+  }
+}

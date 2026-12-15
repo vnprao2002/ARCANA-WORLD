@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:chrono_velocity_arrow",
+  "school_id": "arcanaworld:chrono",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 16,
+  "cooldown_seconds": 1.0,
+  "cast_ticks": 6,
+  "range_meters": 26.0,
+  "base_damage": 9.0,
+  "max_targets": 2,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:chrono_velocity_arrow",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.chrono.windup",
+      "cast": "arcanaworld:skill.chrono.cast",
+      "travel": "arcanaworld:skill.chrono.travel",
+      "impact": "arcanaworld:skill.chrono.impact"
+    }
+  }
+}

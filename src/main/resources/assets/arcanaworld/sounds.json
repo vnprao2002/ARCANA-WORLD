@@ -1,0 +1,800 @@
+{
+  "skill.fire.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.fire.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.fire.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.fire.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.fire.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.fire.travel",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.fire.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.fire.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.water.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.water.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.whirlpool_ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.water.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.water.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.water.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.water.travel",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.swim",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.water.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.water.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash.high_speed",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.earth.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.earth.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.break",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.earth.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.earth.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.place",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.earth.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.earth.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.step",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.earth.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.earth.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.wind.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.wind.windup",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.wind.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.wind.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.shoot",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.wind.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.wind.travel",
+    "sounds": [
+      {
+        "name": "minecraft:item.elytra.flying",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.wind.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.wind.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.plant.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.plant.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.azalea_leaves.break",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.plant.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.plant.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.vine.step",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.plant.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.plant.travel",
+    "sounds": [
+      {
+        "name": "minecraft:item.bone_meal.use",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.plant.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.plant.impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.lightning.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.lightning.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.lightning.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.lightning.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.lightning.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.lightning.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.redstone_torch.burnout",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.lightning.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.lightning.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.ice.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.ice.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.ice.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.ice.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.ice.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.ice.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.powder_snow.step",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.ice.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.ice.impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.metal.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.metal.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.use",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.metal.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.metal.cast",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.metal.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.metal.travel",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_1",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.metal.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.metal.impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.poison.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.poison.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.poison.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.poison.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.poison.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.poison.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.poison.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.poison.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.splash_potion.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.light.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.light.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.light.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.light.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.resonate",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.light.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.light.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.enchantment_table.use",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.light.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.light.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.shadow.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.shadow.windup",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.shadow.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.shadow.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.shoot",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.shadow.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.shadow.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk.charge",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.shadow.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.shadow.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.sound.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.sound.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.harp",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.sound.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.sound.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk_shrieker.shriek",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.sound.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.sound.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.sound.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.sound.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.blood.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.blood.windup",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.blood.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.blood.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker_fangs.attack",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.blood.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.blood.travel",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.bite",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.blood.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.blood.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.gravity.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.gravity.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.portal.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.gravity.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.gravity.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.gravity.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.gravity.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.ambient",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.gravity.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.gravity.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.spatial.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.spatial.windup",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.spatial.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.spatial.cast",
+    "sounds": [
+      {
+        "name": "minecraft:item.chorus_fruit.teleport",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.spatial.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.spatial.travel",
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal_frame.fill",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.spatial.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.spatial.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.chrono.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.chrono.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.step",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.chrono.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.chrono.cast",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.chrono.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.chrono.travel",
+    "sounds": [
+      {
+        "name": "minecraft:item.lodestone_compass.lock",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.chrono.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.chrono.impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "skill.chaos.windup": {
+    "subtitle": "subtitles.arcanaworld.skill.chaos.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "skill.chaos.cast": {
+    "subtitle": "subtitles.arcanaworld.skill.chaos.cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.spawn",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "skill.chaos.travel": {
+    "subtitle": "subtitles.arcanaworld.skill.chaos.travel",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.shoot",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "skill.chaos.impact": {
+    "subtitle": "subtitles.arcanaworld.skill.chaos.impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "ui.mana_depleted": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bass",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "ui.wheel_select": {
+    "sounds": [
+      {
+        "name": "minecraft:ui.button.click",
+        "type": "event",
+        "volume": 0.65,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "ui.cast_interrupt": {
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "volume": 0.65,
+        "pitch": 1.35
+      }
+    ]
+  },
+  "boss.telegraph_warn": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "boss.heavy_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 1.2,
+        "pitch": 0.75
+      }
+    ]
+  }
+}

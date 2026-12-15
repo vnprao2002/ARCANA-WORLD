@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:lightning_thunder_lance",
+  "school_id": "arcanaworld:lightning",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 185,
+  "cooldown_seconds": 55.0,
+  "cast_ticks": 24,
+  "range_meters": 28.0,
+  "base_damage": 44.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:lightning_thunder_lance",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.lightning.windup",
+      "cast": "arcanaworld:skill.lightning.cast",
+      "travel": "arcanaworld:skill.lightning.travel",
+      "impact": "arcanaworld:skill.lightning.impact"
+    }
+  }
+}

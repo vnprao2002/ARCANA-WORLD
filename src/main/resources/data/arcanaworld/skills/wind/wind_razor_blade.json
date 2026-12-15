@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:wind_razor_blade",
+  "school_id": "arcanaworld:wind",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 10,
+  "cooldown_seconds": 0.8,
+  "cast_ticks": 2,
+  "range_meters": 18.0,
+  "base_damage": 6.5,
+  "max_targets": 3,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:wind_razor_blade",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.wind.windup",
+      "cast": "arcanaworld:skill.wind.cast",
+      "travel": "arcanaworld:skill.wind.travel",
+      "impact": "arcanaworld:skill.wind.impact"
+    }
+  }
+}

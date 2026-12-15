@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:spatial_gate_barrage",
+  "school_id": "arcanaworld:spatial",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "MULTI_POINT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 85,
+  "cooldown_seconds": 18.0,
+  "cast_ticks": 10,
+  "range_meters": 20.0,
+  "base_damage": 22.4,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:spatial_gate_barrage",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.spatial.windup",
+      "cast": "arcanaworld:skill.spatial.cast",
+      "travel": "arcanaworld:skill.spatial.travel",
+      "impact": "arcanaworld:skill.spatial.impact"
+    }
+  }
+}

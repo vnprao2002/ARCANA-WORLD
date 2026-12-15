@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:lightning_jolt",
+  "school_id": "arcanaworld:lightning",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "CHAIN",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 16,
+  "cooldown_seconds": 1.0,
+  "cast_ticks": 2,
+  "range_meters": 18.0,
+  "base_damage": 8.0,
+  "max_targets": 3,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:lightning_jolt",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.lightning.windup",
+      "cast": "arcanaworld:skill.lightning.cast",
+      "travel": "arcanaworld:skill.lightning.travel",
+      "impact": "arcanaworld:skill.lightning.impact"
+    }
+  }
+}

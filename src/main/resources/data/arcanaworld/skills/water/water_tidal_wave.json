@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:water_tidal_wave",
+  "school_id": "arcanaworld:water",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "LINE_BOX",
+  "mana_cost": 68,
+  "cooldown_seconds": 15.0,
+  "cast_ticks": 12,
+  "range_meters": 16.0,
+  "base_damage": 15.0,
+  "max_targets": 10,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:water_tidal_wave",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.water.windup",
+      "cast": "arcanaworld:skill.water.cast",
+      "travel": "arcanaworld:skill.water.travel",
+      "impact": "arcanaworld:skill.water.impact"
+    }
+  }
+}

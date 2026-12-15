@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:gravity_event_horizon",
+  "school_id": "arcanaworld:gravity",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 200,
+  "cooldown_seconds": 70.0,
+  "cast_ticks": 26,
+  "range_meters": 24.0,
+  "base_damage": 44.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:gravity_event_horizon",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.gravity.windup",
+      "cast": "arcanaworld:skill.gravity.cast",
+      "travel": "arcanaworld:skill.gravity.travel",
+      "impact": "arcanaworld:skill.gravity.impact"
+    }
+  }
+}

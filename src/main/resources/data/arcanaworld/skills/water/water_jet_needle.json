@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:water_jet_needle",
+  "school_id": "arcanaworld:water",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "SEQUENTIAL",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 12,
+  "cooldown_seconds": 1.0,
+  "cast_ticks": 2,
+  "range_meters": 20.0,
+  "base_damage": 7.8,
+  "max_targets": 6,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:water_jet_needle",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.water.windup",
+      "cast": "arcanaworld:skill.water.cast",
+      "travel": "arcanaworld:skill.water.travel",
+      "impact": "arcanaworld:skill.water.impact"
+    }
+  }
+}

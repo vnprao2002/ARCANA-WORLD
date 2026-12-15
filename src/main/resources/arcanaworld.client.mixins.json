@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.arcanaworld.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

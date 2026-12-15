@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:poison_acid_spit",
+  "school_id": "arcanaworld:poison",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 14,
+  "cooldown_seconds": 1.0,
+  "cast_ticks": 3,
+  "range_meters": 16.0,
+  "base_damage": 7.5,
+  "max_targets": 3,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:poison_acid_spit",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.poison.windup",
+      "cast": "arcanaworld:skill.poison.cast",
+      "travel": "arcanaworld:skill.poison.travel",
+      "impact": "arcanaworld:skill.poison.impact"
+    }
+  }
+}

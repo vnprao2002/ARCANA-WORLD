@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:chaos_entropy_nova",
+  "school_id": "arcanaworld:chaos",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 88,
+  "cooldown_seconds": 18.0,
+  "cast_ticks": 12,
+  "range_meters": 18.0,
+  "base_damage": 22.0,
+  "max_targets": 12,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:chaos_entropy_nova",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.chaos.windup",
+      "cast": "arcanaworld:skill.chaos.cast",
+      "travel": "arcanaworld:skill.chaos.travel",
+      "impact": "arcanaworld:skill.chaos.impact"
+    }
+  }
+}

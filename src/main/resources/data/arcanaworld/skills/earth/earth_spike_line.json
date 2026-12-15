@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:earth_spike_line",
+  "school_id": "arcanaworld:earth",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "LINE_BOX",
+  "mana_cost": 65,
+  "cooldown_seconds": 14.0,
+  "cast_ticks": 8,
+  "range_meters": 15.0,
+  "base_damage": 17.5,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:earth_spike_line",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.earth.windup",
+      "cast": "arcanaworld:skill.earth.cast",
+      "travel": "arcanaworld:skill.earth.travel",
+      "impact": "arcanaworld:skill.earth.impact"
+    }
+  }
+}

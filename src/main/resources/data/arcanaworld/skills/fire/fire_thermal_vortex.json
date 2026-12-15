@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:fire_thermal_vortex",
+  "school_id": "arcanaworld:fire",
+  "tier": 2,
+  "slot_index": 2,
+  "primary_role": "CONTROL",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 42,
+  "cooldown_seconds": 8.0,
+  "cast_ticks": 10,
+  "range_meters": 8.0,
+  "base_damage": 12.0,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:fire_thermal_vortex",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.fire.windup",
+      "cast": "arcanaworld:skill.fire.cast",
+      "travel": "arcanaworld:skill.fire.travel",
+      "impact": "arcanaworld:skill.fire.impact"
+    }
+  }
+}

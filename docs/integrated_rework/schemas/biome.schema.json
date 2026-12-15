@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanaworld.mod/schemas/biome.schema.json",
+  "title": "Arcana World Biome 21-Field Definition",
+  "type": "object",
+  "required": [
+    "biome_id",
+    "display_name_vi",
+    "display_name_en",
+    "biome_category",
+    "vanilla_base_biome",
+    "temperature",
+    "downfall",
+    "precipitation",
+    "counts_toward_surface_12_percent_cap",
+    "expected_surface_coverage_percent"
+  ],
+  "properties": {
+    "biome_id": {
+      "type": "string",
+      "pattern": "^arcanaworld:[a-z0-9_]+$"
+    },
+    "display_name_vi": {
+      "type": "string"
+    },
+    "display_name_en": {
+      "type": "string"
+    },
+    "biome_category": {
+      "type": "string",
+      "enum": [
+        "ANOMALOUS_SURFACE",
+        "UNDERGROUND_CAVE",
+        "DIMENSIONAL_ARENA"
+      ]
+    },
+    "vanilla_base_biome": {
+      "type": "string"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0
+    },
+    "downfall": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "precipitation": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "RAIN",
+        "SNOW"
+      ]
+    },
+    "counts_toward_surface_12_percent_cap": {
+      "type": "boolean"
+    },
+    "expected_surface_coverage_percent": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 12.0
+    }
+  }
+}

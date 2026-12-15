@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanaworld",
+  "version": "${version}",
+  "name": "Arcana World",
+  "description": "Modern Magic RPG foundation for Minecraft.",
+  "icon": "assets/mod-logo.png",
+  "authors": ["Arcana World Team"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.arcanaworld.ArcanaWorld"],
+    "client": ["com.arcanaworld.client.ArcanaWorldClient"]
+  },
+  "mixins": [
+    "arcanaworld.mixins.json",
+    "arcanaworld.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

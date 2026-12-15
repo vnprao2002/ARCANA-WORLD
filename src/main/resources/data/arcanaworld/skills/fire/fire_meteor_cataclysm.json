@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:fire_meteor_cataclysm",
+  "school_id": "arcanaworld:fire",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 170,
+  "cooldown_seconds": 55.0,
+  "cast_ticks": 30,
+  "range_meters": 30.0,
+  "base_damage": 38.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:fire_meteor_cataclysm",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.fire.windup",
+      "cast": "arcanaworld:skill.fire.cast",
+      "travel": "arcanaworld:skill.fire.travel",
+      "impact": "arcanaworld:skill.fire.impact"
+    }
+  }
+}

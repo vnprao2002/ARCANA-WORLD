@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:poison_epidemic_burst",
+  "school_id": "arcanaworld:poison",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "CHAIN",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 70,
+  "cooldown_seconds": 14.0,
+  "cast_ticks": 8,
+  "range_meters": 15.0,
+  "base_damage": 21.0,
+  "max_targets": 6,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:poison_epidemic_burst",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.poison.windup",
+      "cast": "arcanaworld:skill.poison.cast",
+      "travel": "arcanaworld:skill.poison.travel",
+      "impact": "arcanaworld:skill.poison.impact"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:spatial_reality_severance",
+  "school_id": "arcanaworld:spatial",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 210,
+  "cooldown_seconds": 75.0,
+  "cast_ticks": 28,
+  "range_meters": 22.0,
+  "base_damage": 46.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:spatial_reality_severance",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.spatial.windup",
+      "cast": "arcanaworld:skill.spatial.cast",
+      "travel": "arcanaworld:skill.spatial.travel",
+      "impact": "arcanaworld:skill.spatial.impact"
+    }
+  }
+}

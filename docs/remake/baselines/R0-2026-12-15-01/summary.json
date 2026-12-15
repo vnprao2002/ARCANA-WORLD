@@ -1,0 +1,24 @@
+{
+  "RunId": "R0-2026-12-15-01",
+  "CapturedUtc": "2026-12-15T07:49:01.0856158Z",
+  "UserDate": "2026-12-15 Asia/Bangkok",
+  "Files": 2186,
+  "JavaFiles": 149,
+  "Skills": 68,
+  "HistoricalSuites": 36,
+  "HistoricalTests": 177.0,
+  "HistoricalFailures": 0.0,
+  "HistoricalErrors": 0.0,
+  "FreshBuildRun": false,
+  "FreshRuntimeRun": false,
+  "Exclusions": [
+    ".git",
+    "node_modules",
+    "__pycache__",
+    "docs/remake",
+    "Gradle cache",
+    "world saves",
+    "build outputs except test evidence"
+  ],
+  "RestoreScope": "Captured source/spec/assets/tools/evidence only; not a complete machine or world backup"
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:fire_spark_slash",
+  "school_id": "arcanaworld:fire",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SELF",
+  "mana_cost": 14,
+  "cooldown_seconds": 1.2,
+  "cast_ticks": 4,
+  "range_meters": 4.0,
+  "base_damage": 8.0,
+  "max_targets": 3,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:fire_spark_slash",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.fire.windup",
+      "cast": "arcanaworld:skill.fire.cast",
+      "travel": "arcanaworld:skill.fire.travel",
+      "impact": "arcanaworld:skill.fire.impact"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:blood_boiling_surge",
+  "school_id": "arcanaworld:blood",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "CONTROL",
+  "secondary_role": null,
+  "cast_type": "GROUND_ERUPTION",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 76,
+  "cooldown_seconds": 16.0,
+  "cast_ticks": 10,
+  "range_meters": 14.0,
+  "base_damage": 19.0,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:blood_boiling_surge",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.blood.windup",
+      "cast": "arcanaworld:skill.blood.cast",
+      "travel": "arcanaworld:skill.blood.travel",
+      "impact": "arcanaworld:skill.blood.impact"
+    }
+  }
+}

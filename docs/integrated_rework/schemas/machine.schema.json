@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanaworld.mod/schemas/machine.schema.json",
+  "title": "Arcana World Magitech Machine & Functional Block Definition",
+  "type": "object",
+  "required": [
+    "block_id",
+    "catalog_number",
+    "has_block_entity",
+    "voxel_dimensions",
+    "input_slots",
+    "output_slots",
+    "module_slots",
+    "mana_per_second",
+    "cycle_ticks",
+    "mana_buffer_capacity",
+    "supports_redstone",
+    "supports_hopper",
+    "chunk_unload_behavior"
+  ],
+  "properties": {
+    "block_id": {
+      "type": "string",
+      "pattern": "^arcanaworld:[a-z0-9_]+$"
+    },
+    "catalog_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 216
+    },
+    "has_block_entity": {
+      "type": "boolean"
+    },
+    "voxel_dimensions": {
+      "type": "string"
+    },
+    "input_slots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "output_slots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "module_slots": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "mana_per_second": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "cycle_ticks": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mana_buffer_capacity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supports_redstone": {
+      "type": "boolean"
+    },
+    "supports_hopper": {
+      "type": "boolean"
+    },
+    "chunk_unload_behavior": {
+      "type": "string",
+      "enum": [
+        "PAUSE_AND_PERSIST_NBT",
+        "STATELESS_BLOCK"
+      ]
+    }
+  }
+}

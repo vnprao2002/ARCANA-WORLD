@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:chrono_paradox_reversal",
+  "school_id": "arcanaworld:chrono",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "BURST",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 85,
+  "cooldown_seconds": 18.0,
+  "cast_ticks": 8,
+  "range_meters": 16.0,
+  "base_damage": 20.0,
+  "max_targets": 6,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:chrono_paradox_reversal",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.chrono.windup",
+      "cast": "arcanaworld:skill.chrono.cast",
+      "travel": "arcanaworld:skill.chrono.travel",
+      "impact": "arcanaworld:skill.chrono.impact"
+    }
+  }
+}

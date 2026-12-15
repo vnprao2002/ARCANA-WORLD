@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:chaos_genesis_collapse",
+  "school_id": "arcanaworld:chaos",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 220,
+  "cooldown_seconds": 75.0,
+  "cast_ticks": 35,
+  "range_meters": 26.0,
+  "base_damage": 48.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:chaos_genesis_collapse",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.chaos.windup",
+      "cast": "arcanaworld:skill.chaos.cast",
+      "travel": "arcanaworld:skill.chaos.travel",
+      "impact": "arcanaworld:skill.chaos.impact"
+    }
+  }
+}

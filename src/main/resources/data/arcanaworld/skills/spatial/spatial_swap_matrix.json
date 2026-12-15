@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:spatial_swap_matrix",
+  "school_id": "arcanaworld:spatial",
+  "tier": 2,
+  "slot_index": 2,
+  "primary_role": "MOBILITY",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 48,
+  "cooldown_seconds": 9.0,
+  "cast_ticks": 4,
+  "range_meters": 20.0,
+  "base_damage": 10.0,
+  "max_targets": 2,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:spatial_swap_matrix",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.spatial.windup",
+      "cast": "arcanaworld:skill.spatial.cast",
+      "travel": "arcanaworld:skill.spatial.travel",
+      "impact": "arcanaworld:skill.spatial.impact"
+    }
+  }
+}

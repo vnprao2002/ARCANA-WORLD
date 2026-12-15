@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:earth_pebble_burst",
+  "school_id": "arcanaworld:earth",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": null,
+  "cast_type": "GROUND_ERUPTION",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 15,
+  "cooldown_seconds": 1.3,
+  "cast_ticks": 5,
+  "range_meters": 14.0,
+  "base_damage": 8.5,
+  "max_targets": 2,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:earth_pebble_burst",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.earth.windup",
+      "cast": "arcanaworld:skill.earth.cast",
+      "travel": "arcanaworld:skill.earth.travel",
+      "impact": "arcanaworld:skill.earth.impact"
+    }
+  }
+}

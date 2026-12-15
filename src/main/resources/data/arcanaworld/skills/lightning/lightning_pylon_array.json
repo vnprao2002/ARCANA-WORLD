@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:lightning_pylon_array",
+  "school_id": "arcanaworld:lightning",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "SUMMON_ZONE",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "CYLINDER_ZONE",
+  "mana_cost": 72,
+  "cooldown_seconds": 15.0,
+  "cast_ticks": 8,
+  "range_meters": 14.0,
+  "base_damage": 20.0,
+  "max_targets": 8,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:lightning_pylon_array",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.lightning.windup",
+      "cast": "arcanaworld:skill.lightning.cast",
+      "travel": "arcanaworld:skill.lightning.travel",
+      "impact": "arcanaworld:skill.lightning.impact"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:earth_continental_fracture",
+  "school_id": "arcanaworld:earth",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 185,
+  "cooldown_seconds": 65.0,
+  "cast_ticks": 20,
+  "range_meters": 14.0,
+  "base_damage": 38.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:earth_continental_fracture",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.earth.windup",
+      "cast": "arcanaworld:skill.earth.cast",
+      "travel": "arcanaworld:skill.earth.travel",
+      "impact": "arcanaworld:skill.earth.impact"
+    }
+  }
+}

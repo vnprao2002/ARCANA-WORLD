@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:shadow_eclipse_annihilation",
+  "school_id": "arcanaworld:shadow",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 195,
+  "cooldown_seconds": 65.0,
+  "cast_ticks": 20,
+  "range_meters": 14.0,
+  "base_damage": 44.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:shadow_eclipse_annihilation",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.shadow.windup",
+      "cast": "arcanaworld:skill.shadow.cast",
+      "travel": "arcanaworld:skill.shadow.travel",
+      "impact": "arcanaworld:skill.shadow.impact"
+    }
+  }
+}

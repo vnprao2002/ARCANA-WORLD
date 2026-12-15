@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:wind_vacuum_tempest",
+  "school_id": "arcanaworld:wind",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 170,
+  "cooldown_seconds": 50.0,
+  "cast_ticks": 18,
+  "range_meters": 12.0,
+  "base_damage": 40.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:wind_vacuum_tempest",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.wind.windup",
+      "cast": "arcanaworld:skill.wind.cast",
+      "travel": "arcanaworld:skill.wind.travel",
+      "impact": "arcanaworld:skill.wind.impact"
+    }
+  }
+}

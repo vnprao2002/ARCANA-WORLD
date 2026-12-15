@@ -1,0 +1,5 @@
+{
+  "summary":  "Phase B1.R Runtime Acceptance & Regression Verification Report (TEST-ONLY / zero source edits). Proves clean Minecraft 1.21.1 launch, zero arcanaworld sound-loading warnings, live dynamic keybind rendering (Z/X/C/V/B from options.txt), catches real FAIL defect (4 missing canonical school translation keys: blood, gravity, spatial, chrono in RadialSchoolWheelScreen), provides manual owner test checklist for interactive cases, and marks MULTIPLAYER_NOT_RUN.",
+  "updatedAt":  "2026-11-21T03:00:02.672181200Z",
+  "userFacing":  true
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:gravity_singularity_pull",
+  "school_id": "arcanaworld:gravity",
+  "tier": 3,
+  "slot_index": 3,
+  "primary_role": "CONTROL",
+  "secondary_role": null,
+  "cast_type": "INSTANT",
+  "target_type": "SPHERE_AOE",
+  "mana_cost": 82,
+  "cooldown_seconds": 17.0,
+  "cast_ticks": 10,
+  "range_meters": 18.0,
+  "base_damage": 20.0,
+  "max_targets": 12,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "ONE_HAND_CAST",
+    "telegraph_decal": "NONE",
+    "vfx_id": "arcanaworld:gravity_singularity_pull",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.gravity.windup",
+      "cast": "arcanaworld:skill.gravity.cast",
+      "travel": "arcanaworld:skill.gravity.travel",
+      "impact": "arcanaworld:skill.gravity.impact"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanaworld.mod/schemas/skill.schema.json",
+  "title": "Arcana World Magic Skill Definition",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "school_id",
+    "tier",
+    "slot_index",
+    "primary_role",
+    "cast_type",
+    "target_type",
+    "mana_cost",
+    "cooldown_seconds",
+    "cast_ticks",
+    "range_meters",
+    "base_damage",
+    "max_targets",
+    "parameter_status"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^arcanaworld:[a-z0-9_]+$"
+    },
+    "school_id": {
+      "type": "string",
+      "enum": [
+        "arcanaworld:fire",
+        "arcanaworld:water",
+        "arcanaworld:earth",
+        "arcanaworld:wind",
+        "arcanaworld:plant",
+        "arcanaworld:lightning",
+        "arcanaworld:ice",
+        "arcanaworld:metal",
+        "arcanaworld:poison",
+        "arcanaworld:light",
+        "arcanaworld:shadow",
+        "arcanaworld:sound",
+        "arcanaworld:blood",
+        "arcanaworld:gravity",
+        "arcanaworld:spatial",
+        "arcanaworld:chrono",
+        "arcanaworld:chaos"
+      ]
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "slot_index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "primary_role": {
+      "type": "string",
+      "enum": [
+        "SINGLE_TARGET_CADENCE",
+        "BURST",
+        "SUSTAIN",
+        "MOBILITY",
+        "CONTROL",
+        "DEFENSE_BARRIER",
+        "UTILITY",
+        "SUMMON_ZONE",
+        "ULTIMATE"
+      ]
+    },
+    "secondary_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cast_type": {
+      "type": "string",
+      "enum": [
+        "INSTANT",
+        "ENVIRONMENTAL",
+        "SEQUENTIAL",
+        "SUMMONING",
+        "SKYFALL",
+        "GROUND_ERUPTION",
+        "ORGANIC",
+        "CHAIN",
+        "MULTI_POINT",
+        "EMERGENCE",
+        "TRANSFORMATION",
+        "SUSPENSION",
+        "INVISIBLE",
+        "CONSTELLATION",
+        "RECURSIVE"
+      ]
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "SELF",
+        "SINGLE_RAY",
+        "PROJECTILE",
+        "CONE",
+        "LINE_BOX",
+        "SPHERE_AOE",
+        "CYLINDER_ZONE",
+        "GROUND_TARGET"
+      ]
+    },
+    "mana_cost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250
+    },
+    "cooldown_seconds": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 120.0
+    },
+    "cast_ticks": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "range_meters": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0
+    },
+    "base_damage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "max_targets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "status_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "effect_id",
+          "duration_seconds"
+        ],
+        "properties": {
+          "effect_id": {
+            "type": "string"
+          },
+          "duration_seconds": {
+            "type": "number"
+          },
+          "amplifier": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "interrupt_rule": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "CANCEL_ON_HARD_CC",
+        "CANCEL_ON_DAMAGE_OR_CC"
+      ]
+    },
+    "parameter_status": {
+      "type": "string",
+      "enum": [
+        "FINAL",
+        "STARTING_VALUE",
+        "TBD"
+      ]
+    }
+  }
+}

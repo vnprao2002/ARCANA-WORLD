@@ -1,0 +1,29 @@
+{
+  "skill_id": "arcanaworld:light_divine_retribution",
+  "school_id": "arcanaworld:light",
+  "tier": 4,
+  "slot_index": 4,
+  "primary_role": "ULTIMATE",
+  "secondary_role": "BURST",
+  "cast_type": "SKYFALL",
+  "target_type": "GROUND_TARGET",
+  "mana_cost": 190,
+  "cooldown_seconds": 60.0,
+  "cast_ticks": 24,
+  "range_meters": 25.0,
+  "base_damage": 38.0,
+  "max_targets": 16,
+  "interrupt_rule": "CANCEL_ON_HARD_CC",
+  "parameter_status": "FINAL",
+  "presentation": {
+    "cast_pose": "TWO_HAND_SKYWARD_CHANNEL",
+    "telegraph_decal": "ULTIMATE_RING",
+    "vfx_id": "arcanaworld:light_divine_retribution",
+    "sfx_profile": {
+      "windup": "arcanaworld:skill.light.windup",
+      "cast": "arcanaworld:skill.light.cast",
+      "travel": "arcanaworld:skill.light.travel",
+      "impact": "arcanaworld:skill.light.impact"
+    }
+  }
+}
