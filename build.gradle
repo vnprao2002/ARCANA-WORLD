@@ -14,11 +14,27 @@ def visualQaEnabled = project.findProperty('arcanaworld_visualqa') == 'true'
 def visualQaVerticalSlice = project.findProperty('arcanaworld_visualqa_verticalslice') == 'true'
 def visualQaOut = project.findProperty('arcanaworld_visualqa_out')
 
+sourceSets.create('gametest') {
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+
 loom {
     splitEnvironmentSourceSets()
 
     runs {
+        configureEach {
+            property "arcanaworld.runtime", project.findProperty('arcanaworld_runtime') ?: 'legacy'
+        }
+        server {
+            if (project.findProperty('arcanaworld_runtime') == 'remake') {
+                runDir 'run-r2-server'
+                programArgs '--nogui'
+                if (project.findProperty('arcanaworld_r2_smoke') == 'true') property 'arcanaworld.r2.smoke', 'true'
+            }
+        }
         client {
+            if (project.findProperty('arcanaworld_runtime') == 'remake') runDir 'run-r2-client'
             programArgs "--username", "ArcanaPlayer"
             if (visualQaEnabled) {
                 property "arcanaworld.visualqa", "true"
@@ -34,6 +50,22 @@ loom {
         arcanaworld {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
+        }
+        if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
+            arcanaworld_r2_tests { sourceSet sourceSets.gametest }
+        }
+    }
+    if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
+        runs {
+            r2GameTest {
+                server()
+                source sourceSets.gametest
+                name 'R2 dedicated GameTest'
+                runDir 'run-r2-gametest'
+                property 'arcanaworld.runtime', 'remake'
+                property 'fabric-api.gametest', 'true'
+                property 'fabric-api.gametest.report-file', 'reports/r2-gametest-results.xml'
+            }
         }
     }
 }
@@ -56,6 +88,10 @@ sourceSets {
         compileClasspath += sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.runtimeClasspath
     }
+}
+
+if (project.findProperty('arcanaworld_r2_gametest') == 'true') {
+    tasks.named('runR2GameTest') { dependsOn tasks.named('gametestClasses') }
 }
 
 test {

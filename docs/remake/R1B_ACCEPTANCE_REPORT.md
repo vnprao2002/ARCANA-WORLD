@@ -48,7 +48,7 @@ R1B: `R1B_TECHNICAL_CONTRACT.md` vớiTC01..10; Architecture/Decision Log thêm 
 
 ## Gate còn mở và phạm vi chặn
 
-- **TBD-PHX-SLOT:** inventory hay accessory eligibility; chặn Phoenix production integration, không chặn generic rescue core/test adapter.
+- **TBD-PHX-SLOT:** đã đóng ngày2026-12-15 bởi OAD-R2-01: main inventory/hai tay, không cần accessory. Báo cáo R2 ghi runtime evidence cho integration này.
 - **TBD-INS-ARENA:** insurance có áp actual arena death EXP loss hay chỉ ordinary death; chặn arena transaction policy.
 - **TBD-ARENA-TIMEOUT/WIPE:** bleedout timeout và định nghĩa wipe khi còn DOWNED; chặn encounter implementation.
 - **TBD-ARENA-REWARD:** quyền thưởng khi hết reconnect window/AFK; giữ existing observer rewards khi team thắng, không tự sửa.

@@ -1,5 +1,20 @@
 # Arcana World
 
+## Remake R2 foundation
+
+R0/R1 đã có baseline và hợp đồng; nhánh `remake/r2-foundation` bổ sung runtime foundation tách biệt. Xem [báo cáo R2](docs/remake/R2_IMPLEMENTATION_REPORT.md) và [hợp đồng R1B](docs/remake/R1B_TECHNICAL_CONTRACT.md).
+
+```text
+gradlew.bat build
+gradlew.bat runClient -Parcanaworld_runtime=remake
+gradlew.bat runServer -Parcanaworld_runtime=remake
+gradlew.bat runR2GameTest -Parcanaworld_r2_gametest=true --no-daemon
+```
+
+Profile mặc định `legacy` giữ runtime cũ. Profile `remake` dùng thư mục run mới, schema221, protocol1 và không khởi tạo legacy gameplay/render callbacks. Skill identity đã validate17/68/17 nhưng execution chưa được migrate; cast chưa có handler bị từ chối, không fallback GenericAoE. Onboarding/UI/gameplay loop thuộcR3 và năm handler thuộcR4.
+
+Test mod nằm trong source set `gametest`, chỉ lên development classpath khi bật property; không vào JAR phát hành. GameTest dùng embedded test players, không thay cho kiểm thử hai client thật.
+
 Tài liệu thiết kế và triển khai cho mod RPG phép thuật Minecraft Java Edition 1.21.1, Fabric và Java 21.
 
 ## Tài liệu

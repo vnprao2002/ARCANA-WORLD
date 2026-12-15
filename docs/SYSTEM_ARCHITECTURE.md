@@ -148,7 +148,7 @@ Toàn bộ 17 nội tại kế thừa giao diện `ArcanaPassiveHandler` trên S
 Khi người chơi nhận đòn sát thương chiến đấu chí tử khiến $\text{HP} \le 0$ (ngoại trừ sát thương Void, `/kill` hoặc `outOfWorld`), Server xử lý trong một khối nguyên tử (`Atomic Priority Resolution`) — chỉ kích hoạt **duy nhất 1 cơ chế đầu tiên thỏa mãn** trong cùng 1 tick và đặt cờ khóa `lifesavingGraceLockEndTick = currentTick + 200` (`10.0s`):
 1. **Ưu tiên 1 — Nội tại hệ Quang (`arcanaworld:light_last_bastion`):** Nếu `activeSchool == LIGHT` và không trong `ICD 900.0s` $\rightarrow$ Giữ người chơi ở `10% Max HP`, kích hoạt `ICD 900.0s`.
 2. **Ưu tiên 2 — Phụ gia Giáp `arcanaworld:last_stand`:** Nếu mặc giáp có khảm `last_stand` và không trong `ICD 180.0s` $\rightarrow$ Tạo lá chắn `15% Max HP` trong `4.0s`, kích hoạt `ICD 180.0s`.
-3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu nằm ở vị trí hợp lệ (TBD-PHX-SLOT: túi đồ hay ô phụ kiện chưa chốt) và không trong `ICD 900.0s` $\rightarrow$ Hồi `30% Max HP`, tiêu hao đúng 1 bùa chỉ khi nguồn này kích hoạt thành công, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
+3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu nằm ở túi đồ chính hoặc hai tay (OAD-R2-01; không cần slot phụ kiện) và không trong `ICD 900.0s` $\rightarrow$ Hồi `30% Max HP`, tiêu hao đúng 1 bùa chỉ khi nguồn này kích hoạt thành công, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
 4. **Ưu tiên 4 — `minecraft:totem_of_undying` của Vanilla:** Tiêu hủy 1 Totem trên tay theo cơ chế gốc của Minecraft.
 
 ### 4.3. Công Thức Sát Thương & Kinh Tế Mana Toàn Cục (`IMP-006`, `IMP-013`, `IMP-014`)

@@ -26,6 +26,7 @@ public abstract class PlayerInventoryMixin {
 
     @Inject(method = "dropAll", at = @At("HEAD"))
     private void arcanaworld$preserveSoulboundBeforeDrop(CallbackInfo ci) {
+        if (com.arcanaworld.remake.RemakeBootstrap.enabled()) return;
         arcanaworld$savedSoulbound.clear();
         int globalIndex = 0;
         for (DefaultedList<ItemStack> list : combinedInventory) {
@@ -42,6 +43,7 @@ public abstract class PlayerInventoryMixin {
 
     @Inject(method = "dropAll", at = @At("RETURN"))
     private void arcanaworld$restoreSoulboundAfterDrop(CallbackInfo ci) {
+        if (com.arcanaworld.remake.RemakeBootstrap.enabled()) return;
         if (arcanaworld$savedSoulbound.isEmpty()) {
             return;
         }

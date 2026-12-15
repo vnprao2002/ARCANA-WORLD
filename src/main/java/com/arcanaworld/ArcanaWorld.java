@@ -49,6 +49,10 @@ public final class ArcanaWorld implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (com.arcanaworld.remake.RemakeBootstrap.enabled()) {
+            com.arcanaworld.remake.RemakeBootstrap.initialize();
+            return;
+        }
         ArcanaServerConfig.load(java.nio.file.Paths.get("config", "arcanaworld", "server.json"));
         ArcanaDebugCommand.register();
         ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(ArcanaDataLoaders.INSTANCE);

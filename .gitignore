@@ -4,3 +4,6 @@ run/
 tools/
 *.iml
 .idea/
+run-r2-server/
+run-r2-client/
+run-r2-gametest/

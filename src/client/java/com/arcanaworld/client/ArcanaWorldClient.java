@@ -46,6 +46,10 @@ public final class ArcanaWorldClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        if (com.arcanaworld.remake.RemakeBootstrap.enabled()) {
+            RemakeClient.initialize();
+            return;
+        }
         VfxPerformanceConfig.load(MinecraftClient.getInstance());
         OPEN_PROGRESSION = registerKey("key.arcanaworld.open_progression", GLFW.GLFW_KEY_H);
         // Defaults per 09_IMPLEMENTATION_TASK_TRACKER.md TASK-P11-01 / TBD-02-04:

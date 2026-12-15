@@ -6,6 +6,10 @@
 
 ## R1A — Owner Approved, 2026-12-15
 
+### OAD-R2-01 — Phoenix eligible slots (Owner Approved, 2026-12-15)
+
+Owner chọn trong chat: **Trong túi đồ hoặc hai tay; không cần slot phụ kiện**. Eligible là main inventory (gồm ô main-hand đang chọn) và offhand; không suy armor/accessory là slot hợp lệ. `FINAL` cho eligibility; giữ OAD-R1A-01: hồi30%MaxHP,consume1charm khi thực sự kích hoạt,ICDriêng900s,không consume khi nguồn trước cứu. Supersedes TBD-PHX-SLOT; không thay các gate arena/recall. Runtime tìm exact registryID, không dùng tên hiển thị.
+
 R1B technical design: `docs/remake/R1B_TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
