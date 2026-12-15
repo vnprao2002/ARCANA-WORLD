@@ -10,7 +10,7 @@ import java.util.UUID;
 public final class AtomicStoreFile {
     @FunctionalInterface public interface BeforeReplace { void run(Path prepared) throws IOException; }
     public static void write(Path target, byte[] data) throws IOException { write(target,data,p->{}); }
-    static void write(Path target, byte[] data, BeforeReplace before) throws IOException {
+    public static void write(Path target, byte[] data, BeforeReplace before) throws IOException {
         target=target.toAbsolutePath();Files.createDirectories(target.getParent());
         Path prepared=target.resolveSibling(target.getFileName()+".pending-"+UUID.randomUUID());
         try {

@@ -38,6 +38,8 @@ public abstract class LivingEntityDamageMixin {
 
     @Inject(method = "damage", at = @At("RETURN"))
     private void arcanaworld$runtimeCombatTag(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled() && (Object)this instanceof ServerPlayerEntity player)
+            com.arcanaworld.runtime.ArcanaRuntime.passiveAfterDamage(player,source,cir.getReturnValueZ());
         if (com.arcanaworld.runtime.ArcanaRuntime.enabled() && cir.getReturnValueZ())
             com.arcanaworld.runtime.ArcanaRuntime.combatDamage((LivingEntity)(Object)this, source);
     }

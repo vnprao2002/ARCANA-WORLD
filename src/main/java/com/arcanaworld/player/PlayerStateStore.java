@@ -1,5 +1,6 @@
 package com.arcanaworld.player;
 import com.arcanaworld.data.ContentCatalog;
+import com.arcanaworld.data.PassiveParameters;
 
 import com.google.gson.*;
 import com.arcanaworld.mana.ManaEconomyManager;
@@ -33,7 +34,7 @@ public final class PlayerStateStore {
         clock=Math.addExact(clock,1);
         for(UUID id:online){State s=state(id); double regen=ManaEconomyManager.calculateManaRegenPerSecond(s.realm, clock<s.combatUntil,0)/20;
             s.mana=Math.min(ManaEconomyManager.getBaseRealmMana(s.realm),s.mana+regen);
-            if(s.activeSchool.equals("arcanaworld:lightning")&&clock>=s.combatUntil+100&&(clock-s.combatUntil-100)%20==0)s.charge=Math.max(0,s.charge-5);}
+            var voltage=PassiveParameters.current().lightning();if(s.activeSchool.equals("arcanaworld:lightning")&&clock>=s.combatUntil+voltage.decayDelayTicks()&&(clock-s.combatUntil-voltage.decayDelayTicks())%20==0)s.charge=Math.max(0,s.charge-voltage.decayPerSecond());}
     }
     private State state(UUID id){return players.computeIfAbsent(Objects.requireNonNull(id),k->new State());}
     public View view(UUID id){State s=state(id);return new View(s.realm,s.mana,s.activeSchool,s.awakened,s.elemental,s.mastery,s.cooldowns,s.stance,s.charge,s.loadout,s.credits);}
@@ -73,6 +74,7 @@ public final class PlayerStateStore {
         s.credits-=cost;s.deathSequence=sequence;s.lastDeath=new DeathReceipt(sequence,insured,cost);return s.lastDeath;
     }
     public void combat(UUID id){state(id).combatUntil=Math.addExact(clock,160);}
+    public void resetPassiveState(UUID id){State s=state(id);s.stance=false;s.charge=0;}
     public double lastStandShield(UUID id){State s=state(id);return clock<s.lastStandExpires?s.lastStandShield:0;}
     public void lastStandShield(UUID id,double amount,long duration){
         if(!Double.isFinite(amount)||amount<0||duration<0)throw new IllegalArgumentException("Invalid shield grant");
@@ -84,12 +86,16 @@ public final class PlayerStateStore {
     }
     public boolean toggle(UUID id,boolean hardCc,boolean casting){State s=state(id);var school=ContentCatalog.schools().get(s.activeSchool);
         if(school==null||school.type()!=ContentCatalog.PassiveType.B||hardCc||casting||!ready(id,"stance:"+s.activeSchool))return false;
-        int cd=switch(s.activeSchool){case "arcanaworld:shadow"->160;case "arcanaworld:gravity"->140;default->120;};
+        int cd=switch(s.activeSchool){case "arcanaworld:shadow"->160;case "arcanaworld:gravity"->PassiveParameters.current().gravity().stanceCooldownTicks();default->120;};
         s.stance=!s.stance;cooldown(id,"stance:"+s.activeSchool,cd);return true;}
     public boolean charge(UUID id,boolean validHostile){return charge(id,validHostile,false);}
+    public boolean consumeCharge(UUID id,int amount){
+        if(amount<=0)throw new IllegalArgumentException("Invalid charge cost");State s=state(id);
+        if(s.charge<amount)return false;s.charge-=amount;return true;
+    }
     public boolean charge(UUID id,boolean validHostile,boolean ultimate){State s=state(id);var school=ContentCatalog.schools().get(s.activeSchool);
         if(!validHostile||school==null||school.type()!=ContentCatalog.PassiveType.D||clock>=s.combatUntil)return false;
-        boolean lightning=s.activeSchool.equals("arcanaworld:lightning");s.charge=Math.min(lightning?100:3,s.charge+(lightning?(ultimate?35:20):1));return true;}
+        boolean lightning=s.activeSchool.equals("arcanaworld:lightning");var voltage=PassiveParameters.current().lightning();s.charge=Math.min(lightning?voltage.capacity():3,s.charge+(lightning?(ultimate?voltage.ultimateCharge():voltage.normalCharge()):1));return true;}
     public boolean trigger(UUID id,String passive,long icd,boolean eligible){var school=ContentCatalog.schools().get(state(id).activeSchool);
         if(!eligible||school==null||school.type()!=ContentCatalog.PassiveType.C||!school.passiveId().equals(passive)||!ready(id,passive))return false;
         cooldown(id,passive,icd);return true;}

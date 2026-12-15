@@ -12,6 +12,7 @@ public final class CastService {
     public record Event(Identity cast,long eventId,int sequence,String dimension,String skill,Phase phase,long tick) {}
     public record Request(UUID session,long revision,long requestId,int slot,String dimension,double x,double y,double z) {}
     public record Result(boolean accepted,String reason,Identity cast) {}
+    public record HitContext(UUID player,ContentCatalog.Skill skill) {}
     public interface Handler {
         boolean validate(UUID player, ContentCatalog.Skill skill);
         void release(UUID player, ContentCatalog.Skill skill, Identity cast);
@@ -29,6 +30,11 @@ public final class CastService {
     public OwnedResources resources(){return resources;}
     public CastService(ContentCatalog catalog,PlayerStateStore store){this.catalog=catalog;this.store=store;}
     public UUID session(){return session;}
+    /** Only a currently released, owned cast may report authoritative skill hits. */
+    public Optional<HitContext> hitContext(Identity identity){
+        Pending pending=released.get(identity);
+        return pending==null?Optional.empty():Optional.of(new HitContext(pending.player(),pending.skill()));
+    }
     public void register(String id,Handler handler){if(handlers.putIfAbsent(id,Objects.requireNonNull(handler))!=null)throw new IllegalStateException("Duplicate handler");}
     public Result request(UUID player,Request request,boolean alive,boolean hardCc){
         var snapshot=catalog.current();

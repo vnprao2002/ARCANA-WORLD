@@ -36,6 +36,7 @@ When two approved designs genuinely conflict, register both clauses and obtain a
 | Actual/conditional Owner modeling work | [OWNER_BLOCKBENCH_TASKS.md](OWNER_BLOCKBENCH_TASKS.md) |
 | Audit, tests, limitations and rollback | [R0_R2_REAUDIT_REPORT.md](R0_R2_REAUDIT_REPORT.md) |
 | Owner runtime procedure | [RUNTIME_VALIDATION_RUNBOOK.md](RUNTIME_VALIDATION_RUNBOOK.md) |
+| Current acceptance gates | [R2_OPEN_GATES.md](R2_OPEN_GATES.md) |
 
 Full per-document paths, SHA-256, normalized hashes, lines and classification: `reaudit-evidence/document-inventory.csv`. Sixteen mirror pairs: `mirror-comparison.csv`. Catalog/subtype totals are not additive. The matrix tracks unknown recipe/NPC/quest IDs as planning references, not invented approved registry IDs.
 
@@ -44,3 +45,5 @@ Full per-document paths, SHA-256, normalized hashes, lines and classification: `
 `DESIGN_VALIDATED`, `FRAMEWORK_VALIDATED`, `CONTENT_IMPLEMENTED`, `BUILD_VALIDATED`, `RUNTIME_VALIDATED`, `MULTIPLAYER_VALIDATED`, `FULL_ACCEPTANCE` are separate dimensions. Static/compile/unit tests are distinct checks; a renderer/JSON/PNG file does not make its content implemented. Performance is a separate gate. No percentage can turn a sample into all-content acceptance.
 
 Evidence must include revision/source hashes, command/scene, environment, expected/actual, run identity and artifact hash. Historical177/196 tests and6 GameTests remain historical; new totals are recorded for this exact revision. Two actual clients are required for multiplayer, never embedded GameTest players.
+
+Evidence through895e446 remains at `reaudit-evidence/runtime-results.json`. Subsequent passive/recovery work is recorded separately under `reaudit-evidence/acceptance/`; do not apply old209/12 totals to newer source. Four embedded runtime samples do not make all17passives accepted. Current cross-file crash tests observed failures, so Full R2 remains PENDING even when build/fixture tests pass.

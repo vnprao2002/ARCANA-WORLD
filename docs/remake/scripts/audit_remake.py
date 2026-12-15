@@ -68,7 +68,9 @@ for school in sorted(schools): add('school',school,source('03',146),'R2/R3/R6',R
 for i,c,l in rows('03','## 4.','## 5.'):
     if len(c)>2:
         names=ids(c[2])
-        if names:add('passive',names[0],source('03',i),'R2/R6',Registry='R2_CATALOG_VALIDATED',Data='R2_IDENTITY_TYPE',Gameplay='LIGHT_LIVE_OTHERS_FRAMEWORK_ONLY' if names[0]=='light_last_bastion' else 'FRAMEWORK_ONLY',Test='FRAMEWORK_TEST_ONLY')
+        if names:
+            sample=names[0] in {'fire_ember_affinity','gravity_polarity','ice_frost_reaction','lightning_voltage_reservoir'}
+            add('passive',names[0],source('03',i),'R2/R6',Registry='R2_CATALOG_VALIDATED',Data='STARTUP_VALIDATED_SAMPLE_DEFINITION' if sample else 'R2_IDENTITY_TYPE',Gameplay='FRAMEWORK_RUNTIME_SAMPLE_ONLY' if sample else ('LIGHT_LIVE_RESCUE_ADAPTER' if names[0]=='light_last_bastion' else 'FRAMEWORK_ONLY'),Test='MINECRAFT_EMBEDDED_ACTOR_FIXTURE_SEE_ACCEPTANCE_EVIDENCE' if sample else 'FRAMEWORK_TEST_ONLY')
 items={}
 for i,l in enumerate(texts[spec('05')].splitlines(),1):
     m=re.match(r'^\|\s*\*\*(\d{3})\*\*\s*\|\s*`([a-z0-9_]+)`',l)

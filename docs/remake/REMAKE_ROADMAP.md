@@ -19,6 +19,8 @@ Management map for the original R0–R9 scope. Origin: `REMAKE_PLAN_R0_R9_ORIGIN
 
 R2 instruments cost from the start. Official total budget<=3.50ms/tick at20players+100machines cannot be certified from an empty foundation; workload execution depends on the actual content later. The acceptance register must show this dependency, never generate a fake machine benchmark to close it.
 
+Current R2 status: four passive samples are implemented and exercised with actual Minecraft entities in embedded GameTests. Full R2 remains PENDING: SAVE-XFILE has two observed abrupt-crash inconsistencies and needs a durable coordination/recovery repair; normal dedicated two-client validation is still blocked. These R2 blockers must not be relabeled R7/R8 dependencies. Full20-player/100-machine performance and production machine/reward transactions remain later-content dependencies. No stage scope or Owner-approved gameplay decision is changed by these findings.
+
 ## Expansion work packages — scheduling proposal, not a new scope decision
 
 Seven candidate batches cover17schools without dropping an ID: (fire,water,earth), (wind,plant,lightning), (ice,metal,poison), (light,shadow,sound), (blood,gravity), (spatial,chrono), (chaos). R4 skills are regression references; do not count them again among63remaining. Each batch includes its skills/passive/reactions/equipment-event/VFX tests. Estimate6–8batch review cycles, not calendar promises; actual capacity follows the five-skill measurements.

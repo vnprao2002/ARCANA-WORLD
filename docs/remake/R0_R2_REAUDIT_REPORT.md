@@ -4,6 +4,20 @@ Ngày2026-12-15, Asia/Bangkok. Base: `remake/r2-foundation` / `6edfb34`.
 **R2 FOUNDATION HARDENED; FULL_R2_ACCEPTANCE_PENDING.** Không triển khai R3,
 merge main, force push, xóa legacy, sửa protected asset/68skillJSON hoặc xóa tài liệu gốc.
 
+## Tiếp nối kiểm chứng sau895e446
+
+Phần này cập nhật tình trạng hiện tại; các bảng209unit/12GameTests và các gate ở phần audit trước bên dưới là lịch sử tại895e446. Bằng chứng mới tách ở `reaudit-evidence/acceptance/`, không ghi đè kết quả cũ.
+
+- Build thành công; **213/213 unit tests,43suites**. Hai Minecraft GameTest server processes chạy **20/20 mỗi lần** trên world `passive_verified`; log lần một SEEDED, lần hai RESTORED cho bốn nội tại. Actor nhúng và ACK/teleport completion riêng của fixture không chứng minh multiplayer thật.
+- Fire A, Gravity B, Ice C, Lightning D có effect runtime và lifecycle riêng; dùng store writer hiện có, không gọi passive engine legacy. Thử actual damage/attributes/expiry/ICD/decay, chết, dimension callback, datapack reload và restart. Mọi hàng content vẫn NOT_ACCEPTED; không triển khai17effects hay production68skillhandlers. Chi tiết giới hạn ở PLAYER_STATE_SPEC.
+- Bốn world crash riêng đã bị dừng đột ngột bằng đúng PID Minecraft JVM, rồi restart kiểm tra NBT. Prepared/committed có snapshot nhất quán; **inventory_saved và mod_saved lệch inventory với ICD/receipt**. Đây là FAIL_OBSERVED của SAVE-XFILE, không phải PASS vì harness đọc được kết quả. Quarantine/backup probe được phục hồi có kiểm soát; không tự sửa world thật.
+- Multiplayer2client thật vẫn BLOCKED_ENVIRONMENT. Dedicated launch và hướng dẫn Owner ở RUNTIME_VALIDATION_RUNBOOK; không dùng fake ACK để đóng gate. Full20players/100machines chờ nội dung R7/R8; rendering/network thực chưa đo; persistence IO latency chưa đo riêng. ENDtick mean/max chỉ là phần foundation, không xác nhận<=3.50ms/tick toàn mod.
+- Conflict DOC-27 ghi lỗi cross-file mới. Owner Decisions không bị mở lại, scope R0–R9 và17/68/17/216/38 giữ nguyên. Không yêu cầu Owner làm thêm asset, không xóa legacy, không đổi protected resource hay identity.
+
+**Full R2 Acceptance: PENDING.** Việc tiếp theo trong R2 là thiết kế và kiểm chứng durable coordinated recovery cho SAVE-XFILE, cùng kiểm thử2client thật. Không chuyển lỗi này thành dependency R7 để mở R3.
+
+Đường dẫn file thay đổi và hash chính xác: `reaudit-evidence/acceptance/changed-files.csv`, `source-hashes.csv`, `artifact-hashes.csv`; kết quả tổng hợp `results.json`. Rollback bằng revert cả checkpoint source và evidence tương ứng trên nhánh review, không reset-hard workspace; hoặc checkout895e446 tại vị trí riêng. Trước rollback runtime, stop server và giữ toàn bộ world/inventory/modstate/backup/quarantine; không trộn inventory mới với modstate cũ. Không xóa các world crash để che lỗi đã quan sát. Main và protected assets không cần thay đổi để rollback lần này.
+
 ## Đánh giá R0–R2
 
 | Stage | Đánh giá | Giới hạn |

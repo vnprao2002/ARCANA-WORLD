@@ -1,0 +1,6 @@
+{
+  "arcanaworld:fire_ember_affinity": {"damage_per_second":1.0,"duration_ticks":40},
+  "arcanaworld:gravity_polarity": {"anchor_speed":-0.05,"orbit_speed":0.08,"knockback_multiplier":0.7,"stance_cooldown_ticks":140},
+  "arcanaworld:ice_frost_reaction": {"slow_fraction":0.1,"duration_ticks":30,"cooldown_ticks":160},
+  "arcanaworld:lightning_voltage_reservoir": {"normal_charge":20,"ultimate_charge":35,"capacity":100,"damage":4.0,"targets":3,"radius":4.0,"cooldown_ticks":280,"decay_delay_ticks":100,"decay_per_second":5}
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion":1,
+  "id":"arcanaworld_recovery_validation",
+  "version":"1.0.0",
+  "name":"Disposable recovery validation",
+  "environment":"server",
+  "mixins":["recovery_validation.mixins.json"],
+  "entrypoints":{"fabric-gametest":["com.arcanaworld.validation.RecoveryGameTest"]},
+  "depends":{"arcanaworld":"*","fabric-gametest-api-v1":"*"}
+}

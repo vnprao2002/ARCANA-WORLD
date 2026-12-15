@@ -2,7 +2,7 @@
 
 ## Current tracker after completion audit
 
-**Full R2 Acceptance: OPEN. R3 has not started.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status.
+**Full R2 Acceptance: PENDING. R3 has not started.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status. Current observations and source hashes are in `reaudit-evidence/acceptance/`; the earlier209-test evidence remains historical.
 
 | Gate | Current state | Evidence / next action |
 |---|---|---|
@@ -13,15 +13,31 @@
 | Functional naming | REFACTORED_WITH_IDENTITY_EXEMPTIONS |22explicitmoves; save/network/registry IDs unchanged; protected assets not renamed |
 | MP-R2 | BLOCKED_ENVIRONMENT | Need normal dedicated server +2actualclients; GameTests do not qualify |
 | NET-R2 | UNIT_VALIDATED / REAL_CLIENTS_BLOCKED | Lease invalidation implemented; actual reload/reconnect/dimension scene and R4shape/effects remain |
-| SAVE-R2 | PARTIAL_RUNTIME_VALIDATION | NBT/quarantine/save failure, atomic-file crash helper and process restart witness; full Minecraft crash/cross-file inventory consistency still OPEN |
-| Recovery rehearsal | NOT_RUN | Copied-world manual recovery and failed-storage procedure in runbook |
+| SAVE-R2 / SAVE-XFILE | FAIL_OBSERVED / R2_BLOCKER | Actual abrupt Minecraft JVM termination: inventory-first loses charm without ICD; mod-first restores charm with committed ICD/receipt. Durable coordinated recovery required before acceptance |
+| Recovery rehearsal | CONTROLLED_PROBE_VALIDATED / LIVE_RECOVERY_NOT_RUN | Prepared file, readable backup, corrupt-original quarantine and explicit isolated backup restoration tested; no automatic ambiguous cross-file repair |
 | PERF-R2 | BLOCKED_CONTENT_DEPENDENCY | No20players/100actualmachines; foundation ENDtick metrics do not cover total mod cost |
 | SKILL-MAP | R4/R6_DEPENDENCY | Zero production handlers; all unsupported skills rejected |
-| PAS-R2 | OPEN_IMPLEMENTATION_AND_RUNTIME | Type A currently has identity, not a functioning effect fixture; B/C/D policy tests and Light live hook do not prove the complete five-step passive lifecycle or one runtime sample per type |
+| PAS-R2 sample implementation | FRAMEWORK_SAMPLES_IMPLEMENTED / EMBEDDED_RUNTIME_VALIDATED | Fire A, Gravity B, Ice C, Lightning D; actual entity damage/attributes/decay, reload and death; see current XML. This is not all17content or real-client lifecycle acceptance |
+| PAS-R2 transport lifecycle | BLOCKED_REAL_CLIENTS | Embedded actor ACK and explicit teleport completion cannot prove reconnect, ordering or privacy over real transport |
 | CONFIG | R3_DESIGN_GATES | Awakening probability/cost/burden and manual binding; HoldG already settled |
 | ARENA/BEAST/SEED | R8_GATES | Insurance scope, bleedout/wipe/rewards, recall safety, real seed evidence |
 | Asset rights/quality | PER_ID_REUSE_AND_RELEASE_GATE | File/geometry candidates are not rights/art approval |
 | Full content IDs | DESIGN_COMPLETENESS_GATE | Recipe/NPC/quest IDs not fully allocated; SPEC references remain explicit |
+
+## Current measured evidence
+
+Build and213unit tests/43suites pass. Two separate Minecraft GameTest boots each pass20/20; four-passive witness is SEEDED at logical tick1238 then RESTORED at1270 with different process sessions. These are embedded actors, not two rendered clients. Release JAR excludes test/recovery harnesses. Protected baseline validation checks1625files unchanged, including514production asset files and68skillJSON.
+
+| Performance channel | Observation | Acceptance |
+|---|---|---|
+| Foundation ENDtick, boot1 |1239samples, mean0.908ms, max164.702ms | PARTIAL_MEASURED, not total mod budget |
+| Foundation ENDtick, boot2 |374samples, mean0.481ms, max46.299ms | PARTIAL_MEASURED, not total mod budget |
+| Official20players/100actualmachines | No qualifying scene; R7/R8 content dependencies | DEFERRED_DEPENDENCY / NOT_ACCEPTED |
+| Client rendering | No actual clients/frame capture | NOT_RUN |
+| Real network cost/order/privacy | Dedicated launch stopped at EULA; no two-client transport | BLOCKED_ENVIRONMENT |
+| Persistence IO | Crash outcomes/quarantine/backup observed; no isolated latency sampling | CORRECTNESS_FAIL_XFILE / LATENCY_NOT_MEASURED |
+
+`runServer` returning0 after the EULA message is not server readiness. Owner setup and all unexecuted multiplayer scenarios are in RUNTIME_VALIDATION_RUNBOOK. Source/artifact hashes, changed-file list and crash observations are in `reaudit-evidence/acceptance/`. Full R2 remains PENDING; the snapshot failures need technical repair, not a new gameplay balance decision.
 
 ## Historical tracker at6edfb34 — superseded by the table above
 

@@ -4,6 +4,8 @@ import java.util.UUID;
 
 /** One connection's current server-issued contract; every re-handshake invalidates the old lease. */
 public final class HandshakeLease {
+    public record Contract(UUID token,long revision,String dimension) {}
+    public Contract contract(){if(token==null)throw new IllegalStateException("No lease");return new Contract(token,revision,dimension);}
     private UUID token;
     private long revision;
     private String dimension;

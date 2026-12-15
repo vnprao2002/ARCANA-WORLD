@@ -14,4 +14,21 @@ This is **one-file atomic replacement**, not a transaction over Vanilla playerda
 
 Stop the affected test server. Copy the entire world outside the working copy. Preserve current/quarantine/backup bytes and SHA-256 plus log/revision. Determine which candidate is valid using the schema validator in a separate test directory; compare its logical clock, player UUIDs, source ICDs and transaction receipts. Owner chooses the recovery point; replace only while stopped and retain all originals. Never merge an older mod store with newer Vanilla inventory and call it a verified transaction. Restart on the same revision, verify no reset/duplicate debit/item, then record evidence.
 
-Tests cover file replacement/backup, injected failure, quarantine preservation, real helper-process halt before replace, JSON/NBT roundtrips and Minecraft save-failure dirty flag. Helper-process crash is not a Minecraft-server crash test. Real two-client state, cross-file consume+ICD crash windows, power-loss/filesystem behavior and manual recovery rehearsal remain separate gates in the runtime runbook.
+Tests cover file replacement/backup, injected failure, quarantine preservation, real helper-process halt before replace, JSON/NBT roundtrips and Minecraft save-failure dirty flag. The helper-process crash evidence at895e446 was limited; the subsequent actual Minecraft JVM crash observations are below. Real two-client state and hardware power-loss/filesystem behavior remain separate unverified gates.
+
+## Observed abrupt Minecraft-server crash windows
+
+Current evidence: `reaudit-evidence/acceptance/acceptance_storage/`. A dev-only recovery mod saves actual Vanilla player NBT and the mod NBT on disposable worlds. An external controller force-terminates the exact Minecraft JVM at a recorded checkpoint and starts another process to inspect recovery. Actors are embedded GameTest players; this does not certify real-client transport. Credits/death receipt are a storage fixture, not implemented insurance/reward gameplay.
+
+| Checkpoint | Recovered Phoenix charms / ICD | Credits | Result |
+|---|---|---|---|
+| Prepared mod temporary file, before replace | 1 / absent | 750 | Previous committed state retained; one orphan prepared file; backup readable |
+| Vanilla inventory saved, mod state not saved | 0 / absent | 750 | **FAIL_OBSERVED:** consumed charm with old cooldown/receipt state |
+| Mod state saved, Vanilla inventory not saved | 1 / active | 250 | **FAIL_OBSERVED:** consumed charm restored with new cooldown/receipt state |
+| Both files saved | 0 / active | 250 | Consistent at this checkpoint; receipt replay did not debit twice |
+
+Prepared-case verification also preserves a corrupt original in quarantine and explicitly restores a backup into an isolated probe, then validates it. This is a controlled rehearsal, not automatic repair of the live save. Existing bad-run artifacts are retained separately and excluded from successful scenario counts.
+
+Provenance limit: these crash observations were collected before the final passive configuration extraction, without per-crash whole-tree source hashes. Final source hashes belong to the later build/two passive GameTest boots; they do not certify that every earlier crash JVM ran the final complete tree. The observed inconsistencies remain actionable failures; the repaired protocol must be tested again on a frozen revision.
+
+**SAVE-XFILE remains an R2 blocker.** Before closing it, implement and review a durable coordination/recovery protocol covering inventory changes, cooldown commits and receipt identity. It must define transaction preparation/commit, interruption at each write, replay/idempotency and ambiguous-state handling. A second independent atomic file or a reordered save alone cannot solve both observed windows. Keep strict failure/quarantine; do not silently choose newer/older candidates or overwrite ambiguity with defaults. Re-run all four checkpoints plus real-client consumption after the fix. R7/R8 may extend transactions to machines/rewards; they cannot retroactively certify the failed Phoenix foundation boundary.

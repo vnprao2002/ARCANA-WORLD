@@ -18,6 +18,10 @@ sourceSets.create('gametest') {
     compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
 }
+sourceSets.create('recovery') {
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
 
 loom {
     splitEnvironmentSourceSets()
@@ -54,6 +58,9 @@ loom {
         if (project.findProperty('arcanaworld_gametest') == 'true') {
             arcanaworld_r2_tests { sourceSet sourceSets.gametest }
         }
+        if (project.findProperty('arcanaworld_recovery_phase') != null) {
+            arcanaworld_recovery_validation { sourceSet sourceSets.recovery }
+        }
     }
     if (project.findProperty('arcanaworld_gametest') == 'true') {
         runs {
@@ -61,10 +68,30 @@ loom {
                 server()
                 source sourceSets.gametest
                 name 'Runtime dedicated GameTest'
-                runDir 'run-runtime-gametest'
+                def validationRun = project.findProperty('arcanaworld_validation_run')
+                if (validationRun != null && !(validationRun ==~ /[a-z0-9_]+/)) throw new GradleException('Invalid validation directory')
+                runDir validationRun == null ? 'run-runtime-gametest' : "run-runtime-gametest/${validationRun}"
                 property 'arcanaworld.runtime', 'remake'
                 property 'fabric-api.gametest', 'true'
                 property 'fabric-api.gametest.report-file', 'reports/runtime-gametest-results.xml'
+            }
+        }
+    }
+    if (project.findProperty('arcanaworld_recovery_phase') != null) {
+        def scenario = project.findProperty('arcanaworld_recovery_scenario') ?: 'prepared'
+        def recoveryRun = project.findProperty('arcanaworld_recovery_run') ?: 'manual_validation'
+        if (!(scenario ==~ /[a-z_]+/)) throw new GradleException('Invalid recovery scenario directory')
+        if (!(recoveryRun ==~ /[a-z0-9_]+/)) throw new GradleException('Invalid recovery run directory')
+        runs {
+            recoveryValidation {
+                server()
+                source sourceSets.recovery
+                runDir "run-recovery-validation/${recoveryRun}/${scenario}"
+                property 'arcanaworld.runtime', 'remake'
+                property 'fabric-api.gametest', 'true'
+                property 'fabric-api.gametest.report-file', 'reports/recovery-results.xml'
+                property 'arcanaworld.recovery.phase', project.findProperty('arcanaworld_recovery_phase')
+                property 'arcanaworld.recovery.scenario', scenario
             }
         }
     }
@@ -92,6 +119,9 @@ sourceSets {
 
 if (project.findProperty('arcanaworld_gametest') == 'true') {
     tasks.named('runRuntimeGameTest') { dependsOn tasks.named('gametestClasses') }
+}
+if (project.findProperty('arcanaworld_recovery_phase') != null) {
+    tasks.named('runRecoveryValidation') { dependsOn tasks.named('recoveryClasses') }
 }
 
 test {

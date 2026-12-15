@@ -142,6 +142,12 @@ Quyết định đóng REC-31 về thiết kế; không tự đóng runtime, mul
 
 Handshake revalidation dùng server-issued connection lease gắn session/revision/dimension; mỗi reload/dimension/reconnect phải ACK mới, stale intent bị reject. Store221 optional Last Stand fields default0 khi thiếu ở save R2 trước quyết định; values có mặt phải validate. Ghi NBT qua temp+force+atomic replace, backup previous; corrupt load quarantine-copy và fail closed, không auto-restore hoặc default. Đây là atomicity một file, không cam kết atomic transaction cùng Vanilla inventory.
 
+### Current acceptance evidence boundaries
+
+Four passive samples now use `PassiveService` and startup-validated `passive_effects.json`; lifecycle and exact sample scope are specified in PLAYER_STATE_SPEC. Test-only execution handlers and embedded-actor ACKs are excluded from the release mod. No production skill handler or all-passive/content acceptance follows from these fixtures.
+
+Abrupt Minecraft JVM termination has exposed both inventory-first and mod-first cross-file inconsistencies (PERSISTENCE_AND_RECOVERY_SPEC). This is an observed failure of the required foundation consistency gate, not an unmeasured performance dependency. SAVE-XFILE must remain open until a durable coordination/recovery protocol is implemented and the crash matrix passes. Full R2 Acceptance remains PENDING; R3 remains closed. Owner-approved gameplay values and the fatal chain are unchanged.
+
 ## Infusion identity and naming governance
 
 OAD-R2-03 retains all38IDs (A5+B8+C5+D5+E5+F5+G5); metadata is in `infusion_catalog.json`, validated independently from effect implementation. Only Last Stand has the new live effect adapter. OAD-R2-04 requires domain packages and functional resource/spec names. Compatibility identities (save/network/reload/testmod/command IDs) remain unchanged; see Naming and Project Structure Standard. Runtime status is not inferred from historical reports.

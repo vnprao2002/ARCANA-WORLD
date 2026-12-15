@@ -11,6 +11,9 @@ import java.nio.file.*;
 public final class PlayerPersistentState extends PersistentState {
     public static final Type<PlayerPersistentState> TYPE=new Type<>(PlayerPersistentState::new,PlayerPersistentState::read,null);
     private PlayerStateStore store=new PlayerStateStore();
+    private AtomicStoreFile.BeforeReplace beforeReplace=prepared->{};
+    /** Storage checkpoint observer; errors propagate and never clear dirty state. */
+    public void beforeReplace(AtomicStoreFile.BeforeReplace observer){beforeReplace=java.util.Objects.requireNonNull(observer);}
     public PlayerStateStore store(){return store;}
     public static PlayerPersistentState get(MinecraftServer server){return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE,"arcanaworld_r2");}
     public static PlayerPersistentState loadStrict(Path file,RegistryWrapper.WrapperLookup registries){
@@ -30,7 +33,7 @@ public final class PlayerPersistentState extends PersistentState {
             var root=new NbtCompound();root.put("data",writeNbt(new NbtCompound(),registries));
             root.putInt("DataVersion",net.minecraft.SharedConstants.getGameVersion().getSaveVersion().getId());
             var bytes=new ByteArrayOutputStream();net.minecraft.nbt.NbtIo.writeCompressed(root,bytes);
-            AtomicStoreFile.write(file.toPath(),bytes.toByteArray());setDirty(false);
+            AtomicStoreFile.write(file.toPath(),bytes.toByteArray(),beforeReplace);setDirty(false);
         } catch(IOException failure){
             // Preserve dirty state and fail visibly; caller cannot mistake a failed save for success.
             throw new UncheckedIOException("R2 atomic save failed; current save retained",failure);

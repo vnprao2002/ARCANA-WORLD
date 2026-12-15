@@ -13,11 +13,11 @@ python docs/remake/scripts/audit_remake.py
 python docs/remake/scripts/validate_governance.py
 ```
 
-GameTest uses `run-runtime-gametest`, report `reports/runtime-gametest-results.xml`. It includes embedded players and is **not multiplayer acceptance**. Release JAR must not contain RuntimeGameTest/CrashProbe/validation test mod. Source hashes and protected-baseline comparison belong to the same final source revision.
+GameTest uses `run-runtime-gametest`, report `reports/runtime-gametest-results.xml`. Add `-Parcanaworld_validation_run=passive_verified` for the isolated current fixture world; run twice without editing source to test the process-restart witness. Copy logs/XML after each run before the next overwrites them. A new run name creates a fresh world; do not delete/reuse important worlds. It includes embedded players and is **not multiplayer acceptance**. `ValidationConnections` supplies a test-only ACK through the validated server intent boundary; embedded teleport completion is explicit. Neither is a real client. Release JAR must exclude all GameTest/recovery classes, entrypoints and resources. Source hashes and protected-baseline comparison belong to the same final source revision.
 
 ## Dedicated server and two actual clients — BLOCKED here
 
-Environment check observed16GiB total RAM with about2.5GiB available before test JVMs, no two Minecraft client processes, and no configured normal validation-server EULA. No account credentials were inspected and no EULA was accepted automatically. The normal dedicated two-client scene has not been executed.
+Current environment capture:15.95GiB RAM/about2.99GiB free, Java21, no two actual rendered clients. A normal dedicated launch was attempted after GameTests: Minecraft stopped at `run-runtime-server/eula.txt` with `eula=false`. The Gradle task returned0, but no listening server or multiplayer session was established. Evidence: `reaudit-evidence/acceptance/dedicated-launch.log` and `environment.json`. No account credentials were inspected and no EULA was accepted automatically. The two-client scene is **BLOCKED_ENVIRONMENT**, not PASS; free memory alone is not proof two clients cannot run.
 
 On a machine with adequate available memory, create a separate fresh test world. Run:
 
@@ -34,6 +34,9 @@ Normal server files live in `run-runtime-server`. Owner handles Minecraft's EULA
 | MP-DIMENSION |MoveA to another dimension using test operator setup, return |Owned resources/reservations cleaned; fresh lease/ACK; no old-dimension events or stale owner HUD |
 | MP-RELOAD |`/reload` while both connected; repeat with one invalid test datapack definition |Valid whole revision publishes and both re-ACK; invalid candidate rejects whole publish, retains old snapshot. Never edit protected68JSON to create the fixture |
 | MP-STALE |Use a dev-only protocol test client/tool to replay previous session/lease/revision intents |Rejected before state mutation; no cast/resource spend. Normal release client currently has no intent-debug UI; this test needs that controlled harness, not invented evidence |
+| MP-PRIVACY |Give A/B different school/loadout/mana in the disposable world; record decoded owner-state traffic at both clients |Each sees only its own private state; public catalog excludes private player fields. Redact personal identifiers from evidence |
+| MP-ORDER |Controlled dev client replays and reorders bounded intents/events; record sequence and resulting store state before/after |Duplicate or stale events do not spend twice or roll back owner state. The controlled client tool and real transport recording remain prerequisites; unit coverage does not close this row |
+| MP-CAST-REJECT |Send a valid leased request for an unmapped skill, then repeat under cooldown/stale revision with the dev client |Explicit rejection and no reservation/mana/cooldown mutation attributable to a rejected request. Future accepted-production-skill checks wait for R4 |
 | MP-RESCUE |Typed Last Stand armor, Phoenix in inventory/main/offhand; A takes controlled ordinary and fatal damage whileB observes |Threshold crossing only; correct shield absorption/expiry/ICD; Light→Phoenix→Totem→Death; downstream unconsumed; two-sided logs/video |
 | MP-SKILL |Observe actual R4 handler effect onB after handlers exist |**DEPENDENCY_BLOCKED:** no current production handler; never inject a cosmetic impact and call gameplay passed |
 
@@ -46,7 +49,20 @@ Typed armor setup may be given by an operator in a **test world**, e.g. `/give @
 3. Test unreadable/truncated/future-schema/invalid-field NBT copies. Startup must fail closed with original+quarantine preserved; no silent defaults. Test disk-denial/full-disk using a controlled filesystem fixture; dirty state and error must remain visible.
 4. Rehearse manual recovery according to Persistence and Recovery Spec. Compare inventory/ICD/receipt to detect lost/duplicated state. One-file atomic replacement or a helper-process halt cannot certify the complete Minecraft cross-file transaction.
 
-Existing GameTests test real NBT decoding/quarantine/save failure, not the entire above crash matrix. All unexecuted rows stay NOT_RUN/BLOCKED.
+### Automated disposable crash rehearsal
+
+Run each scenario with a unique fresh RunId, using the repository script:
+
+```powershell
+./docs/remake/scripts/Invoke-RecoveryValidation.ps1 -Scenario prepared -RunId recovery_review
+./docs/remake/scripts/Invoke-RecoveryValidation.ps1 -Scenario inventory_saved -RunId recovery_review
+./docs/remake/scripts/Invoke-RecoveryValidation.ps1 -Scenario mod_saved -RunId recovery_review
+./docs/remake/scripts/Invoke-RecoveryValidation.ps1 -Scenario committed -RunId recovery_review
+```
+
+The script confines worlds to `run-recovery-validation/<run>/<scenario>`, refuses existing worlds and verifies the checkpoint PID is the Minecraft dev-launch Java process before force termination. It never targets all Java processes. It restarts verification automatically and writes checkpoint/result/log/XML under `reaudit-evidence/acceptance/<run>/<scenario>`. Recovery validation is opt-in and absent from release. It uses embedded actors and a dev-only Vanilla player-save invoker; its receipt fixture is not insurance/reward gameplay.
+
+The executed `acceptance_storage` run reproduced **two cross-file inconsistencies**, despite verification tasks successfully reporting the observations. A passing observation test is not a passing consistency requirement. Read PERSISTENCE_AND_RECOVERY_SPEC for the four outcomes. Prepared-file recovery includes quarantine and explicit backup restoration into an isolated probe. Hardware power-loss, real-client crash consumption and production reward transactions remain unverified. Full R2 remains PENDING until SAVE-XFILE is repaired and the matrix rerun.
 
 ## Official workload benchmark — BLOCKED by unavailable full content
 

@@ -2,6 +2,8 @@ package com.arcanaworld.runtime;
 import com.arcanaworld.data.ContentCatalog;
 import com.arcanaworld.player.PlayerStateStore;
 import com.arcanaworld.magic.CastService;
+import com.arcanaworld.magic.PassiveService;
+import com.arcanaworld.magic.PassiveLifecycle.ResetReason;
 import com.arcanaworld.combat.RescuePolicy;
 import com.arcanaworld.player.PlayerPersistentState;
 import com.arcanaworld.infusion.LastStand;
@@ -66,8 +68,12 @@ public final class ArcanaRuntime {
         if(victim instanceof ServerPlayerEntity player)state.store().combat(player.getUuid());
         if(attacker instanceof ServerPlayerEntity player)state.store().combat(player.getUuid());
     }
+    public static PassiveService passives(){if(passives==null)throw new IllegalStateException("Runtime not started");return passives;}
+    public static double passiveKnockback(ServerPlayerEntity p,double strength){return passives==null?strength:passives.knockback(p,strength);}
+    public static void passiveAfterDamage(ServerPlayerEntity p,net.minecraft.entity.damage.DamageSource source,boolean damaged){if(passives!=null)passives.afterDamage(p,source,damaged);}
     private static final ContentCatalog CONTENT=new ContentCatalog();
     private static CastService casts;private static PlayerPersistentState state;
+    private static PassiveService passives;
     private static MinecraftServer runningServer;
     private static final Map<UUID,Long> pendingHello=new HashMap<>();
     private static final Map<UUID,HandshakeLease> leases=new HashMap<>();
@@ -75,6 +81,7 @@ public final class ArcanaRuntime {
     private static final Map<UUID,Double> lastSyncedMana=new HashMap<>();
     private static long tickNanos,totalTicks,maxTickNanos;
     public static void initialize(){
+        com.arcanaworld.data.PassiveParameters.current(); // reject invalid built-in sample definitions before startup
         InfusionComponents.register();
         // Reuse only passive block identities required by the existing configured-feature JSON.
         // ArcanaOreRegistry has no tick/network/gameplay callbacks.
@@ -95,7 +102,7 @@ public final class ArcanaRuntime {
                         }catch(Exception e){throw new IllegalArgumentException(entry.getKey()+": "+e.getMessage(),e);}
                     }
                     var snapshot=CONTENT.reload(candidate);
-                    if(runningServer!=null)runningServer.execute(()->runningServer.getPlayerManager().getPlayerList().forEach(ArcanaRuntime::sendHello));
+                    if(runningServer!=null)runningServer.execute(()->runningServer.getPlayerManager().getPlayerList().forEach(p->{passives.reset(p,ResetReason.RELOAD);passives.resume(p);sendHello(p);}));
                     ArcanaWorld.LOGGER.info("[R2] Content snapshot revision={} schools={} skills=68 passives=17; execution handlers await R4",snapshot.revision(),snapshot.schools().size());
                 }catch(Exception e){
                     try{CONTENT.current();}catch(IllegalStateException initial){throw new IllegalStateException("[R2] No valid initial content snapshot",e);}
@@ -113,6 +120,7 @@ public final class ArcanaRuntime {
             state=PlayerPersistentState.loadStrict(data.resolve("arcanaworld_r2.dat"),server.getRegistryManager());
             manager.set("arcanaworld_r2",state);
             casts=new CastService(CONTENT,state.store());pendingHello.clear();leases.clear();lastPacket.clear();lastSyncedMana.clear();
+            passives=new PassiveService(server,state.store());
             tickNanos=0;totalTicks=0;maxTickNanos=0;
             ArcanaWorld.LOGGER.info("[R2] Started schema=221 logicalTick={} session={}",state.store().clock(),casts.session());
             if(Boolean.getBoolean("arcanaworld.validation.smoke")){
@@ -124,18 +132,21 @@ public final class ArcanaRuntime {
         });
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
             ServerPlayerEntity p=handler.getPlayer();state.store().view(p.getUuid());state.markDirty();
+            passives.resume(p);
             pendingHello.put(p.getUuid(),state.store().clock()+200);sendHello(p);
         });
-        ServerPlayNetworking.registerGlobalReceiver(RuntimeMessage.Intent.ID,(packet,context)->context.server().execute(()->receive(context.player(),packet.json())));
+        ServerPlayNetworking.registerGlobalReceiver(RuntimeMessage.Intent.ID,(packet,context)->context.server().execute(()->acceptIntent(context.player(),packet.json())));
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->{
-            UUID id=handler.getPlayer().getUuid();if(casts!=null)casts.disconnect(id);pendingHello.remove(id);leases.remove(id);lastPacket.remove(id);lastSyncedMana.remove(id);if(state!=null)state.markDirty();
+            UUID id=handler.getPlayer().getUuid();if(passives!=null)passives.reset(handler.getPlayer(),ResetReason.LOGOUT);if(casts!=null)casts.disconnect(id);pendingHello.remove(id);leases.remove(id);lastPacket.remove(id);lastSyncedMana.remove(id);if(state!=null)state.markDirty();
         });
-        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player,origin,dest)->{casts.disconnect(player.getUuid());sendHello(player);});
-        ServerPlayerEvents.AFTER_RESPAWN.register((old,p,alive)->{casts.cancel(p.getUuid());if(!alive)state.store().death(p.getUuid(),CONTENT.current());state.markDirty();sendHello(p);});
+        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player,origin,dest)->{casts.disconnect(player.getUuid());passives.reset(player,ResetReason.DIMENSION_CHANGE);passives.resume(player);sendHello(player);});
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity,source)->{if(entity instanceof ServerPlayerEntity p){casts.disconnect(p.getUuid());passives.reset(p,ResetReason.DEATH);state.store().death(p.getUuid(),CONTENT.current());state.markDirty();}});
+        ServerPlayerEvents.AFTER_RESPAWN.register((old,p,alive)->{casts.cancel(p.getUuid());passives.resume(p);state.markDirty();sendHello(p);});
         ServerTickEvents.END_SERVER_TICK.register(server->{
             if(state==null||casts==null)return;long start=System.nanoTime();
             for(var p:server.getPlayerManager().getPlayerList())if(!p.isAlive()||p.hasStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.FREEZE))casts.cancel(p.getUuid());
             state.store().tick(server.getPlayerManager().getPlayerList().stream().map(ServerPlayerEntity::getUuid).toList());casts.tick();
+            passives.tick();
             for(var entry:List.copyOf(pendingHello.entrySet()))if(entry.getValue()<=state.store().clock()){
                 var p=server.getPlayerManager().getPlayer(entry.getKey());if(p!=null)p.networkHandler.disconnect(Text.literal("Arcana World requires remake protocol 1"));pendingHello.remove(entry.getKey());}
             // Event transport is bounded by actual accepted casts; no synthetic impacts or legacy rendering.
@@ -150,9 +161,9 @@ public final class ArcanaRuntime {
             }
             state.markDirty();long elapsed=System.nanoTime()-start;tickNanos+=elapsed;totalTicks++;maxTickNanos=Math.max(maxTickNanos,elapsed);
         });
-        ServerLifecycleEvents.SERVER_STOPPING.register(server->{if(casts!=null)casts.stop();if(state!=null)state.markDirty();
+        ServerLifecycleEvents.SERVER_STOPPING.register(server->{if(passives!=null)server.getPlayerManager().getPlayerList().forEach(p->passives.reset(p,ResetReason.SERVER_STOP));if(casts!=null)casts.stop();if(state!=null)state.markDirty();
             ArcanaWorld.LOGGER.info("[R2] Tick metrics samples={} meanMs={} maxMs={} (foundation only; not 20-player/100-machine benchmark)",totalTicks,totalTicks==0?0:tickNanos/1e6/totalTicks,maxTickNanos/1e6);
-            casts=null;state=null;runningServer=null;pendingHello.clear();leases.clear();lastPacket.clear();lastSyncedMana.clear();});
+            casts=null;passives=null;state=null;runningServer=null;pendingHello.clear();leases.clear();lastPacket.clear();lastSyncedMana.clear();});
         CommandRegistrationCallback.EVENT.register((dispatcher,access,env)->dispatcher.register(literal("arcanar2").requires(s->s.hasPermissionLevel(2))
             .then(literal("status").executes(ctx->{ctx.getSource().sendFeedback(()->Text.literal("R2 revision="+CONTENT.current().revision()+" clock="+state.store().clock()+" mappedHandlers=0 (R4 gated)"),false);return 1;}))));
     }
@@ -170,7 +181,13 @@ public final class ArcanaRuntime {
             chunk.add("skills",list);ServerPlayNetworking.send(p,new RuntimeMessage(chunk.toString()));}
     }
     private static void sendState(ServerPlayerEntity p){var view=state.store().view(p.getUuid());JsonObject j=new JsonObject();j.addProperty("kind","state");j.addProperty("mana",view.mana());j.addProperty("maxMana",com.arcanaworld.mana.ManaEconomyManager.getBaseRealmMana(view.realm()));j.addProperty("school",view.activeSchool());j.addProperty("realm",view.realm());j.addProperty("stance",view.stance());j.addProperty("charge",view.charge());ServerPlayNetworking.send(p,new RuntimeMessage(j.toString()));lastSyncedMana.put(p.getUuid(),view.mana());}
-    private static void receive(ServerPlayerEntity p,String data){
+    /** Server-side transport contract view; never sent to a different owner. */
+    public static JsonObject helloContract(ServerPlayerEntity p){
+        var lease=leases.get(p.getUuid()).contract();var j=new JsonObject();j.addProperty("kind","hello");j.addProperty("protocol",1);
+        j.addProperty("session",casts.session().toString());j.addProperty("lease",lease.token().toString());j.addProperty("revision",lease.revision());j.addProperty("dimension",lease.dimension());return j;
+    }
+    public static void acceptIntent(ServerPlayerEntity p,String data){
+        new RuntimeMessage.Intent(data);
         UUID id=p.getUuid();long now=state.store().clock();if(now-lastPacket.getOrDefault(id,-10L)<2)return;lastPacket.put(id,now);
         try{
             JsonObject j=JsonParser.parseString(data).getAsJsonObject();String kind=ContentCatalog.string(j,"kind");
@@ -185,8 +202,8 @@ public final class ArcanaRuntime {
                     ContentCatalog.number(j,"x",-1,1),ContentCatalog.number(j,"y",-1,1),ContentCatalog.number(j,"z",-1,1));
                 var result=casts.request(id,req,p.isAlive(),p.hasStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.FREEZE));
                 p.sendMessage(Text.literal("R2 cast: "+result.reason()));
-            }else if(kind.equals("stance")){state.store().toggle(id,p.hasStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.FREEZE),casts.casting(id));state.markDirty();}
-            else if(kind.equals("school")){String school=ContentCatalog.string(j,"school");if(!state.store().view(id).awakened().contains(school))throw new IllegalArgumentException("School not awakened");casts.cancel(id);state.store().switchSchool(id,school);state.markDirty();}
+            }else if(kind.equals("stance")){passives.toggle(p,p.hasStatusEffect(com.arcanaworld.registry.ArcanaStatusEffects.FREEZE),casts.casting(id));state.markDirty();}
+            else if(kind.equals("school")){String school=ContentCatalog.string(j,"school");if(!state.store().view(id).awakened().contains(school))throw new IllegalArgumentException("School not awakened");casts.cancel(id);passives.switchSchool(p,school);state.markDirty();}
             else throw new IllegalArgumentException("Unsupported intent");
         }catch(RuntimeException e){p.networkHandler.disconnect(Text.literal("Invalid remake protocol message: "+e.getClass().getSimpleName()));}
     }

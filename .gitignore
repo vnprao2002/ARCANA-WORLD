@@ -10,3 +10,4 @@ run-r2-gametest/
 run-runtime-server/
 run-runtime-client/
 run-runtime-gametest/
+run-recovery-validation/
