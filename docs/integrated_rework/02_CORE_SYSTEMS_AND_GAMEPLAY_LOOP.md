@@ -1,4 +1,6 @@
 # ARCANA WORLD — HỆ THỐNG CỐT LÕI, VÒNG LẶP GAMEPLAY, MANA & TIẾN TRÌNH TU LUYỆN (02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation Ready Baseline (Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -232,7 +234,7 @@ Mỗi `ServerPlayerEntity` duy trì biến `lastCombatActionTick` trên `ArcanaP
 
 ### 5.2. Quy Tắc Chi Tiết Vòng Chọn Hệ (`Radial Wheel`), Thao Tác & Đồng Bộ Mạng — `LOCKED`
 1. **Mở Vòng Chọn Hệ & Điều Khiển (`Input & Controls`):**
-   - **Phím bấm:** Giữ phím cấu hình `key.arcanaworld.radial_wheel` (`[TBD-02-04]`, gợi ý mặc định phím `R` hoặc `Alt`, người chơi tùy chỉnh trong menu Controls Vanilla) để hiển thị Vòng Chọn Hệ gồm tối đa 5 phân đoạn (Sectors) ứng với các hệ đã thức tỉnh.
+   - **Phím bấm:** Giữ phím cấu hình `key.arcanaworld.radial_wheel` (`[TBD-02-04]`, mặc định **Hold G** theo Decision Log (`DECISION C — OWNER APPROVED`; Skill 2 vẫn là `R`), người chơi tùy chỉnh trong menu Controls Vanilla) để hiển thị Vòng Chọn Hệ gồm tối đa 5 phân đoạn (Sectors) ứng với các hệ đã thức tỉnh.
    - **Cách chọn:** Di chuột về hướng phân đoạn của hệ muốn chọn và nhả phím (hoặc bấm phím số `1..5` khi vòng đang mở để chọn nhanh).
    - **Không Pause Game (`Non-Pausing Overlay`):** Mở `Radial Wheel` **không bao giờ tạm dừng thế giới** (cả trong Singleplayer lẫn Multiplayer); người chơi vẫn có thể di chuyển bằng `WASD` trong khi giữ vòng chọn.
 2. **Hành Vi Trong Các Trạng Thái Đặc Biệt (`Contextual Behavior`):**
@@ -261,7 +263,7 @@ Mỗi `ServerPlayerEntity` duy trì biến `lastCombatActionTick` trên `ArcanaP
 Khi người chơi nhận một đòn sát thương chí tử ($\text{HP} \le 0$, trừ sát thương rơi xuống Void hoặc lệnh `/kill`), Server thực thi bộ kiểm tra nguyên tử theo **đúng thứ tự ưu tiên 4 bước cố định** dưới đây và chỉ kích hoạt **duy nhất 1 nguồn đầu tiên sẵn sàng**, đồng thời đặt khóa chống kích hoạt trùng (`lifesavingLockoutTicks = 200 ticks / 10.0s`) để các nguồn phía sau không bị tiêu hao oan:
 1. **Bước 1 — Nội tại Hệ Quang (`arcanaworld:light_last_bastion`):** Kiểm tra nếu `activeSchool == light` và nội tại không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Giữ người chơi ở lại với **`10% Max HP`**, đặt ICD `900.0s` cho `light_last_bastion` và dừng chuỗi kiểm tra.
 2. **Bước 2 — Phụ gia Giáp `Last Stand` (`arcanaworld:last_stand`):** Nếu Bước 1 không kích hoạt, kiểm tra mảnh giáp đang mặc có phụ gia `Last Stand` và không trong ICD (`180.0s` / `3 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt hiệu ứng `Last Stand`, đặt ICD `180.0s` và dừng chuỗi kiểm tra.
-3. **Bước 3 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 141):** Nếu Bước 1 & 2 không kích hoạt, kiểm tra trong túi đồ/ô phụ kiện có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao độ bền/lượt dùng của bùa) và dừng chuỗi kiểm tra.
+3. **Bước 3 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 175):** Nếu Bước 1 & 2 không kích hoạt, kiểm tra trong túi đồ/ô phụ kiện có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao độ bền/lượt dùng của bùa) và dừng chuỗi kiểm tra.
 4. **Bước 4 — `Totem of Undying` (Vanilla Minecraft):** Nếu cả 3 bước của mod đều không khả dụng, chuyển giao sự kiện về logic `Totem of Undying` chuẩn của Vanilla (nếu người chơi đang cầm trên `MainHand` hoặc `Offhand`).
 
 ### 6.3. Quy Tắc Tử Trận, Hồi Sinh & Bảo Toàn Trạng Thái (`Death & Recovery Contract`) — `LOCKED`

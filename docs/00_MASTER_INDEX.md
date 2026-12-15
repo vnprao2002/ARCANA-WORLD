@@ -1,4 +1,6 @@
 # ARCANA WORLD — TỔNG MỤC LỤC KIẾN TRÚC, QUY CHUẨN THUẬT NGỮ & LỘ TRÌNH TRIỂN KHAI (00_MASTER_INDEX)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Baseline (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -101,8 +103,8 @@ Mọi AI Agent hoặc kỹ sư khi bắt đầu bất kỳ nhiệm vụ nào tro
 | **10** | [10_BIOMES_CATALOG.md](./10_BIOMES_CATALOG.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | Thuật toán `Region Hash Gate` + `6D Multi-Noise` khóa diện tích bề mặt dị biến ở **`10.8%` ($\le 12.0\%$)**, 21 trường thông số cho **8 Quần Xã Dị Biến Overworld** và **1 Quần Xã Đấu Trường (`arcanaworld:rift_arena_biome`)**. |
 
 > **Lưu ý phân biệt cách đếm chuẩn (A-09):**
-> - **Vũ khí:** `28` vũ khí chiến đấu (Items `109`–`127` gồm 19 vũ khí gốc + Items `195`–`203` gồm 9 vũ khí mở rộng).
-> - **Công cụ sinh tồn:** `17` công cụ (Items `128`–`136` gồm 9 công cụ gốc + Items `204`–`211` gồm 8 công cụ mở rộng).
+> - **Vũ khí:** `28` ID chiến đấu; lấy danh sách theo registry ID trong File `04` và catalog File `05`, không suy ra phân loại từ một dải số thứ tự liên tục.
+> - **Công cụ sinh tồn:** `17` ID công cụ; đối chiếu nhóm chức năng File `04` với catalog File `05`. Số thứ tự catalog không phải registry ID.
 > - **Vật phẩm trong Catalog (File 05):** `216` định danh Item (`001` đến `216`), trong đó có `19` Item đồng thời là `BlockItem` đặt ra `19` Khối chức năng/Máy móc tại File `06` (Items `032`, `041`–`056`, `087`, `107`).
 > - **Quần xã (Biomes) vs. Chiều không gian (Dimensions):** Có `8` Quần xã dị biến tại Overworld (`6` bề mặt/đại dương + `2` hang ngầm) và `1` Quần xã Đấu trường (`arcanaworld:rift_arena_biome`) nằm bên trong `1` Chiều không gian Đấu trường độc lập (`arcanaworld:rift_arena`). Không bao giờ đếm Dimension như một Biome.
 

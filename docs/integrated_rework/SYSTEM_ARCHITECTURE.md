@@ -1,4 +1,6 @@
 # ARCANA WORLD — KIẾN TRÚC TỔNG THỂ HỆ THỐNG & KỸ THUẬT FABRIC 1.21.1 (SYSTEM_ARCHITECTURE)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Technical Architecture (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric Loader `>=0.16.0` · Fabric API `>=0.102.0+1.21.1` · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -138,7 +140,7 @@ Toàn bộ 17 nội tại kế thừa giao diện `ArcanaPassiveHandler` trên S
 Khi người chơi nhận đòn sát thương chiến đấu chí tử khiến $\text{HP} \le 0$ (ngoại trừ sát thương Void, `/kill` hoặc `outOfWorld`), Server xử lý trong một khối nguyên tử (`Atomic Priority Resolution`) — chỉ kích hoạt **duy nhất 1 cơ chế đầu tiên thỏa mãn** trong cùng 1 tick và đặt cờ khóa `lifesavingGraceLockEndTick = currentTick + 200` (`10.0s`):
 1. **Ưu tiên 1 — Nội tại hệ Quang (`arcanaworld:light_last_bastion`):** Nếu `activeSchool == LIGHT` và không trong `ICD 900.0s` $\rightarrow$ Giữ người chơi ở `10% Max HP`, kích hoạt `ICD 900.0s`.
 2. **Ưu tiên 2 — Phụ gia Giáp `arcanaworld:last_stand`:** Nếu mặc giáp có khảm `last_stand` và không trong `ICD 180.0s` $\rightarrow$ Tạo lá chắn `15% Max HP` trong `4.0s`, kích hoạt `ICD 180.0s`.
-3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 093):** Nếu đeo trong ô phụ kiện và không trong `ICD 900.0s` $\rightarrow$ Hồi `25% Max HP`, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
+3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu đeo trong ô phụ kiện và không trong `ICD 900.0s` $\rightarrow$ Hồi `25% Max HP`, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
 4. **Ưu tiên 4 — `minecraft:totem_of_undying` của Vanilla:** Tiêu hủy 1 Totem trên tay theo cơ chế gốc của Minecraft.
 
 ### 4.3. Công Thức Sát Thương & Kinh Tế Mana Toàn Cục (`IMP-006`, `IMP-013`, `IMP-014`)

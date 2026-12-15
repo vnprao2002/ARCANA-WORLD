@@ -1,4 +1,6 @@
 # ARCANA WORLD — BÁO CÁO KIỂM CHỨNG 5 TẦNG, MA TRẬN HỒI QUY & CỔNG PHÁT HÀNH (DOCUMENT_VALIDATION_REPORT)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — 5-Tier Validation & Implementation Readiness Report (`IMP-001`..`IMP-020` + `A-01`..`A-10`)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  

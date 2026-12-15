@@ -1,4 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ CẢI TIẾN TỔNG THỂ & CHỈ THỊ TRIỂN KHAI (11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Tên file chính thức:** `11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`  
 **Phiên bản tài liệu:** 2.2.0 — Consolidated Improvement & Governance Specification (`IMP-001`..`IMP-020` + `A-01`..`A-10`)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
@@ -60,6 +62,7 @@ Nếu phát hiện hai file chuyên ngành mâu thuẫn mà chưa có phán quy�
 
 # PHẦN I — NGUYÊN TẮC THIẾT KẾ CHUNG
 
+
 ## 1.1. Giữ bản sắc Vanilla-First Sandbox Survival
 
 Arcana World mở rộng Minecraft chứ không thay thế hoàn toàn vòng lặp sinh tồn cơ bản.
@@ -107,6 +110,7 @@ Không tạo nhiều món chỉ khác sát thương, tốc độ đánh hoặc n
 ---
 
 # PHẦN II — TÁI THIẾT KẾ 17 NỘI TẠI MA PHÁP
+
 
 ## 2.1. Thay đổi kiến trúc bắt buộc
 
@@ -393,6 +397,7 @@ Không nhánh nào được giảm ICD của Quang, Huyết, Light Last Bastion 
 
 # PHẦN III — CÂN BẰNG MASTERy, TIER VÀ MANA
 
+
 ## 3.1. Không dùng Tier làm hệ số damage mặc định
 
 Tài liệu 03 hiện có hệ số Tier `1.00x`, `1.60x`, `2.60x`, `3.80x`. Cách nhân này có nguy cơ khiến hệ Tier cao mạnh hơn mặc định, bất kể chất lượng kỹ năng.
@@ -469,6 +474,7 @@ Các nguồn giảm Mana Cost hiện diện ở nhiều file: Mastery, máy móc
 ---
 
 # PHẦN IV — TÁI CẤU TRÚC VŨ KHÍ CHIẾN ĐẤU
+
 
 ## 4.1. Sửa mâu thuẫn số lượng
 
@@ -559,6 +565,7 @@ Không được thêm vũ khí chỉ với tên và damage. Mỗi vũ khí phả
 
 # PHẦN V — MỞ RỘNG CÔNG CỤ SINH TỒN
 
+
 ## 5.1. Nguyên tắc
 
 Công cụ mod phải giải quyết một nhu cầu rõ ràng, nhưng không xóa bỏ giá trị của công cụ Vanilla.
@@ -597,6 +604,7 @@ Mỗi lần sử dụng phải có:
 ---
 
 # PHẦN VI — HỆ THỐNG ENCHANT VÀ BUILD DIVERSITY
+
 
 ## 6.1. Mục tiêu
 
@@ -752,6 +760,7 @@ Không được khiến `synthetic_dragon_leather` từ boss trở thành vật 
 
 # PHẦN VII — VẬT LIỆU, MÁY MÓC VÀ KINH TẾ
 
+
 ## 7.1. Item Dependency Matrix
 
 File 05 có danh mục lớn vật phẩm. Cần lập bảng phụ thuộc đầy đủ với các cột:
@@ -853,6 +862,7 @@ Mỗi máy có số slot module giới hạn. Module phải có đánh đổi:
 
 # PHẦN VIII — LINH THÚ (`SPIRIT BEAST`) VÀ NGHỀ NGHIỆP
 
+
 > **Quy tắc chuẩn hóa thuật ngữ (`A-05`):** Toàn bộ tài liệu và giao diện người dùng sử dụng thống nhất thuật ngữ **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)**, không sử dụng từ `Pet` trong tiêu đề người dùng (chỉ giữ tiền tố mã kiểm thử `PET-TEST-*` để tương thích tham chiếu).
 
 ## 8.1. Linh Thú: tách ba nguồn tăng trưởng
@@ -942,6 +952,7 @@ Nếu một perk bắt buộc tăng hiệu quả liên quan chiến đấu, ph�
 
 # PHẦN IX — WORLDGEN, BIOME VÀ STRUCTURE CONSISTENCY
 
+
 ## 9.1. ID và namespace
 
 - `arcanaworld:rift_arena` là dimension/arena identifier nếu được định nghĩa như vậy.
@@ -1000,6 +1011,7 @@ Không triển khai một tỷ lệ coverage chỉ bằng mô tả nếu không 
 ---
 
 # PHẦN X — KIẾN TRÚC KỸ THUẬT VÀ DỮ LIỆU
+
 
 ## 10.1. Server Authority
 
@@ -1085,6 +1097,7 @@ Không để người chơi logout khi có charge rồi đăng nhập lại đ�
 ---
 
 # PHẦN XI — KIỂM THỬ VÀ TIÊU CHÍ NGHIỆM THU
+
 
 ## 11.1. Passive Test Matrix
 
@@ -1190,6 +1203,7 @@ So sánh:
 
 # PHẦN XII — KẾ HOẠCH TRIỂN KHAI THEO GIAI ĐOẠN (8-PHASE ROADMAP)
 
+
 Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện theo thứ tự phụ thuộc sau:
 
 ## Phase 1 — Chuẩn hóa nguồn dữ liệu (`DOC_VALIDATED` & `STATIC_VALIDATED`)
@@ -1276,6 +1290,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 
 # PHẦN XIII — BẢNG QUẢN TRỊ 20 QUYẾT ĐỊNH KHÓA (`IMP-001`..`IMP-020`) & CỔNG QUYẾT ĐỊNH `TBD`
 
+
 ## 13.1. Bảng Trạng Thái, File SSOT & Mã Kiểm Thử Của 20 `IMP`
 
 | Mã ID | Trạng Thái Thiết Kế | Trạng Thái Thông Số | Quyết Định Cốt Lõi Đã Khóa | File SSOT Bị Ảnh Hưởng | Mã Kiểm Thử Liên Quan |
@@ -1286,7 +1301,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 | **`IMP-004`** | `LOCKED` | `FINAL` | Phân bổ loại Passive theo bảng 17 hệ tại mục 2.3 | `03` | `PAS-TEST-01..10` |
 | **`IMP-005`** | `LOCKED` | `FINAL` | Cấm tuyệt đối Mastery giảm Internal Cooldown (`ICD`) của Nội tại | `02`, `03` | `PAS-TEST-03`, `PAS-TEST-05` |
 | **`IMP-006`** | `LOCKED` | `STARTING_VALUE` | Bỏ `Tier Multiplier` mặc định khỏi sát thương; cân bằng theo `Role` | `03`, `ARCH` | `PAS-TEST-08`, `CMB-TEST-01` |
-| **`IMP-007`** | `LOCKED` | `FINAL` | Giữ nguyên 19 vũ khí gốc (Items `109`–`127`), sửa lỗi đếm 16 vs 19 | `04`, `05` | `WPN-TEST-01` |
+| **`IMP-007`** | `LOCKED` | `FINAL` | Giữ nguyên 19 vũ khí gốc (đối chiếu registry ID trong File 04/05; bỏ tham chiếu dải số thứ tự đã sai), sửa lỗi đếm 16 vs 19 | `04`, `05` | `WPN-TEST-01` |
 | **`IMP-008`** | `LOCKED` | `STARTING_VALUE` | Mở rộng thêm 9 vũ khí mới (Items `195`–`203`), tổng **28 Vũ khí thuộc 10 Archetypes** | `04`, `05` | `WPN-TEST-01..04` |
 | **`IMP-009`** | `LOCKED` | `FINAL` | Mở rộng lên **17 Công cụ sinh tồn**; giới hạn block và kiểm tra quyền Claim | `04`, `05` | `WPN-TEST-04` |
 | **`IMP-010`** | `LOCKED` | `FINAL` | Giữ Vanilla Enchanting + Bổ sung **35 Phụ gia Magitech thuộc 7 nhóm** | `04`, `06` | `WPN-TEST-05..08` |
@@ -1312,6 +1327,7 @@ AI tuyệt đối không được tự ý lấp giá trị `TBD` bằng hằng s
 ---
 
 # PHẦN XIV — NHỮNG ĐIỀU TUYỆT ĐỐI KHÔNG ĐƯỢC TỰ Ý LÀM
+
 
 1. Không tự ý bỏ một trong 17 Magic Schools.
 2. Không tự ý giảm số lượng 68 Active Skills.
@@ -1339,6 +1355,7 @@ AI tuyệt đối không được tự ý lấp giá trị `TBD` bằng hằng s
 ---
 
 # PHẦN XV — HỢP ĐỒNG TRIỂN KHAI AI, QUY TRÌNH THAY ĐỔI & MẪU BÁO CÁO PHASE
+
 
 ## 15.1. Hợp Đồng Triển Khai Bắt Buộc Đối Với AI (`AI Implementation Contract`)
 1. **Trước khi viết code:** AI phải đọc `00_MASTER_INDEX.md`, `11_DESIGN_IMPROVEMENT_SPEC...md`, `SYSTEM_ARCHITECTURE.md` và đúng file SSOT chuyên ngành; sau đó xuất danh sách Class, Registry ID và Data JSON sẽ tạo.

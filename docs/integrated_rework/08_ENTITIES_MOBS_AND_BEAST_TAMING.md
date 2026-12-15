@@ -1,4 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ QUÁI VẬT DỊ BIẾN, MINI-BOSS, WORLD BOSS 3-PHASE & LINH THÚ (08_ENTITIES_MOBS_AND_BEAST_TAMING)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-012`, `IMP-016`, `IMP-018`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -154,7 +156,7 @@ Mọi thực thể chiến đấu của Arcana World (Quái tinh anh, Mini-Boss,
 1. **Điều Kiện & Thao Tác Thuần Hóa (`Taming Procedure`):**
    - **Chỉ áp dụng cho 3 chủng loại Linh Thú hoang dã** (`shadow_panther`, `thunder_wolf`, `frost_hawk`). Mọi Quái tinh anh, Quái công trình, Mini-Boss và World Boss đều gắn cờ `Tameable = false` (bấm dây thừng vào sẽ báo *"Thực thể dị biến này không thể thuần hóa"*).
    - **Ngưỡng Máu Kích Hoạt:** Mục tiêu Linh Thú hoang dã phải còn **`HP < 25% Max HP`** (viền cổ hiện vòng hào quang xanh lơ báo hiệu có thể bắt).
-   - **Thời Gian Kênh Dây (`Channeling Time`):** Người chơi cầm `astral_taming_tether` (Item 073) giữ chuột phải vào Linh Thú trong khoảng cách $\le 8.0\text{m}$ suốt **`2.5 giây`** (`50 ticks`) — hoặc **`1.5 giây`** (`30 ticks`) nếu đã mở Perk *Dây Thừng Thuần Thục* của nghề `Rift Stalker`.
+   - **Thời Gian Kênh Dây (`Channeling Time`):** Người chơi cầm `astral_taming_tether` (Item 078) giữ chuột phải vào Linh Thú trong khoảng cách $\le 8.0\text{m}$ suốt **`2.5 giây`** (`50 ticks`) — hoặc **`1.5 giây`** (`30 ticks`) nếu đã mở Perk *Dây Thừng Thuần Thục* của nghề `Rift Stalker`.
    - **Tỷ Lệ Thành Công & Chống Thất Bại Vô Hạn:**
      - Cơ bản đạt **`70%`** thành công ở `< 25% HP` và tăng lên **`100%`** nếu Linh Thú đang bị giữ chân bởi `hunter_restraint_net_launcher` / `beast_restraint_tool` hoặc còn `< 10% HP`.
      - Nếu thất bại, `astral_taming_tether` tiêu hao 1 dây và Linh Thú nổi giận miễn nhiễm thuần hóa trong `8.0s`; từ lần thử thứ 3 trở đi trên cùng một cá thể, tỷ lệ thành công được bảo hiểm ở mức `100%`.
@@ -168,7 +170,7 @@ Mọi thực thể chiến đấu của Arcana World (Quái tinh anh, Mini-Boss,
 
 ### 5.3. Đặc Tả 7 Lệnh Điều Khiển Linh Thú & Quyền Sở Hữu Multiplayer (`Spirit Beast Command & Ownership Contract` — `FINAL`)
 
-Người chơi sử dụng **Còi Linh Thú (`beast_whistle_caller` — Item 075)** kết hợp phím tắt (`Shift + Chuột phải` xoay chế độ hoặc mở vòng lệnh nhanh, tầm hiệu lực `24.0m` cơ bản / `36.0m` với `Rift Stalker`) để phát 7 mệnh lệnh chuẩn phía Server:
+Người chơi sử dụng **Còi Linh Thú (`beast_whistle_caller` — Item 086)** kết hợp phím tắt (`Shift + Chuột phải` xoay chế độ hoặc mở vòng lệnh nhanh, tầm hiệu lực `24.0m` cơ bản / `36.0m` với `Rift Stalker`) để phát 7 mệnh lệnh chuẩn phía Server:
 
 | Lệnh Điều Khiển (`Command ID`) | Cách Kích Hoạt | Hành Vi Của Linh Thú Trên Server (`Server AI Behavior`) |
 | :--- | :--- | :--- |

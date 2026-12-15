@@ -4,7 +4,7 @@
 
 **`PENDING` — `PERFORMANCE_PROFILED` has not been achieved.**
 
-The Phase 2.1 client run proved that the mod can launch and save preview images. It did not collect a controlled frame-time, draw-call, particle-counter, or server-tick dataset. The logged FPS values (36, 49, 49, 49, 48) are capture-time diagnostics and must not be reported as a benchmark.
+The Phase 2.1 client run proved that the mod can launch and save preview images. It did not collect a controlled frame-time, draw-call, particle-counter, or server-tick dataset. Retrospective run label `VFX-2026-12-05-040109` identifies the final session in the log captured by R0: five capture-time FPS inputs were 19, 4, 4, 4, 13. The earlier 36/49/49/49/48 sequence is historical and not linked to this final log; it must not be substituted for this session or reported as a benchmark. See `VFX_RUNTIME_EVIDENCE_INDEX.md` and the R0 hash manifest.
 
 ## Channels to measure separately
 

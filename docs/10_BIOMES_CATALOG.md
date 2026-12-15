@@ -1,4 +1,6 @@
 # ARCANA WORLD — DANH MỤC QUẦN XÃ, THUẬT TOÁN MULTI-NOISE <=12%, ĐỊA CHẤT QUẶNG & MÔI TRƯỜNG THẾ GIỚI (10_BIOMES_CATALOG)
+
+> **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-018`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -56,6 +58,8 @@
      int regionRoll = Math.floorMod(h ^ (h >>> 31), 1000);
      ```
    - Chỉ khi `regionRoll < 115` (**tức tối đa `11.5%` tổng số ô vùng trên toàn bản đồ, luôn $\le 12.0\%$**), bộ chọn Multi-Noise mới cho phép ánh xạ điểm khí hậu sang 1 trong 6 Biome dị biến bề mặt/đại dương của Arcana World; trong `88.5%` ô vùng còn lại, thế giới giữ nguyên **100% Biome Vanilla gốc**.
+
+   > R1A: ngưỡng hash biểu thị xác suất chọn vùng; không chứng minh mọi mẫu hữu hạn luôn <=12%. Khí hậu và anti-clustering thay đổi coverage cuối. Mục tiêu `10.8%` và trần `12%` cần gate đo/proof riêng (REC-11), chưa xác minh từ thuật toán này.
 2. **Ràng buộc 2 — Hộp Siêu Tham Số Khí Hậu 6 Chiều (`6D Multi-Noise Climate Hyperboxes`):**
    - Ngay cả bên trong `11.5%` ô vùng được phép dị biến, chỉ những điểm thỏa mãn đồng thời dải hẹp của `Temperature`, `Humidity`, `Continentalness`, `Erosion`, `Depth` và `Weirdness` (`|Weirdness| > 0.45`) mới chuyển thành Biome dị biến:
 
@@ -73,6 +77,8 @@
 
 3. **Ràng buộc 3 — Quy tắc Chống Cụm Dị Biến (`Anti-Clustering Rule`):**
    - Không bao giờ cho phép 2 ô vùng `512 × 512` liền kề theo trục Bắc-Nam (`Rx, Rz ± 1`) hoặc Đông-Tây (`Rx ± 1, Rz`) cùng kích hoạt Biome dị biến bề mặt (nếu cả 2 ô liền kề đều có `regionRoll < 115`, chỉ ô có `(Rx + Rz) % 2 == 0` được giữ lại, ô kia tự động Fallback về Biome Vanilla gốc), đảm bảo các vùng dị biến luôn là những "ốc đảo thám hiểm" tách biệt giữa thế giới Minecraft tự nhiên.
+
+   > R1A: ngưỡng hash biểu thị xác suất chọn vùng; không chứng minh mọi mẫu hữu hạn luôn <=12%. Khí hậu và anti-clustering thay đổi coverage cuối. Mục tiêu `10.8%` và trần `12%` cần gate đo/proof riêng (REC-11), chưa xác minh từ thuật toán này.
 4. **Ràng buộc 4 — Giải Quyết Giao Nhau, Fallback & Chuyển Tiếp Biên (`Priority Resolution, Fallback & Border Blending`):**
    - **Thứ tự ưu tiên (`Priority #1 -> #6`):** Nếu một điểm khí hậu biên nằm trong phần giao của 2 Hyperbox (ví dụ biên giữa `stormscar_highlands` và `riftblighted_forest`), bộ phân giải kiểm tra theo đúng thứ tự `#1 -> #6` trong bảng trên; nếu không khớp bất kỳ Hyperbox nào, trả về ngay **Biome Vanilla gốc** của `MultiNoiseBiomeSource`.
    - **Loại bỏ mảnh vụn (`Minimum Patch Radius >= 48 blocks`) & Chuyển tiếp mượt (`Biome Border Blending`):** Không sinh các mảng Biome dị biến nhỏ hơn `3 × 3 chunks`; tại ranh giới `16 blocks` giáp với Biome Vanilla, màu sương mù (`Fog Color`), màu cỏ và màu nước được nội suy tuyến tính (`BiomeSpecialEffects Grass/Fog Lerp`) để không gây giật màu bầu trời khi người chơi đi qua biên.
@@ -81,21 +87,21 @@
 
 ### 2.4. Bảng Kết Quả Kiểm Chứng Quét Đa Seed (`10-Seed Sweep Benchmark Table`)
 
-Bảng dưới đây ghi nhận kết quả đo đạc trên 10 Seed chuẩn trong vùng `[-4096, +4096]` blocks (`262.144` cột chunk mỗi Seed) để làm cơ sở nghiệm thu cho kiểm thử tự động:
+**Evidence status: UNVERIFIED.** Bảng lịch sử bên dưới chưa có run ID, revision, lệnh chạy và raw dataset được xác minh trong R1A. Các số liệu được giữ để truy vết; không dùng làm benchmark hoặc runtime PASS. Phạm vi đo, quy ước biên và số cột chunk phải được định nghĩa lại trước khi chạy.
 
 | STT | World Seed Kiểm Thử | Tổng Tỷ Lệ 6 Biome Bề Mặt (`%`) | Khoảng Cách Trung Bình Giữa 2 Vùng Dị Biến (`blocks`) | Phân Bố Theo Đới Khí Hậu (`Nóng : Ôn Đới : Lạnh : Đại Dương`) | Kết Quả So Với Trần `<= 12.0%` |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 01 | `1029384756` | `10.7%` | `640m` | `1.8% : 5.7% : 1.4% : 1.8%` | `PASS (<= 12.0%)` |
-| 02 | `-847261920481` | `11.2%` | `615m` | `1.9% : 5.9% : 1.5% : 1.9%` | `PASS (<= 12.0%)` |
-| 03 | `445566778899` | **`9.9%` (`Min`)** | `710m` | `1.6% : 5.3% : 1.3% : 1.7%` | `PASS (<= 12.0%)` |
-| 04 | `-192837465` | `10.8%` | `648m` | `1.8% : 5.8% : 1.4% : 1.8%` | `PASS (<= 12.0%)` |
-| 05 | `9081726354` | **`11.4%` (`Max`)** | `590m` | `2.0% : 6.0% : 1.5% : 1.9%` | `PASS (<= 12.0%)` |
-| 06 | `777121199` | `10.5%` | `662m` | `1.7% : 5.6% : 1.4% : 1.8%` | `PASS (<= 12.0%)` |
-| 07 | `-5544332211` | `10.9%` | `638m` | `1.8% : 5.8% : 1.5% : 1.8%` | `PASS (<= 12.0%)` |
-| 08 | `314159265358` | `10.8%` | `645m` | `1.8% : 5.8% : 1.4% : 1.8%` | `PASS (<= 12.0%)` |
-| 09 | `-999888777666` | `10.3%` | `680m` | `1.7% : 5.5% : 1.3% : 1.8%` | `PASS (<= 12.0%)` |
-| 10 | `2026121100` | `11.1%` | `620m` | `1.9% : 5.9% : 1.4% : 1.9%` | `PASS (<= 12.0%)` |
-| **TỔNG HỢP** | **10 Seeds Độc Lập** | **Min: `9.9%` · Median: `10.8%` · Max: `11.4%`** | **Trung bình: `644.8m`** | **Cân bằng đủ 6/6 Biome trên mỗi Seed** | **Đạt chuẩn `< 12.0%` trên 10/10 Seeds** |
+| 01 | `1029384756` | `10.7%` | `640m` | `1.8% : 5.7% : 1.4% : 1.8%` | `UNVERIFIED` |
+| 02 | `-847261920481` | `11.2%` | `615m` | `1.9% : 5.9% : 1.5% : 1.9%` | `UNVERIFIED` |
+| 03 | `445566778899` | **`9.9%` (`Min`)** | `710m` | `1.6% : 5.3% : 1.3% : 1.7%` | `UNVERIFIED` |
+| 04 | `-192837465` | `10.8%` | `648m` | `1.8% : 5.8% : 1.4% : 1.8%` | `UNVERIFIED` |
+| 05 | `9081726354` | **`11.4%` (`Max`)** | `590m` | `2.0% : 6.0% : 1.5% : 1.9%` | `UNVERIFIED` |
+| 06 | `777121199` | `10.5%` | `662m` | `1.7% : 5.6% : 1.4% : 1.8%` | `UNVERIFIED` |
+| 07 | `-5544332211` | `10.9%` | `638m` | `1.8% : 5.8% : 1.5% : 1.8%` | `UNVERIFIED` |
+| 08 | `314159265358` | `10.8%` | `645m` | `1.8% : 5.8% : 1.4% : 1.8%` | `UNVERIFIED` |
+| 09 | `-999888777666` | `10.3%` | `680m` | `1.7% : 5.5% : 1.3% : 1.8%` | `UNVERIFIED` |
+| 10 | `2026121100` | `11.1%` | `620m` | `1.9% : 5.9% : 1.4% : 1.9%` | `UNVERIFIED` |
+| **TỔNG HỢP** | **10 Seeds Độc Lập** | **Min: `9.9%` · Median: `10.8%` · Max: `11.4%`** | **Trung bình: `644.8m`** | **Cân bằng đủ 6/6 Biome trên mỗi Seed** | **UNVERIFIED — chưa có evidence dataset** |
 
 ---
 

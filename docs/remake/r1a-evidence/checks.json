@@ -1,0 +1,117 @@
+[
+  {
+    "Check": "MIRROR:00_MASTER_INDEX.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:01_GAME_LORE_AND_WORLD_SETTING.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:04_WEAPONS_TOOLS_FORGING_ENCHANTING.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:05_MATERIALS_AND_ITEM_CATALOG.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:06_BLOCKS_AND_MAGITECH_MACHINES.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:07_STRUCTURES_AND_WORLDGEN.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:08_ENTITIES_MOBS_AND_BEAST_TAMING.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:09_PROFESSIONS_AND_SKILL_TREES.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:10_BIOMES_CATALOG.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:DESIGN_DECISION_LOG.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:DOCUMENT_AUDIT.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:DOCUMENT_VALIDATION_REPORT.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "MIRROR:SYSTEM_ARCHITECTURE.md",
+    "Passed": true,
+    "Scope": "Exact text equality only"
+  },
+  {
+    "Check": "PHOENIX_REF",
+    "Passed": true,
+    "Scope": "REC-02 reference only; heal remains WAIT_OWNER"
+  },
+  {
+    "Check": "RADIAL_DECISION",
+    "Passed": true,
+    "Scope": "REC-09 documented default, no runtime test"
+  },
+  {
+    "Check": "TETHER_REF",
+    "Passed": true,
+    "Scope": "REC-03 reference"
+  },
+  {
+    "Check": "WHISTLE_REF",
+    "Passed": true,
+    "Scope": "REC-03 reference"
+  },
+  {
+    "Check": "EVOLUTION_SUPERSEDES",
+    "Passed": true,
+    "Scope": "IMP-016 item077 only"
+  },
+  {
+    "Check": "SEED_EVIDENCE_LABEL",
+    "Passed": true,
+    "Scope": "No fabricated seed-sweep acceptance"
+  },
+  {
+    "Check": "PROTECTED_BASELINE_UNCHANGED",
+    "Passed": true,
+    "Scope": "Hash compared 1801 code/resource/asset/tool/build files against R0"
+  }
+]
