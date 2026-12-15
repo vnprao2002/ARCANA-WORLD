@@ -2,3 +2,4 @@
 docs/remake/reaudit-evidence/*.diff -whitespace
 docs/remake/REMAKE_PLAN_R0_R9_ORIGINAL.md -whitespace
 docs/remake/reaudit-evidence/acceptance/** -text -whitespace
+docs/remake/reaudit-evidence/transactions/** -text -whitespace

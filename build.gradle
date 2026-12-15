@@ -34,6 +34,7 @@ loom {
             if (project.findProperty('arcanaworld_runtime') == 'remake') {
                 runDir 'run-runtime-server'
                 programArgs '--nogui'
+                vmArgs '-Xms256m', '-Xmx1536m'
                 if (project.findProperty('arcanaworld_server_smoke') == 'true') property 'arcanaworld.validation.smoke', 'true'
             }
         }
@@ -47,6 +48,22 @@ loom {
                     property "arcanaworld.visualqa.out", visualQaOut.toString()
                 }
             }
+        }
+        validationClientA {
+            client()
+            source sourceSets.client
+            runDir 'run-runtime-client/a'
+            property 'arcanaworld.runtime', 'remake'
+            vmArgs '-Xms256m', '-Xmx1024m'
+            programArgs '--username', 'ArcanaTestA', '--quickPlayMultiplayer', '127.0.0.1:25565'
+        }
+        validationClientB {
+            client()
+            source sourceSets.client
+            runDir 'run-runtime-client/b'
+            property 'arcanaworld.runtime', 'remake'
+            vmArgs '-Xms256m', '-Xmx1024m'
+            programArgs '--username', 'ArcanaTestB', '--quickPlayMultiplayer', '127.0.0.1:25565'
         }
     }
 
