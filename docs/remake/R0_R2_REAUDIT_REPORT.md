@@ -4,7 +4,36 @@ Ngày2026-12-15, Asia/Bangkok. Base: `remake/r2-foundation` / `6edfb34`.
 **R2 FOUNDATION HARDENED; FULL_R2_ACCEPTANCE_PENDING.** Không triển khai R3,
 merge main, force push, xóa legacy, sửa protected asset/68skillJSON hoặc xóa tài liệu gốc.
 
-## Tiếp nối kiểm chứng sau895e446
+## Durable transaction — kết quả hiện tại sau8ac4f3c
+
+Runtime đóng băng: `c45ff70a5a8692e18243d5c4fc6665211d145524` trên `remake/r2-foundation`; implementation ở7508b5f. Các phần895e446/8ac4f3c bên dưới là lịch sử, không thay thế kết quả mới.
+
+**Root cause và sửa chữa.** Vanilla playerdata và mod state được lưu độc lập; đảo thứ tự không giải quyết crash giữa hai file. `transaction/TransactionJournal` ghi PREPARED có ảnh trước/sau và checksum, COMMITTED bền vững làm commit point, rồi ghi hai file và APPLIED receipt. `PhoenixTransactionCoordinator` dùng cùng writer hiện có; replay ghi ảnh sau, không tiêu item/debit thêm. Unknown bytes/corrupt journal fail closed; pending IO failure fence player/mod saves và dừng server. Protocol chi tiết/giới hạn ở PERSISTENCE_AND_RECOVERY_SPEC; không gọi engine legacy, không đổi900sICD/200tickgrace/30%HP hay chuỗi Light→Phoenix→Totem→Death.
+
+| Gate | Bằng chứng hiện tại | Trạng thái |
+|---|---|---|
+| Phoenix SAVE-XFILE |23/23scenario requirements trên cùng revision/source hashes, cả bốn cửa sổ gốc, mọi publish boundary, crash khi replay, replay lặp, journal hỏng, save failure | RUNTIME_VALIDATED_TESTED_SCOPE |
+| Fail closed / filesystem retry |2Minecraft probes: inventory bị sửa ngoài journal và file readonly thật; hash gốc giữ nguyên; retry sau gỡ hạn chế ghi thành công | RUNTIME_VALIDATED_TESTED_SCOPE |
+| Regression |220/220unit tests,44suites;22/22GameTests ở mỗi lần khởi động cuối, witness SEEDED1238→RESTORED1272 | BUILD_AND_EMBEDDED_RUNTIME_VALIDATED |
+| Multiplayer |Owner chưa xử lý EULA và yêu cầu giữ BLOCKED;2development configs/probe/launcher đã chuẩn bị, không cần mua Premium cho route offline này | OWNER_DEFERRED_ENVIRONMENT |
+| Official20players/100machines |Nội dung workload chưa đủ; không fake players/machines để nghiệm thu | DEFERRED_R7_R8 / NOT_ACCEPTED |
+| Full R2 |Các gate môi trường/performance chưa nghiệm thu | **PENDING** |
+
+So với8ac4f3c, cả inventory-first và mod-first nay phục hồi đúng một giao dịch. Fixture dùng5bùa không stack, di chuyển source slot, giữ7diamond; deadline ICD/grace được đọc lại từ NBT.22GameTests cũng kiểm tra hai player độc lập, thay đổi inventory sau APPLIED không bị overwrite và receipt-storage liên tiếp không debit hai lần. Đây là kiểm chứng framework/storage; không phải17passives/68skills/38infusion effects hay insurance/reward gameplay đã hoàn thiện.
+
+**Performance.** Final boot1: foundation ENDtick1239samples mean0.148/p95 0.368/p99 1.354/max19.624ms; transaction7samples mean43.855/p95,p99,max63.144ms; journal21writes mean9.713/p95 17.632/p99,max17.922ms. Transaction callbacks nằm ngoài ENDtick và chặn server thread. Raw JFR ghi46GC pause events (max51.337ms, gồm startup) và4server file-force stack samples. Không có trace cũ để kết luận nguyên nhân spike164.702ms; các scene khác nhau nên không phải A/B chứng minh tối ưu. Chưa nghiệm thu tổng ngân sách3.50ms/tick; consumer thường xuyên của R7 cần review throughput/backpressure trước khi dùng protocol ở quy mô lớn.
+
+**Phạm vi durability.** Tested: JVM termination/NTFS, fail-closed ambiguity/quarantine, filesystem rejection/retry. Chưa chứng nhận hardware power-loss, physical full-drive, directory metadata durability, chunk/entity/distributed transaction hoặc mọi semantics playerdata corruption ngoài protocol. Không sửa tự động các world âm tính cũ thiếu journal. Giữ nguyên bản gốc/backup/quarantine khi recovery thất bại. Receipt/debit fixture không phải nội dung kinh tế tương lai.
+
+**Governance và tài nguyên.** DOC-27 chuyển từ lỗi quan sát sang technical repair có phạm vi; DOC-28 giữ giới hạn performance mở. Mọi Owner Decision đã chốt được giữ nguyên. Content denominator17schools/68active/17passives/216items/38infusions không đổi; không giao thêm asset cho Owner. Kết quả protected1625file/514productionassets/68skillJSON xem governance-validation.json hiện tại. Không merge main, force push hoặc xóa legacy.
+
+**Truy vết.** `reaudit-evidence/transactions/results.json`, `crash-matrix.csv`, `profile/analysis.json`, `profile/latency-channels.csv`, raw `profile/server.jfr` và log/XML từng world. Source hashes được lưu mỗi case; executable snapshot ở `frozen-artifacts.csv`. Changed-file list/manifest hash ở cùng thư mục. Lượt build chạy Gradle đồng thời ban đầu gây ClassNotFound đã bị loại; preflight và matrix cuối chạy tuần tự. Batch runner gặp exit1 dự kiến của corrupt-journal rồi dừng; save-failure được chạy riêng cùng c45ff70. Bookkeeping runner được sửa sau đó; runtime source không thay đổi.
+
+**Rollback.** Stop server; sao lưu toàn bộ world/playerdata/modstate/journals/backups/quarantine cùng nhau. Pending COMMITTED phải được hoàn tất/điều tra bằng code biết protocol; không downgrade JAR rồi bỏ qua journal. Checkout8ac4f3c tại vị trí riêng hoặc revert các checkpoint code/config trên nhánh review với whole-world snapshot phù hợp; không reset-hard workspace hay trộn inventory mới với modstate cũ. Rollback về8ac4f3c cũng đưa lỗi cũ trở lại, không phải một phương án production đã đạt consistency.
+
+**R3 readiness.** Có cơ sở đánh giá CONDITIONAL_FOUNDATION_READY cho vòng chơi giới hạn sau khi chốt manifest ID/scope của R3; bảo lưu actual-development-client và full-workload gates theo chỉ đạo mới của Owner. Không triển khai R3 trong lượt này và không đổi Full R2 thành PASS. Không giữ toàn bộ dự án vô thời hạn chỉ vì thiếu Premium hoặc dependency chưa tới giai đoạn; cũng không suy diễn gate chưa chạy thành đã đạt.
+
+## Lịch sử: kiểm chứng sau895e446
 
 Phần này cập nhật tình trạng hiện tại; các bảng209unit/12GameTests và các gate ở phần audit trước bên dưới là lịch sử tại895e446. Bằng chứng mới tách ở `reaudit-evidence/acceptance/`, không ghi đè kết quả cũ.
 

@@ -1,0 +1,7 @@
+{
+  "scenario": "corrupt_journal",
+  "expectedFailClosed": true,
+  "originalsPreserved": true,
+  "quarantineVerified": true,
+  "consistencyRequirementPassed": true
+}

@@ -1,0 +1,55 @@
+{
+  "RuntimeRevisions": [
+    "c45ff70a5a8692e18243d5c4fc6665211d145524"
+  ],
+  "ExpectedScenarios": 23,
+  "CompletedScenarios": 23,
+  "RequirementPasses": 23,
+  "Errors": [],
+  "UnitTests": 220,
+  "UnitFailures": 0,
+  "UnitErrors": 0,
+  "UnitSuites": 44,
+  "EmbeddedActors": true,
+  "OfficialAccountAuthentication": "NOT_VALIDATED",
+  "TwoActualDevelopmentClients": "OWNER_DEFERRED_EULA; configs/probe prepared; no rendered-client PASS",
+  "Full20Player100MachineWorkload": "DEFERRED_R7_R8",
+  "FullR2Acceptance": "PENDING",
+  "AdditionalRuntimeFaultProbes": {
+    "ambiguous_inventory": {
+      "Scenario": "ambiguous_inventory",
+      "RuntimeRevision": "c45ff70a5a8692e18243d5c4fc6665211d145524",
+      "MinecraftPid": 27240,
+      "ExpectedFailClosed": true,
+      "OriginalsPreserved": true,
+      "RecoveredAfterFaultRemoved": false
+    },
+    "readonly_inventory": {
+      "Scenario": "readonly_inventory",
+      "RuntimeRevision": "c45ff70a5a8692e18243d5c4fc6665211d145524",
+      "MinecraftPid": 13024,
+      "ExpectedFailClosed": true,
+      "OriginalsPreserved": true,
+      "RecoveredAfterFaultRemoved": true
+    }
+  },
+  "SaveXfileGate": "PHOENIX_RUNTIME_VALIDATED_TESTED_SCOPE",
+  "Percentiles": "Per process/channel, bounded4096samples; never average p95/p99 into a pooled percentile",
+  "Durability": "Abrupt JVM termination on tested filesystem; no hardware power-loss or directory-metadata certification",
+  "ReleaseJarSHA256": "b33c32044d404b345e261b8b6b7aac3dcb69d99faa506243cab6efcc648fadde",
+  "ProtocolProbeJarSHA256": "84aefe4310099c035573986a0525d5243cb5b3a466cf74aaf250e55dcc07ab4e",
+  "ReleaseJarTestHarnessEntries": [],
+  "FrozenExecutableHashesVerified": 938,
+  "ProtectedValidation": {
+    "Checks": "SCOPED_GOVERNANCE_NOT_FULL_ACCEPTANCE",
+    "Errors": [],
+    "ProtectedFiles": 1625,
+    "ProtectedChanged": [],
+    "BaselineFiles": 2186,
+    "BaselineZipMembersVerified": true,
+    "BaselineZipSHA256": "047410b2ce6ae9c861572779937853329244f84a729df7c63ae42677d21d0772",
+    "OriginalRoadmapSHA256": "27733401994f357ae5c899505660e68e09e70824244838e1c72714077b5c844e",
+    "Mirrors": 16,
+    "FullR2Acceptance": false
+  }
+}

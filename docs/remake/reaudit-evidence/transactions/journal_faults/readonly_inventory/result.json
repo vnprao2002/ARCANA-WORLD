@@ -1,0 +1,8 @@
+{
+  "Scenario": "readonly_inventory",
+  "RuntimeRevision": "c45ff70a5a8692e18243d5c4fc6665211d145524",
+  "MinecraftPid": 13024,
+  "ExpectedFailClosed": true,
+  "OriginalsPreserved": true,
+  "RecoveredAfterFaultRemoved": true
+}

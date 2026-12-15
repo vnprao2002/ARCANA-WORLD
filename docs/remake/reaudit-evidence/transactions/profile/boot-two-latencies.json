@@ -1,0 +1,82 @@
+{
+  "atomic_file_io": {
+    "count": 36,
+    "retained": 36,
+    "meanMs": 7.876838888888888,
+    "p95Ms": 16.2237,
+    "p99Ms": 16.4279,
+    "maxMs": 16.4279
+  },
+  "foundation_cast": {
+    "count": 376,
+    "retained": 376,
+    "meanMs": 0.0035127659574468086,
+    "p95Ms": 0.0049,
+    "p99Ms": 0.0278,
+    "maxMs": 0.2264
+  },
+  "foundation_end_tick": {
+    "count": 376,
+    "retained": 376,
+    "meanMs": 0.21282047872340426,
+    "p95Ms": 0.5161,
+    "p99Ms": 3.4074,
+    "maxMs": 6.935
+  },
+  "foundation_passive": {
+    "count": 376,
+    "retained": 376,
+    "meanMs": 0.006453191489361703,
+    "p95Ms": 0.0095,
+    "p99Ms": 0.0924,
+    "maxMs": 0.6082
+  },
+  "foundation_state": {
+    "count": 376,
+    "retained": 376,
+    "meanMs": 0.03657393617021276,
+    "p95Ms": 0.0581,
+    "p99Ms": 0.3238,
+    "maxMs": 1.1824
+  },
+  "foundation_transport": {
+    "count": 376,
+    "retained": 376,
+    "meanMs": 0.166280585106383,
+    "p95Ms": 0.4169,
+    "p99Ms": 3.3685,
+    "maxMs": 6.9135
+  },
+  "journal_write": {
+    "count": 21,
+    "retained": 21,
+    "meanMs": 10.328733333333334,
+    "p95Ms": 16.2354,
+    "p99Ms": 16.459,
+    "maxMs": 16.459
+  },
+  "recovery_total": {
+    "count": 3,
+    "retained": 3,
+    "meanMs": 19.392666666666667,
+    "p95Ms": 39.1625,
+    "p99Ms": 39.1625,
+    "maxMs": 39.1625
+  },
+  "transaction_participant_io": {
+    "count": 14,
+    "retained": 14,
+    "meanMs": 4.290885714285714,
+    "p95Ms": 9.3502,
+    "p99Ms": 9.3502,
+    "maxMs": 9.3502
+  },
+  "transaction_total": {
+    "count": 7,
+    "retained": 7,
+    "meanMs": 41.238099999999996,
+    "p95Ms": 46.4235,
+    "p99Ms": 46.4235,
+    "maxMs": 46.4235
+  }
+}

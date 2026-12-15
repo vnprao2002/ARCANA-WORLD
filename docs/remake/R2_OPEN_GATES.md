@@ -11,11 +11,11 @@
 | Phoenix slots | OWNER_APPROVED_CLOSED | OAD-R2-01: main inventory/either hand; source ICD900s |
 | Infusion count | OWNER_APPROVED_CLOSED | OAD-R2-03:38uniqueIDs; metadata/slot cost validated, not38effect implementations |
 | Functional naming | REFACTORED_WITH_IDENTITY_EXEMPTIONS |22explicitmoves; save/network/registry IDs unchanged; protected assets not renamed |
-| MP-R2 | BLOCKED_ENVIRONMENT | Need normal dedicated server +2actualclients; GameTests do not qualify |
+| MP-R2 | OWNER_DEFERRED_ENVIRONMENT | EULA explicitly deferred; two isolated offline Fabric dev clients and probe prepared. No Premium purchase required; gameplay/transport/authentication remain distinct |
 | NET-R2 | UNIT_VALIDATED / REAL_CLIENTS_BLOCKED | Lease invalidation implemented; actual reload/reconnect/dimension scene and R4shape/effects remain |
-| SAVE-R2 / SAVE-XFILE | FAIL_OBSERVED / R2_BLOCKER | Actual abrupt Minecraft JVM termination: inventory-first loses charm without ICD; mod-first restores charm with committed ICD/receipt. Durable coordinated recovery required before acceptance |
-| Recovery rehearsal | CONTROLLED_PROBE_VALIDATED / LIVE_RECOVERY_NOT_RUN | Prepared file, readable backup, corrupt-original quarantine and explicit isolated backup restoration tested; no automatic ambiguous cross-file repair |
-| PERF-R2 | BLOCKED_CONTENT_DEPENDENCY | No20players/100actualmachines; foundation ENDtick metrics do not cover total mod cost |
+| SAVE-R2 / SAVE-XFILE | PHOENIX_RUNTIME_VALIDATED_TESTED_SCOPE | Frozen c45ff70:23/23scenarios plus2runtime fault probes; precise before/after validation, durable commit, idempotent replay, write fences. No global world/power-loss atomicity claim |
+| Recovery rehearsal | DISPOSABLE_RUNTIME_VALIDATED / LIVE_WORLD_NOT_RUN | Crash/replay interruption, corrupt journal, ambiguous inventory, actual readonly filesystem failure and successful retry; originals preserved. No important Owner world used |
+| PERF-R2 | PARTIAL_MEASURED / FULL_WORKLOAD_DEFERRED | Journal/recovery/IO and phase percentiles + JFR captured; synchronous transaction stalls measured. No20players/100actualmachines; ENDtick is not total cost |
 | SKILL-MAP | R4/R6_DEPENDENCY | Zero production handlers; all unsupported skills rejected |
 | PAS-R2 sample implementation | FRAMEWORK_SAMPLES_IMPLEMENTED / EMBEDDED_RUNTIME_VALIDATED | Fire A, Gravity B, Ice C, Lightning D; actual entity damage/attributes/decay, reload and death; see current XML. This is not all17content or real-client lifecycle acceptance |
 | PAS-R2 transport lifecycle | BLOCKED_REAL_CLIENTS | Embedded actor ACK and explicit teleport completion cannot prove reconnect, ordering or privacy over real transport |
@@ -26,18 +26,24 @@
 
 ## Current measured evidence
 
-Build and213unit tests/43suites pass. Two separate Minecraft GameTest boots each pass20/20; four-passive witness is SEEDED at logical tick1238 then RESTORED at1270 with different process sessions. These are embedded actors, not two rendered clients. Release JAR excludes test/recovery harnesses. Protected baseline validation checks1625files unchanged, including514production asset files and68skillJSON.
+Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pass22/22; four-passive witness is SEEDED at logical tick1238 then RESTORED at1272. These are embedded actors, not two rendered clients.23coordinated-journal scenarios and2additional real filesystem/ambiguity probes pass at frozen c45ff70. Release JAR excludes test/recovery/protocol-probe harnesses. Protected baseline validation checks1625files, including514production asset files and68skillJSON; see latest governance evidence for exact preservation results.
 
 | Performance channel | Observation | Acceptance |
 |---|---|---|
-| Foundation ENDtick, boot1 |1239samples, mean0.908ms, max164.702ms | PARTIAL_MEASURED, not total mod budget |
-| Foundation ENDtick, boot2 |374samples, mean0.481ms, max46.299ms | PARTIAL_MEASURED, not total mod budget |
+| Foundation ENDtick, final boot1 |1239samples; mean0.148ms/p95 0.368/p99 1.354/max19.624 | PARTIAL_MEASURED, not total mod budget |
+| Foundation ENDtick, final boot2 |376samples; mean0.213ms/p95 0.516/p99 3.407/max6.935 | PARTIAL_MEASURED, not total mod budget |
+| Transaction total, final boot1 |7samples; mean43.855ms/p95,p99,max63.144 | MEASURED_SERVER_THREAD_STALL; outside ENDtick counter |
+| Journal write, final boot1 |21samples; mean9.713ms/p95 17.632/p99,max17.922 | MEASURED_IO_COST, small scene |
 | Official20players/100actualmachines | No qualifying scene; R7/R8 content dependencies | DEFERRED_DEPENDENCY / NOT_ACCEPTED |
 | Client rendering | No actual clients/frame capture | NOT_RUN |
 | Real network cost/order/privacy | Dedicated launch stopped at EULA; no two-client transport | BLOCKED_ENVIRONMENT |
-| Persistence IO | Crash outcomes/quarantine/backup observed; no isolated latency sampling | CORRECTNESS_FAIL_XFILE / LATENCY_NOT_MEASURED |
+| Persistence IO/recovery | Per-process/channel mean,p95,p99,max; raw JFR; real filesystem rejection and retry | PHOENIX_CORRECTNESS_VALIDATED / PERFORMANCE_NOT_FULLY_ACCEPTED |
 
-`runServer` returning0 after the EULA message is not server readiness. Owner setup and all unexecuted multiplayer scenarios are in RUNTIME_VALIDATION_RUNBOOK. Source/artifact hashes, changed-file list and crash observations are in `reaudit-evidence/acceptance/`. Full R2 remains PENDING; the snapshot failures need technical repair, not a new gameplay balance decision.
+`runServer` returning0 after an EULA message is not readiness. Owner has explicitly kept EULA unresolved; multiplayer remains blocked by that operational decision, not a requirement to buy accounts. Current evidence is `reaudit-evidence/transactions/`; earlier `acceptance/` artifacts remain historical. The historical164.702ms spike has no matching old JFR, so its cause is UNDETERMINED. New JFR captures GC/native file-force samples without proving the old cause or a controlled A/B improvement. Full R2 remains PENDING.
+
+## Conditional R3 readiness assessment
+
+The observed Phoenix consistency blocker is repaired and validated within the documented scope. Under current Owner steering, environmental two-client deferral and unavailable R7/R8 workload need not stop all development indefinitely. R3 may be reviewed as CONDITIONAL_FOUNDATION_READY once its exact ID manifest/first-loop scope is settled, with all unverified transport/performance gates carried forward. No R3 code has been implemented, no stage scope was silently changed, and this assessment is not FULL_R2_ACCEPTANCE. Frequent transaction consumers require IO/throughput review before implementation; the current synchronous Phoenix path is not a machine/crafting benchmark.
 
 ## Historical tracker at6edfb34 — superseded by the table above
 

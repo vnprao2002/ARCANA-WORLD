@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.mana.ManaEconomyManagerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T14:07:45" hostname="DESKTOP-KFVSADD" time="0.025">
+  <properties/>
+  <testcase name="Flat mana bonuses are hard capped at +200" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.001"/>
+  <testcase name="Combined flat and percentage bonuses adhere to formula order and floor rounding" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.0"/>
+  <testcase name="TotalMaxMana follows Core Realm baseline table" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.001"/>
+  <testcase name="Effective mana cost enforces 40% hard cap, 60% floor, and ceil rounding" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.0"/>
+  <testcase name="In-combat and Out-of-combat mana regen adhere to core realm rates and +150% OOC cap" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.0"/>
+  <testcase name="Percentage mana bonuses are hard capped at +50%" classname="com.arcanaworld.mana.ManaEconomyManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

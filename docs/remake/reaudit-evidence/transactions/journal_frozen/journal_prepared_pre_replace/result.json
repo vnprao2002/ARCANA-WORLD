@@ -1,0 +1,60 @@
+{
+  "scenario": "journal_prepared_pre_replace",
+  "expectedCharms": 5,
+  "charms": 5,
+  "phoenixCooldown": false,
+  "unrelatedDiamonds": 7,
+  "crossFileConsistent": true,
+  "repeatedReplayValidated": true,
+  "embeddedActors": true,
+  "latencies": {
+    "foundation_cast": {
+      "count": 32,
+      "retained": 32,
+      "meanMs": 0.006771875,
+      "p95Ms": 0.0052,
+      "p99Ms": 0.0987,
+      "maxMs": 0.0987
+    },
+    "foundation_end_tick": {
+      "count": 32,
+      "retained": 32,
+      "meanMs": 0.131671875,
+      "p95Ms": 0.6199,
+      "p99Ms": 2.8051,
+      "maxMs": 2.8051
+    },
+    "foundation_passive": {
+      "count": 32,
+      "retained": 32,
+      "meanMs": 0.06491875,
+      "p95Ms": 0.1396,
+      "p99Ms": 1.8498,
+      "maxMs": 1.8498
+    },
+    "foundation_state": {
+      "count": 32,
+      "retained": 32,
+      "meanMs": 0.05625625,
+      "p95Ms": 0.6014,
+      "p99Ms": 0.834,
+      "maxMs": 0.834
+    },
+    "foundation_transport": {
+      "count": 32,
+      "retained": 32,
+      "meanMs": 0.003725,
+      "p95Ms": 0.0226,
+      "p99Ms": 0.0346,
+      "maxMs": 0.0346
+    },
+    "recovery_total": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 0.43260000000000004,
+      "p95Ms": 0.8508,
+      "p99Ms": 0.8508,
+      "maxMs": 0.8508
+    }
+  }
+}

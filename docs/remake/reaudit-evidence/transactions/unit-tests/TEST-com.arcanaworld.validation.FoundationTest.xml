@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.validation.FoundationTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-15T14:07:48" hostname="DESKTOP-KFVSADD" time="1.358">
+  <properties/>
+  <testcase name="childResourcesSharePlayerCapsAndExpireExactlyOnce()" classname="com.arcanaworld.validation.FoundationTest" time="0.111"/>
+  <testcase name="corruptStateAndFutureSchemaAreRejected()" classname="com.arcanaworld.validation.FoundationTest" time="0.042"/>
+  <testcase name="castCancelReloadAndDuplicateAreIsolated()" classname="com.arcanaworld.validation.FoundationTest" time="0.532"/>
+  <testcase name="cancelAndSwitchReleaseReservationsWithoutManaCost()" classname="com.arcanaworld.validation.FoundationTest" time="0.005"/>
+  <testcase name="eventWindowAcceptsReorderedUniqueImpactButNotTerminalRevival()" classname="com.arcanaworld.validation.FoundationTest" time="0.028"/>
+  <testcase name="reloadRejectsDuplicateMissingOrInvalidWithoutPublishing()" classname="com.arcanaworld.validation.FoundationTest" time="0.365"/>
+  <testcase name="networkIntentRejectsOversizedAndNestedPayloadsBeforeJsonParsing()" classname="com.arcanaworld.validation.FoundationTest" time="0.01"/>
+  <testcase name="immutableCanonicalSnapshotAndTaxonomy()" classname="com.arcanaworld.validation.FoundationTest" time="0.026"/>
+  <testcase name="staleSessionAndIntentAreRejectedBeforeReservation()" classname="com.arcanaworld.validation.FoundationTest" time="0.035"/>
+  <testcase name="unmappedSkillNeverFallsBackOrConsumesMana()" classname="com.arcanaworld.validation.FoundationTest" time="0.035"/>
+  <testcase name="reservationNeverOverspendsAndCannotBeCommittedTwice()" classname="com.arcanaworld.validation.FoundationTest" time="0.003"/>
+  <testcase name="corruptClockOverflowAndUnknownSavedLoadoutAreRejected()" classname="com.arcanaworld.validation.FoundationTest" time="0.005"/>
+  <testcase name="lightningUsesVoltageRatherThanGenericThreeStacks()" classname="com.arcanaworld.validation.FoundationTest" time="0.003"/>
+  <testcase name="chargeRequiresHostileCombatAndCannotFarmOutsideCombat()" classname="com.arcanaworld.validation.FoundationTest" time="0.001"/>
+  <testcase name="restartPreservesLogicalClockIcdAndCapsuleWindow()" classname="com.arcanaworld.validation.FoundationTest" time="0.002"/>
+  <testcase name="initialFailureDoesNotCreateEmptyCatalog()" classname="com.arcanaworld.validation.FoundationTest" time="0.002"/>
+  <testcase name="geometryAndExecutionCannotBeCollapsedIntoLegacyAoe()" classname="com.arcanaworld.validation.FoundationTest" time="0.028"/>
+  <testcase name="ordinaryDeathDebitIsIdempotentAcrossRestart()" classname="com.arcanaworld.validation.FoundationTest" time="0.011"/>
+  <testcase name="passiveStanceSwitchAndTypeCUseSingleActiveSchool()" classname="com.arcanaworld.validation.FoundationTest" time="0.0"/>
+  <testcase name="rescueSelectionDoesNotConsumeAndGraceIsNotDamageImmunity()" classname="com.arcanaworld.validation.FoundationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

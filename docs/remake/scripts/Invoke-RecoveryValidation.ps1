@@ -25,10 +25,12 @@ foreach($phase in $phases){
         if([DateTime]::UtcNow -gt $deadline){throw 'Checkpoint timeout; no arbitrary process was terminated'}
         Start-Sleep -Milliseconds 200
     }
-    $target=Get-CimInstance Win32_Process -Filter "ProcessId = $($point.pid)"
-    if($target.Name -ne 'java.exe' -or $target.CommandLine -notmatch 'net.fabricmc.devlaunchinjector.Main'){throw 'Refusing unexpected process'}
-    if($Scenario -ne 'save_failure'){Stop-Process -Id $point.pid -Force}
-    $launch.WaitForExit(30000) | Out-Null
+    if($Scenario -ne 'save_failure'){
+        $target=Get-CimInstance Win32_Process -Filter "ProcessId = $($point.pid)"
+        if($target.Name -ne 'java.exe' -or $target.CommandLine -notmatch 'net.fabricmc.devlaunchinjector.Main'){throw 'Refusing unexpected process'}
+        Stop-Process -Id $point.pid -Force
+    }
+    if(-not $launch.WaitForExit(30000)){throw 'Disposable launcher did not stop; verification was not started'}
     Copy-Item -LiteralPath $marker -Destination (Join-Path $output "checkpoint-$phase.json")
     Copy-Item -LiteralPath (Join-Path $run 'logs/latest.log') -Destination (Join-Path $output "$phase-server.log")
 }
@@ -54,3 +56,4 @@ if($Scenario -eq 'corrupt_journal'){
 }
 Get-ChildItem -LiteralPath $output -File | Where-Object Name -ne 'artifact-hashes.csv' | ForEach-Object {[pscustomobject]@{File=$_.Name;SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}} | Export-Csv (Join-Path $output 'artifact-hashes.csv') -NoTypeInformation -Encoding utf8
 Get-Content -LiteralPath (Join-Path $output 'result.json') -Raw
+$global:LASTEXITCODE=0 # Expected startup failure is a successful negative requirement only after every preservation assertion.
