@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.remake.FoundationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:14:39" hostname="DESKTOP-KFVSADD" time="1.266">
+  <properties/>
+  <testcase name="childResourcesSharePlayerCapsAndExpireExactlyOnce()" classname="com.arcanaworld.remake.FoundationTest" time="0.044"/>
+  <testcase name="corruptStateAndFutureSchemaAreRejected()" classname="com.arcanaworld.remake.FoundationTest" time="0.051"/>
+  <testcase name="castCancelReloadAndDuplicateAreIsolated()" classname="com.arcanaworld.remake.FoundationTest" time="0.258"/>
+  <testcase name="cancelAndSwitchReleaseReservationsWithoutManaCost()" classname="com.arcanaworld.remake.FoundationTest" time="0.003"/>
+  <testcase name="eventWindowAcceptsReorderedUniqueImpactButNotTerminalRevival()" classname="com.arcanaworld.remake.FoundationTest" time="0.004"/>
+  <testcase name="reloadRejectsDuplicateMissingOrInvalidWithoutPublishing()" classname="com.arcanaworld.remake.FoundationTest" time="0.596"/>
+  <testcase name="networkIntentRejectsOversizedAndNestedPayloadsBeforeJsonParsing()" classname="com.arcanaworld.remake.FoundationTest" time="0.054"/>
+  <testcase name="immutableCanonicalSnapshotAndTaxonomy()" classname="com.arcanaworld.remake.FoundationTest" time="0.056"/>
+  <testcase name="staleSessionAndIntentAreRejectedBeforeReservation()" classname="com.arcanaworld.remake.FoundationTest" time="0.036"/>
+  <testcase name="unmappedSkillNeverFallsBackOrConsumesMana()" classname="com.arcanaworld.remake.FoundationTest" time="0.033"/>
+  <testcase name="reservationNeverOverspendsAndCannotBeCommittedTwice()" classname="com.arcanaworld.remake.FoundationTest" time="0.008"/>
+  <testcase name="lightningUsesVoltageRatherThanGenericThreeStacks()" classname="com.arcanaworld.remake.FoundationTest" time="0.025"/>
+  <testcase name="chargeRequiresHostileCombatAndCannotFarmOutsideCombat()" classname="com.arcanaworld.remake.FoundationTest" time="0.004"/>
+  <testcase name="restartPreservesLogicalClockIcdAndCapsuleWindow()" classname="com.arcanaworld.remake.FoundationTest" time="0.017"/>
+  <testcase name="initialFailureDoesNotCreateEmptyCatalog()" classname="com.arcanaworld.remake.FoundationTest" time="0.001"/>
+  <testcase name="geometryAndExecutionCannotBeCollapsedIntoLegacyAoe()" classname="com.arcanaworld.remake.FoundationTest" time="0.021"/>
+  <testcase name="ordinaryDeathDebitIsIdempotentAcrossRestart()" classname="com.arcanaworld.remake.FoundationTest" time="0.018"/>
+  <testcase name="passiveStanceSwitchAndTypeCUseSingleActiveSchool()" classname="com.arcanaworld.remake.FoundationTest" time="0.003"/>
+  <testcase name="rescueSelectionDoesNotConsumeAndGraceIsNotDamageImmunity()" classname="com.arcanaworld.remake.FoundationTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

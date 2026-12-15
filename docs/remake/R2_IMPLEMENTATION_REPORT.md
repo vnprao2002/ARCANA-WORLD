@@ -39,6 +39,12 @@ Các lần harness đầu phát hiện testmodclasspath,missingoreID,reportpath 
 
 ## Gate còn lại
 
+Bằng chứng cuối được thu tại `r2-evidence/summary.json` cho source commit
+`6bee0d8dc136de7e3ce7a5cb6b10461f5d133bca`: build thành công, 196 unit tests
+và 6 Minecraft GameTests đều pass. Đối chiếu SHA-256 của 1.111 file asset và
+skill JSON được bảo vệ: không có thay đổi. Release JAR không chứa test harness.
+Đây là bằng chứng foundation; chưa xác nhận multiplayer hoặc hiệu năng đầy tải.
+
 1. Dedicatedserver+hai client thật: handshake/reconnect/dimension/reload/eventobservation chưa nghiệm thu multiplayer.
 2. Phoenixslot đã duyệt và nối live. LastStand còn gate: typed infusioncomponent chưa tích hợp; File04 mô tả HP<20%→shield15%MaxHP/4s khác fatal-prioritychain. Không suy ra custom1HPrescue từ legacycode. Cần chốt giao điểm threshold/shield/fatal trước triển khai nguồn này.
 3. Wholeprocessrestart/crash/corruptNBT phục hồi chưa soaktest; JSON/NBTroundtrip và logicalclock tests không thay thếcrashtest.

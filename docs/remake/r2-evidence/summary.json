@@ -1,0 +1,16 @@
+{
+  "UserDate": "2026-12-15 Asia/Bangkok",
+  "CapturedUtc": "2026-12-15T09:16:03.5123087Z",
+  "UnitSuites": 37,
+  "UnitTests": 196.0,
+  "UnitFailures": 0.0,
+  "UnitErrors": 0.0,
+  "GameTests": 6,
+  "GameTestFailures": 0,
+  "ProtectedAssetAndSkillFiles": 1111,
+  "ProtectedChanged": 0,
+  "MultiplayerValidated": false,
+  "FullLoadPerformanceValidated": false,
+  "RuntimeProfile": "remake",
+  "CodeRevision": "6bee0d8dc136de7e3ce7a5cb6b10461f5d133bca"
+}
