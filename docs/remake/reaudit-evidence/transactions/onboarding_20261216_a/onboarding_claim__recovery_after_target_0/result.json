@@ -1,0 +1,93 @@
+{
+  "scenario": "onboarding_claim__recovery_after_target_0",
+  "operation": "claim",
+  "committed": true,
+  "stage": "COMPLETED",
+  "loans": 0,
+  "crossFileConsistent": true,
+  "repeatedReplayValidated": true,
+  "pendingNatureExperience": 25,
+  "embeddedActors": true,
+  "latencies": {
+    "atomic_file_io": {
+      "count": 2,
+      "retained": 2,
+      "meanMs": 7.68605,
+      "p95Ms": 7.7145,
+      "p99Ms": 7.7145,
+      "maxMs": 7.7145
+    },
+    "foundation_cast": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.009404166666666667,
+      "p95Ms": 0.0127,
+      "p99Ms": 0.2766,
+      "maxMs": 0.2766
+    },
+    "foundation_end_tick": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.06592708333333333,
+      "p95Ms": 0.0644,
+      "p99Ms": 1.7809,
+      "maxMs": 1.7809
+    },
+    "foundation_onboarding": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.024389583333333336,
+      "p95Ms": 0.027,
+      "p99Ms": 0.8992,
+      "maxMs": 0.8992
+    },
+    "foundation_passive": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.016704166666666666,
+      "p95Ms": 0.0044,
+      "p99Ms": 0.6647,
+      "maxMs": 0.6647
+    },
+    "foundation_state": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.0127875,
+      "p95Ms": 0.0165,
+      "p99Ms": 0.1815,
+      "maxMs": 0.1815
+    },
+    "foundation_transport": {
+      "count": 48,
+      "retained": 48,
+      "meanMs": 0.0026416666666666667,
+      "p95Ms": 0.0051,
+      "p99Ms": 0.0316,
+      "maxMs": 0.0316
+    },
+    "journal_write": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 7.9709,
+      "p95Ms": 7.9709,
+      "p99Ms": 7.9709,
+      "maxMs": 7.9709
+    },
+    "recovery_total": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 14.145733333333332,
+      "p95Ms": 33.324,
+      "p99Ms": 33.324,
+      "maxMs": 33.324
+    },
+    "transaction_participant_io": {
+      "count": 2,
+      "retained": 2,
+      "meanMs": 5.1479,
+      "p95Ms": 10.0102,
+      "p99Ms": 10.0102,
+      "maxMs": 10.0102
+    }
+  }
+}

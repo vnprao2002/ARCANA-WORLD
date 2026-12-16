@@ -19,7 +19,7 @@ Management map for the original R0–R9 scope. Origin: `REMAKE_PLAN_R0_R9_ORIGIN
 
 R2 instruments cost from the start. Official total budget<=3.50ms/tick at20players+100machines cannot be certified from an empty foundation; workload execution depends on the actual content later. The acceptance register must show this dependency, never generate a fake machine benchmark to close it.
 
-Current R2 status: four passive samples are implemented and exercised with actual Minecraft entities. Phoenix SAVE-XFILE is repaired at frozen c45ff70 and passes23coordinated-journal scenarios plus2runtime fault probes; Full R2 remains PENDING. Owner explicitly defers EULA and actual two-development-client transport validation; paid-account purchase is not a prerequisite for the prepared offline development route. Full20-player/100-machine performance and production machine/reward transactions remain later-content dependencies. Current Owner steering permits a conditional R3 readiness review while preserving those gates. This does not implement R3, waive acceptance, or change its exact content scope. R3's approved ID manifest/first-loop boundary must be settled before code; frequent transaction consumers need measured IO/throughput review.
+Current R2 status: four passive samples are implemented and exercised with actual Minecraft entities. Phoenix SAVE-XFILE is repaired at frozen c45ff70 and passes23coordinated-journal scenarios plus2runtime fault probes; Full R2 remains PENDING. Owner explicitly defers EULA and actual two-development-client transport validation; paid-account purchase is not a prerequisite for the prepared offline development route. Full20-player/100-machine performance and production machine/reward transactions remain later-content dependencies. Current Owner steering permits a conditional R3 readiness review while preserving those gates. That foundation-only checkpoint did not implement R3. Later OAD-UI-01/OAD-ONBOARDING-01 and checkpoint335b1e5 authorize/implement its scoped first loop; no acceptance or content scope is waived. Frequent transaction consumers still need measured IO/throughput review.
 
 ## Expansion work packages — scheduling proposal, not a new scope decision
 
@@ -42,3 +42,20 @@ The approved custom-ID loop has passed two actual one-client/integrated-server n
 ## Bounded presentation production
 
 OAD-VFX-01 requires one bounded correction/verification pass for Spark Slash using PNG + Java + complementary Minecraft effects, then a return to R3 gameplay/durability gates. Do not repeatedly iterate camera fixtures to perfect one skill. Minor art remains ART_REVIEW_PENDING. Extend shared components only when another skill needs them. R4 retains five mechanics; R5 handles presentation refinement; R6 retains the remaining63 active skills and full catalog obligations. No new phase or content cut.
+
+
+## Current bounded production batch — 2026-12-16
+
+Scope is the existing R3 custom-ID loop: fire/fire_spark_slash; arcana_spear; caustic_spider and its technical acid projectile; raw_verdant/caustic_mushroom_extract plus canonical Vanilla String; arcana_npc/registration_official; shared registration/library/HUD. No new school/weapon/mob or R4 handler is authorized by this batch.
+
+1. Audit source/doc authority and correct current-versus-historical status conflicts. Retain complete catalog matrices; technical children do not inflate denominators.
+2. Freeze onboarding crash fixture/source. Test four adapters at PREPARED, inventory-first, mod-state-first and APPLIED; add recovery interruption, injected save failure and corrupt-journal preservation. These are technical embedded actors, not actual multiplayer.
+3. Review remaining first-playable death/reconnect/dimension/reload/lease/loan-integrity checks and the unresolved source/art gaps; do not close them by extrapolation.
+4. Keep the Owner-rejected Spark Slash main silhouette ART_REVIEW_PENDING. Correct it in one bounded presentation pass after technical blockers, preserving stats and particle limits; native complete-motion evidence and Owner art review are independent.
+5. Stop this batch at a documented R3 readiness review. Do not open R4 until authorized; later production packages retain all catalog IDs and require explicit per-ID gameplay/assets/integration/tests/art acceptance.
+
+Current mandatory Owner Blockbench handoffs:0; six later candidates remain conditional. Two-client validation stays Owner-deferred; official20-player/100-machine performance awaits real later content. This is a sequencing correction, not a new framework phase or a scope cut.
+
+## Current Owner audit pause — 2026-12-16
+
+The latest comprehensive-audit directive supersedes the instruction to immediately run another bounded polish pass. Preserve current production code/assets; audit and checkpoint only until Owner reviews PROJECT_AUDIT.md and the central SYS register. Workstream order A/B/C/D/E in that report is a proposal, not implementation approval or a scope change. R4 is not opened. Full R2/R3 remain PENDING.

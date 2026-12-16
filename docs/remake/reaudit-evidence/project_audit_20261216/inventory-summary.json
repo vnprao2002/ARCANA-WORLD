@@ -1,0 +1,50 @@
+{
+  "Date": "2026-12-16 Asia/Bangkok",
+  "Head": "5e070b5ca1e77e38b8097eae04f42452ccf43d75",
+  "Remote": "170d186f6eda2205c7b1bd3ce684749953ad7640",
+  "CommitsAhead": 5,
+  "DocumentsIndexed": 157,
+  "MirrorsIdentical": 16,
+  "AssetFilesInventoried": 1324,
+  "SourceFilesFrozen": 907,
+  "EncodingErrors": [
+    {
+      "Path": "src/main/java/com/arcanaworld/entity/CausticSpiderEntity.java",
+      "Offset": 4406,
+      "Error": "'utf-8' codec can't decode byte 0xa7 in position 4406: invalid start byte"
+    }
+  ],
+  "ContentCounts": {
+    "acquisition_requirement": 216,
+    "active_skill": 68,
+    "biome": 9,
+    "block": 30,
+    "configured_feature": 5,
+    "dimension": 1,
+    "entity": 12,
+    "faction": 4,
+    "feature_requirement": 10,
+    "gui_requirement": 68,
+    "infusion": 38,
+    "item": 216,
+    "landmark": 4,
+    "loot_table": 19,
+    "modified_vanilla_structure": 4,
+    "npc_entity": 1,
+    "npc_role": 6,
+    "passive": 17,
+    "perk": 36,
+    "placed_feature": 13,
+    "profession": 4,
+    "quest": 2,
+    "quest_chain": 6,
+    "recipe_requirement": 23,
+    "school": 17,
+    "structure": 12,
+    "structure_set": 11,
+    "template_pool": 12,
+    "vfx_requirement": 113
+  },
+  "AuditAcceptance": "REVIEW_REQUIRED_NOT_EXHAUSTIVE_SEMANTIC_OR_ART_ACCEPTANCE",
+  "RuntimeRerun": false
+}

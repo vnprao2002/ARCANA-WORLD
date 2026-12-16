@@ -1,0 +1,146 @@
+{
+  "Revision": "550eb0418ea8e0ceafea22e1c5bdd7af00184fa4",
+  "Requirements": 19,
+  "Passed": 19,
+  "Errors": [],
+  "SourceSnapshotsIdentical": true,
+  "LaunchedArtifactsUnchanged": true,
+  "Scope": "Four actual production onboarding inventory adapters at PREPARED/inventory-first/mod-state-first/APPLIED; recovery interruption; injected IO failure; corrupt-journal fail-closed. Not every adapter/boundary Cartesian combination, actual power loss/readonly hardware test, player respawn crash or multiplayer.",
+  "Cases": [
+    {
+      "Scenario": "onboarding_issue__prepared",
+      "RequirementPassed": true,
+      "Stage": "NEW",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "8bf2cdd86bcc1936f23698bd0b71eef9c7cec90be1c701d5dbb49aaa55ce38bc"
+    },
+    {
+      "Scenario": "onboarding_issue__inventory_saved",
+      "RequirementPassed": true,
+      "Stage": "READY",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "9dc23cdff637478e01e70373a88a2480e01e1bac325ad618a7c0aca4e2e27fc4"
+    },
+    {
+      "Scenario": "onboarding_issue__mod_saved",
+      "RequirementPassed": true,
+      "Stage": "READY",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "638cb3ce4d1ea6a69d382966d74ffa088f5c44970bce6b263b207293788699f7"
+    },
+    {
+      "Scenario": "onboarding_issue__committed",
+      "RequirementPassed": true,
+      "Stage": "READY",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "d4c4bbb9ba77c8f17f1737717de79a11292111f658bd1b4862fb572243f3489f"
+    },
+    {
+      "Scenario": "onboarding_complete__prepared",
+      "RequirementPassed": true,
+      "Stage": "ACTIVE",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "9e6f046091de6603daa2b7b06ecce5352ab7c9d0c6e79ec98f69e594c4b55138"
+    },
+    {
+      "Scenario": "onboarding_complete__inventory_saved",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "999dc4b64683ae089b9866fb6a578a2f2a9806d32f5366991fd9be347dc48de5"
+    },
+    {
+      "Scenario": "onboarding_complete__mod_saved",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "81f8cd7ae784ca972bc71fa553f351759eca47e25113a31379035fefabb1a04c"
+    },
+    {
+      "Scenario": "onboarding_complete__committed",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "1aa14a387f77623455eb62d4c0cac92ccdc4a065e6a78bc628abb7bc71d0c780"
+    },
+    {
+      "Scenario": "onboarding_cancel__prepared",
+      "RequirementPassed": true,
+      "Stage": "ACTIVE",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "d06ae2fa52e0807e47a1b5064263f3043f373ae8cf4d9b350844cd0447c9cfe3"
+    },
+    {
+      "Scenario": "onboarding_cancel__inventory_saved",
+      "RequirementPassed": true,
+      "Stage": "CANCELLED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "5d6fb534001a04c60d12282cfa35e80d3ad615f36d8c38cd7156da8270e7f126"
+    },
+    {
+      "Scenario": "onboarding_cancel__mod_saved",
+      "RequirementPassed": true,
+      "Stage": "CANCELLED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "393e5e6bed75cb69d4a04618d57f504c1ba38c889a0545d4aa259a0b383a4bd5"
+    },
+    {
+      "Scenario": "onboarding_cancel__committed",
+      "RequirementPassed": true,
+      "Stage": "CANCELLED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "6d03429969adf311d7d7ec778c50d51c14dfbffa2ee955f3787ad465a3b32767"
+    },
+    {
+      "Scenario": "onboarding_claim__prepared",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "0aab8f701bc8d375fae94025bc5368baa40cbf123e6006ec100bd9582bfda06c"
+    },
+    {
+      "Scenario": "onboarding_claim__inventory_saved",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "ad52b41e3a48ede856e82b172f33c8bf03678f17a9cb5f7a8fcd0ca776e2c39e"
+    },
+    {
+      "Scenario": "onboarding_claim__mod_saved",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "77220f2d19f3fd4860290af2a35663466a3e4e8fd8da9f23cb72139cb7b1620b"
+    },
+    {
+      "Scenario": "onboarding_claim__committed",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "c66e3fc85cabd31eb30df69ea849c1cb012e54e30a2926c274f5205b56f04254"
+    },
+    {
+      "Scenario": "onboarding_claim__recovery_after_target_0",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "3baa19ed59496f7ccf1f63db48e10686e855beb37adf531e7cb89c4c19a6897b"
+    },
+    {
+      "Scenario": "onboarding_claim__save_failure",
+      "RequirementPassed": true,
+      "Stage": "COMPLETED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "9958e31ca797ff7dc0c6f6a54563bc4d8e967a66dd986b27d4e72b6ecc2375a7"
+    },
+    {
+      "Scenario": "onboarding_claim__corrupt_journal",
+      "RequirementPassed": true,
+      "Stage": "FAIL_CLOSED_EXPECTED",
+      "Scope": "Embedded Minecraft server actors, not real clients",
+      "ResultSHA256": "1b96ce9177915fc5a40f183462fbe7936c989fb8d23b5065bd8d97c92eee1e53"
+    }
+  ],
+  "FullR2Acceptance": "PENDING",
+  "FullR3Acceptance": "PENDING"
+}

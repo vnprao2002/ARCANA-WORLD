@@ -1,0 +1,85 @@
+{
+  "scenario": "onboarding_claim__prepared",
+  "operation": "claim",
+  "committed": false,
+  "stage": "COMPLETED",
+  "loans": 0,
+  "crossFileConsistent": true,
+  "repeatedReplayValidated": true,
+  "pendingNatureExperience": 25,
+  "embeddedActors": true,
+  "latencies": {
+    "atomic_file_io": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 4.9718,
+      "p95Ms": 4.9718,
+      "p99Ms": 4.9718,
+      "maxMs": 4.9718
+    },
+    "foundation_cast": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.048114285714285714,
+      "p95Ms": 0.0197,
+      "p99Ms": 1.537,
+      "maxMs": 1.537
+    },
+    "foundation_end_tick": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.14072285714285715,
+      "p95Ms": 1.7247,
+      "p99Ms": 2.0858,
+      "maxMs": 2.0858
+    },
+    "foundation_onboarding": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.031394285714285715,
+      "p95Ms": 0.0215,
+      "p99Ms": 0.866,
+      "maxMs": 0.866
+    },
+    "foundation_passive": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.021345714285714284,
+      "p95Ms": 0.0054,
+      "p99Ms": 0.6578,
+      "maxMs": 0.6578
+    },
+    "foundation_state": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.03368,
+      "p95Ms": 0.1654,
+      "p99Ms": 0.5227,
+      "maxMs": 0.5227
+    },
+    "foundation_transport": {
+      "count": 35,
+      "retained": 35,
+      "meanMs": 0.006188571428571428,
+      "p95Ms": 0.0158,
+      "p99Ms": 0.1409,
+      "maxMs": 0.1409
+    },
+    "journal_write": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 7.7496,
+      "p95Ms": 7.7496,
+      "p99Ms": 7.7496,
+      "maxMs": 7.7496
+    },
+    "recovery_total": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 15.9273,
+      "p95Ms": 32.6446,
+      "p99Ms": 32.6446,
+      "maxMs": 32.6446
+    }
+  }
+}

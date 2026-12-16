@@ -1,0 +1,503 @@
+
+> Configure project :
+Fabric Loom: 1.7.4
+
+> Task :compileJava
+D:\rpg-mod\src\main\java\com\arcanaworld\entity\CausticSpiderEntity.java:60: error: unmappable character (0xA7) for encoding UTF-8
+    /** File08 ?3.2: keep the death presentation for40ticks; Vanilla's default is20. */
+               ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 error
+
+> Task :processResources
+> Task :classes
+> Task :compileClientJava
+> Task :processClientResources NO-SOURCE
+> Task :jar
+> Task :sourcesJar
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :test
+> Task :processIncludeJars UP-TO-DATE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check
+
+> Task :compileGametestJava
+D:\rpg-mod\src\gametest\java\com\arcanaworld\validation\FirstPlayableGameTest.java:16: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+    private ServerPlayerEntity player(TestContext context){var p=context.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);return p;}
+                                                                        ^
+D:\rpg-mod\src\gametest\java\com\arcanaworld\validation\PassiveLifecycleGameTest.java:59: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        var p=c.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
+               ^
+D:\rpg-mod\src\gametest\java\com\arcanaworld\validation\TransactionIntegrationGameTest.java:32: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        var p=c.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
+               ^
+
+3 warnings
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses
+
+> Task :runRuntimeGameTest
+[13:35:41] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.16.5
+[13:35:42] [main/INFO] (FabricLoader) Loading 45 mods:
+	- arcanaworld 0.1.0
+	- arcanaworld_r2_tests 1.0.0
+	- fabric-api 0.116.17+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.19+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.7+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.0+1eb36c0719
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.5+6fc22b9919
+	- fabric-item-api-v1 11.3.0+467044f319
+	- fabric-item-group-api-v1 4.1.7+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.15+3f89f5a519
+	- fabric-loot-api-v3 1.0.3+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.1+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.3.0+8dc279b119
+	- fabric-resource-loader-v0 1.3.1+5b5275af19
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.0+1eb36c0719
+	- fabric-transfer-api-v1 5.4.4+7b3d111d19
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.16.5
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.4.1
+[13:35:42] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/User/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.3+mixin.0.8.7/51ee0a44ab05f6fddd66b09e66b3a16904f9c55d/sponge-mixin-0.15.3+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[13:35:44] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[13:35:44] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[13:35:44] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[13:35:50] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+
+> Task :remapSourcesJar
+
+> Task :runRuntimeGameTest
+[13:36:02] [main/ERROR] (Minecraft) No data fixer registered for arcanaworld:caustic_spider
+[13:36:02] [main/ERROR] (Minecraft) No data fixer registered for arcanaworld:caustic_acid_bubble
+[13:36:02] [main/ERROR] (Minecraft) No data fixer registered for arcanaworld:arcana_npc
+[13:36:02] [main/INFO] (arcanaworld) Registered 11 canonical Arcana status effects.
+[13:36:02] [main/INFO] (arcanaworld) [R2] Remake profile selected; legacy gameplay/network/render callbacks are not registered
+[13:36:02] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:36:03] [main/INFO] (FabricGameTestHelper) Starting test server
+
+> Task :remapJar
+
+> Task :runRuntimeGameTest
+[13:36:06] [main/INFO] (Minecraft) Loaded 1291 recipes
+[13:36:07] [main/INFO] (Minecraft) Loaded 1400 advancements
+[13:36:07] [main/INFO] (arcanaworld) [R2] Content snapshot revision=1 schools=17 skills=68 passives=17; execution availability is declared by the runtime handler registry
+[13:36:07] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.686 ms
+[13:36:08] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[13:36:08] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[13:36:08] [Server thread/INFO] (Minecraft) Time elapsed: 384 ms
+[13:36:08] [Server thread/INFO] (Minecraft) Started game test server
+[13:36:08] [Server thread/INFO] (arcanaworld) [R2] Started schema=221 logicalTick=2227 session=472bc4b7-58bb-46fa-9e2c-3c89204a4a16
+[13:36:08] [Server thread/INFO] (Minecraft) 32 tests are now running at position -6849761, -59, 9875735!
+[13:36:10] [Server thread/INFO] (Minecraft) Running test batch 'defaultBatch:0' (32 tests)...
+[13:36:10] [Server thread/INFO] (Minecraft) [                                ]
+[13:36:10] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 20 at (-1.5, -60.0, 0.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 21 at (-4.5, -60.0, 10.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 22 at (-8.5, -60.0, -2.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 23 at (1.5, -60.0, -1.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 24 at (-0.5, -60.0, -6.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 25 at (5.5, -60.0, -2.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 26 at (0.5, -60.0, 3.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 27 at (9.5, -60.0, 9.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 28 at (7.5, -60.0, 8.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 29 at (6.5, -60.0, 7.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (arcanaworld) [PERSISTENCE-WITNESS] mode=RESTORED clock=2248 deadline=4005
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 30 at (-0.5, -60.0, 10.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 31 at (5.5, -60.0, -4.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 32 at (-3.5, -60.0, 7.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 34 at (6.5, -60.0, -6.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [We Need to Go Deeper]
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 35 at (10.5, -60.0, 9.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (arcanaworld) [PASSIVE-PERSISTENCE] RESTORED all4types clock=2248
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 37 at (-1.5, -60.0, 10.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 40 at (2.5, -60.0, -1.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 41 at (-0.5, -60.0, 10.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 42 at (-6.5, -60.0, 7.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Diamonds!]
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Diamonds!]
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Diamonds!]
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 43 at (-0.5, -60.0, 0.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 44 at (-5.5, -60.0, 8.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 46 at (-9.5, -60.0, -6.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 49 at (7.5, -60.0, 5.5)
+[13:36:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2137ms or 42 ticks behind
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 51 at (3.5, -60.0, 0.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 52 at (0.5, -60.0, -9.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 53 at (3.5, -60.0, -2.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 55 at (3.5, -60.0, -5.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 56 at (8.5, -60.0, -8.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 58 at (-2.5, -60.0, 5.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 59 at (-7.5, -60.0, -2.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 60 at (-5.5, -60.0, -9.5)
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[13:36:12] [Server thread/INFO] (Minecraft) [+______+__+_______+_____________]
+[13:36:12] [Server thread/INFO] (Minecraft) [+______+__+_______+_____________]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Bring Home the Beacon]
+[13:36:12] [Server thread/INFO] (Minecraft) [+______+__+_______+____+________]
+[13:36:13] [Server thread/INFO] (Minecraft) test-mock-player has reached the goal [Postmortal]
+[13:36:13] [Server thread/INFO] (Minecraft) test-mock-player was killed by magic
+[13:36:13] [Server thread/INFO] (Minecraft) test-mock-player was killed by magic
+[13:36:13] [Server thread/INFO] (Minecraft) test-mock-player has reached the goal [Postmortal]
+[13:36:13] [Server thread/INFO] (Minecraft) test-mock-player was killed by magic
+[13:36:14] [Server thread/INFO] (Minecraft) test-mock-player fell out of the world
+[13:36:14] [Server thread/INFO] (Minecraft) test-mock-player has made the advancement [Diamonds!]
+[13:36:15] [Server thread/INFO] (Minecraft) [++++_+++++++__+___++++++++_+_+++]
+[13:36:15] [Server thread/WARN] (arcanaworld) [PERF] spikeMs=67.2192 clock=2346 stateMs=0.0354 castMs=0.0025 passiveMs=6.9029 onboardingMs=59.4201 transportMs=0.8583 (instrumented section only)
+[13:36:15] [Server thread/INFO] (Minecraft) [++++_+++++++__+___++++++++_+++++]
+[13:36:15] [Server thread/INFO] (Minecraft) [++++_+++++++__++__++++++++_+++++]
+[13:36:15] [Server thread/INFO] (Minecraft) [++++_+++++++_+++__++++++++_+++++]
+[13:36:15] [Server thread/INFO] (Minecraft) Loaded 1291 recipes
+[13:36:15] [Server thread/INFO] (Minecraft) Loaded 1400 advancements
+[13:36:15] [Server thread/INFO] (arcanaworld) [R2] Content snapshot revision=2 schools=17 skills=68 passives=17; execution availability is declared by the runtime handler registry
+[13:36:16] [Server thread/INFO] (Minecraft) [++++++++++++++++__++++++++_+++++]
+[13:36:16] [Server thread/INFO] (Minecraft) [++++++++++++++++__++++++++++++++]
+[13:36:16] [Server thread/INFO] (Minecraft) test-mock-player was killed by magic
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [+++++++++++++++++_++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++++++++++]
+[13:36:17] [Server thread/INFO] (Minecraft) ========= 32 GAME TESTS COMPLETE IN 8.614 s ======================
+[13:36:17] [Server thread/INFO] (Minecraft) All 32 required tests passed :)
+[13:36:17] [Server thread/INFO] (Minecraft) ====================================================
+[13:36:17] [Server thread/INFO] (arcanaworld) [R2] Tick metrics samples=364 meanMs=0.7157612637362638 maxMs=67.2192 (foundation only; not 20-player/100-machine benchmark)
+[13:36:17] [Server thread/INFO] (arcanaworld) [PERSISTENCE-METRICS] {"atomic_file_io":{"count":96,"retained":96,"meanMs":7.704792708333334,"p95Ms":14.814,"p99Ms":18.7506,"maxMs":18.7506},"foundation_cast":{"count":364,"retained":364,"meanMs":0.024706593406593407,"p95Ms":0.0066,"p99Ms":0.0621,"maxMs":7.0469},"foundation_end_tick":{"count":364,"retained":364,"meanMs":0.7157612637362638,"p95Ms":2.5226,"p99Ms":9.9343,"maxMs":67.2192},"foundation_onboarding":{"count":364,"retained":364,"meanMs":0.19029093406593406,"p95Ms":0.0221,"p99Ms":1.0233,"maxMs":59.4201},"foundation_passive":{"count":364,"retained":364,"meanMs":0.02944010989010989,"p95Ms":0.0151,"p99Ms":0.3259,"maxMs":6.9029},"foundation_state":{"count":364,"retained":364,"meanMs":0.05105741758241759,"p95Ms":0.0898,"p99Ms":0.8301,"maxMs":2.1254},"foundation_transport":{"count":364,"retained":364,"meanMs":0.4202662087912088,"p95Ms":1.7874,"p99Ms":6.7414,"maxMs":11.6867},"journal_write":{"count":57,"retained":57,"meanMs":9.87292456140351,"p95Ms":15.8898,"p99Ms":18.8,"maxMs":18.8},"recovery_total":{"count":5,"retained":5,"meanMs":32.5985,"p95Ms":93.0433,"p99Ms":93.0433,"maxMs":93.0433},"transaction_participant_io":{"count":38,"retained":38,"meanMs":5.134534210526316,"p95Ms":8.8811,"p99Ms":14.1258,"maxMs":14.1258},"transaction_total":{"count":19,"retained":19,"meanMs":44.659705263157896,"p95Ms":98.3163,"p99Ms":98.3163,"maxMs":98.3163}}
+[13:36:17] [Server thread/INFO] (Minecraft) Stopping server
+[13:36:17] [Server thread/INFO] (Minecraft) Saving players
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[13:36:17] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[13:36:17] [Server thread/INFO] (Minecraft) Saving worlds
+[13:36:18] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[13:36:18] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[13:36:18] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[13:36:18] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:36:18] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:36:18] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:36:18] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[13:36:18] [Server thread/INFO] (Minecraft) Game test server shutting down
+
+> Task :clientClasses
+> Task :compileInterfacevalidationJava
+> Task :downloadAssets UP-TO-DATE
+> Task :configureClientLaunch
+> Task :processInterfacevalidationResources UP-TO-DATE
+> Task :interfacevalidationClasses
+
+> Task :runPlayableValidationClient
+[13:36:23] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.16.5
+[13:36:23] [main/INFO] (FabricLoader) Loading 57 mods:
+	- arcanaworld 0.1.0
+	- arcanaworld_interface_validation 1.0.0
+	- fabric-api 0.116.17+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-blockrenderlayer-v1 1.1.52+0af3f5a719
+	- fabric-client-tags-api-v1 1.2.0+1eb36c0719
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.19+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.7+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.0+1eb36c0719
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.5+6fc22b9919
+	- fabric-item-api-v1 11.3.0+467044f319
+	- fabric-item-group-api-v1 4.1.7+def88e3a19
+	- fabric-key-binding-api-v1 1.0.47+0af3f5a719
+	- fabric-keybindings-v0 0.2.45+df3654b319
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.15+3f89f5a519
+	- fabric-loot-api-v3 1.0.3+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-model-loading-api-v1 2.1.0+b4d813fc19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.1+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-renderer-api-v1 3.4.1+b4d813fc19
+	- fabric-renderer-indigo 1.7.1+c705a49c19
+	- fabric-renderer-registries-v1 3.2.71+df3654b319
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-rendering-v0 1.1.74+df3654b319
+	- fabric-rendering-v1 5.2.1+f44c2eea19
+	- fabric-resource-conditions-api-v1 4.3.0+8dc279b119
+	- fabric-resource-loader-v0 1.3.1+5b5275af19
+	- fabric-screen-api-v1 2.0.26+639b4c0719
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-sound-api-v1 1.0.23+6573ed8c19
+	- fabric-tag-api-v1 1.3.0+1eb36c0719
+	- fabric-transfer-api-v1 5.4.4+7b3d111d19
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.16.5
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.4.1
+[13:36:23] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/User/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.3+mixin.0.8.7/51ee0a44ab05f6fddd66b09e66b3a16904f9c55d/sponge-mixin-0.15.3+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[13:36:24] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[13:36:24] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[13:36:24] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[13:36:26] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[13:36:30] [Datafixer Bootstrap/INFO] (Minecraft) 226 Datafixer optimizations took 3004 milliseconds
+[13:36:36] [Render thread/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:36:36] [Render thread/INFO] (Minecraft) Setting user: ArcanaPlaytest
+[13:36:37] [Render thread/ERROR] (Minecraft) No data fixer registered for arcanaworld:caustic_spider
+[13:36:37] [Render thread/ERROR] (Minecraft) No data fixer registered for arcanaworld:caustic_acid_bubble
+[13:36:37] [Render thread/ERROR] (Minecraft) No data fixer registered for arcanaworld:arcana_npc
+[13:36:37] [Render thread/INFO] (arcanaworld) Registered 11 canonical Arcana status effects.
+[13:36:37] [Render thread/INFO] (arcanaworld) [R2] Remake profile selected; legacy gameplay/network/render callbacks are not registered
+[13:36:37] [Render thread/INFO] (Indigo) [Indigo] Registering Indigo renderer!
+[13:36:38] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.3.3-snapshot
+[13:36:40] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, arcanaworld, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, arcanaworld:spell_audio, arcanaworld:interface_theme
+[13:36:40] [Worker-Main-3/INFO] (Minecraft) Found unifont_all_no_pua-15.1.05.hex, loading
+[13:36:40] [Worker-Main-3/INFO] (Minecraft) Found unifont_jp_patch-15.1.05.hex, loading
+[13:36:43] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+[13:36:43] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:36:43] [Render thread/INFO] (Minecraft) OpenAL initialized on device OpenAL Soft on IP2407S (NVIDIA High Definition Audio)
+[13:36:43] [Render thread/INFO] (Minecraft) Sound engine started
+[13:36:43] [Render thread/INFO] (Minecraft) Created: 4096x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:36:44] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:36:44] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:36:46] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":130,"kind":"stage","value":"JOIN"}
+[13:36:46] [Render thread/INFO] (Minecraft) Found new data pack arcanaworld, loading it automatically
+[13:36:46] [Render thread/INFO] (Minecraft) Found new data pack fabric, loading it automatically
+[13:36:46] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[13:36:46] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[13:36:48] [Render thread/INFO] (Minecraft) Loaded 1290 recipes
+[13:36:48] [Render thread/INFO] (Minecraft) Loaded 1399 advancements
+[13:36:48] [Render thread/INFO] (arcanaworld) [R2] Content snapshot revision=1 schools=17 skills=68 passives=17; execution availability is declared by the runtime handler registry
+[13:36:48] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.692 ms
+[13:36:48] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.1
+[13:36:48] [Server thread/INFO] (Minecraft) Generating keypair
+[13:36:49] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[13:36:49] [Render thread/INFO] (Minecraft) Preparing spawn area: 2%
+[13:36:50] [Render thread/INFO] (Minecraft) Time elapsed: 255 ms
+[13:36:50] [Server thread/INFO] (arcanaworld) [R2] Started schema=221 logicalTick=0 session=2b7afda7-dea1-4287-b8cc-f138c2b4c0ab
+[13:36:50] [Server thread/INFO] (Minecraft) Changing view distance to 6, from 10
+[13:36:50] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[13:36:51] [Server thread/INFO] (Minecraft) ArcanaPlaytest[local:E:81278377] logged in with entity id 1 at (1.5, -60.0, -6.5)
+[13:36:51] [Server thread/INFO] (Minecraft) ArcanaPlaytest joined the game
+[13:36:52] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[13:36:52] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":152,"kind":"protocol","value":"hello"}
+[13:36:52] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":162,"kind":"protocol","value":"state"}
+[13:36:52] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":163,"kind":"actualPlayer","value":"net.minecraft.client.network.ClientPlayerEntity"}
+[13:36:52] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":163,"kind":"stage","value":"OFFICIAL"}
+[13:36:56] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":242,"kind":"stage","value":"NEW_DIALOG"}
+[13:36:57] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":262,"kind":"stage","value":"REGISTERED"}
+[13:36:57] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":266,"kind":"stage","value":"READY_DIALOG"}
+[13:36:57] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":268,"kind":"screenshot","value":"registration_new.png"}
+[13:36:57] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":270,"kind":"screenshot","value":"registration_ready.png"}
+[13:36:58] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":286,"kind":"stage","value":"LIBRARY"}
+[13:36:59] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":306,"kind":"stage","value":"START_CONFIRM"}
+[13:36:59] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":308,"kind":"screenshot","value":"skill_library_connected.png"}
+[13:37:00] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":326,"kind":"stage","value":"STARTED"}
+[13:37:00] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":327,"kind":"stage","value":"FIGHT"}
+[13:37:00] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":329,"kind":"screenshot","value":"training_started.png"}
+[13:37:00] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":330,"kind":"perspective","value":"FIRST_PERSON"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":378,"kind":"confirmedVisualHits","value":"[{\"x\":10.91807854530102,\"y\":-59.55000001192093,\"z\":-0.8268518378847896}]"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":379,"kind":"visualScope","value":"Capture requested after actual particle geometry presentation; not inferred from a release packet"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":379,"kind":"motionFrame","value":"instance=1, camera=FIRST_PERSON, age=0.32000208"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":380,"kind":"motionFrame","value":"instance=1, camera=FIRST_PERSON, age=1.6600021"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":381,"kind":"screenshot","value":"spark_slash_release.png"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":381,"kind":"screenshot","value":"spark_slash_first_early.png"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":382,"kind":"motionFrame","value":"instance=1, camera=FIRST_PERSON, age=3.320002"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":382,"kind":"screenshot","value":"spark_slash_first_middle.png"}
+[13:37:03] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":384,"kind":"screenshot","value":"spark_slash_first_late.png"}
+[13:37:05] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":428,"kind":"confirmedVisualHits","value":"[{\"x\":10.349068039514021,\"y\":-59.55000001192093,\"z\":2.803184746660752}]"}
+[13:37:06] [Render thread/INFO] (Minecraft) Loaded 38 advancements
+[13:37:06] [Server thread/WARN] (arcanaworld) [PERF] spikeMs=78.5826 clock=333 stateMs=0.0125 castMs=0.004 passiveMs=0.0366 onboardingMs=78.5062 transportMs=0.0233 (instrumented section only)
+[13:37:07] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":469,"kind":"stage","value":"RETURN"}
+[13:37:07] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":471,"kind":"screenshot","value":"training_completed.png"}
+[13:37:10] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":520,"kind":"stage","value":"LOOT_DIALOG"}
+[13:37:11] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":540,"kind":"stage","value":"COLLECTED"}
+[13:37:11] [Render thread/INFO] (Minecraft) Loaded 45 advancements
+[13:37:11] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":543,"kind":"screenshot","value":"completed_receipt.png"}
+[13:37:13] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":580,"kind":"canonicalLoot","value":"raw=1, extract=0, string=1; pendingNatureEXP=25"}
+[13:37:13] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":580,"kind":"stage","value":"LEAVE"}
+[13:37:13] [Server thread/INFO] (Minecraft) ArcanaPlaytest lost connection: Disconnected
+[13:37:13] [Server thread/INFO] (Minecraft) ArcanaPlaytest left the game
+[13:37:13] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[13:37:13] [Server thread/INFO] (arcanaworld) [R2] Tick metrics samples=465 meanMs=0.32454752688172045 maxMs=78.5826 (foundation only; not 20-player/100-machine benchmark)
+[13:37:13] [Server thread/INFO] (arcanaworld) [PERSISTENCE-METRICS] {"atomic_file_io":{"count":15,"retained":15,"meanMs":7.4422266666666665,"p95Ms":16.1141,"p99Ms":16.1141,"maxMs":16.1141},"foundation_cast":{"count":465,"retained":465,"meanMs":0.021715913978494622,"p95Ms":0.0091,"p99Ms":0.0739,"maxMs":7.0433},"foundation_end_tick":{"count":465,"retained":465,"meanMs":0.32454752688172045,"p95Ms":0.3301,"p99Ms":5.4031,"maxMs":78.5826},"foundation_onboarding":{"count":465,"retained":465,"meanMs":0.18847935483870967,"p95Ms":0.0318,"p99Ms":0.1859,"maxMs":78.5062},"foundation_passive":{"count":465,"retained":465,"meanMs":0.010174623655913978,"p95Ms":0.0151,"p99Ms":0.1129,"maxMs":1.1164},"foundation_state":{"count":465,"retained":465,"meanMs":0.05642322580645161,"p95Ms":0.0613,"p99Ms":0.3053,"maxMs":7.9331},"foundation_transport":{"count":465,"retained":465,"meanMs":0.047754408602150536,"p95Ms":0.1754,"p99Ms":0.7265,"maxMs":5.3508},"journal_write":{"count":9,"retained":9,"meanMs":9.622866666666667,"p95Ms":16.169,"p99Ms":16.169,"maxMs":16.169},"recovery_total":{"count":1,"retained":1,"meanMs":0.2989,"p95Ms":0.2989,"p99Ms":0.2989,"maxMs":0.2989},"transaction_participant_io":{"count":6,"retained":6,"meanMs":4.866983333333333,"p95Ms":7.9235,"p99Ms":7.9235,"maxMs":7.9235},"transaction_total":{"count":3,"retained":3,"meanMs":43.445766666666664,"p95Ms":49.8364,"p99Ms":49.8364,"maxMs":49.8364}}
+[13:37:13] [Server thread/INFO] (Minecraft) Stopping server
+[13:37:13] [Server thread/INFO] (Minecraft) Saving players
+[13:37:13] [Server thread/INFO] (Minecraft) Saving worlds
+[13:37:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:overworld
+[13:37:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:the_nether
+[13:37:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:the_end
+[13:37:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (playable_validation_97226d28): All chunks are saved
+[13:37:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:37:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:37:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[13:37:14] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":580,"kind":"screenshot","value":"loot_delivered.png"}
+[13:37:14] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":581,"kind":"stage","value":"REJOIN"}
+[13:37:14] [Render thread/INFO] (Minecraft) Found new data pack arcanaworld, loading it automatically
+[13:37:14] [Render thread/INFO] (Minecraft) Found new data pack fabric, loading it automatically
+[13:37:14] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[13:37:14] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[13:37:15] [Render thread/INFO] (Minecraft) Loaded 1290 recipes
+[13:37:15] [Render thread/INFO] (Minecraft) Loaded 1399 advancements
+[13:37:15] [Render thread/INFO] (arcanaworld) [R2] Content snapshot revision=2 schools=17 skills=68 passives=17; execution availability is declared by the runtime handler registry
+[13:37:15] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 205.0 ?s
+[13:37:15] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.1
+[13:37:15] [Server thread/INFO] (Minecraft) Generating keypair
+[13:37:15] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[13:37:15] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[13:37:15] [Render thread/INFO] (Minecraft) Time elapsed: 165 ms
+[13:37:15] [Server thread/INFO] (arcanaworld) [R2] Started schema=221 logicalTick=465 session=1573d1af-40b1-4736-89a9-6bfa72bd29c7
+[13:37:15] [Server thread/INFO] (Minecraft) Changing view distance to 6, from 10
+[13:37:15] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[13:37:16] [Server thread/INFO] (Minecraft) ArcanaPlaytest[local:E:d35ffaff] logged in with entity id 192 at (5.4141767666107565, -60.0, 0.15790936850424045)
+[13:37:16] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":605,"kind":"protocol","value":"hello"}
+[13:37:16] [Server thread/INFO] (Minecraft) ArcanaPlaytest joined the game
+[13:37:16] [Render thread/INFO] (Minecraft) Loaded 45 advancements
+[13:37:16] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":611,"kind":"protocol","value":"state"}
+[13:37:16] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":612,"kind":"stage","value":"CHECK"}
+[13:37:18] [Server thread/WARN] (arcanaworld) [PERF] spikeMs=52.4862 clock=521 stateMs=52.4458 castMs=0.0087 passiveMs=0.0044 onboardingMs=0.0151 transportMs=0.0122 (instrumented section only)
+[13:37:23] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":752,"kind":"persistence","value":"Completed stage, same loot, no loan, one same-UUID NPC after integrated-server restart"}
+[13:37:23] [Render thread/INFO] (arcanaworld) [PLAYABLE-VALIDATION] {"tick":752,"kind":"screenshot","value":"resumed_world.png"}
+[13:37:23] [Render thread/INFO] (Minecraft) Stopping!
+[13:37:23] [Server thread/INFO] (Minecraft) ArcanaPlaytest lost connection: Disconnected
+[13:37:23] [Server thread/INFO] (Minecraft) ArcanaPlaytest left the game
+[13:37:23] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[13:37:23] [Server thread/INFO] (arcanaworld) [R2] Tick metrics samples=162 meanMs=0.5853716049382717 maxMs=52.4862 (foundation only; not 20-player/100-machine benchmark)
+[13:37:23] [Server thread/INFO] (arcanaworld) [PERSISTENCE-METRICS] {"atomic_file_io":{"count":16,"retained":16,"meanMs":7.89523125,"p95Ms":16.1141,"p99Ms":16.1141,"maxMs":16.1141},"foundation_cast":{"count":627,"retained":627,"meanMs":0.019022328548644336,"p95Ms":0.0134,"p99Ms":0.0739,"maxMs":7.0433},"foundation_end_tick":{"count":627,"retained":627,"meanMs":0.39193748006379586,"p95Ms":0.4142,"p99Ms":5.9813,"maxMs":78.5826},"foundation_onboarding":{"count":627,"retained":627,"meanMs":0.16399776714513556,"p95Ms":0.0311,"p99Ms":0.1859,"maxMs":78.5062},"foundation_passive":{"count":627,"retained":627,"meanMs":0.009046889952153109,"p95Ms":0.0134,"p99Ms":0.0957,"maxMs":1.1164},"foundation_state":{"count":627,"retained":627,"meanMs":0.14266267942583732,"p95Ms":0.0609,"p99Ms":0.5075,"maxMs":52.4458},"foundation_transport":{"count":627,"retained":627,"meanMs":0.05720781499202552,"p95Ms":0.2089,"p99Ms":0.8663,"maxMs":5.3508},"journal_write":{"count":9,"retained":9,"meanMs":9.622866666666667,"p95Ms":16.169,"p99Ms":16.169,"maxMs":16.169},"recovery_total":{"count":2,"retained":2,"meanMs":11.6976,"p95Ms":23.0963,"p99Ms":23.0963,"maxMs":23.0963},"transaction_participant_io":{"count":6,"retained":6,"meanMs":4.866983333333333,"p95Ms":7.9235,"p99Ms":7.9235,"maxMs":7.9235},"transaction_total":{"count":3,"retained":3,"meanMs":43.445766666666664,"p95Ms":49.8364,"p99Ms":49.8364,"maxMs":49.8364}}
+[13:37:23] [Server thread/INFO] (Minecraft) Stopping server
+[13:37:23] [Server thread/INFO] (Minecraft) Saving players
+[13:37:23] [Server thread/INFO] (Minecraft) Saving worlds
+[13:37:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:overworld
+[13:37:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:the_nether
+[13:37:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[ARCANA disposable playtest]'/minecraft:the_end
+[13:37:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (playable_validation_97226d28): All chunks are saved
+[13:37:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:37:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:37:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+
+> Task :assemble
+> Task :build
+
+BUILD SUCCESSFUL in 2m 14s
+20 actionable tasks: 14 executed, 6 up-to-date

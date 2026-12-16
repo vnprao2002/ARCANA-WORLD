@@ -3,3 +3,7 @@ docs/remake/reaudit-evidence/*.diff -whitespace
 docs/remake/REMAKE_PLAN_R0_R9_ORIGINAL.md -whitespace
 docs/remake/reaudit-evidence/acceptance/** -text -whitespace
 docs/remake/reaudit-evidence/transactions/** -text -whitespace
+
+# Freeze raw audit/framebuffer evidence bytes for verifiable hashes.
+docs/remake/reaudit-evidence/project_audit_20261216/** -text -whitespace
+docs/remake/gui-evidence/crescent_world_first/** -text -whitespace

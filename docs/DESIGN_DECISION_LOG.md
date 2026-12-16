@@ -182,3 +182,13 @@ The Owner rejects the initial first-playable GUI and rough assets as final produ
 ## OAD-VFX-01 — Bounded hybrid VFX production (Owner instruction, 2026-12-16)
 
 Use authored PNG flame/trail/impact material, Java world-space motion/geometry, and complementary Minecraft particles/audio. Correct Spark Slash's obvious stationary-stamp/thin-thread defects in one bounded pass without changing gameplay. Preserve source assets and native instance budgets; confirmed-hit presentation comes from the server. Reuse only components needed now, then expand alongside subsequent content. Do not construct another parallel VFX framework or implement future phases prematurely. Remaining minor visual polish stays ART_REVIEW_PENDING; resume first-playable gameplay/durability acceptance instead of repeatedly perfecting one skill. This instruction preserves R0–R9, R4 five-skill validation and R5 presentation work; it does not approve current art or waive runtime/crash/multiplayer gates.
+
+## OAD-PRODUCTION-01 — Full-content production and current correction (Owner instruction, 2026-12-16)
+
+Owner's master correction retains the full R0–R9 catalog, domain-based naming, independent technical/art acceptance and AI-authored editable assets. Do not treat a sample, registry coverage or test count as group completion. Each production batch has exact IDs, dependencies, acceptance and a stop point. Do not open R4 without the existing authorization gate. Preserve legacy, protected files and registry/save/network identities.
+
+Current priority: audit current source/doc authority; preserve the hybrid Spark Slash witness but keep its rejected main silhouette ART_REVIEW_PENDING; verify loan/reward receipt/inventory crash consistency with the existing transaction protocol; then assess remaining R3 blockers and milestone readiness. No endless Spark Slash/framework loop, no premature art acceptance, no newly invented gameplay defaults. The latest visual request specifies a coherent textured flame crescent and animated fire material as the primary shape, with directional embers/impact/audio as support. No increase to damage/range/hitbox or removal of legitimate combat feedback is approved.
+
+Two-client validation remains Owner-deferred while EULA is unresolved; full-load workload remains dependent on actual later content. These are not waived Full R2/R3 acceptance gates. No mandatory Blockbench delegation without a suitable failed AI attempt and complete handoff specification.
+
+Source: Owner attachment d7ac1a02-7d69-416d-9c77-bce99f398b14, SHA256 b40fc2accaec73aeb2c6c23b98a6190047c185a45a9cd3bc602c7962041e31ee. Screenshots are reference art, not production assets or in-game evidence.

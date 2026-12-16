@@ -2,7 +2,7 @@
 
 ## Current tracker after completion audit
 
-**Full R2 Acceptance: PENDING. R3 has not started.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status. Current observations and source hashes are in `reaudit-evidence/acceptance/`; the earlier209-test evidence remains historical.
+**Full R2 Acceptance: PENDING. Conditional R3 is implemented in part, not accepted.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status. Current observations and source hashes are in `reaudit-evidence/acceptance/`; the earlier209-test evidence remains historical.
 
 | Gate | Current state | Evidence / next action |
 |---|---|---|
@@ -16,7 +16,7 @@
 | SAVE-R2 / SAVE-XFILE | PHOENIX_RUNTIME_VALIDATED_TESTED_SCOPE | Frozen c45ff70:23/23scenarios plus2runtime fault probes; precise before/after validation, durable commit, idempotent replay, write fences. No global world/power-loss atomicity claim |
 | Recovery rehearsal | DISPOSABLE_RUNTIME_VALIDATED / LIVE_WORLD_NOT_RUN | Crash/replay interruption, corrupt journal, ambiguous inventory, actual readonly filesystem failure and successful retry; originals preserved. No important Owner world used |
 | PERF-R2 | PARTIAL_MEASURED / FULL_WORKLOAD_DEFERRED | Journal/recovery/IO and phase percentiles + JFR captured; synchronous transaction stalls measured. No20players/100actualmachines; ENDtick is not total cost |
-| SKILL-MAP | R4/R6_DEPENDENCY | Zero production handlers; all unsupported skills rejected |
+| SKILL-MAP | R4/R6_DEPENDENCY | One authorized production Spark Slash handler; other67 unsupported skills rejected. Five-mechanism/full catalog acceptance remains R4/R6 |
 | PAS-R2 sample implementation | FRAMEWORK_SAMPLES_IMPLEMENTED / EMBEDDED_RUNTIME_VALIDATED | Fire A, Gravity B, Ice C, Lightning D; actual entity damage/attributes/decay, reload and death; see current XML. This is not all17content or real-client lifecycle acceptance |
 | PAS-R2 transport lifecycle | BLOCKED_REAL_CLIENTS | Embedded actor ACK and explicit teleport completion cannot prove reconnect, ordering or privacy over real transport |
 | CONFIG | R3_DESIGN_GATES | Awakening probability/cost/burden and manual binding; HoldG already settled |
@@ -24,7 +24,7 @@
 | Asset rights/quality | PER_ID_REUSE_AND_RELEASE_GATE | File/geometry candidates are not rights/art approval |
 | Full content IDs | DESIGN_COMPLETENESS_GATE | Recipe/NPC/quest IDs not fully allocated; SPEC references remain explicit |
 
-## Current measured evidence
+## Historical foundation measurements at170d186 — retained evidence
 
 Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pass22/22; four-passive witness is SEEDED at logical tick1238 then RESTORED at1272. These are embedded actors, not two rendered clients.23coordinated-journal scenarios and2additional real filesystem/ambiguity probes pass at frozen c45ff70. Release JAR excludes test/recovery/protocol-probe harnesses. Protected baseline validation checks1625files, including514production asset files and68skillJSON; see latest governance evidence for exact preservation results.
 
@@ -35,7 +35,7 @@ Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pa
 | Transaction total, final boot1 |7samples; mean43.855ms/p95,p99,max63.144 | MEASURED_SERVER_THREAD_STALL; outside ENDtick counter |
 | Journal write, final boot1 |21samples; mean9.713ms/p95 17.632/p99,max17.922 | MEASURED_IO_COST, small scene |
 | Official20players/100actualmachines | No qualifying scene; R7/R8 content dependencies | DEFERRED_DEPENDENCY / NOT_ACCEPTED |
-| Client rendering | No actual clients/frame capture | NOT_RUN |
+| Client rendering at170d186 | No actual clients/frame capture at that historical checkpoint | HISTORICAL_NOT_RUN; later single-client evidence below |
 | Real network cost/order/privacy | Dedicated launch stopped at EULA; no two-client transport | BLOCKED_ENVIRONMENT |
 | Persistence IO/recovery | Per-process/channel mean,p95,p99,max; raw JFR; real filesystem rejection and retry | PHOENIX_CORRECTNESS_VALIDATED / PERFORMANCE_NOT_FULLY_ACCEPTED |
 
@@ -43,7 +43,21 @@ Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pa
 
 ## Conditional R3 readiness assessment
 
-The observed Phoenix consistency blocker is repaired and validated within the documented scope. Under current Owner steering, environmental two-client deferral and unavailable R7/R8 workload need not stop all development indefinitely. R3 may be reviewed as CONDITIONAL_FOUNDATION_READY once its exact ID manifest/first-loop scope is settled, with all unverified transport/performance gates carried forward. No R3 code has been implemented, no stage scope was silently changed, and this assessment is not FULL_R2_ACCEPTANCE. Frequent transaction consumers require IO/throughput review before implementation; the current synchronous Phoenix path is not a machine/crafting benchmark.
+The observed Phoenix consistency blocker is repaired and validated within the documented scope. Under current Owner steering, environmental two-client deferral and unavailable R7/R8 workload need not stop all development indefinitely. R3 may be reviewed as CONDITIONAL_FOUNDATION_READY once its exact ID manifest/first-loop scope is settled, with all unverified transport/performance gates carried forward. Conditional R3 is now partially implemented under OAD-UI-01/OAD-ONBOARDING-01; it is not FULL_R2_ACCEPTANCE or full first-playable acceptance. Frequent transaction consumers require IO/throughput review before implementation; the current synchronous Phoenix path is not a machine/crafting benchmark.
+
+## Current first-playable evidence and carried gates — 2026-12-16
+
+Checkpoint335b1e5 contains the approved custom-ID gameplay/assets/shared UI. Checkpoint550eb04 adds onboarding crash probes; probe existence is not a PASS.237unit tests/49suites and27Minecraft GameTests passed; one real development client plus integrated server passed a normal-input loop and graceful world reload. See gui-evidence/slash_hybrid/provenance.json. This does not validate two clients, dedicated transport, abrupt crash or final art.
+
+| Gate | Current state | Next action |
+| --- | --- | --- |
+| Loan issue/revoke/completion | CRASH_VALIDATION_IN_PROGRESS | Separate frozen-JVM before/after participant and recovery probes; exact typed loan/ordinary-spear preservation |
+| Onboarding loot/EXP receipt | CRASH_VALIDATION_IN_PROGRESS | Exact inventory quantities, unique receipt, pending25 EXP and idempotent replay |
+| Spark Slash main silhouette | ART_REVIEW_PENDING / OWNER_REJECTED_CURRENT_COMPOSITION | Replace short ribbon-window composition with coherent flame crescent in a bounded future correction; do not increase particle count or gameplay bounds |
+| Single-client lifecycle | PARTIAL_OBSERVED | Loop/reopen witnessed; death/dimension/reload/crash remain independently scoped |
+| MP / full workload | OWNER_DEFERRED / DEPENDENCY_DEFERRED | Existing EULA decision and actual R7/R8 workloads unchanged |
+
+The38-particle figure is this composition's emission maximum, not the canonical per-skill cap150. Green acid status particles are produced by CausticAcidProjectile's corrosion effect (source line26); SpellVisualClient does not emit heart/green status particles. Keep legitimate combat feedback and evaluate the main silhouette separately. Full R2 and R3 acceptance remain PENDING.
 
 ## Historical tracker at6edfb34 — superseded by the table above
 

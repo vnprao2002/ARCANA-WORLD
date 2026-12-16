@@ -1,0 +1,8 @@
+{
+  "Revision": "550eb0418ea8e0ceafea22e1c5bdd7af00184fa4",
+  "Scenario": "onboarding_cancel__prepared",
+  "RunId": "onboarding_20261216_a",
+  "StartedUtc": "2026-12-16T06:20:31.7004900Z",
+  "EmbeddedActors": true,
+  "Scope": "Disposable Minecraft JVM; not real-client multiplayer"
+}

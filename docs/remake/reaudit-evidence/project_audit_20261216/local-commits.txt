@@ -1,0 +1,5 @@
+5e070b5ca1e77e38b8097eae04f42452ccf43d75 test: capture spell motion after hands and HUD rendering
+5d7999ccbc02f2c5b3ae6b66524f68717cdfc116 fix: render Spark Slash as one animated flame crescent
+c3aaa284c6be48ac7c7728768b7e7f4ed05f06f6 fix: preserve onboarding attribution and reconcile loan lifecycle
+550eb0418ea8e0ceafea22e1c5bdd7af00184fa4 test: add real JVM crash probes for onboarding inventory adapters
+335b1e591f1822659c9279238524707c2a1761dd feat: implement conditional first playable with authored assets and shared interface

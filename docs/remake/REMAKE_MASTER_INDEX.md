@@ -57,3 +57,7 @@ OAD-UI-01 authorizes conditional R3 work; the introductory no-R3 statement descr
 ## Current functional onboarding and art evidence
 
 ONBOARDING_SPEC.md is the durable contract for the Owner-approved registration/loan/encounter/receipt path. GUI_DESIGN_SYSTEM.md governs shared visual language; GUI_SCREEN_MANIFEST.md records actual capture scope. The existing asset/content manifests carry independent ArtStatus; ASSET_QUALITY_REVIEW.md records defects and source clauses, not a replacement art authority. The automated document clause index is not a completed semantic audit. Current full acceptance remains pending.
+
+## Current project audit and development pause
+
+Owner directive2026-12-16 pauses local polish/new implementation/R4 pending review. [PROJECT_AUDIT.md](PROJECT_AUDIT.md) is the current cross-domain assessment, not a replacement technical specification. The existing [conflict register](REMAKE_DOCUMENT_CONFLICT_REGISTER.md) now also owns SYS-01..28 project problems. Full semantic/art coverage remains explicitly open; file indexing is not approval. Historical reports below retain their own revision scope.

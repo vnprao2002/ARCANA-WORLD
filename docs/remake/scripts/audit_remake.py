@@ -167,6 +167,12 @@ for folder in ['recipe','loot_table','worldgen/configured_feature','worldgen/pla
         row=add(kind,id,relative(p),'R7/R8',Design='LEGACY_DATA_CANDIDATE_AUTHORITY_REVIEW_REQUIRED')
         row['Data']='LEGACY_FILE_PRESENT_NOT_VALIDATED';row['LegacyReference']=relative(p)
 
+# Registered implementation children are tracked separately; they are not additional catalog mobs/items/skills.
+add('projectile','caustic_acid_bubble','src/main/java/com/arcanaworld/registry/CreatureContentRegistry.java:12; docs/integrated_rework/08_ENTITIES_MOBS_AND_BEAST_TAMING.md:56','R3/R8',Design='TECHNICAL_CHILD_OF_CAUSTIC_SPIDER_NOT_ADDITIONAL_CATALOG_MOB',Registry='ACTIVE_REMAKE',Data='ENTITY_TYPE_AND_AUTHORED_TEXTURE',Gameplay='IMPLEMENTED_NOT_FULLY_VALIDATED',Integration='CUSTOM_PROJECTILE_RENDERER',Test='PER_ID_COLLISION_STATUS_LIFECYCLE_ACCEPTANCE_PENDING')
+add('sound_event','skill.spark_slash','src/main/java/com/arcanaworld/registry/SpellPresentationRegistry.java:13','R3/R5',Design='TECHNICAL_PRESENTATION_CHILD_OF_FIRE_SPARK_SLASH',Registry='ACTIVE_REMAKE',Data='ORIGINAL_WAV_AND_OGG',Gameplay='COSMETIC_ONLY',Integration='RELEASE_EVENT_SOUND',Test='INVOKED_IN_CLIENT_WITNESS_NOT_AUDIO_QUALITY_ACCEPTANCE')
+for particle in ['spark_slash','spark_slash_hit']:
+    add('particle_type',particle,'src/main/java/com/arcanaworld/registry/SpellPresentationRegistry.java','R3/R5',Design='TECHNICAL_PRESENTATION_CHILD_OF_FIRE_SPARK_SLASH',Registry='ACTIVE_REMAKE',Data='CUSTOM_SPRITE_DEFINITION',Gameplay='COSMETIC_ONLY',Integration='SHARED_CAST_BUDGET_NATIVE_PARTICLE_LIFECYCLE',Test='CLIENT_WITNESS_NOT_ART_ACCEPTANCE')
+
 raw={'raw_ember','raw_aquamarine','raw_terran','raw_verdant','raw_gale_quartz'}
 ore={'ember_ore','aquamarine_ore','terran_ore','verdant_ore','gale_quartz_ore'}
 java='\n'.join(p.read_text(encoding='utf-8') for p in (ROOT/'src').rglob('*.java') if 'remake' not in p.parts)
@@ -191,7 +197,7 @@ for row in content.values():
         row['Data']='38_ID_TYPED_METADATA_CATALOG'
         if id!='last_stand':row['Test']='INFUSION-'+id.upper()+'; EFFECT_ACCEPTANCE_PENDING'
     if not row['LegacyReference'] and id in java:row['LegacyReference']='SOURCE_TEXT_MENTION_ONLY_NOT_REGISTRATION_PROOF'
-    if kind not in ['item','block','active_skill','passive','entity','npc_entity','npc_role','school','infusion','perk','profession','biome','structure','modified_vanilla_structure','landmark','vfx_requirement','gui_requirement']:continue
+    if kind not in ['item','block','active_skill','passive','entity','npc_entity','npc_role','school','infusion','perk','profession','biome','structure','modified_vanilla_structure','landmark','vfx_requirement','gui_requirement','projectile','sound_event','particle_type']:continue
     if kind=='item': paths=[assetroot/'models/item'/f'{id}.json',assetroot/'textures/item'/f'{id}.png'];plan='AUTO_CREATE_3D' if row.get('Subtype')=='weapon' else 'AUTO_CREATE_2D'
     elif kind=='block':paths=[assetroot/'blockstates'/f'{id}.json',assetroot/'models/block'/f'{id}.json',assetroot/'textures/block'/f'{id}.png'];plan='AUTO_CREATE_3D'
     elif kind in ['entity','npc_entity']:paths=[assetroot/'textures/entity'/f'{id}.png',assetroot/'geo'/f'{id}.geo.json'];plan='AUTO_CREATE_3D'
@@ -215,7 +221,7 @@ for row in content.values():
 
 # Independent art evidence; no promotion from build, registry or framework evidence.
 quality=json.loads((ROOT/'docs/remake/asset_quality_overrides.json').read_text(encoding='utf-8'))
-visual_categories={'item','block','active_skill','passive','school','entity','npc_entity','infusion','perk','profession','biome','structure'}
+visual_categories={'item','block','active_skill','passive','school','entity','npc_entity','infusion','perk','profession','biome','structure','projectile','particle_type','sound_event'}
 for row in content.values():
     review=quality.get(row['ID'],{})
     for field,value in review.get('ContentStatus',{}).items():row[field]=value

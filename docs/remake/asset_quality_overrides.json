@@ -112,7 +112,7 @@
   "arcanaworld:fire_spark_slash": {
     "Category": "active_skill",
     "ArtStatus": "ART_REVIEW_PENDING",
-    "ArtIssues": "Stationary cutout and thin ribbon rejected. Bounded hybrid pass: colored flame ribbon, bright core, embers/smoke and server-confirmed animated impacts. Art and full motion acceptance pending; no endless camera-fixture polish.",
+    "ArtIssues": "OWNER_REJECTED_MAIN_SILHOUETTE: short trail window does not read as a coherent flame crescent; rear avatar occlusion; lacks full motion sequence. Hybrid method is technically witnessed, composition is not art accepted. Particle count is not the remedy.",
     "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
     "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
     "AssetFiles": [
@@ -134,5 +134,49 @@
     },
     "TextureTarget": "16x16 skill icon; 32x16 flame ribbon; four 16x16 impact frames",
     "Format": "PNG + original WAV + Ogg Vorbis; native custom particle"
+  },
+  "arcanaworld:caustic_acid_bubble": {
+    "Category": "projectile",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Technical child of canonical Caustic Spider acid attack, not a13th combat mob. Billboard asset exists; trajectory/collision/status, lifecycle and visual acceptance are not complete.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "Real combat witness includes corrosion; no isolated projectile motion/impact acceptance.",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/textures/entity/authored/acid_bubble.png"
+    ],
+    "TextureTarget": "16x16 RGBA",
+    "Format": "PNG + native projectile renderer"
+  },
+  "arcanaworld:skill.spark_slash": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg"
+    ],
+    "TextureTarget": "N/A — audio",
+    "Format": "Editable WAV + Ogg Vorbis",
+    "GeometryUVPivot": "N/A — audio",
+    "RigAnimation": "N/A — audio; release/impact event timing review required"
+  },
+  "arcanaworld:spark_slash": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/particles/spark_slash.json",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon.png"
+    ]
+  },
+  "arcanaworld:spark_slash_hit": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/particles/spark_slash_hit.json"
+    ]
   }
 }

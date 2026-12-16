@@ -1,6 +1,6 @@
 # First playable content manifest
 
-Base170d186; branch `codex/first-playable-interface`. Owner permits conditional R3 entry; Full R2 remains PENDING. **Custom content IDs and scoped onboarding are OWNER_APPROVED (OAD-ONBOARDING-01).** The attached Conditional R3 Implementation prompt explicitly requires ID approval before gameplay code. Shared UI components, sprites and a read-only skill-library preview are independently authorized.
+Base170d186; current branch `remake/r2-foundation` (interface work originated on `codex/first-playable-interface`; checkpoint335b1e5). Owner permits conditional R3 entry; Full R2 remains PENDING. **Custom content IDs and scoped onboarding are OWNER_APPROVED (OAD-ONBOARDING-01).** The attached Conditional R3 Implementation prompt explicitly requires ID approval before gameplay code. Shared UI components, sprites and a read-only skill-library preview are independently authorized.
 
 ## Revised custom-content proposal — supersedes rejected Vanilla-first selection
 

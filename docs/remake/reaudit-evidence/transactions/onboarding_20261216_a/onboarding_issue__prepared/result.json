@@ -1,0 +1,85 @@
+{
+  "scenario": "onboarding_issue__prepared",
+  "operation": "issue",
+  "committed": false,
+  "stage": "NEW",
+  "loans": 0,
+  "crossFileConsistent": true,
+  "repeatedReplayValidated": true,
+  "pendingNatureExperience": 0,
+  "embeddedActors": true,
+  "latencies": {
+    "atomic_file_io": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 25.5722,
+      "p95Ms": 25.5722,
+      "p99Ms": 25.5722,
+      "maxMs": 25.5722
+    },
+    "foundation_cast": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.006129166666666667,
+      "p95Ms": 0.0068,
+      "p99Ms": 0.0582,
+      "maxMs": 0.0582
+    },
+    "foundation_end_tick": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.385025,
+      "p95Ms": 2.7587,
+      "p99Ms": 5.5394,
+      "maxMs": 5.5394
+    },
+    "foundation_onboarding": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.09037916666666666,
+      "p95Ms": 0.2935,
+      "p99Ms": 1.721,
+      "maxMs": 1.721
+    },
+    "foundation_passive": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.08315833333333333,
+      "p95Ms": 0.0043,
+      "p99Ms": 1.9324,
+      "maxMs": 1.9324
+    },
+    "foundation_state": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.19944166666666666,
+      "p95Ms": 1.8051,
+      "p99Ms": 2.7119,
+      "maxMs": 2.7119
+    },
+    "foundation_transport": {
+      "count": 24,
+      "retained": 24,
+      "meanMs": 0.005916666666666666,
+      "p95Ms": 0.0227,
+      "p99Ms": 0.0571,
+      "maxMs": 0.0571
+    },
+    "journal_write": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 34.4878,
+      "p95Ms": 34.4878,
+      "p99Ms": 34.4878,
+      "maxMs": 34.4878
+    },
+    "recovery_total": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 43.758766666666666,
+      "p95Ms": 120.9749,
+      "p99Ms": 120.9749,
+      "maxMs": 120.9749
+    }
+  }
+}

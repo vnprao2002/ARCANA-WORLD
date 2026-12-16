@@ -1,0 +1,7 @@
+{
+  "scenario": "onboarding_claim__corrupt_journal",
+  "expectedFailClosed": true,
+  "originalsPreserved": true,
+  "quarantineVerified": true,
+  "consistencyRequirementPassed": true
+}

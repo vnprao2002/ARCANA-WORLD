@@ -1,0 +1,15 @@
+{
+  "ProductionSourceOrAssetChangesDuringAudit": [],
+  "AuditOnly": true,
+  "FreshRuntimeTests": false,
+  "GovernanceValidation": "ERROR_UTF8_CausticSpiderEntity_byte4406",
+  "AuthoredAssetValidation": "PASS_STATIC_ONLY_8_FRAMES",
+  "InterfaceValidation": "PASS_STATIC_ONLY_66_SPRITES",
+  "ProtectedFiles": 1625,
+  "ProtectedChanged": [],
+  "FullR2": "PENDING",
+  "FullR3": "PENDING",
+  "FullSemanticArtAudit": "OPEN",
+  "ExistingRuntimeXmlRoot": {},
+  "ExistingRuntimeXmlSHA256": "61ea0756c28da9807741ca9c6d9c28606318c34ce2cc185ca37a388e16e6a201"
+}

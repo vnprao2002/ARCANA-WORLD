@@ -1,0 +1,93 @@
+{
+  "scenario": "onboarding_claim__save_failure",
+  "operation": "claim",
+  "committed": true,
+  "stage": "COMPLETED",
+  "loans": 0,
+  "crossFileConsistent": true,
+  "repeatedReplayValidated": true,
+  "pendingNatureExperience": 25,
+  "embeddedActors": true,
+  "latencies": {
+    "atomic_file_io": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 6.905366666666667,
+      "p95Ms": 8.6005,
+      "p99Ms": 8.6005,
+      "maxMs": 8.6005
+    },
+    "foundation_cast": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.003758,
+      "p95Ms": 0.0049,
+      "p99Ms": 0.0257,
+      "maxMs": 0.0257
+    },
+    "foundation_end_tick": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.060338,
+      "p95Ms": 0.0427,
+      "p99Ms": 1.9429,
+      "maxMs": 1.9429
+    },
+    "foundation_onboarding": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.023468,
+      "p95Ms": 0.0125,
+      "p99Ms": 0.9685,
+      "maxMs": 0.9685
+    },
+    "foundation_passive": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.017214,
+      "p95Ms": 0.0065,
+      "p99Ms": 0.7275,
+      "maxMs": 0.7275
+    },
+    "foundation_state": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.012096,
+      "p95Ms": 0.0133,
+      "p99Ms": 0.1996,
+      "maxMs": 0.1996
+    },
+    "foundation_transport": {
+      "count": 50,
+      "retained": 50,
+      "meanMs": 0.003802,
+      "p95Ms": 0.0106,
+      "p99Ms": 0.081,
+      "maxMs": 0.081
+    },
+    "journal_write": {
+      "count": 1,
+      "retained": 1,
+      "meanMs": 6.5816,
+      "p95Ms": 6.5816,
+      "p99Ms": 6.5816,
+      "maxMs": 6.5816
+    },
+    "recovery_total": {
+      "count": 3,
+      "retained": 3,
+      "meanMs": 21.065466666666666,
+      "p95Ms": 52.2136,
+      "p99Ms": 52.2136,
+      "maxMs": 52.2136
+    },
+    "transaction_participant_io": {
+      "count": 2,
+      "retained": 2,
+      "meanMs": 9.7111,
+      "p95Ms": 10.4082,
+      "p99Ms": 10.4082,
+      "maxMs": 10.4082
+    }
+  }
+}
