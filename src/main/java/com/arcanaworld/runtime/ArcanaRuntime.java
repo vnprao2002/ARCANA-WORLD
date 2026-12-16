@@ -144,8 +144,13 @@ public final class ArcanaRuntime {
             }
         });
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
-            ServerPlayerEntity p=handler.getPlayer();state.store().view(p.getUuid());state.markDirty();
-            passives.resume(p);
+            ServerPlayerEntity p=handler.getPlayer();state.store().view(p.getUuid());
+            try{com.arcanaworld.item.LoanInventoryPolicy.requireTutorialLoanConsistency(p,state.store().onboarding(p.getUuid()));}
+            catch(IllegalStateException ambiguous){transactions.journal().fence();server.stop(false);throw ambiguous;}
+            // An interrupted encounter cannot resume after arrival without its live owned entity.
+            // This is idempotent; late-loaded training entities are discarded against the failed ledger.
+            if(registration!=null)registration.fail(p.getUuid());
+            state.markDirty();passives.resume(p);
             sendHello(p,true);
         });
         ServerPlayNetworking.registerGlobalReceiver(RuntimeMessage.Intent.ID,(packet,context)->context.server().execute(()->acceptIntent(context.player(),packet.json())));

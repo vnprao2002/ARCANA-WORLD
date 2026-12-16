@@ -112,7 +112,11 @@ public final class PassiveService implements PassiveLifecycle {
             if(stronger!=null&&stronger.getAmplifier()>0){burns.remove(entry.getKey());continue;}
             if(!target.isAlive()||target.isRemoved()||store.clock()>effect.end()){removeBurn(target);burns.remove(entry.getKey());continue;}
             if(store.clock()>=effect.nextDamage()){
-                target.damage(target.getDamageSources().onFire(),(float)PassiveParameters.current().fire().damagePerSecond());
+                var owner=server.getPlayerManager().getPlayer(effect.owner());
+                if(owner==null){removeBurn(target);burns.remove(entry.getKey());continue;}
+                // Preserve ON_FIRE mitigation/tags while retaining the real caster for reward/PvP attribution.
+                var source=new DamageSource(target.getDamageSources().onFire().getTypeRegistryEntry(),null,owner);
+                target.damage(source,(float)PassiveParameters.current().fire().damagePerSecond());
                 burns.put(entry.getKey(),new TimedEffect(effect.owner(),target,effect.end(),effect.nextDamage()+20));
             }
         }

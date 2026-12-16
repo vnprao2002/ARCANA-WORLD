@@ -75,6 +75,69 @@ public class FirstPlayableGameTest implements FabricGameTest {
             require(before.equals(after),"Death inventory path lost the loan");context.complete();
         });
     }
+    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=160)
+    public void joinEventReconcilesInterruptedEncounterWithoutReissuingLoan(TestContext context){
+        var p=player(context);var adapter=inventory(context);var state=PlayerPersistentState.get(context.getWorld().getServer());
+        context.runAtTick(70,()->{
+            adapter.register(p,ArcanaRuntime.contentSnapshot());var ready=state.store().onboarding(p.getUuid());state.store().onboarding(p.getUuid(),ready,ready.start(UUID.randomUUID()));
+            var sender=net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.getSender(p);
+            var event=net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.invoker();
+            event.onPlayReady(p.networkHandler,sender,context.getWorld().getServer());event.onPlayReady(p.networkHandler,sender,context.getWorld().getServer());
+            var failed=state.store().onboarding(p.getUuid());require(failed.stage()==OnboardingProgress.Stage.FAILED&&failed.loan().equals(ready.loan())&&failed.reward()==null,"Arrival left stale ACTIVE state or changed loan/reward");
+            com.arcanaworld.item.LoanInventoryPolicy.requireTutorialLoanConsistency(p,failed);context.complete();
+        });
+    }
+    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=160)
+    public void tutorialLoanConsistencyRejectsDuplicatesWithoutDeletingInventory(TestContext context){
+        var p=player(context);var adapter=inventory(context);var state=PlayerPersistentState.get(context.getWorld().getServer());
+        context.runAtTick(70,()->{
+            adapter.register(p,ArcanaRuntime.contentSnapshot());var progress=state.store().onboarding(p.getUuid());
+            com.arcanaworld.item.LoanInventoryPolicy.requireTutorialLoanConsistency(p,progress);
+            p.getInventory().setStack(8,p.getInventory().getStack(0).copy());boolean rejected=false;
+            try{com.arcanaworld.item.LoanInventoryPolicy.requireTutorialLoanConsistency(p,progress);}catch(IllegalStateException expected){rejected=true;}
+            require(rejected&&LoanComponents.borrowed(p.getInventory().getStack(0))&&LoanComponents.borrowed(p.getInventory().getStack(8)),"Ambiguous duplicates were accepted/deleted");
+            p.getInventory().setStack(8,ItemStack.EMPTY);p.getInventory().setStack(7,p.getInventory().removeStack(0));
+            com.arcanaworld.item.LoanInventoryPolicy.requireTutorialLoanConsistency(p,progress);context.complete();
+        });
+    }
+    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=180)
+    public void actualDeathAndRespawnRetainExactlyTheSameBorrowedSpear(TestContext context){
+        var p=player(context);var adapter=inventory(context);var state=PlayerPersistentState.get(context.getWorld().getServer());
+        context.runAtTick(70,()->{
+            adapter.register(p,ArcanaRuntime.contentSnapshot());var ready=state.store().onboarding(p.getUuid());var active=ready.start(UUID.randomUUID());state.store().onboarding(p.getUuid(),ready,active);
+            p.damage(p.getDamageSources().outOfWorld(),1000);require(!p.isAlive(),"Fixture did not actually die");
+            var replacement=context.getWorld().getServer().getPlayerManager().respawnPlayer(p,false,net.minecraft.entity.Entity.RemovalReason.KILLED);
+            int copies=0;for(int i=0;i<replacement.getInventory().size();i++)if(LoanComponents.belongsTo(replacement.getInventory().getStack(i),replacement.getUuid(),ready.loan()))copies++;
+            require(copies==1&&state.store().onboarding(replacement.getUuid()).loan().equals(ready.loan()),"Actual respawn lost/duplicated loan identity");
+            require(state.store().view(replacement.getUuid()).awakened().contains("arcanaworld:fire"),"Death reset awakening");context.complete();
+        });
+    }
+    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=100)
+    public void causticSpiderDeathCleanupUsesCanonicalFortyTicks(TestContext context){
+        var spider=new com.arcanaworld.entity.CausticSpiderEntity(CreatureContentRegistry.CAUSTIC_SPIDER,context.getWorld());spider.setAiDisabled(true);
+        spider.setPosition(net.minecraft.util.math.Vec3d.ofCenter(context.getAbsolutePos(new net.minecraft.util.math.BlockPos(2,2,2))));context.getWorld().spawnEntity(spider);
+        context.runAtTick(10,()->{spider.damage(spider.getDamageSources().outOfWorld(),1000);require(!spider.isAlive(),"Death fixture still alive");});
+        context.runAtTick(46,()->require(!spider.isRemoved(),"Corpse removed before40ticks"));
+        context.runAtTick(53,()->{require(spider.isRemoved(),"Corpse remained beyond40ticks");context.complete();});
+    }
+    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=240)
+    public void fireBurnFinisherKeepsOwnerCreditAndSettlesTrainingOnce(TestContext context){
+        var p=player(context);var adapter=inventory(context);var state=PlayerPersistentState.get(context.getWorld().getServer());
+        var spider=new com.arcanaworld.entity.CausticSpiderEntity(CreatureContentRegistry.CAUSTIC_SPIDER,context.getWorld());spider.setAiDisabled(true);
+        var position=context.getAbsolutePos(new net.minecraft.util.math.BlockPos(2,2,2));p.refreshPositionAndAngles(position.getX(),position.getY(),position.getZ(),0,0);spider.setPosition(position.getX(),position.getY(),position.getZ()+3);context.getWorld().spawnEntity(spider);spider.setHealth(12);
+        context.runAtTick(70,()->{
+            adapter.register(p,ArcanaRuntime.contentSnapshot());var ready=state.store().onboarding(p.getUuid());var encounter=UUID.randomUUID();spider.training(p.getUuid(),encounter);state.store().onboarding(p.getUuid(),ready,ready.start(encounter));ArcanaRuntime.passives().activate(p);
+            var request=ArcanaRuntime.helloContract(p);request.addProperty("kind","cast");request.addProperty("requestId",1);request.addProperty("slot",0);
+            var aim=spider.getBoundingBox().getCenter().subtract(p.getEyePos()).normalize();request.addProperty("x",aim.x);request.addProperty("y",aim.y);request.addProperty("z",aim.z);ArcanaRuntime.acceptIntent(p,request.toString());
+        });
+        context.runAtTick(78,()->require(spider.isAlive()&&spider.getHealth()<2&&spider.hasStatusEffect(ArcanaStatusEffects.BURN),"Fixture must survive initial hit and die from real Burn"));
+        context.runAtTick(155,()->{
+            var completed=state.store().onboarding(p.getUuid());require(!spider.isAlive()&&completed.stage()==OnboardingProgress.Stage.COMPLETED,"Burn finisher lost training owner credit");
+            require(completed.reward().pendingNatureExperience()==25,"Burn completion lost pending receipt");
+            require(!LoanComponents.borrowed(p.getInventory().getStack(0)),"Burn completion did not revoke loan");
+            var receipt=completed.reward().id();adapter.claimItems(p);require(!adapter.claimItems(p)&&state.store().onboarding(p.getUuid()).reward().id().equals(receipt),"Burn reward replay changed receipt");context.complete();
+        });
+    }
     @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=180)
     public void productionSparkSlashAppliesRealFireDamageAndBurnAfterWindup(TestContext context){
         var p=player(context);var state=PlayerPersistentState.get(context.getWorld().getServer());

@@ -19,6 +19,18 @@ public final class LoanInventoryPolicy {
         return packet.getActionType()!=SlotActionType.SWAP
                 &&!(packet.getActionType()==SlotActionType.QUICK_MOVE&&handler==player.playerScreenHandler);
     }
+    /** Arrival validation never repairs ambiguous inventory by deleting or reissuing an item. */
+    public static void requireTutorialLoanConsistency(ServerPlayerEntity player,com.arcanaworld.player.OnboardingProgress progress){
+        int count=0;
+        for(int i=0;i<player.getInventory().size();i++){
+            var stack=player.getInventory().getStack(i);var loan=stack.get(LoanComponents.CONTRACT);
+            if(loan==null||!loan.purpose().equals(com.arcanaworld.player.OnboardingInventory.PURPOSE))continue;
+            if(stack.getCount()!=1||!loan.owner().equals(player.getUuid())||!loan.loan().equals(progress.loan()))throw new IllegalStateException("Ambiguous tutorial loan identity; inventory retained");
+            count++;
+        }
+        boolean expected=progress.stage()==com.arcanaworld.player.OnboardingProgress.Stage.READY||progress.stage()==com.arcanaworld.player.OnboardingProgress.Stage.ACTIVE||progress.stage()==com.arcanaworld.player.OnboardingProgress.Stage.FAILED;
+        if(count!=(expected?1:0))throw new IllegalStateException("Tutorial loan inventory/ledger mismatch; no automatic reissue or deletion");
+    }
     public static void copyAfterRespawn(ServerPlayerEntity previous,ServerPlayerEntity next){
         for(int i=0;i<previous.getInventory().size();i++){
             var stack=previous.getInventory().getStack(i);var contract=stack.get(LoanComponents.CONTRACT);if(contract==null)continue;

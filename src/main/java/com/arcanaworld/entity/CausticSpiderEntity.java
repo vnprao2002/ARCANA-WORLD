@@ -57,6 +57,15 @@ public final class CausticSpiderEntity extends HostileEntity implements ChargeSt
     }
     @Override public boolean chargingOrLeaping(){return phase()==Phase.LEAP;}
     @Override public void tick(){super.tick();if(!getWorld().isClient)dataTracker.set(CLIMBING,horizontalCollision);}
+    /** File08 §3.2: keep the death presentation for40ticks; Vanilla's default is20. */
+    @Override protected void updatePostDeath(){
+        deathTime++;
+        if(deathTime>=40&&!getWorld().isClient()&&!isRemoved()){
+            getWorld().sendEntityStatus(this,net.minecraft.entity.EntityStatuses.ADD_DEATH_PARTICLES);
+            remove(Entity.RemovalReason.KILLED);
+        }
+    }
+
     @Override protected void mobTick(){
         super.mobTick();if(!(getWorld() instanceof ServerWorld world)||!isAlive())return;
         if(anchor==null)anchor=getBlockPos();phaseTicks++;attackCooldown=Math.max(0,attackCooldown-1);specialCooldown=Math.max(0,specialCooldown-1);alertCooldown=Math.max(0,alertCooldown-1);
