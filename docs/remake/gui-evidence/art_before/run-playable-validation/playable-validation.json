@@ -1,0 +1,72 @@
+{
+  "status": "FAIL_COMBAT",
+  "world": "playable_validation_73c29a03",
+  "acceptedCasts": 2,
+  "confirmedReleases": 2,
+  "normalKeybindingPulses": 4,
+  "screenshotsRequested": 3,
+  "screenshotsSavedAtReport": 3,
+  "evidence": [
+    {
+      "tick": 166,
+      "kind": "stage",
+      "value": "JOIN"
+    },
+    {
+      "tick": 190,
+      "kind": "actualPlayer",
+      "value": "net.minecraft.client.network.ClientPlayerEntity"
+    },
+    {
+      "tick": 190,
+      "kind": "stage",
+      "value": "OFFICIAL"
+    },
+    {
+      "tick": 263,
+      "kind": "stage",
+      "value": "NEW_DIALOG"
+    },
+    {
+      "tick": 283,
+      "kind": "stage",
+      "value": "REGISTERED"
+    },
+    {
+      "tick": 287,
+      "kind": "stage",
+      "value": "READY_DIALOG"
+    },
+    {
+      "tick": 287,
+      "kind": "screenshot",
+      "value": "registration_new.png"
+    },
+    {
+      "tick": 291,
+      "kind": "screenshot",
+      "value": "registration_ready.png"
+    },
+    {
+      "tick": 307,
+      "kind": "stage",
+      "value": "STARTED"
+    },
+    {
+      "tick": 313,
+      "kind": "stage",
+      "value": "FIGHT"
+    },
+    {
+      "tick": 319,
+      "kind": "screenshot",
+      "value": "training_started.png"
+    },
+    {
+      "tick": 3586,
+      "kind": "combatFailure",
+      "value": "Player died under actual canonical combat"
+    }
+  ],
+  "scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE"
+}
