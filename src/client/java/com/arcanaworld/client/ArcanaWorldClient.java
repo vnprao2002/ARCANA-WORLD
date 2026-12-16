@@ -49,6 +49,11 @@ public final class ArcanaWorldClient implements ClientModInitializer {
     public void onInitializeClient() {
         if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) {
             RuntimeProtocolClient.initialize();
+            com.arcanaworld.client.gui.InterfaceClient.initialize();
+            com.arcanaworld.client.vfx.SpellVisualClient.initialize();
+            com.arcanaworld.client.render.CombatItemModels.initialize();
+            com.arcanaworld.client.render.CreatureRenderers.initialize();
+            com.arcanaworld.client.gui.CombatControls.initialize();
             return;
         }
         VfxPerformanceConfig.load(MinecraftClient.getInstance());

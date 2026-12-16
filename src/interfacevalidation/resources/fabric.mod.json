@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanaworld_interface_validation",
+  "version": "1.0.0",
+  "name": "Interface rendering validation (development only)",
+  "environment": "client",
+  "entrypoints": {"client": ["com.arcanaworld.validation.InterfaceRenderingValidation"]},
+  "depends": {"arcanaworld": "*", "fabric-api": "*"}
+}

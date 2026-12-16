@@ -1,0 +1,49 @@
+{
+  "scope": "REAL_CLIENT_INTEGRATED_SERVER; ONBOARDING_LOOP_PASSED; RELEASE_PACKET_CAPTURE_DID_NOT_VISUALLY_ESTABLISH_SLASH; ART_REVIEW_PENDING",
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "9b383047f60c9ca9edb4e6959763c4493ba947eb06386afa13049fd492c004ca"
+    },
+    {
+      "source": "art-playable-refined.log",
+      "sha256": "86ef07bf073dbb4649f6c512d58a1c0b11475219ef6f3a370994dd83afc3f213"
+    },
+    {
+      "source": "run-playable-validation/screenshots/completed_receipt.png",
+      "sha256": "21e2e29962d4392b532229f1f0efeb2a301432db8b114c24c42ff3986933b9ca"
+    },
+    {
+      "source": "run-playable-validation/screenshots/loot_delivered.png",
+      "sha256": "71bf374596c1a45dd8eec106fbc52748388b2bb3bcb8aecc1ae47030f44541fe"
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_new.png",
+      "sha256": "ca5cdd85948ba5fff1dc5cb43ad3e413c5a4554e14986b283699fe9b4aa5541d"
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_ready.png",
+      "sha256": "6ac918f7e819e4001f40b8025208908e7326e2547b157595ec36a557830e6cf4"
+    },
+    {
+      "source": "run-playable-validation/screenshots/resumed_world.png",
+      "sha256": "6f9f160dd51e3cba4a310433f6838b7adb38f9f333cd8076727a92cb320ed9ab"
+    },
+    {
+      "source": "run-playable-validation/screenshots/skill_library_connected.png",
+      "sha256": "2c0a7bcdeb7ea44eaecd87c2588856fece5a3cdf4714550d310fd1d9e766c09f"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_release.png",
+      "sha256": "15af2f1065abcb0694c6e2eeae783de34b9ca0c213dac55915aeec813f1be580"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_completed.png",
+      "sha256": "ce8f8ccdca5248e1d35defe3391302d1aae7bb87707123460d24f2a334ecaa37"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_started.png",
+      "sha256": "e54f61d7dea0b2dc9efd4d9588f6da01df2f4d908a9fdb63894463ac3e2c56a7"
+    }
+  ]
+}

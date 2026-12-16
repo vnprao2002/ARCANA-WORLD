@@ -46,7 +46,7 @@ public abstract class LivingEntityDamageMixin {
 
     @ModifyVariable(method = "damage", at = @At("HEAD"), argsOnly = true)
     private float arcanaworld$modifyDamage(float amount, DamageSource source) {
-        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return amount;
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return com.arcanaworld.combat.SpearCombat.modify((LivingEntity)(Object)this,source,amount);
         LivingEntity self = (LivingEntity) (Object) this;
 
         // Combat State Tagging (IMP-014):

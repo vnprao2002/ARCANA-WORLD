@@ -1,0 +1,486 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "palette": {
+    "background": "#171B24",
+    "panel": "#292F3B",
+    "border": "#515B6A",
+    "primary": "#9575CD",
+    "selected": "#D5B35C",
+    "success": "#65B879",
+    "danger": "#CF5C5C",
+    "mana": "#4BAACD",
+    "disabled": "#777D87",
+    "text": "#E7EAF0",
+    "stud": "#A6AFBD",
+    "hover": "#62488F",
+    "pressed": "#493568",
+    "button": "#523A78"
+  },
+  "regions": {
+    "panel": {
+      "x": 0,
+      "y": 208,
+      "width": 32,
+      "height": 32,
+      "border": 9
+    },
+    "title": {
+      "x": 16,
+      "y": 0,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "button_normal": {
+      "x": 0,
+      "y": 16,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "close_normal": {
+      "x": 100,
+      "y": 16,
+      "width": 16,
+      "height": 16,
+      "border": 2
+    },
+    "button_hover": {
+      "x": 24,
+      "y": 16,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "close_hover": {
+      "x": 120,
+      "y": 16,
+      "width": 16,
+      "height": 16,
+      "border": 2
+    },
+    "button_pressed": {
+      "x": 48,
+      "y": 16,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "close_pressed": {
+      "x": 140,
+      "y": 16,
+      "width": 16,
+      "height": 16,
+      "border": 2
+    },
+    "button_disabled": {
+      "x": 72,
+      "y": 16,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "close_disabled": {
+      "x": 160,
+      "y": 16,
+      "width": 16,
+      "height": 16,
+      "border": 2
+    },
+    "tab_normal": {
+      "x": 0,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "tab_hover": {
+      "x": 24,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "tab_selected": {
+      "x": 48,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "tab_disabled": {
+      "x": 72,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "slot": {
+      "x": 0,
+      "y": 64,
+      "width": 18,
+      "height": 18,
+      "border": 2
+    },
+    "slot_selected": {
+      "x": 22,
+      "y": 64,
+      "width": 18,
+      "height": 18,
+      "border": 0
+    },
+    "slot_locked": {
+      "x": 44,
+      "y": 64,
+      "width": 18,
+      "height": 18,
+      "border": 0
+    },
+    "cooldown_overlay": {
+      "x": 66,
+      "y": 64,
+      "width": 16,
+      "height": 16,
+      "border": 0
+    },
+    "keybind": {
+      "x": 86,
+      "y": 64,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "progress_track": {
+      "x": 0,
+      "y": 88,
+      "width": 12,
+      "height": 8,
+      "border": 2
+    },
+    "progress_danger": {
+      "x": 16,
+      "y": 88,
+      "width": 8,
+      "height": 4,
+      "border": 0
+    },
+    "progress_mana": {
+      "x": 28,
+      "y": 88,
+      "width": 8,
+      "height": 4,
+      "border": 0
+    },
+    "progress_success": {
+      "x": 40,
+      "y": 88,
+      "width": 8,
+      "height": 4,
+      "border": 0
+    },
+    "progress_primary": {
+      "x": 52,
+      "y": 88,
+      "width": 8,
+      "height": 4,
+      "border": 0
+    },
+    "progress_selected": {
+      "x": 64,
+      "y": 88,
+      "width": 8,
+      "height": 4,
+      "border": 0
+    },
+    "checkbox_off": {
+      "x": 0,
+      "y": 104,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "checkbox_on": {
+      "x": 16,
+      "y": 104,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "checkbox_disabled_off": {
+      "x": 32,
+      "y": 104,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "checkbox_disabled_on": {
+      "x": 48,
+      "y": 104,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "scroll_track": {
+      "x": 68,
+      "y": 104,
+      "width": 8,
+      "height": 16,
+      "border": 2
+    },
+    "scroll_thumb": {
+      "x": 80,
+      "y": 104,
+      "width": 8,
+      "height": 8,
+      "border": 2
+    },
+    "scroll_hover": {
+      "x": 92,
+      "y": 104,
+      "width": 8,
+      "height": 8,
+      "border": 2
+    },
+    "separator": {
+      "x": 0,
+      "y": 128,
+      "width": 16,
+      "height": 2,
+      "border": 0
+    },
+    "tooltip": {
+      "x": 0,
+      "y": 136,
+      "width": 12,
+      "height": 12,
+      "border": 2
+    },
+    "arrow_up": {
+      "x": 16,
+      "y": 136,
+      "width": 8,
+      "height": 8,
+      "border": 0
+    },
+    "arrow_down": {
+      "x": 28,
+      "y": 136,
+      "width": 8,
+      "height": 8,
+      "border": 0
+    },
+    "arrow_left": {
+      "x": 40,
+      "y": 136,
+      "width": 8,
+      "height": 8,
+      "border": 0
+    },
+    "arrow_right": {
+      "x": 52,
+      "y": 136,
+      "width": 8,
+      "height": 8,
+      "border": 0
+    },
+    "focus_ring": {
+      "x": 76,
+      "y": 136,
+      "width": 18,
+      "height": 18,
+      "border": 0
+    },
+    "secondary_normal": {
+      "x": 104,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "secondary_hover": {
+      "x": 128,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "secondary_pressed": {
+      "x": 152,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "secondary_disabled": {
+      "x": 176,
+      "y": 40,
+      "width": 20,
+      "height": 20,
+      "border": 2
+    },
+    "card_normal": {
+      "x": 104,
+      "y": 64,
+      "width": 20,
+      "height": 18,
+      "border": 3
+    },
+    "card_hover": {
+      "x": 128,
+      "y": 64,
+      "width": 20,
+      "height": 18,
+      "border": 3
+    },
+    "card_selected": {
+      "x": 152,
+      "y": 64,
+      "width": 20,
+      "height": 18,
+      "border": 3
+    },
+    "inset": {
+      "x": 104,
+      "y": 88,
+      "width": 16,
+      "height": 16,
+      "border": 3
+    },
+    "mana_glyph": {
+      "x": 128,
+      "y": 88,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "arcana_crest": {
+      "x": 144,
+      "y": 88,
+      "width": 16,
+      "height": 16,
+      "border": 0
+    },
+    "school_fire": {
+      "x": 0,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_water": {
+      "x": 20,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_earth": {
+      "x": 40,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_wind": {
+      "x": 60,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_plant": {
+      "x": 80,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_lightning": {
+      "x": 100,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_ice": {
+      "x": 120,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_metal": {
+      "x": 140,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_poison": {
+      "x": 160,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_light": {
+      "x": 180,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_shadow": {
+      "x": 200,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_sound": {
+      "x": 220,
+      "y": 168,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_blood": {
+      "x": 0,
+      "y": 188,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_gravity": {
+      "x": 20,
+      "y": 188,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_spatial": {
+      "x": 40,
+      "y": 188,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_chrono": {
+      "x": 60,
+      "y": 188,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    },
+    "school_chaos": {
+      "x": 80,
+      "y": 188,
+      "width": 12,
+      "height": 12,
+      "border": 0
+    }
+  }
+}

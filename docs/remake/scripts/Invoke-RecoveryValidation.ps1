@@ -8,14 +8,16 @@ if(Test-Path -LiteralPath $world){throw 'Require a fresh disposable scenario; no
 $dirty=& git -c "safe.directory=$root" status --porcelain -- src build.gradle
 if($dirty){throw 'Freeze source/build in a commit before crash testing'}
 $revision=& git -c "safe.directory=$root" rev-parse HEAD
+$faultMode=($Scenario -split '__')[-1]
 $run=Split-Path $world -Parent
 $output=Join-Path $root "docs/remake/reaudit-evidence/transactions/$RunId/$Scenario"
 New-Item -ItemType Directory -Path (Join-Path $run 'reports'),$output -Force | Out-Null
 Get-ChildItem (Join-Path $root 'src') -Recurse -File | Sort-Object FullName | ForEach-Object { [pscustomobject]@{Path=$_.FullName.Substring($root.Length+1).Replace('\','/');SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} } | Export-Csv (Join-Path $output 'source-hashes.csv') -NoTypeInformation -Encoding utf8
-[ordered]@{Revision=$revision;Scenario=$Scenario;RunId=$RunId;UserDate='2026-12-15 Asia/Bangkok';EmbeddedActors=$true} | ConvertTo-Json | Set-Content (Join-Path $output 'provenance.json')
+[ordered]@{Revision=$revision;Scenario=$Scenario;RunId=$RunId;StartedUtc=[DateTime]::UtcNow.ToString('o');EmbeddedActors=$true;Scope='Disposable Minecraft JVM; not real-client multiplayer'} | ConvertTo-Json | Set-Content (Join-Path $output 'provenance.json')
+Get-ChildItem (Join-Path $root 'build/libs') -Filter '*.jar' | ForEach-Object {[pscustomobject]@{File=$_.Name;SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}} | Export-Csv (Join-Path $output 'production-artifact-hashes.csv') -NoTypeInformation -Encoding utf8
 $gradle=Join-Path $root 'gradlew.bat'
 $common=@('runRecoveryValidation',"-Parcanaworld_recovery_scenario=$Scenario","-Parcanaworld_recovery_run=$RunId",'--offline','--no-daemon')
-$phases=@('crash');if($Scenario.StartsWith('recovery_')){$phases+=@('recover_crash')}
+$phases=@('crash');if($faultMode.StartsWith('recovery_')){$phases+=@('recover_crash')}
 foreach($phase in $phases){
     $launch=Start-Process -FilePath $gradle -ArgumentList ($common+@("-Parcanaworld_recovery_phase=$phase")) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $output "$phase-launch.log") -RedirectStandardError (Join-Path $output "$phase-error.log")
     $marker=Join-Path $world 'recovery_checkpoint.json';$deadline=[DateTime]::UtcNow.AddMinutes(6);$point=$null
@@ -25,7 +27,7 @@ foreach($phase in $phases){
         if([DateTime]::UtcNow -gt $deadline){throw 'Checkpoint timeout; no arbitrary process was terminated'}
         Start-Sleep -Milliseconds 200
     }
-    if($Scenario -ne 'save_failure'){
+    if($faultMode -ne 'save_failure'){
         $target=Get-CimInstance Win32_Process -Filter "ProcessId = $($point.pid)"
         if($target.Name -ne 'java.exe' -or $target.CommandLine -notmatch 'net.fabricmc.devlaunchinjector.Main'){throw 'Refusing unexpected process'}
         Stop-Process -Id $point.pid -Force
@@ -34,7 +36,7 @@ foreach($phase in $phases){
     Copy-Item -LiteralPath $marker -Destination (Join-Path $output "checkpoint-$phase.json")
     Copy-Item -LiteralPath (Join-Path $run 'logs/latest.log') -Destination (Join-Path $output "$phase-server.log")
 }
-if($Scenario -eq 'corrupt_journal'){
+if($faultMode -eq 'corrupt_journal'){
     $record=Join-Path $world "data/transactions/$($point.transaction).json"
     Add-Content -LiteralPath $record -Value '!'
     $corruptHash=(Get-FileHash -LiteralPath $record -Algorithm SHA256).Hash
@@ -44,7 +46,7 @@ if($Scenario -eq 'corrupt_journal'){
     $modHash=(Get-FileHash -LiteralPath $modFile -Algorithm SHA256).Hash
 }
 & $gradle @common '-Parcanaworld_recovery_phase=verify' *> (Join-Path $output 'restart-launch.log')
-if($Scenario -eq 'corrupt_journal'){
+if($faultMode -eq 'corrupt_journal'){
     if($LASTEXITCODE -eq 0 -or -not(Select-String -LiteralPath (Join-Path $output 'restart-launch.log') -Pattern 'Journal recovery rejected' -Quiet)){throw 'Corrupt journal did not fail closed'}
     if((Get-FileHash -LiteralPath $record -Algorithm SHA256).Hash -ne $corruptHash -or (Get-FileHash -LiteralPath $playerFile -Algorithm SHA256).Hash -ne $playerHash -or (Get-FileHash -LiteralPath $modFile -Algorithm SHA256).Hash -ne $modHash){throw 'Corrupt recovery overwrote original data'}
     if(-not(Get-ChildItem -LiteralPath (Split-Path $record -Parent) -Filter '*.quarantine-*')){throw 'Missing corrupt journal quarantine'}

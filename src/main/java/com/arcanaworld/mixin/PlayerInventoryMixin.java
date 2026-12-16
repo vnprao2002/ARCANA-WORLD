@@ -27,13 +27,13 @@ public abstract class PlayerInventoryMixin {
 
     @Inject(method = "dropAll", at = @At("HEAD"))
     private void arcanaworld$preserveSoulboundBeforeDrop(CallbackInfo ci) {
-        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return;
+        boolean remake = com.arcanaworld.runtime.ArcanaRuntime.enabled();
         arcanaworld$savedSoulbound.clear();
         int globalIndex = 0;
         for (DefaultedList<ItemStack> list : combinedInventory) {
             for (int i = 0; i < list.size(); i++) {
                 ItemStack stack = list.get(i);
-                if (!stack.isEmpty() && stack.getItem() instanceof ArcanaIdCardItem) {
+                if (!stack.isEmpty() && (remake ? com.arcanaworld.item.LoanComponents.borrowed(stack) : stack.getItem() instanceof ArcanaIdCardItem)) {
                     arcanaworld$savedSoulbound.put(globalIndex, stack.copy());
                     list.set(i, ItemStack.EMPTY);
                 }
@@ -44,7 +44,6 @@ public abstract class PlayerInventoryMixin {
 
     @Inject(method = "dropAll", at = @At("RETURN"))
     private void arcanaworld$restoreSoulboundAfterDrop(CallbackInfo ci) {
-        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return;
         if (arcanaworld$savedSoulbound.isEmpty()) {
             return;
         }

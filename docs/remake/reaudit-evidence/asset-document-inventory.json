@@ -1,0 +1,170 @@
+[
+  {
+    "path": "docs/integrated_rework/00_MASTER_INDEX.md",
+    "lines": 188,
+    "sha256": "c797c9266f16135f161c2ebc7625305b361054bb9d59ee2ffc59e20af38bbff1",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/01_GAME_LORE_AND_WORLD_SETTING.md",
+    "lines": 298,
+    "sha256": "77fcb0d1ffbcc7803e6277405e836ce1625aa83aaf159a5c4fd859429a3dd067",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md",
+    "lines": 307,
+    "sha256": "7a5afb34616bba78fac6e9e6aeb067ac5aeb1b6d1c130c5cf70583bd3e0bb0f6",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md",
+    "lines": 489,
+    "sha256": "d3e6bc864cfd50085f16af2a7a756ce957ca464694c9d770e305a04e124e8544",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md",
+    "lines": 427,
+    "sha256": "a9aaea67d21aabae911f141ca00f27261e19a5fd8b2c2765c1720b7209ae6246",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md",
+    "lines": 540,
+    "sha256": "f37940e3a56b43569a830cdd7d9b6d5aabc339a95ad4966ad02ac116ab8e2657",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md",
+    "lines": 336,
+    "sha256": "b76bcb565c3a1edec5aa457d9d3213733c88e7505a17699df9a7dc922b980b14",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/07_STRUCTURES_AND_WORLDGEN.md",
+    "lines": 264,
+    "sha256": "dc1091a51dad3bceaaa88cc86bad7781b4ef27965afa01b234546e968b92c817",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/08_ENTITIES_MOBS_AND_BEAST_TAMING.md",
+    "lines": 274,
+    "sha256": "80acc72377037bf55f12623dba7e39c21c9d488393126c6a849b4fe728d7c3c6",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/09_PROFESSIONS_AND_SKILL_TREES.md",
+    "lines": 286,
+    "sha256": "4b152b70cf85359f0c3a209e7fdd25ba0fab6ccb5b0e31487eae7173dce5d27e",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/10_BIOMES_CATALOG.md",
+    "lines": 237,
+    "sha256": "774b72001e7e80faffd77cbf185b2baf159dae70a676f9bccd23d06e05ed2ca1",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md",
+    "lines": 1402,
+    "sha256": "2eacc91c8e3d63bd2a5bf2a17dbcf69d1506db4a0cc27d368db43fa304b3d264",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/DESIGN_DECISION_LOG.md",
+    "lines": 184,
+    "sha256": "ff55e7a1c09c092226943ce86f89b5b0bcb7a15529b82df6813a8ea5de847445",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/DOCUMENT_AUDIT.md",
+    "lines": 109,
+    "sha256": "0263a6862c5012ac94d0e9ded86964d8bf26f2d30863ee687691d819520329b9",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/DOCUMENT_VALIDATION_REPORT.md",
+    "lines": 116,
+    "sha256": "97ee408e95fb64cce0a040a1a1c1c1379a31f4f73822936677c3c25836ad4947",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/integrated_rework/SYSTEM_ARCHITECTURE.md",
+    "lines": 262,
+    "sha256": "c1b54d830b11979112cfd08f7e1795182911d967ef11e67096a9bbafb27171cd",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/vfx/VFX_ART_DIRECTION.md",
+    "lines": 44,
+    "sha256": "7048bad1fa5419ad410a5584a4aec196b2b193d9f21598a2ad71dfef75126980",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/GUI_DESIGN_SYSTEM.md",
+    "lines": 47,
+    "sha256": "3f78af4a044561ed38abc79ce8272fa039911d16bb965c1c2c09279f95c51a23",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/REMAKE_ROADMAP.md",
+    "lines": 44,
+    "sha256": "ffe81b723fb8d6249573bd3223e6a7288748d1b6639ff1e7d620b38ca03689ec",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/TECHNICAL_CONTRACT.md",
+    "lines": 159,
+    "sha256": "99faf5a59946fecb6ff7fb5018c74e61507d2fdedf9df5570e27c8d2ec66e18f",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/OWNER_BLOCKBENCH_TASKS.md",
+    "lines": 28,
+    "sha256": "98cedca1e1981430d5d7ff4fba17962cbb7e525a8df59e80b723f2bc8b32f51e",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/REMAKE_MASTER_INDEX.md",
+    "lines": 59,
+    "sha256": "2d0b7832cf062bd9d4b9e8dbe7a575de463e001c8726157ff5f81f1f43ad44fa",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/REMAKE_ASSET_MASTER_MANIFEST.md",
+    "lines": 696,
+    "sha256": "aaf5cf04b786384ce1b1ee5bb7a7fce153374db75037e9608914472b7f79651a",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/REMAKE_CONTENT_COMPLETION_MATRIX.md",
+    "lines": 1168,
+    "sha256": "6662d55974774bc7fcf33b410803b92d343e9dcc5704967ebefb09e66d70676b",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md",
+    "lines": 43,
+    "sha256": "4b3b440e27d06a2710f51f82f0f6c56998defbfc33549c2c91672875a5e96365",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/ONBOARDING_SPEC.md",
+    "lines": 41,
+    "sha256": "dd6a2dceba4fad3eba3391f4660987dcc0bcd62ec999cd9edf5bc912ae90620b",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/NETWORK_PROTOCOL_SPEC.md",
+    "lines": 15,
+    "sha256": "3bab32dd044af3f86f9524eea2cf0bebd293325fd29768484200f68b914f5e86",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  },
+  {
+    "path": "docs/remake/PERSISTENCE_AND_RECOVERY_SPEC.md",
+    "lines": 67,
+    "sha256": "c00be78e03023813c9f067db839dc1e5a78f103f61ebe485b9d2c051177ad5ea",
+    "review": "FULL_TEXT_INDEXED_NOT_EXHAUSTIVELY_SEMANTICALLY_REVIEWED"
+  }
+]

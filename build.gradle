@@ -122,6 +122,42 @@ sourceSets.create('protocoltest') {
     compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.main.compileClasspath + sourceSets.client.compileClasspath
     runtimeClasspath += compileClasspath
 }
+sourceSets.create('interfacevalidation') {
+    compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.main.compileClasspath + sourceSets.client.compileClasspath
+    runtimeClasspath += compileClasspath
+}
+if (project.findProperty('arcanaworld_interface_validation') == 'true') {
+    sourceSets.client.runtimeClasspath += sourceSets.interfacevalidation.output
+    loom.mods { arcanaworld_interface_validation { sourceSet sourceSets.interfacevalidation } }
+    loom.runs {
+        interfaceValidationClient {
+            client()
+            source sourceSets.client
+            runDir 'run-interface-validation'
+            property 'arcanaworld.runtime', 'remake'
+            vmArgs '-Xms256m', '-Xmx1536m'
+            programArgs '--username', 'ArcanaInterfaceTest', '--width', '1920', '--height', '1080'
+        }
+        playableValidationClient {
+            client()
+            source sourceSets.client
+            runDir 'run-playable-validation'
+            property 'arcanaworld.runtime', 'remake'
+            property 'arcanaworld.validation.gameplay', 'true'
+            def requestedPerspective = project.findProperty('arcanaworld_validation_perspective') ?: 'first'
+            if (!(requestedPerspective in ['first', 'rear', 'front'])) throw new GradleException('Invalid validation perspective')
+            property 'arcanaworld.validation.perspective', requestedPerspective
+            property 'arcanaworld.validation.motion', (project.findProperty('arcanaworld_validation_motion') == 'true').toString()
+            def validationWorld = project.findProperty('arcanaworld_validation_world') ?: ''
+            if (validationWorld && !(validationWorld ==~ /playable_validation_[0-9a-f]{8}/)) throw new GradleException('Invalid disposable validation world')
+            property 'arcanaworld.validation.world', validationWorld
+            vmArgs '-Xms256m', '-Xmx1536m'
+            programArgs '--username', 'ArcanaPlaytest', '--width', '1280', '--height', '720'
+        }
+    }
+    tasks.named('runInterfaceValidationClient') { dependsOn tasks.named('interfacevalidationClasses') }
+    tasks.named('runPlayableValidationClient') { dependsOn tasks.named('interfacevalidationClasses') }
+}
 if (project.findProperty('arcanaworld_protocol_probe') == 'true') {
     loom.mods { arcanaworld_protocol_probe { sourceSet sourceSets.protocoltest } }
 }

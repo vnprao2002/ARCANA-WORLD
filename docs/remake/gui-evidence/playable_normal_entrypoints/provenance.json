@@ -1,0 +1,41 @@
+{
+  "scope": "ONE_REAL_DEV_CLIENT_AND_INTEGRATED_SERVER_ONLY; AUTOMATED_INPUT; BEFORE_SPEAR_UV_CORRECTION; NO_DEDICATED_MP_OR_CRASH_ACCEPTANCE",
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "e98e61570507d342c84b769f57d3daa2f719236f6d23a52f15b8b17bc7feb320"
+    },
+    {
+      "source": "art-playable-diagnostic.log",
+      "sha256": "2420643008f94a991ff848e2cc040a3935b3fe7a4af00fb563e5270c05884887"
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_new.png",
+      "sha256": "7c56a5e5dd5959706bbf949056d72eb84393848cba3d2c889a393265d57ca0d5"
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_ready.png",
+      "sha256": "26a0c244dff6395bbcff44d001f86c29b93de999870420f2940af09f87ab927d"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_started.png",
+      "sha256": "79598e656e5955af66e2f7058d834717f43338e93d1f402b682f318e8094792f"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_completed.png",
+      "sha256": "b6e658f44798e6a98cc806fd47c86c9022532d7abd201277dca52c31001ad708"
+    },
+    {
+      "source": "run-playable-validation/screenshots/completed_receipt.png",
+      "sha256": "418b956bfd3043c1d223485eedfe2a5a1841856f1474482ff230b61c7cc6c61e"
+    },
+    {
+      "source": "run-playable-validation/screenshots/loot_delivered.png",
+      "sha256": "d87b3fb5d003af328ac796af9d417fa77f82d7b0c6cad4a48b24d5e2cb44b749"
+    },
+    {
+      "source": "run-playable-validation/screenshots/resumed_world.png",
+      "sha256": "4407b87f326da1332c6ea541bf06aa8255f744aa0292fa2910fd3732dc0928f3"
+    }
+  ]
+}

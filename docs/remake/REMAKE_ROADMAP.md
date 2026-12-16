@@ -30,3 +30,15 @@ Production should proceed ore/acquisition→recipe→full processing machine→d
 ## Changes to original draft that have authority
 
 World-new scope is OAD-R1A-08; protected68legacyJSON stay unchanged until a separately approved per-skill conversion; six independent contract axes supersede the draft's overloaded target_type shortcut. OAD-R2-02 removes Last Stand from fatal priority. OAD-R2-03 corrects35→38, preserving all designed infusions. OAD-R2-04 moves product naming to domains. Evidence states in Master Index replace the draft equation UNIT_TESTED=STATIC/BUILD. No R3 work starts merely because R2 compile/tests pass.
+
+## Conditional first-playable authorization
+
+OAD-UI-01 now permits R3 under preserved R2 gates. Owner rejected Vanilla content substitutes and approved canonical Spark Slash core in R3, Fire-only onboarding, and simultaneous production assets. R4 retains all five skills; R6 retains remaining content. Custom weapon/enemy/reward/NPC IDs and scoped acquisition are Owner-approved (OAD-ONBOARDING-01); implementation gates remain in FIRST_PLAYABLE_CONTENT_MANIFEST.md. Shared GUI production follows GUI_DESIGN_SYSTEM.md; it does not change R0–R9 scope or count as accepted gameplay.
+
+## First-playable implementation checkpoint
+
+The approved custom-ID loop has passed two actual one-client/integrated-server normal-input runs through registration, combat, reward and world restart. These are bounded loop witnesses, not full R3 acceptance. Shared GUI now has separate cards/details/school tabs and an independent ArtStatus gate; current assets remain ART_REVIEW_PENDING. No R4–R9 implementation is opened by this checkpoint. Remaining loan/reward abrupt-crash tests, intermittent handshake investigation, full semantic art audit and final motion/transform review stay explicit. See ONBOARDING_SPEC.md and ASSET_QUALITY_REVIEW.md.
+
+## Bounded presentation production
+
+OAD-VFX-01 requires one bounded correction/verification pass for Spark Slash using PNG + Java + complementary Minecraft effects, then a return to R3 gameplay/durability gates. Do not repeatedly iterate camera fixtures to perfect one skill. Minor art remains ART_REVIEW_PENDING. Extend shared components only when another skill needs them. R4 retains five mechanics; R5 handles presentation refinement; R6 retains the remaining63 active skills and full catalog obligations. No new phase or content cut.

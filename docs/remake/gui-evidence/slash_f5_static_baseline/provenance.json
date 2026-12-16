@@ -1,0 +1,25 @@
+{
+  "scope": "REAL_NATIVE_F5_REAR; BASELINE_STATIC_QUAD; NOT_MOTION_ACCEPTED",
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "5f224a887e405008f00eea938c4e5f5655f9bcc7cb166cdbbaeca0989995d73b"
+    },
+    {
+      "source": "slash-f5-baseline.log",
+      "sha256": "98d15a396dd830fe6ef7685b23ec6789858eefe385b29cfff6b35285b93326d5"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_rear_early.png",
+      "sha256": "376fca201df01c46ba211de4712ec0bee1149ec6dde4e06f6dfb5933959d4f0c"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_rear_late.png",
+      "sha256": "93c270b2d93b4cc5624a77e631b7327bf6911c79c8c06ddb17d470845693a79c"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_rear_middle.png",
+      "sha256": "696843d068297aa6a5834d21095091528debd835e009c413f77dad41423a629b"
+    }
+  ]
+}

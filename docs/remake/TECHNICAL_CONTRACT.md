@@ -153,3 +153,7 @@ Current implementation evidence supersedes that historical failure status: froze
 ## Infusion identity and naming governance
 
 OAD-R2-03 retains all38IDs (A5+B8+C5+D5+E5+F5+G5); metadata is in `infusion_catalog.json`, validated independently from effect implementation. Only Last Stand has the new live effect adapter. OAD-R2-04 requires domain packages and functional resource/spec names. Compatibility identities (save/network/reload/testmod/command IDs) remain unchanged; see Naming and Project Structure Standard. Runtime status is not inferred from historical reports.
+
+## First-playable implementation amendment
+
+OAD-UI-01 and OAD-ONBOARDING-01 authorize conditional R3, one official Spark Slash handler and the custom-content manifest; earlier no-R3/zero-handler statements describe historical foundation scope. Spark Slash preserves normalized accepted aim through windup, uses an oriented1.5x1.5x4 prism,8Fire damage,max3,14mana/4ticks/24tick cooldown and the owned passive damage path. Current build/unit evidence is not runtime hitbox acceptance. All other production skill handlers remain unmapped. Typed loan/reward identity and durable inventory+ledger settlement are required before tutorial grant/reward activation. Current Full R2 and first-playable acceptance remain PENDING.

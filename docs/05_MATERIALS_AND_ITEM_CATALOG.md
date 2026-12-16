@@ -533,3 +533,8 @@ Bảng dưới đây chuẩn hóa đầy đủ **14 cột bắt buộc** theo M�
   - Bổ sung **Schema JSON `ItemDefinition` máy đọc được** và bảng **Phân Loại Vòng Đời Vật Phẩm (`Early / Mid / Late / Endgame / Quest-Only / Boss-Exclusive`)**.
   - Triển khai **Bảng Danh Mục Tường Minh Đầy Đủ 100% Cho Toàn Bộ 216 Vật Phẩm (`001` đến `216`)** chia làm 10 phân nhóm rõ ràng, không còn bất kỳ mục nào chỉ ghi tóm tắt.
   - Bổ sung **Bảng Kinh Tế Đầu Vào/Đầu Ra, Tốc Độ Sản Xuất & Giới Hạn 8 Vật Phẩm Nhạy Cảm Cân Bằng** (cấm `Dispenser` tự dùng đan dược, khóa cứng cap `meridian_nourishing_broth`, `phoenix_rebirth_feather_charm`, `spell_vamp_blood_ruby_ring`, `chrono_pocket_watch`) và **Bảng Ánh Xạ Chuyển Đổi Phiên Bản (`Item Migration & Legacy Alias Table`)**.
+
+
+## Caustic Spider loot clarification — OAD-ONBOARDING-01
+
+Owner-approved quantities and routing supersede unspecified quantities in the summary table: independent rolls of 1 raw_verdant (50%) and 1 caustic_mushroom_extract (35%); 1 minecraft:string (100%); total25 poison/plant EXP. One awakened eligible school receives25; with both the player chooses one; with neither a unique persistent receipt waits indefinitely. Never credit Fire or auto-awaken. Tutorial encounter first-victory-only and durable receipt rules are defined in the Decision Log; natural spiders retain their normal loot policy.

@@ -267,3 +267,8 @@ Khi Đại Sư nghề `Rift Stalker` (Lv 100) kích hoạt Perk *Song Thú Đồ
   - Chuẩn hóa 100% thuật ngữ hiển thị từ `Pet` sang **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)** (`A-05`).
   - Bổ sung **Bảng Schema Thuộc tính & Lưu trữ 12 Thực thể (`Entity Attribute & Persistence Schema`)** và **Máy Trạng thái AI 9 Bước (`Entity AI State Machine`)**.
   - Bổ sung **Quy tắc Chuyển Phase Boss & Giới hạn vùng đấu (`Boss Phase Transition & Arena Leash Contract`)**, **Cơ chế Thuần hóa chi tiết (`< 25% HP`, bảo hiểm lần 3, khóa chống phá trong Multiplayer)**, **7 Lệnh điều khiển Linh Thú (`Spirit Beast Command Contract`)**, và quy tắc khôi phục chỉ số khi 1 trong 2 Linh Thú tử trận (`PET-TEST-07`, `PET-TEST-08`).
+
+
+## Caustic Spider loot clarification — OAD-ONBOARDING-01
+
+Owner-approved quantities and routing supersede unspecified quantities in the summary table: independent rolls of 1 raw_verdant (50%) and 1 caustic_mushroom_extract (35%); 1 minecraft:string (100%); total25 poison/plant EXP. One awakened eligible school receives25; with both the player chooses one; with neither a unique persistent receipt waits indefinitely. Never credit Fire or auto-awaken. Tutorial encounter first-victory-only and durable receipt rules are defined in the Decision Log; natural spiders retain their normal loot policy.

@@ -1,6 +1,6 @@
 # Owner Blockbench tasks
 
-**Confirmed mandatory Owner handoffs: 0.** An absent production file does not prove AI cannot create it. All 2D icons/textures/GUI/atlases and suitable cuboid weapons/machines stay assigned to AI. Complex entity candidates need a geometry/rig/quality review before an Owner handoff is justified. No R3–R9 asset production or protected-file overwrite is performed by this R2 audit.
+**Confirmed mandatory Owner handoffs: 0.** An absent production file does not prove AI cannot create it. All 2D icons/textures/GUI/atlases and suitable cuboid weapons/machines stay assigned to AI. Complex entity candidates need a geometry/rig/quality review before an Owner handoff is justified. The historical R2 audit did not produce R3–R9 assets. Conditional first-playable production is now Owner-authorized; its art remains subject to OAD-ART-01. No protected-file overwrite is authorized.
 
 55 archive and21 staging model/animation files were found, but names such as black_hound, ice_hound, stone_golem and black_bone_warrior are not proof of a valid mapping to official entity IDs. Production has a projectile `.bbmodel`; that is not a world-boss rig. Rights, semantic fit and supported renderer must be checked first. See per-ID asset manifest and `reaudit-evidence/model-candidates.csv`.
 
@@ -22,3 +22,7 @@ All dimensions/bone layouts here are **art proposals** for review against File08
 | arcanaworld:overloaded_security_drone | Security Drone, flying structure mob |R8/P2; AI9state, ranged events, renderer |64x64 PNG; tentative24x16x24units; industrial Magitech casing |AI can construct cuboid shell/vents/lens; UV32/64 pixel grid; center-of-mass root, rotating-lens pivots |root/body/lens/rotors optional; idle/hover/aim/fire/overload/death |`.../overloaded_security_drone/`; **AI first**, escalate only if animation/quality fails; modern industrial read and combat telegraph retained |
 
 When a conditional card becomes a handoff, attach exact Registry ID, final approved dimensions, output paths, geometry/UV/pivot/bones, animation durations, version, acceptance evidence, failed AI attempt and priority. No placeholder may pass release acceptance.
+
+## Current first-playable art iteration
+
+Arcana Spear, Caustic Spider and Registration Official remain assigned to AI. Editable model/texture sources and a silhouette brief/sheet exist under art_source; current art is ART_REVIEW_PENDING. Roughness or an unavailable Blockbench automation connection is not evidence that the Owner must finish them. Mandatory handoffs remain zero until a suitable attempt and a specific unmet requirement justify escalation. See ASSET_QUALITY_REVIEW.md.

@@ -1,0 +1,5 @@
+{
+  "parameter_status": "TECHNICAL_DEFAULT_NOT_GAMEPLAY_BALANCE",
+  "initial_join_timeout_ticks": 1200,
+  "revalidation_timeout_ticks": 200
+}

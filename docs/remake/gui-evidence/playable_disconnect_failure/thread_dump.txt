@@ -1,0 +1,324 @@
+15340:
+2026-12-16 00:22:01
+Full thread dump OpenJDK 64-Bit Server VM (21.0.12.1+1-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x00000258dfa3a3e0, length=26, elements={
+0x00000258e3677170, 0x00000258ff0d2cd0, 0x00000258ff0d62b0, 0x00000258ff0da4c0,
+0x00000258ff0daf20, 0x00000258ff0db980, 0x00000258ff0dd3f0, 0x00000258ff0de180,
+0x00000258ff149e40, 0x00000258ff27e2d0, 0x00000258ff280950, 0x00000258c9dac010,
+0x00000258c592a2c0, 0x00000258c7491b40, 0x00000258ca5c2d00, 0x00000258c6182f00,
+0x00000258c90033f0, 0x00000258dfaaf4d0, 0x00000258c9004110, 0x000002591258c690,
+0x000002591a5b2270, 0x000002591a5b1550, 0x000002591a612440, 0x00000258c751b530,
+0x000002591a5b3620, 0x000002591a5b01a0
+}
+
+"Render thread" #1 [17720] prio=5 os_prio=0 cpu=47437.50ms elapsed=282.30s tid=0x00000258e3677170 nid=17720 runnable  [0x00000076a93fe000]
+   java.lang.Thread.State: RUNNABLE
+	at org.lwjgl.system.JNI.invokeV(Native Method)
+	at org.lwjgl.glfw.GLFW.glfwWaitEventsTimeout(GLFW.java:3509)
+	at com.mojang.blaze3d.systems.RenderSystem.limitDisplayFPS(RenderSystem.java:184)
+	at net.minecraft.client.MinecraftClient.render(MinecraftClient.java:1310)
+	at net.minecraft.client.MinecraftClient.disconnect(MinecraftClient.java:2254)
+	at net.minecraft.client.MinecraftClient.disconnect(MinecraftClient.java:2219)
+	at com.arcanaworld.validation.FirstPlayableClientValidation.tick(FirstPlayableClientValidation.java:92)
+	at com.arcanaworld.validation.FirstPlayableClientValidation.lambda$initialize$1(FirstPlayableClientValidation.java:49)
+	at com.arcanaworld.validation.FirstPlayableClientValidation$$Lambda/0x0000025881b9c718.onEndTick(Unknown Source)
+	at net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.lambda$static$2(ClientTickEvents.java:43)
+	at net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents$$Lambda/0x0000025881b9b430.onEndTick(Unknown Source)
+	at net.minecraft.client.MinecraftClient.handler$zhg000$fabric-lifecycle-events-v1$onEndTick(MinecraftClient.java:4185)
+	at net.minecraft.client.MinecraftClient.tick(MinecraftClient.java:2012)
+	at net.minecraft.client.MinecraftClient.render(MinecraftClient.java:1246)
+	at net.minecraft.client.MinecraftClient.run(MinecraftClient.java:882)
+	at net.minecraft.client.main.Main.main(Main.java:256)
+	at java.lang.invoke.LambdaForm$DMH/0x0000025881264000.invokeStaticInit(java.base@21.0.12.1/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x0000025881002c00.invokeExact_MT(java.base@21.0.12.1/LambdaForm$MH)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at java.lang.invoke.LambdaForm$DMH/0x0000025881002400.invokeStatic(java.base@21.0.12.1/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x0000025881002c00.invokeExact_MT(java.base@21.0.12.1/LambdaForm$MH)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+"Reference Handler" #9 [26808] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=282.27s tid=0x00000258ff0d2cd0 nid=26808 waiting on condition  [0x00000076a9bff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.12.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.12.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.12.1/Reference.java:208)
+
+"Finalizer" #10 [21528] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=282.27s tid=0x00000258ff0d62b0 nid=21528 in Object.wait()  [0x00000076a9cff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.12.1/Native Method)
+	- waiting on <0x00000000a0993780> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.12.1/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.12.1/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.12.1/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.12.1/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.12.1/NativeReferenceQueue.java:89)
+	- locked <0x00000000a0993780> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.12.1/Finalizer.java:173)
+
+"Signal Dispatcher" #11 [26236] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=282.27s tid=0x00000258ff0da4c0 nid=26236 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" #12 [11188] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=282.27s tid=0x00000258ff0daf20 nid=11188 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #13 [11940] daemon prio=9 os_prio=0 cpu=15.62ms elapsed=282.27s tid=0x00000258ff0db980 nid=11940 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #14 [27316] daemon prio=9 os_prio=0 cpu=15.62ms elapsed=282.27s tid=0x00000258ff0dd3f0 nid=27316 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #15 [2384] daemon prio=9 os_prio=2 cpu=45453.12ms elapsed=282.27s tid=0x00000258ff0de180 nid=2384 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #17 [11116] daemon prio=9 os_prio=2 cpu=6734.38ms elapsed=282.27s tid=0x00000258ff149e40 nid=11116 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #18 [18944] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=282.13s tid=0x00000258ff27e2d0 nid=18944 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #19 [27580] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=282.12s tid=0x00000258ff280950 nid=27580 waiting on condition  [0x00000076aa4fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000a0993c90> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.12.1/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.12.1/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.12.1/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.12.1/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.12.1/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.12.1/InnocuousThread.java:186)
+
+"JNA Cleaner" #34 [6648] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=271.29s tid=0x00000258c9dac010 nid=6648 waiting on condition  [0x00000076aaafe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000a68dd658> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.12.1/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.12.1/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.12.1/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.12.1/ReferenceQueue.java:218)
+	at com.sun.jna.internal.Cleaner$CleanerThread.run(Cleaner.java:154)
+
+"Timer hack thread" #35 [23968] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=260.62s tid=0x00000258c592a2c0 nid=23968 waiting on condition  [0x00000076aa9ff000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep0(java.base@21.0.12.1/Native Method)
+	at java.lang.Thread.sleep(java.base@21.0.12.1/Thread.java:509)
+	at net.minecraft.util.Util$9.run(Util.java:913)
+
+"Yggdrasil Key Fetcher" #37 [8920] daemon prio=5 os_prio=0 cpu=234.38ms elapsed=259.98s tid=0x00000258c7491b40 nid=8920 waiting on condition  [0x00000076aaeff000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000abd56af0> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.12.1/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.12.1/ScheduledThreadPoolExecutor.java:1182)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.12.1/ScheduledThreadPoolExecutor.java:899)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.12.1/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.12.1/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.12.1/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Worker-Main-3" #46 [27460] daemon prio=5 os_prio=0 cpu=1312.50ms elapsed=255.68s tid=0x00000258ca5c2d00 nid=27460 waiting on condition  [0x00000076abbfe000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000a698c728> (a java.util.concurrent.ForkJoinPool)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.12.1/LockSupport.java:371)
+	at java.util.concurrent.ForkJoinPool.awaitWork(java.base@21.0.12.1/ForkJoinPool.java:1893)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@21.0.12.1/ForkJoinPool.java:1809)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@21.0.12.1/ForkJoinWorkerThread.java:188)
+
+"Server thread" #49 [10228] prio=5 os_prio=0 cpu=24828.12ms elapsed=245.07s tid=0x00000258c6182f00 nid=10228 runnable  [0x00000076ab8ff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.Thread.yield0(java.base@21.0.12.1/Native Method)
+	at java.lang.Thread.yield(java.base@21.0.12.1/Thread.java:445)
+	at net.minecraft.util.thread.ThreadExecutor.waitForTasks(ThreadExecutor.java:156)
+	at net.minecraft.server.MinecraftServer.waitForTasks(MinecraftServer.java:822)
+	at net.minecraft.util.thread.ThreadExecutor.runTasks(ThreadExecutor.java:147)
+	at net.minecraft.server.MinecraftServer.runTasks(MinecraftServer.java:810)
+	at net.minecraft.server.MinecraftServer.runTasksTillTickEnd(MinecraftServer.java:815)
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702)
+	at net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281)
+	at net.minecraft.server.MinecraftServer$$Lambda/0x0000025881fb6eb0.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Server IO #0" #52 [11260] daemon prio=5 os_prio=0 cpu=15.62ms elapsed=243.17s tid=0x00000258c90033f0 nid=11260 runnable  [0x00000076ab2ff000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.WEPoll.wait(java.base@21.0.12.1/Native Method)
+	at sun.nio.ch.WEPollSelectorImpl.doSelect(java.base@21.0.12.1/WEPollSelectorImpl.java:114)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.12.1/SelectorImpl.java:130)
+	- locked <0x00000000a3a00200> (a io.netty.channel.nio.SelectedSelectionKeySet)
+	- locked <0x00000000a3a001a0> (a sun.nio.ch.WEPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.12.1/SelectorImpl.java:147)
+	at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+	at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:879)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Local Client IO #0" #53 [23372] daemon prio=5 os_prio=0 cpu=703.12ms elapsed=243.11s tid=0x00000258dfaaf4d0 nid=23372 waiting on condition  [0x00000076ac4ff000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000a3a004c0> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.12.1/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.12.1/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.12.1/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.LinkedBlockingQueue.take(java.base@21.0.12.1/LinkedBlockingQueue.java:435)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.takeTask(SingleThreadEventExecutor.java:244)
+	at io.netty.channel.DefaultEventLoop.run(DefaultEventLoop.java:52)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Server IO #1" #54 [21836] daemon prio=5 os_prio=0 cpu=953.12ms elapsed=243.10s tid=0x00000258c9004110 nid=21836 runnable  [0x00000076ac5ff000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.WEPoll.wait(java.base@21.0.12.1/Native Method)
+	at sun.nio.ch.WEPollSelectorImpl.doSelect(java.base@21.0.12.1/WEPollSelectorImpl.java:114)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.12.1/SelectorImpl.java:130)
+	- locked <0x00000000a3a00708> (a io.netty.channel.nio.SelectedSelectionKeySet)
+	- locked <0x00000000a3a006a8> (a sun.nio.ch.WEPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.12.1/SelectorImpl.java:147)
+	at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+	at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:879)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Worker-Main-4" #60 [23832] daemon prio=5 os_prio=0 cpu=93.75ms elapsed=82.48s tid=0x000002591258c690 nid=23832 waiting on condition  [0x00000076aa8ff000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000a698c728> (a java.util.concurrent.ForkJoinPool)
+	at java.util.concurrent.locks.LockSupport.parkUntil(java.base@21.0.12.1/LockSupport.java:449)
+	at java.util.concurrent.ForkJoinPool.awaitWork(java.base@21.0.12.1/ForkJoinPool.java:1891)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@21.0.12.1/ForkJoinPool.java:1809)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@21.0.12.1/ForkJoinWorkerThread.java:188)
+
+"Sound engine" #62 [19476] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=80.35s tid=0x000002591a5b2270 nid=19476 waiting on condition  [0x00000076aabfe000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000ac800078> (a java.lang.String)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.12.1/LockSupport.java:221)
+	at net.minecraft.client.sound.SoundExecutor.waitForTasks(SoundExecutor.java:49)
+	at net.minecraft.util.thread.ThreadExecutor.runTasks(ThreadExecutor.java:147)
+	at net.minecraft.client.sound.SoundExecutor.waitForStop(SoundExecutor.java:42)
+	at net.minecraft.client.sound.SoundExecutor$$Lambda/0x0000025881cabfc0.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Server thread" #63 [16044] prio=5 os_prio=0 cpu=1281.25ms elapsed=80.31s tid=0x000002591a5b1550 nid=16044 runnable  [0x00000076aadfe000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.Thread.yield0(java.base@21.0.12.1/Native Method)
+	at java.lang.Thread.yield(java.base@21.0.12.1/Thread.java:445)
+	at net.minecraft.util.thread.ThreadExecutor.waitForTasks(ThreadExecutor.java:156)
+	at net.minecraft.server.MinecraftServer.waitForTasks(MinecraftServer.java:822)
+	at net.minecraft.util.thread.ThreadExecutor.runTasks(ThreadExecutor.java:147)
+	at net.minecraft.server.MinecraftServer.runTasks(MinecraftServer.java:810)
+	at net.minecraft.server.MinecraftServer.runTasksTillTickEnd(MinecraftServer.java:815)
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702)
+	at net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281)
+	at net.minecraft.server.MinecraftServer$$Lambda/0x0000025881fb6eb0.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Java2D Disposer" #68 [9060] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=79.75s tid=0x000002591a612440 nid=9060 waiting on condition  [0x00000076abaff000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000b9078b40> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.12.1/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.12.1/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.12.1/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1746)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.12.1/ReferenceQueue.java:67)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.12.1/ReferenceQueue.java:158)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.12.1/ReferenceQueue.java:234)
+	at sun.java2d.Disposer.run(java.desktop@21.0.12.1/Disposer.java:145)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Server IO #2" #70 [23420] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=79.64s tid=0x00000258c751b530 nid=23420 runnable  [0x00000076abcfe000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.WEPoll.wait(java.base@21.0.12.1/Native Method)
+	at sun.nio.ch.WEPollSelectorImpl.doSelect(java.base@21.0.12.1/WEPollSelectorImpl.java:114)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.12.1/SelectorImpl.java:130)
+	- locked <0x00000000a9eebdf0> (a io.netty.channel.nio.SelectedSelectionKeySet)
+	- locked <0x00000000a9eece18> (a sun.nio.ch.WEPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.12.1/SelectorImpl.java:147)
+	at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+	at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:879)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Local Client IO #1" #71 [21132] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=79.61s tid=0x000002591a5b3620 nid=21132 waiting on condition  [0x00000076abeff000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.12.1/Native Method)
+	- parking to wait for  <0x00000000abb5ede8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.12.1/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.12.1/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.12.1/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.12.1/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.LinkedBlockingQueue.take(java.base@21.0.12.1/LinkedBlockingQueue.java:435)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.takeTask(SingleThreadEventExecutor.java:244)
+	at io.netty.channel.DefaultEventLoop.run(DefaultEventLoop.java:52)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"Netty Server IO #3" #72 [5860] daemon prio=5 os_prio=0 cpu=109.38ms elapsed=79.59s tid=0x000002591a5b01a0 nid=5860 runnable  [0x00000076ac1fe000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.WEPoll.wait(java.base@21.0.12.1/Native Method)
+	at sun.nio.ch.WEPollSelectorImpl.doSelect(java.base@21.0.12.1/WEPollSelectorImpl.java:114)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.12.1/SelectorImpl.java:130)
+	- locked <0x00000000a9ee7fb8> (a io.netty.channel.nio.SelectedSelectionKeySet)
+	- locked <0x00000000a9ee8fe0> (a sun.nio.ch.WEPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.12.1/SelectorImpl.java:147)
+	at io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+	at io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:879)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.lang.Thread.runWith(java.base@21.0.12.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.12.1/Thread.java:1583)
+
+"GC Thread#3" os_prio=2 cpu=687.50ms elapsed=281.70s tid=0x00000258c548e1c0 nid=1288 runnable  
+
+"GC Thread#2" os_prio=2 cpu=640.62ms elapsed=281.70s tid=0x00000258c53e9930 nid=16728 runnable  
+
+"GC Thread#1" os_prio=2 cpu=734.38ms elapsed=281.70s tid=0x00000258c53e9580 nid=14480 runnable  
+
+"VM Thread" os_prio=2 cpu=140.62ms elapsed=282.28s tid=0x00000258ff0b6f60 nid=18756 runnable  
+
+"VM Periodic Task Thread" os_prio=2 cpu=156.25ms elapsed=282.29s tid=0x00000258ff0a7d60 nid=21660 waiting on condition  
+
+"G1 Service" os_prio=2 cpu=15.62ms elapsed=282.30s tid=0x00000258fef76440 nid=14080 runnable  
+
+"G1 Refine#0" os_prio=2 cpu=484.38ms elapsed=282.30s tid=0x00000258fef75ab0 nid=27188 runnable  
+
+"G1 Conc#0" os_prio=2 cpu=7921.88ms elapsed=282.30s tid=0x00000258e36ce5d0 nid=27080 runnable  
+
+"G1 Main Marker" os_prio=2 cpu=15.62ms elapsed=282.30s tid=0x00000258e36cdac0 nid=9016 runnable  
+
+"GC Thread#0" os_prio=2 cpu=734.38ms elapsed=282.30s tid=0x00000258e36bf4b0 nid=11272 runnable  
+
+JNI global refs: 51, weak refs: 45
+

@@ -25,6 +25,7 @@ public final class PlayerStateStore {
         long credits, windowStart=-1, lastCapsule=-120, combatUntil; int capsuleUses;
         long deathSequence; DeathReceipt lastDeath;
         double lastStandShield; long lastStandExpires;
+        OnboardingProgress onboarding=OnboardingProgress.fresh();
     }
     private final Map<UUID,State> players=new HashMap<>();
     private final Map<UUID,Map<UUID,Integer>> reservations=new HashMap<>();
@@ -38,6 +39,12 @@ public final class PlayerStateStore {
     }
     private State state(UUID id){return players.computeIfAbsent(Objects.requireNonNull(id),k->new State());}
     public View view(UUID id){State s=state(id);return new View(s.realm,s.mana,s.activeSchool,s.awakened,s.elemental,s.mastery,s.cooldowns,s.stance,s.charge,s.loadout,s.credits);}
+    public OnboardingProgress onboarding(UUID id){return state(id).onboarding;}
+    /** Compare-and-set prevents a duplicate event from replacing newer tutorial/receipt state. */
+    public void onboarding(UUID id,OnboardingProgress expected,OnboardingProgress next){
+        State s=state(id);if(!s.onboarding.equals(expected))throw new IllegalStateException("Stale tutorial transition");
+        s.onboarding=Objects.requireNonNull(next);
+    }
     /** Operator/test setup and later progression writer. It never changes another subsystem's state. */
     public void progress(UUID id,int realm,String school,int elemental,int mastery){
         if(realm<1||realm>6||!ContentCatalog.schools().containsKey(school)||elemental<1||elemental>4||mastery<1||mastery>1000)
@@ -124,6 +131,7 @@ public final class PlayerStateStore {
                 ||s.elemental==null||s.mastery==null||!s.awakened.containsAll(s.elemental.keySet())||!s.awakened.containsAll(s.mastery.keySet())||s.charge<0||s.charge>(s.activeSchool.equals("arcanaworld:lightning")?100:3)||s.credits<0||s.capsuleUses<0||s.windowStart< -1||s.windowStart>result.clock||s.lastCapsule< -120||s.lastCapsule>result.clock||s.combatUntil<0||s.deathSequence<0
                 ||(s.deathSequence>0&&(s.lastDeath==null||s.lastDeath.sequence()!=s.deathSequence||s.lastDeath.cost()!=(s.lastDeath.insured()?500:0))))throw new IllegalArgumentException("Invalid player: "+id);
             if(!Double.isFinite(s.lastStandShield)||s.lastStandShield<0||s.lastStandExpires<0)throw new IllegalArgumentException("Invalid Last Stand state");
+            if(s.onboarding==null)throw new IllegalArgumentException("Invalid tutorial state");
             if(s.loadout.stream().anyMatch(skill->!skill.isEmpty()&&!ContentCatalog.knownSkillIds().contains(skill)))throw new IllegalArgumentException("Unknown saved skill ID");
             for(String school:s.awakened)if(s.elemental.getOrDefault(school,0)<1||s.elemental.get(school)>4||s.mastery.getOrDefault(school,0)<1||s.mastery.get(school)>1000)throw new IllegalArgumentException("Invalid progression: "+id);
             result.players.put(id,s);}

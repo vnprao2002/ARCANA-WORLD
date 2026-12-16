@@ -1,0 +1,200 @@
+{
+  "status": "INTEGRATED_CLIENT_NORMAL_ENTRYPOINTS_VALIDATED",
+  "world": "playable_validation_d730be89",
+  "acceptedCasts": 3,
+  "confirmedReleases": 3,
+  "normalKeybindingPulses": 6,
+  "screenshotsRequested": 10,
+  "screenshotsSavedAtReport": 10,
+  "evidence": [
+    {
+      "tick": 198,
+      "kind": "stage",
+      "value": "JOIN"
+    },
+    {
+      "tick": 235,
+      "kind": "protocol",
+      "value": "hello"
+    },
+    {
+      "tick": 235,
+      "kind": "protocol",
+      "value": "state"
+    },
+    {
+      "tick": 236,
+      "kind": "actualPlayer",
+      "value": "net.minecraft.client.network.ClientPlayerEntity"
+    },
+    {
+      "tick": 236,
+      "kind": "stage",
+      "value": "OFFICIAL"
+    },
+    {
+      "tick": 262,
+      "kind": "stage",
+      "value": "NEW_DIALOG"
+    },
+    {
+      "tick": 282,
+      "kind": "stage",
+      "value": "REGISTERED"
+    },
+    {
+      "tick": 297,
+      "kind": "screenshot",
+      "value": "registration_new.png"
+    },
+    {
+      "tick": 298,
+      "kind": "stage",
+      "value": "READY_DIALOG"
+    },
+    {
+      "tick": 307,
+      "kind": "screenshot",
+      "value": "registration_ready.png"
+    },
+    {
+      "tick": 318,
+      "kind": "stage",
+      "value": "LIBRARY"
+    },
+    {
+      "tick": 338,
+      "kind": "stage",
+      "value": "START_CONFIRM"
+    },
+    {
+      "tick": 348,
+      "kind": "screenshot",
+      "value": "skill_library_connected.png"
+    },
+    {
+      "tick": 358,
+      "kind": "stage",
+      "value": "STARTED"
+    },
+    {
+      "tick": 360,
+      "kind": "stage",
+      "value": "FIGHT"
+    },
+    {
+      "tick": 363,
+      "kind": "perspective",
+      "value": "THIRD_PERSON_FRONT"
+    },
+    {
+      "tick": 373,
+      "kind": "screenshot",
+      "value": "training_started.png"
+    },
+    {
+      "tick": 435,
+      "kind": "visualScope",
+      "value": "Capture requested after actual particle geometry presentation; not inferred from a release packet"
+    },
+    {
+      "tick": 435,
+      "kind": "motionFrame",
+      "value": "instance\u003d1, camera\u003dTHIRD_PERSON_FRONT, age\u003d3.4000087"
+    },
+    {
+      "tick": 435,
+      "kind": "screenshot",
+      "value": "spark_slash_release.png"
+    },
+    {
+      "tick": 448,
+      "kind": "screenshot",
+      "value": "spark_slash_front_late.png"
+    },
+    {
+      "tick": 545,
+      "kind": "stage",
+      "value": "RETURN"
+    },
+    {
+      "tick": 557,
+      "kind": "screenshot",
+      "value": "training_completed.png"
+    },
+    {
+      "tick": 575,
+      "kind": "stage",
+      "value": "LOOT_DIALOG"
+    },
+    {
+      "tick": 595,
+      "kind": "stage",
+      "value": "COLLECTED"
+    },
+    {
+      "tick": 596,
+      "kind": "screenshot",
+      "value": "completed_receipt.png"
+    },
+    {
+      "tick": 635,
+      "kind": "canonicalLoot",
+      "value": "raw\u003d1, extract\u003d1, string\u003d1; pendingNatureEXP\u003d25"
+    },
+    {
+      "tick": 635,
+      "kind": "stage",
+      "value": "LEAVE"
+    },
+    {
+      "tick": 635,
+      "kind": "screenshot",
+      "value": "loot_delivered.png"
+    },
+    {
+      "tick": 636,
+      "kind": "stage",
+      "value": "REJOIN"
+    },
+    {
+      "tick": 680,
+      "kind": "protocol",
+      "value": "hello"
+    },
+    {
+      "tick": 691,
+      "kind": "protocol",
+      "value": "state"
+    },
+    {
+      "tick": 692,
+      "kind": "stage",
+      "value": "CHECK"
+    },
+    {
+      "tick": 832,
+      "kind": "persistence",
+      "value": "Completed stage, same loot, no loan, one same-UUID NPC after integrated-server restart"
+    },
+    {
+      "tick": 832,
+      "kind": "screenshot",
+      "value": "resumed_world.png"
+    }
+  ],
+  "visualPresentationCounters": [
+    3,
+    3,
+    2
+  ],
+  "slashFrameCaptured": true,
+  "requestedPerspective": "front",
+  "f5NativeKeyPulses": 2,
+  "motionFramesCaptured": [
+    false,
+    false,
+    true
+  ],
+  "scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE"
+}

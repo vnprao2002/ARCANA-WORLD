@@ -150,3 +150,35 @@ Theo quy tắc số 21 tại Mục XIV của File `11`, AI **tuyệt đối khô
 | **`A-08`** | Đường dẫn liên kết nội bộ trong tài liệu | Chuyển 100% đường dẫn `file:///D:/...` sang **đường dẫn tương đối chuẩn repo (`./...`)** | **`RESOLVED & SYNCED`** |
 | **`A-09`** | Đồng bộ các con số tổng hợp ở Master Index & Architecture | `17` Hệ, `68` Active Skills, `17` Passives, `28` Vũ khí, `17` Công cụ, `35` Phụ gia, `216` Items, `19` Máy/Khối, `5` Modules, `8+1` Biomes, `1` Dimension | **`RESOLVED & SYNCED`** |
 | **`A-10`** | Bộ JSON Schema & Trình kiểm tra tự động | Đã bổ sung `./schemas/*.schema.json` và `./scripts/validate_docs.py` kiểm tra tự động 100% ID, liên kết và số lượng | **`RESOLVED & SYNCED`** |
+
+
+## OAD-UI-01 — Conditional first playable and production interface (Owner approved)
+
+Source: explicit Owner replies in the development conversation, 2026-12-15. Conditional R3 entry is approved while Full R2 Acceptance remains PENDING. Dedicated multiplayer remains Owner-deferred (EULA unchanged); official full workload remains dependent on R7/R8.
+
+- R3 uses official ARCANA content and its own production assets; the Vanilla-first manifest was rejected. Custom weapon/enemy/reward/NPC IDs and availability must be submitted separately before dependent implementation.
+- The permanent canonical fire_spark_slash core handler, custom pixel icon and basic VFX are approved for R3; R4 still validates all five skills including Spark Slash. Keep authoritative mana/cooldown/damage/hit/cast parameters and protected JSON.
+- Fire-only onboarding is a stage content limit, not the final 17-school awakening distribution. Keep extensible catalog-driven architecture; multi-school and resonance remain disabled for this scope. Awakening/cost/burden values remain TBD, with no hidden gameplay defaults. Fire has no stance; do not assign V/X. Hold G remains locked.
+- Gameplay and asset production proceed together. Reuse technical Vanilla APIs only where suitable; no Vanilla content or placeholders as official R3 acceptance. AI attempts editable 2D/3D production before any justified Owner Blockbench task.
+- Modern Magitech Pixel Art / Vanilla Plus is the shared GUI direction. GUI_DESIGN_SYSTEM.md is the lasting UI specification. Compilation, static resources, visual runtime and full content acceptance remain independent.
+
+
+## OAD-ONBOARDING-01 — Official first-playable content and training contract (Owner approved)
+
+Owner explicitly approved fire / fire_spark_slash, arcana_spear, caustic_spider, raw_verdant and arcana_npc with registration_official role. Gameplay and original assets must be produced together; custom models/textures/animations and actual development-client screenshots are required before acceptance. NPC placement is safe near spawn, persistent and deduplicated across restart/reload. Training starts only by player interaction.
+
+The official arcana_spear identity is used for both owned and borrowed equipment. A typed persistent item component distinguishes the unique loan and owner. The loan has no real-time expiry, is usable only during this owner's tutorial, cannot transfer/drop/enter containers, and cannot sell/trade/craft/salvage/enchant/infuse/upgrade. Show a translated borrowed-equipment tooltip. Loan durability does not decrease. Death/reconnect/restart retain the same loan, never grant another. Completion/cancellation revoke only the matching loan; ordinary owned spears are unaffected. Grant/revoke must coordinate inventory and persistent ledger using durable recovery and be tested under abrupt termination.
+
+Only one training encounter per player. Retry after failure only; failed attempts produce no loot, EXP or progression reward. Other players cannot farm the owned training creature. First victory completes training even if no ingredient rolls succeed or nature EXP is still pending. Completion persists across death/reconnect/restart/dimension change. Cleanup on failure/cancel/completion and exactly-once reward settlement are mandatory. Training restrictions never apply to future naturally spawned Caustic Spiders.
+
+Canonical loot is now explicit: independently roll 1 raw_verdant at50% and 1 caustic_mushroom_extract at35%; 1 minecraft:string at100%. The official Vanilla String ingredient is permitted, not a placeholder. Total25 EXP belongs to poison/plant: if only one is awakened, credit that school; if both, player chooses exactly one; if neither, retain a unique durable receipt without expiry. Never credit Fire, split into25each, awaken a school, or silently discard the receipt. R3 remains Fire-only and therefore stores pending nature EXP. Receipt redemption is once-only across crash/reconnect/death/restart. Poison/Plant/multi-school implementation is not pulled forward merely to redeem it.
+
+This scoped content access does not replace future forging/crafting/worldgen/quest/progression. Existing R0–R9 scope, protected IDs/assets, naming, GUI direction and Full R2 PENDING gates remain intact.
+
+## OAD-ART-01 — Independent asset quality acceptance (Owner required)
+
+The Owner rejects the initial first-playable GUI and rough assets as final production art. Preserve Modern Magitech Pixel Art / Vanilla Plus, lore and canonical gameplay. Apply concept/silhouette/material authoring, geometry/UV/rig/animation review, actual Minecraft image/motion inspection and separate per-ID ArtStatus across R3–R9. A working model, successful build or GameTest never implies ART_ACCEPTED. Improve the spear, biological eight-legged spider, official uniform, material sprites, Spark Slash and shared GUI/HUD; preserve Vanilla HUD, Hold G and approved scope. Reference images are not licensed production textures. AI retains suitable asset work; OWNER_BLOCKBENCH_REQUIRED needs documented inability and a full handoff. No protected overwrite, identity change or new gameplay is authorized by this art request.
+
+## OAD-VFX-01 — Bounded hybrid VFX production (Owner instruction, 2026-12-16)
+
+Use authored PNG flame/trail/impact material, Java world-space motion/geometry, and complementary Minecraft particles/audio. Correct Spark Slash's obvious stationary-stamp/thin-thread defects in one bounded pass without changing gameplay. Preserve source assets and native instance budgets; confirmed-hit presentation comes from the server. Reuse only components needed now, then expand alongside subsequent content. Do not construct another parallel VFX framework or implement future phases prematurely. Remaining minor visual polish stays ART_REVIEW_PENDING; resume first-playable gameplay/durability acceptance instead of repeatedly perfecting one skill. This instruction preserves R0–R9, R4 five-skill validation and R5 presentation work; it does not approve current art or waive runtime/crash/multiplayer gates.

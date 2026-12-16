@@ -1,0 +1,35 @@
+{
+  "scope": "REAL_INTEGRATED_CLIENT; EXISTING_COMPLETED_DISPOSABLE_WORLD; NORMAL_MOVEMENT/F5/Q; UNARMED_CLEAR_VIEW; NO_GAMEPLAY_GRANTS_OR_MULTIPLAYER_ACCEPTANCE",
+  "status": "REVIEW_REJECTED_WRONG_PERSPECTIVE",
+  "files": [
+    {
+      "source": "run-playable-validation/spell-motion-front.json",
+      "sha256": "7bb32161d2fac4eda1957a359edfcc839005c9f4fe342d9fdb7366b109ecb7aa"
+    },
+    {
+      "source": "slash-motion-front.log",
+      "sha256": "9f8bc5069ad43a535e3d361448d2d0ef58858c8e4a3a89458e19634cf4810185"
+    },
+    {
+      "source": "run-playable-validation/screenshots/playable_validation_d730be89_front_95cec75f_attempt_2_after.png",
+      "sha256": "8bbb1193c9fdbdec1b6a6c2f355814769a9156f140351851ba0ba659fa5a5d30"
+    },
+    {
+      "source": "run-playable-validation/screenshots/playable_validation_d730be89_front_95cec75f_attempt_1_late.png",
+      "sha256": "fca5d72d8836564115026f3f86fbf0461f2901f288c4d6e2769e4d0794e138fd"
+    },
+    {
+      "source": "run-playable-validation/screenshots/playable_validation_d730be89_front_95cec75f_attempt_2_middle.png",
+      "sha256": "f07c01bea7575071dbb79173cfe8548afd85d4c1d4f6e379afef11a8105a4026"
+    },
+    {
+      "source": "run-playable-validation/screenshots/playable_validation_d730be89_front_95cec75f_attempt_2_late.png",
+      "sha256": "f6e2bf29f203875a443dc8b106541b0bb2fe14f5854d0010375a51c20638b48c"
+    },
+    {
+      "source": "run-playable-validation/screenshots/playable_validation_d730be89_front_95cec75f_attempt_2_early.png",
+      "sha256": "3db644437b31c1f77de6e7c385787b0e503b41b242a6331ed40afd222c5eb1ca"
+    }
+  ],
+  "review": "The raw probe reported FRAME_SEQUENCE_CAPTURED, but the selected complete sequence was FIRST_PERSON. It must not be cited as an F5-front pass. Raw report/log retained."
+}

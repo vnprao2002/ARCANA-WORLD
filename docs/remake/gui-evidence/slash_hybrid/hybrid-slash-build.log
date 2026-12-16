@@ -1,0 +1,29 @@
+Starting a Gradle Daemon, 6 busy Daemons could not be reused, use --status for details
+
+> Configure project :
+Fabric Loom: 1.7.4
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :compileClientJava
+> Task :processClientResources NO-SOURCE
+> Task :jar
+> Task :sourcesJar
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :test
+> Task :processIncludeJars UP-TO-DATE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check
+> Task :remapJar
+> Task :remapSourcesJar
+> Task :assemble
+> Task :build
+
+BUILD SUCCESSFUL in 2m 18s
+10 actionable tasks: 9 executed, 1 up-to-date

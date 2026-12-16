@@ -1,0 +1,26 @@
+{
+  "scope": "ACTUAL_NATIVE_F5_REAR; ONLY EARLY/MIDDLE CAPTURED FOR SAME INSTANCE; LATE NOT VERIFIED; ART_REVIEW_PENDING",
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "d1c958575f972f530557a580035ff325d3f29500966b9330e78977281b8b0f76"
+    },
+    {
+      "source": "slash-f5-rear.log",
+      "sha256": "d3c51dd537e6c2983d0e2db756b4b5a9d8f9852c294d462a3177e795b36b3d6f"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_rear_early.png",
+      "sha256": "a6589d82d0bfc0f02c00a9e74c7186c6375e54e7ded1b80b2766d9d5219758c8"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_rear_middle.png",
+      "sha256": "a0427c269d0f27d235d14743abe8e288ae4cf3a54579d0f4e9d9d214494f523f"
+    }
+  ],
+  "motionFramesCaptured": [
+    true,
+    true,
+    false
+  ]
+}

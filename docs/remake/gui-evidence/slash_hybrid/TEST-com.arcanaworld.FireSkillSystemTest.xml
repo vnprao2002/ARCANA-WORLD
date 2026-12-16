@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.FireSkillSystemTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:30" hostname="DESKTOP-KFVSADD" time="0.163">
+  <properties/>
+  <testcase name="fireBalanceScalesDamageAndArea()" classname="com.arcanaworld.FireSkillSystemTest" time="0.102"/>
+  <testcase name="allFireSkillsRegisteredAndUnlocked()" classname="com.arcanaworld.FireSkillSystemTest" time="0.011"/>
+  <testcase name="skillLoadoutPersistenceAndValidation()" classname="com.arcanaworld.FireSkillSystemTest" time="0.032"/>
+  <testcase name="castTargetContextLocksWorldPositionsIndependentlyOfPlayerMovement()" classname="com.arcanaworld.FireSkillSystemTest" time="0.012"/>
+  <testcase name="all28MagicSchoolsHaveConfiguredIcons()" classname="com.arcanaworld.FireSkillSystemTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

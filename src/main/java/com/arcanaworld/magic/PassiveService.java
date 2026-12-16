@@ -62,7 +62,8 @@ public final class PassiveService implements PassiveLifecycle {
         var context=runtime.hitContext(cast);if(context.isEmpty())return false;
         var hit=context.get();var player=server.getPlayerManager().getPlayer(hit.player());
         if(player==null||player.getServerWorld()!=target.getWorld()||!eligible(player,target))return false;
-        if(!target.damage(player.getDamageSources().indirectMagic(player,player),damage))return false;
+        float applied=target instanceof com.arcanaworld.combat.ElementalDamageTarget elemental?elemental.elementalDamage(hit.skill().school(),damage):damage;
+        if(!target.damage(player.getDamageSources().indirectMagic(player,player),applied))return false;
         store.combat(player.getUuid());
         if(hit.skill().school().equals("arcanaworld:fire")&&selected(player,"arcanaworld:fire"))burn(player,target);
         if(hit.skill().school().equals("arcanaworld:lightning")&&selected(player,"arcanaworld:lightning")&&hostile(player,target)&&credited.add(new Credit(runtime,cast))){
@@ -83,7 +84,7 @@ public final class PassiveService implements PassiveLifecycle {
         var stronger=target.getStatusEffect(ArcanaStatusEffects.BURN);if(stronger!=null&&stronger.getAmplifier()>0)return;
         var previous=burns.get(target.getUuid());long next=previous==null?store.clock()+20:previous.nextDamage();
         int duration=PassiveParameters.current().fire().durationTicks();burns.put(target.getUuid(),new TimedEffect(p.getUuid(),target,store.clock()+duration,next));
-        target.addStatusEffect(new StatusEffectInstance(ArcanaStatusEffects.BURN,duration,0));
+        target.addStatusEffect(new StatusEffectInstance(ArcanaStatusEffects.BURN,duration,0,false,false,true));
     }
     /** Melee-only Ice reaction. Damage callbacks never feed Type D charge. */
     public void afterDamage(ServerPlayerEntity victim,DamageSource source,boolean damaged){

@@ -15,6 +15,27 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FoundationTest {
+    @Test void confirmedHitsStayOnOneReleaseAndCannotBeAddedAfterCompletion() throws Exception {
+        var content=catalog();var store=new PlayerStateStore();var player=player(store,"fire",1);
+        store.loadout(player,List.of("arcanaworld:fire_spark_slash","","",""),content.current());
+        var casts=new CastService(content,store);
+        casts.register("arcanaworld:fire_spark_slash",new CastService.Handler(){
+            public boolean validate(UUID id,ContentCatalog.Skill skill){return true;}
+            public void release(UUID id,ContentCatalog.Skill skill,CastService.Identity cast){
+                for(int i=0;i<3;i++)casts.confirmedVisualHit(cast,i,1,2);
+                assertThrows(IllegalStateException.class,()->casts.confirmedVisualHit(cast,4,1,2));
+            }
+        });
+        var result=casts.request(player,request(casts,content,1),true,false);assertTrue(result.accepted());
+        assertThrows(IllegalStateException.class,()->casts.confirmedVisualHit(result.cast(),0,1,2));
+        for(int i=0;i<4;i++){store.tick(List.of());casts.tick();}
+        var events=casts.drain();var releases=events.stream().filter(e->e.phase()==CastService.Phase.RELEASE).toList();
+        assertEquals(1,releases.size());assertEquals(3,releases.getFirst().hits().size());
+        assertEquals(new CastService.VisualHit(2,1,2),releases.getFirst().hits().getLast());
+        assertThrows(UnsupportedOperationException.class,()->releases.getFirst().hits().clear());
+        assertThrows(IllegalStateException.class,()->casts.confirmedVisualHit(result.cast(),0,1,2));
+        assertThrows(IllegalArgumentException.class,()->new CastService.VisualHit(Double.NaN,1,2));
+    }
     @Test void corruptClockOverflowAndUnknownSavedLoadoutAreRejected(){
         var store=new PlayerStateStore();var id=UUID.randomUUID();store.view(id);var overflow=store.save();
         overflow.add("clock",new JsonPrimitive(new java.math.BigInteger("18446744073709551616")));
@@ -103,6 +124,22 @@ class FoundationTest {
         for(int i=0;i<200;i++)s.tick(List.of());assertEquals(RescuePolicy.Source.PHOENIX,RescuePolicy.resolve(s,id,10,10,false,true,true));
         assertTrue(s.ready(id,"rescue:phoenix"));}
     static CastService.Request request(CastService c,ContentCatalog content,long id){return new CastService.Request(c.session(),content.current().revision(),id,0,"minecraft:overworld",0,0,1);}
+    @Test void releaseUsesNormalizedAcceptedAimAndDropsItAfterCompletion() throws Exception {
+        var content=catalog();var store=new PlayerStateStore();var player=player(store,"fire",1);
+        store.loadout(player,List.of("arcanaworld:fire_spark_slash","","",""),content.current());
+        var casts=new CastService(content,store);List<CastService.Aim> observed=new ArrayList<>();
+        casts.register("arcanaworld:fire_spark_slash",new CastService.Handler(){
+            public boolean validate(UUID id,ContentCatalog.Skill skill){return true;}
+            public void release(UUID id,ContentCatalog.Skill skill,CastService.Identity cast){observed.add(casts.aim(cast).orElseThrow());}
+        });
+        var result=casts.request(player,new CastService.Request(casts.session(),content.current().revision(),1,0,"minecraft:overworld",1,0,1),true,false);
+        assertTrue(result.accepted());assertTrue(casts.aim(result.cast()).isEmpty());
+        for(int i=0;i<3;i++){store.tick(List.of());casts.tick();}assertTrue(observed.isEmpty());
+        store.tick(List.of());casts.tick();
+        assertEquals(1,observed.size());assertEquals(Math.sqrt(.5),observed.getFirst().x(),1e-10);
+        assertEquals(0,observed.getFirst().y());assertEquals(Math.sqrt(.5),observed.getFirst().z(),1e-10);
+        assertTrue(casts.aim(result.cast()).isEmpty());assertEquals(86,store.view(player).mana());
+    }
     @Test void unmappedSkillNeverFallsBackOrConsumesMana() throws Exception {var content=catalog();var s=new PlayerStateStore();var id=player(s,"fire",4);s.loadout(id,List.of("arcanaworld:fire_spark_slash","","",""),content.current());
         var c=new CastService(content,s);assertEquals("UNMAPPED_EXECUTION_R4_REQUIRED",c.request(id,request(c,content,1),true,false).reason());assertEquals(100,s.view(id).mana());assertTrue(c.drain().isEmpty());}
     @Test void castCancelReloadAndDuplicateAreIsolated() throws Exception {var content=catalog();var s=new PlayerStateStore();var id=player(s,"fire",4);s.loadout(id,List.of("arcanaworld:fire_spark_slash","","",""),content.current());

@@ -1,6 +1,6 @@
 # Remake master index
 
-Audit base: `remake/r2-foundation` / `6edfb34`; user date2026-12-15, Asia/Bangkok. **Full R2 Acceptance remains open.** No merge/main rewrite, force push, legacy deletion, protected asset/skill JSON change or R3 implementation is authorized by this audit.
+Audit base: `remake/r2-foundation` / `6edfb34`; user date2026-12-15, Asia/Bangkok. **Full R2 Acceptance remains open.** That historical audit alone authorized no R3 work. Later explicit Owner decisions OAD-UI-01 and OAD-ONBOARDING-01 authorize conditional first-playable implementation; OAD-ART-01 requires independent art review. No merge/main rewrite, force push, legacy deletion or protected asset/skill JSON overwrite is authorized.
 
 ## Authority and document roles
 
@@ -49,3 +49,11 @@ Evidence must include revision/source hashes, command/scene, environment, expect
 Evidence through895e446 remains at `reaudit-evidence/runtime-results.json`. Subsequent passive/recovery work through8ac4f3c is recorded under `reaudit-evidence/acceptance/`; do not apply old209/12 totals to newer source. Four embedded runtime samples do not make all17passives accepted. That historical cross-file crash matrix observed failures; current repair evidence is described below.
 
 Latest coordinated-recovery evidence is `reaudit-evidence/transactions/`: frozen c45ff70,23/23scenario requirements,2additional real runtime fault probes,220unit tests/44suites and22/22GameTests in each of two final boots. This supersedes the earlier Phoenix cross-file failure status; negative8ac4f3c artifacts remain preserved. Full R2 still PENDING: Owner-deferred EULA/two-client validation and unaccepted official full-workload performance are explicit gates. See R2_OPEN_GATES for conditional R3 readiness, not automatic stage completion.
+
+## Current Owner scope amendment
+
+OAD-UI-01 authorizes conditional R3 work; the introductory no-R3 statement describes the older audit scope. It is superseded only for this explicit authorization. Full R2 remains PENDING. See FIRST_PLAYABLE_CONTENT_MANIFEST.md for approved and pending IDs; GUI_DESIGN_SYSTEM.md, GUI_COMPONENT_CATALOG.md and GUI_SCREEN_MANIFEST.md own the lasting UI contracts.
+
+## Current functional onboarding and art evidence
+
+ONBOARDING_SPEC.md is the durable contract for the Owner-approved registration/loan/encounter/receipt path. GUI_DESIGN_SYSTEM.md governs shared visual language; GUI_SCREEN_MANIFEST.md records actual capture scope. The existing asset/content manifests carry independent ArtStatus; ASSET_QUALITY_REVIEW.md records defects and source clauses, not a replacement art authority. The automated document clause index is not a completed semantic audit. Current full acceptance remains pending.

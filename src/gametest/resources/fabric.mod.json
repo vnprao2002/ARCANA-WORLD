@@ -4,6 +4,19 @@
   "version": "1.0.0",
   "name": "Arcana runtime development GameTests",
   "environment": "server",
-  "entrypoints": {"main": ["com.arcanaworld.validation.ValidationConnections"], "fabric-gametest": ["com.arcanaworld.validation.RuntimeGameTest", "com.arcanaworld.validation.PassiveLifecycleGameTest", "com.arcanaworld.validation.TransactionIntegrationGameTest"]},
-  "depends": {"arcanaworld": "*", "fabric-gametest-api-v1": "*"}
+  "entrypoints": {
+    "main": [
+      "com.arcanaworld.validation.ValidationConnections"
+    ],
+    "fabric-gametest": [
+      "com.arcanaworld.validation.RuntimeGameTest",
+      "com.arcanaworld.validation.PassiveLifecycleGameTest",
+      "com.arcanaworld.validation.TransactionIntegrationGameTest",
+      "com.arcanaworld.validation.FirstPlayableGameTest"
+    ]
+  },
+  "depends": {
+    "arcanaworld": "*",
+    "fabric-gametest-api-v1": "*"
+  }
 }

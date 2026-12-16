@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.mana.CombatStateTrackerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:35" hostname="DESKTOP-KFVSADD" time="0.016">
+  <properties/>
+  <testcase name="Combat tag refreshes when new action occurs" classname="com.arcanaworld.mana.CombatStateTrackerTest" time="0.004"/>
+  <testcase name="Clear removes combat state immediately" classname="com.arcanaworld.mana.CombatStateTrackerTest" time="0.004"/>
+  <testcase name="Player is not in combat before any combat action" classname="com.arcanaworld.mana.CombatStateTrackerTest" time="0.004"/>
+  <testcase name="Tagging combat activates 160-tick window" classname="com.arcanaworld.mana.CombatStateTrackerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
