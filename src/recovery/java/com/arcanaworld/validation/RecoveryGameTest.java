@@ -17,18 +17,20 @@ import java.util.*;
 
 /** Actual Minecraft JVM and Vanilla NBT, embedded actors; never real-client evidence. */
 public class RecoveryGameTest implements FabricGameTest {
-    public static String boundary(String scenario){return switch(scenario){
+    public static String boundary(String scenario){
+        if(scenario.startsWith("onboarding_"))return boundary(scenario.substring(scenario.indexOf("__")+2));
+        return switch(scenario){
         case "prepared"->"AFTER_PREPARE";case "inventory_saved","mod_saved"->"AFTER_TARGET_0";case "committed"->"AFTER_APPLIED";
         case "corrupt_journal"->"AFTER_COMMIT";case "save_failure"->"TARGET_0_PRE_REPLACE";
         default->scenario.toUpperCase(java.util.Locale.ROOT);
     };}
     public static void checkpoint(Path world,String at,UUID transaction) throws java.io.IOException {
         String scenario=System.getProperty("arcanaworld.recovery.scenario"),phase=System.getProperty("arcanaworld.recovery.phase");
-        String wanted=phase.equals("crash")&&scenario.startsWith("recovery_")?"AFTER_COMMIT":boundary(scenario);
+        String wanted=phase.equals("crash")&&(scenario.startsWith("recovery_")||scenario.contains("__recovery_"))?"AFTER_COMMIT":boundary(scenario);
         if(!at.equals(wanted))return;
         var file=world.resolve("recovery_checkpoint.json");var j=JsonParser.parseString(Files.readString(file)).getAsJsonObject();
         j.addProperty("pid",ProcessHandle.current().pid());j.addProperty("boundary",at);j.addProperty("transaction",transaction.toString());j.addProperty("phase",phase);Files.writeString(file,j.toString());
-        if(scenario.equals("save_failure"))throw new java.io.IOException("Injected participant save failure; verify shutdown save fences");
+        if(scenario.equals("save_failure")||scenario.endsWith("__save_failure"))throw new java.io.IOException("Injected participant save failure; verify shutdown save fences");
         try{Thread.sleep(30000);}catch(InterruptedException e){Thread.currentThread().interrupt();}
         throw new java.io.IOException("Crash controller did not terminate checkpoint JVM");
     }
@@ -37,6 +39,7 @@ public class RecoveryGameTest implements FabricGameTest {
         var server=c.getWorld().getServer();Path world=server.getSavePath(WorldSavePath.ROOT).toAbsolutePath().normalize();
         if(!world.toString().contains("run-recovery-validation"))throw new IllegalStateException("Non-disposable world");
         String phase=System.getProperty("arcanaworld.recovery.phase"),scenario=System.getProperty("arcanaworld.recovery.scenario");var state=PlayerPersistentState.get(server);
+        if(scenario.startsWith("onboarding_")){OnboardingRecoveryGameTest.run(c,world,phase,scenario);return;}
         if(phase.equals("verify")){
             try{
                 var checkpoint=JsonParser.parseString(Files.readString(world.resolve("recovery_checkpoint.json"))).getAsJsonObject();UUID id=UUID.fromString(checkpoint.get("player").getAsString());

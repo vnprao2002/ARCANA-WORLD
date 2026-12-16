@@ -18,7 +18,8 @@ public abstract class JournalRecoveryMixin {
     }
     @ModifyVariable(method="execute",at=@At("HEAD"),argsOnly=true,remap=false)
     private List<TransactionJournal.Mutation> reorder(List<TransactionJournal.Mutation> changes){
-        if(!"mod_saved".equals(System.getProperty("arcanaworld.recovery.scenario")))return changes;
+        String scenario=System.getProperty("arcanaworld.recovery.scenario","");
+        if(!scenario.equals("mod_saved")&&!scenario.endsWith("__mod_saved"))return changes;
         var reversed=new ArrayList<>(changes);Collections.reverse(reversed);return reversed;
     }
 }
