@@ -31,7 +31,7 @@ public final class FirstPlayableClientValidation {
     private Step step=Step.CREATE;
     private int ticks,entered,casts,releases,primaryPulses,captures,saved,drain,firstRelease=-1;private boolean slashCaptured;
     private String finalStatus;
-    private boolean stopScheduled;
+    private boolean stopScheduled;private long hudGeometryFrames;
     private String world="playable_validation_"+UUID.randomUUID().toString().substring(0,8);
     private UUID officialIdentity;
     private int rawBeforeReload,extractBeforeReload;
@@ -42,9 +42,11 @@ public final class FirstPlayableClientValidation {
     private final JsonArray evidence=new JsonArray();
     public void initialize(){
         finalStatus="RUNNING";writeReport();
-        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register(context->{
+        net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((drawContext,tickCounter)->{
+            long geometryFrames=com.arcanaworld.client.vfx.SpellVisualClient.presentationCounters()[2];
+            if(geometryFrames==hudGeometryFrames)return;hudGeometryFrames=geometryFrames;
             if(step==Step.FIGHT&&!slashCaptured&&com.arcanaworld.client.vfx.SpellVisualClient.presentationCounters()[2]>0){
-                capture(MinecraftClient.getInstance(),"spark_slash_release.png");slashCaptured=true;record("visualScope","Capture requested after actual particle geometry presentation; not inferred from a release packet");
+                slashCaptured=true;record("visualScope","Capture at HUD tail after fresh actual world geometry, including hands and HUD; no extra duplicate release screenshot");
             }
             if(step==Step.FIGHT&&com.arcanaworld.client.vfx.SpellVisualClient.presentationCounters()[2]>0){
                 long instance=com.arcanaworld.client.vfx.SpellVisualClient.lastPresentedInstance();
