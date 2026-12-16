@@ -61,15 +61,15 @@ for points in [[(6,21),(5,17),(9,18)],[(12,13),(13,8),(16,10)],[(19,8),(23,7),(2
 for px,py in [(3,19),(9,25),(16,16),(21,12)]:d.point((px,py),fill='#F6A343')
 save(ASSET/'textures/particle/spark_slash.png',slash)
 # Ribbon material only: geometry supplies the moving blade silhouette, not a stamped picture.
-ribbon=Image.new('RGBA',(32,16))
-for px in range(32):
-    # Unequal flame tongues, a hot asymmetric core and broken red combustion edge.
-    edge=[1,3,2,4,1,2,0,3][px%8]
-    for py in range(edge,16-edge):
-        distance=abs(py-7)
-        color=(255,246,183,255) if distance<=1 else (255,181,54,245) if distance<=3 else (243,91,24,220) if distance<=5 else (163,42,27,145)
-        ribbon.putpixel((px,py),color)
-save(ASSET/'textures/particle/fire_ribbon.png',ribbon)
+for frame in range(4):
+    ribbon=Image.new('RGBA',(32,16))
+    for px in range(32):
+        edge=[1,3,2,4,1,2,0,3][(px+frame*2)%8]
+        for py in range(edge,16-max(1,edge-1)):
+            distance=abs(py-7)
+            color=(255,246,183,255) if distance<=1 else (255,181,54,250) if distance<=3 else (243,91,24,235) if distance<=5 else (163,42,27,180)
+            ribbon.putpixel((px,py),color)
+    save(ASSET/f'textures/particle/fire_ribbon_{frame}.png',ribbon)
 for frame in range(4):
     impact=Image.new('RGBA',(16,16));d=ImageDraw.Draw(impact)
     radius=3+frame

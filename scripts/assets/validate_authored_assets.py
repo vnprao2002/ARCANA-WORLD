@@ -1,6 +1,6 @@
 """Check real resource and editable-model contracts; does not certify appearance or motion."""
 from pathlib import Path
-import base64, hashlib, json
+import base64, hashlib, json, struct
 
 ROOT=Path(__file__).resolve().parents[2]
 ASSET=ROOT/'src/main/resources/assets/arcanaworld'
@@ -34,6 +34,18 @@ for name,texture in [('caustic_spider','textures/entity/authored/caustic_spider.
     embedded=base64.b64decode(model['textures'][0]['source'].split(',',1)[1])
     check(hashlib.sha256(embedded).digest()==hashlib.sha256((ASSET/texture).read_bytes()).digest(),'Editable and runtime texture differ: '+name)
     ids=[element['uuid'] for element in model['elements']];check(len(ids)==len(set(ids)),'Duplicate editable element '+name)
-report={'scope':'STATIC_ASSET_CONTRACTS_ONLY_NOT_ART_ACCEPTANCE','errors':errors,'artAcceptance':'PENDING'}
+particle_frames=0
+for name,dimensions in [('spark_slash',(32,16)),('spark_slash_hit',(16,16))]:
+    definition=json.loads((ASSET/f'particles/{name}.json').read_text(encoding='utf-8'))
+    check(len(definition['textures'])==4,'Expected four authored animation frames: '+name)
+    for identifier in definition['textures']:
+        check(identifier.startswith('arcanaworld:') and '..' not in identifier,'Invalid particle resource reference')
+        sprite=ASSET/'textures/particle'/(identifier.split(':',1)[-1]+'.png')
+        check(sprite.is_file(),'Missing particle frame: '+identifier)
+        if not sprite.is_file():continue
+        data=sprite.read_bytes()
+        check(data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==dimensions and data[25]==6,'Particle frame must match RGBA size contract: '+identifier)
+        particle_frames+=1
+report={'scope':'STATIC_ASSET_CONTRACTS_ONLY_NOT_ART_ACCEPTANCE','errors':errors,'particleFramesChecked':particle_frames,'artAcceptance':'PENDING'}
 (ROOT/'docs/remake/gui-evidence/authored-asset-validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,indent=2));raise SystemExit(bool(errors))

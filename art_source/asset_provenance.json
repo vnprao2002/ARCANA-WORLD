@@ -10,7 +10,6 @@
     "src/main/resources/assets/arcanaworld/models/item/caustic_mushroom_extract.json",
     "src/main/resources/assets/arcanaworld/textures/gui/skills/fire_spark_slash.png",
     "src/main/resources/assets/arcanaworld/textures/particle/spark_slash.png",
-    "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon.png",
     "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_0.png",
     "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_1.png",
     "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_2.png",
@@ -26,7 +25,11 @@
     "src/main/resources/assets/arcanaworld/geometry/registration_official.json",
     "art_source/models/registration_official.bbmodel",
     "art_source/audio/spark_slash.wav",
-    "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg"
+    "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg",
+    "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon_0.png",
+    "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon_1.png",
+    "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon_2.png",
+    "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon_3.png"
   ],
   "protected_files_modified": 0
 }
