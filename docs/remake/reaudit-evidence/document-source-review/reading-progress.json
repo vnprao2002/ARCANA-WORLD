@@ -3860,6 +3860,262 @@
         "VERIFIED": null
       },
       "review_hash_matches_current": true
+    },
+    "docs/remake/gui-evidence/authored-asset-validation.json": {
+      "sha256": "d1041dffa7f3bee6a736d506c5987f982b855bde2b527c6d76a08ce82ac7455b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/gui-evidence/interface-validation.json": {
+      "sha256": "d1bcaa480e3c0099dff8963e2331835012023b47c26f02bead733df22fa76d48",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/r1a-evidence/owner-checks.json": {
+      "sha256": "3c7fcac9558f4eda15cf62ac5f198b0d2e719750b5c1704cd23adc9e01123ec6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/r1a-evidence/summary.json": {
+      "sha256": "b1881b83b5991149c6e402da60892332f62e8a74c4515e73e0775908ed073ecd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/r2-evidence/summary.json": {
+      "sha256": "a259a5a8e00db62e24b051b32e5588ad1c4b2701cc4b610d886a1a0a614461f6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/audit-summary.json": {
+      "sha256": "5e0dd6b1599ade2d4099de4755a2b79e5ac71684a8c1324570ec05874acdbef8",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/governance-validation.json": {
+      "sha256": "3a533f7caf5f95cf546075442c6b5c71e17cd28d5ed93757e1396463fdf10d0b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/runtime-results.json": {
+      "sha256": "3bdb43527a5a8950cdefe40930c44da63e217a6bbfaf66bbca0775a52330d905",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/acceptance/environment.json": {
+      "sha256": "55d904557bbadcce665351e07b1ea0bf1a42ec3eff5db9782184620cc4a985ad",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/project_audit_20261216/audit-validation.json": {
+      "sha256": "95c814cb282eacdffad66387a3060c31dbe0d96a6f7079238c595a320ec8d50f",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/project_audit_20261216/inventory-summary.json": {
+      "sha256": "aefb2bc06b2f54a38882489ba943e564b523a71a7dfad990ce83ec2f3fce85d7",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/transactions/environment.json": {
+      "sha256": "717efe315da84cf0ae0a2cf761a86a510c14b98965f9a2b1051edfe29b849ce6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/transactions/profile/boot-one-latencies.json": {
+      "sha256": "9e12c87ce73981cfe84bf3fb7d263886cd4b8e05bbd2c8821ebddc9afeacf948",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/transactions/profile/boot-two-latencies.json": {
+      "sha256": "4cf7a2b11882bee7c2013b625e49ae3c17cee6723d7124809838b9a8aa1005d5",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/reaudit-evidence/transactions/profile/provenance.json": {
+      "sha256": "bf78dfdd63553f5387242217c5fe08156387ac7c2b33be28863a7537858b7e10",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/baselines/R0-2026-12-15-01/summary.json": {
+      "sha256": "7d69d9bce2e5a5294fefc139e42cba7949cb096802f2f494b59e158a2d08f498",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete JSON read. Historical scope/environment/revision applies; no new runtime or fullacceptance. Summary alone does not verify underlying rawlogs/XML/frames/artifacts. Currentgovernance validation is only mechanical.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
     }
   },
   "remote_sync": {
@@ -3911,8 +4167,10 @@
       ],
       "unrelated_worktree_changes": "Pre-existing gameplay/asset/docs edits preserved and not staged in these checkpoints.",
       "rollback": "Revert only the documentation checkpoint commits after checking later dependent evidence; no reset/clean or protected file restoration.",
-      "acceptance": "Full corpus reconciliation IN_PROGRESS; zerofullrowVERIFIED; no gameplay/asset/runtime/fullacceptance promotion."
-    }
+      "acceptance": "Full corpus reconciliation IN_PROGRESS; zerofullrowVERIFIED; no gameplay/asset/runtime/fullacceptance promotion.",
+      "second_pushed_checkpoint": "f2a29df56b79031efecd8a4317def5426f8682dc"
+    },
+    "evidence_followup": "Read16summary/environment/profileJSON full; next inspect matching rawresults/provenance/log/XML/JFR and actualscreenshots withrevision/source/artifacthashes. SmallJSON inventory listing was truncated; do notmark unprintedpathsread."
   },
   "archive_container_inspection": "All57DOCX inspected: no word/media, headers, footers, footnotes, endnotes or comments parts detected. Body/table paragraphs included in extraction.",
   "review_protocol": {
@@ -38802,6 +39060,12 @@
       "source": "File05:110-117;5configuredJSON+5placedJSON+5lootJSON;ArcanaOreRegistry;ArcanaOreWorldgen;ArcanaWorld:53-67",
       "classification": "INCOMPLETE_IMPLEMENTATION",
       "resolution": "Existingconfigured size3/count2 data differ from canonical Ember6veins,size7 deep and10,size5 exposed; ranges and5singleblock targets do not supply11variants. Reusedregistry strength3.5/3.5 andEmberlight8 differ from Terranblast1200/Emberlight7. Onlymineable/pickaxe tag seen;5lootJSON return1raw with noFortune/SilkTouch predicates. LegacyallOverworldcallback notcalled inremake earlyreturnpath; no naturalgeneration acceptance. Preserve protectedfiles; implementation remains futurestage, no fixes now."
+    },
+    {
+      "key": "HISTORICAL_EVIDENCE_REVISION_AND_SAMPLE_SCOPE",
+      "source": "runtime-results.json5d2552b; r2-evidence6bee0d8; transactions/profile c45ff70; project_audit5e070b5",
+      "classification": "MISSING_EVIDENCE",
+      "resolution": "Historical196/6and209/12 totals cannot validate currentHEAD. Old1111protected count excludesproductionassets; current1625scopepass. Transaction metrics7samples/boot,mean43.855/41.238ms,max63.144/46.424ms onNTFS; no2renderedclients,accountauth,powerloss orphysicaldrivefull proof. Rawlogs/XML/JFR artifact correlation still pending; no benchmark/fullR2/R3 acceptance fromthese summaries."
     }
   ]
 }
