@@ -37,6 +37,11 @@ public final class StatusLedger {
             state=new Snapshot(state.effects,state.reactionReadyAt,resolution.state());
         }
         if(duration==0)return 0;
+        // A light ember proc must not shorten or prolong a stronger existing burn.
+        if(key==StatusKey.BURN){
+            var existing=get(key,now);
+            if(existing!=null&&existing.potency()>potency)return (int)Math.min(Integer.MAX_VALUE,existing.expiresAt()-now);
+        }
         // Wet/fire cancellation is not itself a reaction and does not consume the reaction ICD.
         if(key==StatusKey.WET)remove(StatusKey.BURN);
         if(key==StatusKey.BURN){remove(StatusKey.WET);remove(StatusKey.CHILL);}

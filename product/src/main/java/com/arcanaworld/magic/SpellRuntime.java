@@ -53,6 +53,10 @@ public final class SpellRuntime {
         if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
         PENDING.put(player.getUuid(),cast);ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_STARTED");
         if(cast.lifecycle.mode()==CastLifecycle.Mode.SKYFALL)SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,cast.point,spec.castTicks());
+        else if(spec.school()==MagicSchool.FIRE&&spec.castTicks()>0){
+            var origin=program.shape().equals("SPHERE")?cast.point:player.getEyePos();
+            SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
+        }
         if(spec.castTicks()==0)release(cast,now);
     }
     private static void release(SpellCast c,long now){

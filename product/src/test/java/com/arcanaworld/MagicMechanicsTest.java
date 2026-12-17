@@ -50,6 +50,14 @@ class MagicMechanicsTest {
         ledger.apply(StatusKey.BURN,105,40,1,null,"weak",BossControl.Rank.ORDINARY,false,false);
         assertEquals(2,ledger.get(StatusKey.BURN,106).potency());assertEquals(1,ledger.snapshot().effects().size());
     }
+    @Test void weakerFireProcPreservesTheStrongerBurnOwnerAndDeadline(){
+        var ledger=new StatusLedger();var owner=UUID.randomUUID();var cast=UUID.randomUUID();
+        ledger.applySpell(StatusKey.BURN,100,100,3.5,owner,"meteor",cast,BossControl.Rank.ORDINARY,false,false);
+        assertEquals(80,ledger.applySpell(StatusKey.BURN,120,40,1,UUID.randomUUID(),"ember",UUID.randomUUID(),BossControl.Rank.ORDINARY,false,false));
+        var burn=ledger.get(StatusKey.BURN,120);
+        assertEquals(200,burn.expiresAt());assertEquals(3.5,burn.potency());
+        assertEquals(owner,burn.owner());assertEquals(cast,burn.cast());assertEquals(120,burn.nextPulse());
+    }
     @Test void shieldAmplificationCannotMultiplyHealthDamage(){
         var result=DamageBudget.shield(10,12,1.5);assertEquals(12,result.shieldSpent());assertEquals(2,result.healthDamage());
         assertEquals(10,DamageBudget.shield(10,0,1.5).healthDamage());

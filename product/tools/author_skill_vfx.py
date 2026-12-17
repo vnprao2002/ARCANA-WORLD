@@ -107,17 +107,67 @@ def write_json(path, obj):
 
 
 def spark_slash(x, y):
-    u = (x + .5 - 16) / 16
-    curve = 9 + 13*u*u
-    d = (y+.5) - curve
-    thickness = max(0, 4.4*(1-abs(u)))
-    if abs(d)>thickness+1.2:
-        return (0, 0, 0, 0)
-    if -1.4 < d < 1.1:
-        return (255, 239, 170, 250)
-    if d < 1.8:
-        return (244, 151, 42, 215)
-    return (167, 47, 25, 120)
+    v = (y + .5 - 16) / 16
+    if abs(v) >= .93:
+        return (0,0,0,0)
+    outer = 26 - 15*v*v
+    thickness = 6.5 * (1-abs(v)**1.55)
+    d=outer-x
+    if d < -1.3 or d > thickness+2:
+        if 1.0 < d-thickness < 4.3 and (x*7+y*13)%5==0:
+            return (217,75,25,130)
+        return (0,0,0,0)
+    if -.55<d<1.5:
+        return (255,247,183,255)
+    if d<3.2:
+        return (255,177,54,250)
+    if d<=thickness:
+        return (244,94,29,220)
+    return (167,47,25,118)
+
+
+def fire_rune(x, y):
+    u=(x+.5-16)/16
+    v=(y+.5-16)/16
+    r=math.hypot(u,v)
+    theta=math.atan2(v,u)
+    star=min(abs(u),abs(v),abs(u-v)/math.sqrt(2),abs(u+v)/math.sqrt(2))
+    ring=min(abs(r-.91),abs(r-.69),abs(r-.30))
+    if ring<.032 or (star<.025 and .32<r<.92):
+        return (255,225,129,239)
+    diamond=abs(abs(u)+abs(v)-.63)
+    if diamond<.045 or (ring<.078 and (int(theta*16)%3!=0)):
+        return (250,127,39,167)
+    if .80<r<.86 and abs(math.sin(theta*17))>.78:
+        return (255,155,52,203)
+    return (0,0,0,0)
+
+
+def fire_impact(x,y):
+    u=(x+.5-16)/16
+    v=(y+.5-16)/16
+    r=math.hypot(u,v)
+    if r<.19:
+        return (255,250,191,255)
+    theta=math.atan2(v,u)
+    spoke=abs(math.sin(theta*4))*(.14+r)
+    if r<.89 and spoke<.09:
+        return (255,193 if r<.43 else 119,58,244-int(r*94))
+    if .37<r<.98 and (x*11+y*19)%23==0:
+        return (242,113,34,181)
+    return (0,0,0,0)
+
+
+def flame_pillar(x,y):
+    h=1-y/31
+    center=16+math.sin(y*.62)*(3.0*h+.6)
+    half=(1-h)*11+.8
+    d=abs(x-center)
+    if d>half*(.77+.23*math.cos(y*.71)):
+        if h>.45 and abs(x-16)<12 and (x*17+y*13)%31==0:
+            return (251,137,42,180)
+        return (0,0,0,0)
+    return (255,232,153,245) if d<half*.31 else (255,153,48,213) if d<half*.65 else (219,65,25,172)
 
 
 def thermal_vortex(x, y):
@@ -163,7 +213,8 @@ def skill_frame(x, y):
 if __name__ == "__main__":
     for key, painter in [("meteor", meteor), ("frost_wall", frost), ("thunder_grid", lightning),
                          ("crimson_dragon", blood), ("blade_storm", blade), ("spark_slash", spark_slash),
-                         ("thermal_vortex", thermal_vortex), ("fire_serpent", fire_serpent)]:
+                         ("thermal_vortex", thermal_vortex), ("fire_serpent", fire_serpent), ("fire_rune", fire_rune),
+                         ("fire_impact", fire_impact), ("flame_pillar", flame_pillar)]:
         write_png(ASSETS / "textures/vfx/spells" / (key+".png"), 32, painter)
     write_png(ASSETS / "textures/gui/magitech/skill_frame.png", 32, skill_frame)
     variants = {}
