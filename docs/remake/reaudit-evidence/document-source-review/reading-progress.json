@@ -1,0 +1,3331 @@
+{
+  "scope": "Semantic reading coverage; indexing and extraction do not count as reading",
+  "documents": {
+    "docs/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md": {
+      "sha256": "7a5afb34616bba78fac6e9e6aeb067ac5aeb1b6d1c130c5cf70583bd3e0bb0f6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in consecutive chunks. Current count probabilities differ from archived GDD; school-weight table absent here. Corruption fallback granting Tier1 conflicts with later fail-closed persistence and needs explicit precedence review; not implemented during reconciliation.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md": {
+      "sha256": "d3e6bc864cfd50085f16af2a7a756ce957ca464694c9d770e305a04e124e8544",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read with targeted reread of truncated casting section. All 17 passive and 68 skill rows read. Tier rarity retained without damage multiplier; no numeric awakening weights. CC policy differs from Master Index and must consult existing owner decisions.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md": {
+      "sha256": "a9aaea67d21aabae911f141ca00f27261e19a5fd8b2c2765c1720b7209ae6246",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in consecutive chunks. 28 weapons,17tools,10armor groups,38infusions; arcana_spear 7.5/1.35/4.5, anti-charge25%, close penalty20%. Broad summaries do not replace per-ID requirements.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/DESIGN_DECISION_LOG.md": {
+      "sha256": "2fbf2ae96ab2a54580b833b63626dd530baddf90cae6b76c8bde050470d62953",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read; reread IMP017-020 and TBD table after truncation. OAD-AWAKENING-01 supersedes Fire-only production default, preserves existing schools. A01 old ordinal range and A09 old35 summary remain historical contradictions despite resolved labels.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/01-game-design-document.md": {
+      "sha256": "9c3be3cc4939a0fa7b6ba17d223453f8bc1d2c1fd252e4d71246ff2359cd39f4",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/05_MATERIALS_AND_ITEM_CATALOG.md": {
+      "sha256": "487ba76bb18d22c27f2e91d3e988b9e09aef6199cce59a004e24754c4c0f9f23",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full catalog and dependency matrix read, including reread of truncated items099-116. Corrected obsolete Phoenix row using approved OAD-R2-01/02 in both mirrors.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/06_BLOCKS_AND_MAGITECH_MACHINES.md": {
+      "sha256": "b76bcb565c3a1edec5aa457d9d3213733c88e7505a17699df9a7dc922b980b14",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read. Machine8-state,19blocks,5modules,IO and commit rules; synchronous atomic tick claims are not filesystem crash-atomic guarantees. No future machine implementation authorized.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/07_STRUCTURES_AND_WORLDGEN.md": {
+      "sha256": "dc1091a51dad3bceaaa88cc86bad7781b4ef27965afa01b234546e968b92c817",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read. Loot table references blueprint_mana_pylon,blueprint_tier5_weapons,sound_dampening_fiber absent from216catalog; several ordinal numbers wrong. Preserve references pending authority reconciliation, do not invent/deleteIDs.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/08_ENTITIES_MOBS_AND_BEAST_TAMING.md": {
+      "sha256": "80acc72377037bf55f12623dba7e39c21c9d488393126c6a849b4fe728d7c3c6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read. Gear effects differ from File05: phylactery15s50%HP vs6s, horn4damageICD4 vs3.5, fangPoison/heal reduction vsarmor reduction. Resolve domain authority and existing decisions before implementation.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/09_PROFESSIONS_AND_SKILL_TREES.md": {
+      "sha256": "4b152b70cf85359f0c3a209e7fdd25ba0fab6ccb5b0e31487eae7173dce5d27e",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read,36perk rows/NPC economy. Formula EXP99=13296.2 floor13296 versus example13298; buyback35-50% prose conflicts with33% example. Supplemental awakening fees remainTBD, no new defaults.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": false,
+      "changed_since_review": true
+    },
+    "docs/10_BIOMES_CATALOG.md": {
+      "sha256": "774b72001e7e80faffd77cbf185b2baf159dae70a676f9bccd23d06e05ed2ca1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read.10seed table correctlyUNVERIFIED; hash threshold alone not finite-domaincoverageproof. UndergroundYbounds differ between terrain andworldgen rows; unresolved references not deleted.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md": {
+      "sha256": "9ad318a16c7d5398e0261b925cb9294e150c1e40d0f6584733d32e437f57e177",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read through final section. IMP006 explicitly preserves Tier rarity; no numeric fourtier weights. Domain SSOT and later Owner precedence apply.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/SYSTEM_ARCHITECTURE.md": {
+      "sha256": "c1b54d830b11979112cfd08f7e1795182911d967ef11e67096a9bbafb27171cd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read. Existing header overrides legacy220 with221 and TCcontracts; body retains conflicting220/defaultclamp/worldtime descriptions. Newcastcorrelation absent from oldpackettable. Reconcile against TechnicalContract, not new gameplay guesses.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/rework/GAMEPLAY_LORE_AND_SYSTEMS_REWORK.md.docx": {
+      "sha256": "e7d2e746071b6be501941983a623f7e3ae38652479430d7eee1e000721919aba",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(1).docx": {
+      "sha256": "9410b85fc796475a333507d914dba8013bbab0acfa930aa6df63eea5bdf79883",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(2).docx": {
+      "sha256": "54aba5be5c536fb491694daf0650d20899095fda76f383346bbabc286308f348",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(3).docx": {
+      "sha256": "4d9b097076d4017d309330875154622067ab6aaa4387015d65f8bf50a4a783f8",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(4).docx": {
+      "sha256": "8de5ee000655db54aa8079191c72617de72da9584e1412c6c0034f38c3d3aab8",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(5).docx": {
+      "sha256": "428f3f2730e81266d4c45f43bd80bd44ceaf8d0b4373489539d89ade9943fa00",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST(6).docx": {
+      "sha256": "9744039e5bb1746b9174abfb8c6e8a1c8926e3394a347dd3546b4f2a4197aa19",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST.docx": {
+      "sha256": "e811dcfb9e94125be3ceb4461c54b8d5e50f2b8adff9837c27156725d4a3e492",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/ASSET_MANIFEST.md.docx": {
+      "sha256": "1078352ea4215f730c246c684f7983270548896424faf6ecf9e5bf2289be5933",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/IMPLEMENTATION_PLAN.md.docx": {
+      "sha256": "17673e8c78f13c9768b486be4bdb83ad82b77f38f23f6d8f626a1752d6fdedcc",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(1).docx": {
+      "sha256": "908f13e3c0b171f42cae2e04aaab6fec70b92b4052b43c9da3bc2e333aaf4b7c",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(2).docx": {
+      "sha256": "d7e38441bc5bd4355aba678348eedcd51534d078d67466535f29395145185e1a",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(3).docx": {
+      "sha256": "bd1587e6ae866eec177bc2c740c39b7a47b320392ec5268c92efe20e9ff6fc22",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(4).docx": {
+      "sha256": "ae434c4602cd4ca9063558dc2e0e6ba6a4297ec748bf14c99198e4731589a50c",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(5).docx": {
+      "sha256": "a5dc9e8ae02c3ea0f56251721d54361e90b4ef25a1bfd671681dfc33977d765d",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX(6).docx": {
+      "sha256": "f7fdeb6a91782ac37816c3decd8004473da069edd5349cae31392af58762827e",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX.docx": {
+      "sha256": "5c2a3e7c28fa3607577554c06ff8f6b949ccaf5f9197c99acfb5b0a53210d5d4",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MAGIC_INTERACTION_MATRIX.md.docx": {
+      "sha256": "076c4e3113d0fde86dfb523ad4f711a8f3b0378a21a53a779c2a3275232cffcc",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(1).docx": {
+      "sha256": "8022a866f83e94d9fab8a08643b7ff030d1913aedbafd3d825c53dc305ea76e7",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(2).docx": {
+      "sha256": "e5693b56fcf9a9a2544da2bb376730f2b80bbfde8458f4aa783c957faaa76e58",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(3).docx": {
+      "sha256": "4115f257e6f616da205faa0e127ae02f158311ce67ff092646fecf0969cab00e",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(4).docx": {
+      "sha256": "67d95a3e15e50151cc9badc41d851699b627ca862da0d3a7a4ff6d411c1cb424",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(5).docx": {
+      "sha256": "44b8af833a07064dfaf2cc6d89d5d9caf0e4ec0be0ff06be1c33addbd89ade9b",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(6).docx": {
+      "sha256": "ac1e0ffbdccd2430fc142b202b81b24896d04def3a3f2ed56e1f0f4edc15720d",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG(7).docx": {
+      "sha256": "8c1e451abc0b457f6eabc335f8deafbf8a5a8e45fb88da63b1dec07187cd90eb",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG.docx": {
+      "sha256": "9732e93f49ad24bb6adc0cbfa1c2f9e814754c578a2a88a65a8f2c9b5e15bfef",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/MASTER_SKILL_CATALOG.md.docx": {
+      "sha256": "29b247570f0a2c821cfb69ec51f5490eaac1297d11715e60e19990bb240a9fc0",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/PLAYTEST_CHECKLIST.md.docx": {
+      "sha256": "1402a4dee23b32d556c66e98c5a418982b043d92796b0a9469bab3824f644cfa",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/fire.md.docx": {
+      "sha256": "a44030fa3e90e2aca5dc9e369507d8e05a54a027bb1049330f03757ae147bd24",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/water.md.docx": {
+      "sha256": "e5fa1628902d63c199770d004e3264e6a513e7aa20d23c3501ac0e06f033a2a8",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(1).docx": {
+      "sha256": "b6733eab662bd141b0223a4d6a7807bf6d4979cf1ba2f498b33f14f57914267c",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(2).docx": {
+      "sha256": "3c969aa716a1a839a830174323bcd8a26503d00af850026853d55852297e4dce",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(3).docx": {
+      "sha256": "d1a64d5802784feebf709400d4a30872454431a7b0477e3e77ee2035eb951078",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(4).docx": {
+      "sha256": "d5b433316901879108bb9e6ed2df59839425d8068e9066bfc45e013d4f23e051",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(5).docx": {
+      "sha256": "2f4d97252e2dbb94a49a0a41c6382b5f311bbed2e801e7bf5a3f177e0b76b4f6",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX(6).docx": {
+      "sha256": "d7ab19084ca86b2f22e942a455c4850620075ce085a1252813938caafb9e44a3",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX.docx": {
+      "sha256": "52850c5dae3e5546b65eac03041241f5e984f1e77981489dafc2e07243938bd3",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_BALANCE_MATRIX.md.docx": {
+      "sha256": "90e9254fdda5653b2fcfd52d56411f98d0ddf7887f0485afffbce04a9c4b63aa",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(1).docx": {
+      "sha256": "bb90349e08af64dab0017572ab0467a04cf7e2b254148355e61b712cbcdf1617",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(2).docx": {
+      "sha256": "36e0698ae111c4211cb7f27e3e4b808e07db2cc4e0ad01e2c6e22807c9833c6e",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(3).docx": {
+      "sha256": "7f99432179a4ceb12fece63ce503011013f74310f01b4ba2647da83c10813a67",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(4).docx": {
+      "sha256": "17c5319d16d35500e0464705627e0aa028f0862bbdd14a28514c81bec68c8acb",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(5).docx": {
+      "sha256": "baa4b6839f690a812ad7baca053f7e6031f77b5da2c637600eb1fd9ac6f9c149",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT(6).docx": {
+      "sha256": "e7a476d060de5ed26936d70986475e4a87274763a9ee9c08413b2f39178a5b11",
+      "status": "FULL_SEMANTIC_REVIEW; complete cumulative final text plus all removed/changed clauses compared; earlier retained text identical",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT.docx": {
+      "sha256": "fccf31a212d9fc4d81e829fd33527bec1cd7c30999cea17b69a74b7bdc299217",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/SKILL_SIMILARITY_AUDIT.md.docx": {
+      "sha256": "0291640481bd0f3dcd0fa75d7980da8ec3652445e792e5d70abba1c0af0ee2f2",
+      "status": "FULL_TEXT_READ",
+      "notes": "Archived source only; not current gameplay authority. No current four-Tier awakening probability inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_ARCHITECTURE.md": {
+      "sha256": "4c8d005116f76115c8836f1f857a86199e696cdcfcb949c44e1d635bbf3b44fa",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_ART_DIRECTION.md": {
+      "sha256": "7048bad1fa5419ad410a5584a4aec196b2b193d9f21598a2ad71dfef75126980",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_DDP_CAST_CORRELATION.md": {
+      "sha256": "9990b2812551fab75710fd5d9f26e5c754d9d6b46acce78ad4dd62ee6a3a9848",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_IMPLEMENTATION_STATUS.md": {
+      "sha256": "48bd5923ec41ceda50d4dbbb101a32073809ad73665018752d3d95c1ad8ad51f",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_MULTIPLAYER_VALIDATION.md": {
+      "sha256": "ea4bbf8658e43168148bab3b7b6e4242b9dc6f3464af95655c2b4dd496e55b97",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PARTICLE_BUDGET.md": {
+      "sha256": "0b3a8f5eb86613aff62db6381835d2c6ea3284df33a7dc5d087108458a9f726c",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PERFORMANCE_BASELINE.md": {
+      "sha256": "2ecaa827d41f984e14a6fdd044d449c145b1d2830021beefda14e88b29eb288a",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PHASE_0_AUDIT.md": {
+      "sha256": "b4ebcc2fe200f1465ccc258d74f84431aa3c7b1edd206d9fffb173a90eb501c1",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PHASE_1_1_HARDENING.md": {
+      "sha256": "84d6fe8dbe8f46294c76459c670f7d0b98c16072fd1f83285d723d51fb860184",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PHASE_1_IMPLEMENTATION.md": {
+      "sha256": "24360e890925f0cacd21b4ec8a9f90d2325a53d7d6a59684daffc8305a771931",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PHASE_2_1_RUNTIME_VALIDATION.md": {
+      "sha256": "67bb006fd4e9de8096401455959d97e2e8019be4032ad04ca642efa7ed272be1",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_PHASE_2_VERTICAL_SLICE.md": {
+      "sha256": "3442d3ba92413d30eb341b9e53477581e8d1bfbd1ec8b16b9c0427f7fd6418e0",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_QUALITY_PRESETS.md": {
+      "sha256": "b3e4f8a889a4b41627616eea4994334dd538dadbbd2a8b58b4ba92db6a540a27",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_RUNTIME_EVIDENCE_INDEX.md": {
+      "sha256": "d110f872de62a08785aa2670cdd75a6311f9dd58e954aa0dce1251d48347bac4",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_RUNTIME_QA_GUIDE.md": {
+      "sha256": "20dd890c28cfbfbe07f5beff06cd51e04978b1630053130734e7ae794cf43a45",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_SKILL_COVERAGE.md": {
+      "sha256": "2eddb9296ad4a34e5a5c000d576e3507ebb2ef7ed36cedf63910bad835734f4c",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_TEST_MATRIX.md": {
+      "sha256": "50b35abbda603934fad2d002e7158a2acef3ee7a5bdc19fd49edd1819f60b9b9",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_VERTICAL_SLICE_PLAN.md": {
+      "sha256": "6b1bb9ec3c7cd2a3459f0139ba7b00ae15219aa63910512c4ce5eb0a57863339",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/vfx/VFX_VISUAL_ACCEPTANCE_REPORT.md": {
+      "sha256": "768f4919e968ddb6b412fcc7d9cbddbdcd117ae06297e01761cd903aff710e10",
+      "status": "FULL_TEXT_READ",
+      "notes": "19 VFX documents read in full. Historical renderer/preview evidence does not establish current remake gameplay, motion, art or multiplayer acceptance. TC-04/07 supersede old cast-token limitation for remake only.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/rework/MASTER_ITEM_CATALOG_150_PLUS.md.docx": {
+      "sha256": "3c3660a315fd06c6b369cdf91a775897b6f42fde7d990c1d867aa6b78d378cda",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/earth.md.docx": {
+      "sha256": "e5e20f1bc8975c9ef32e7b7d8acc5e088e12afcabc82dbaa0e8d5e27e3f2a4d6",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/healing.md.docx": {
+      "sha256": "913e31ebd382aef517d07e8979dd8e2d7a33e8d94318cb1d8bdbac4c753667bf",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/ice.md.docx": {
+      "sha256": "ae80788b89338f1caebb43f56f71951cf04aad5336ef057919fe215b2278ff53",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/metal.md.docx": {
+      "sha256": "f141addac6257a41fdc6b290def3d2f030863f689ab9a7e63e27e632d982e086",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/plant.md.docx": {
+      "sha256": "b4f9c92914f0ec95a91816e18069f3e3d12dbe650327ca782b776314482a9f9f",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/poison.md.docx": {
+      "sha256": "b8df2f657c6ce5b214cccda8fbcedbdde987242e041f3a5ea5e2a7841a19e7f9",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/sound.md.docx": {
+      "sha256": "322ca35fe4fc25927f0ab9d90424af475566fff44a738f115af4724b186bf791",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/wind.md.docx": {
+      "sha256": "ff337d237350f4e987884c4731e611c8acaea0b4ffad775101e54995b1a80cf2",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential text read. Historical 194item or24skill design, not current gameplay authority; preserve original, no current awakening weights inferred.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/01_GAME_LORE_AND_WORLD_SETTING.md": {
+      "sha256": "77fcb0d1ffbcc7803e6277405e836ce1625aa83aaf159a5c4fd859429a3dd067",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text across sequential chunks and previous overlap; current17school lore/fourtiers, no numerical awakening school weights.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/REMAKE_MASTER_INDEX.md": {
+      "sha256": "9b7cb6f1470ad3fdfe5060318c20529d5b78248f0ea960172aa1a5991cc5b978",
+      "status": "FULL_TEXT_READ",
+      "notes": "Current authority read; historical statements require amendments, not acceptance inference.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/TECHNICAL_CONTRACT.md": {
+      "sha256": "99faf5a59946fecb6ff7fb5018c74e61507d2fdedf9df5570e27c8d2ec66e18f",
+      "status": "FULL_TEXT_READ",
+      "notes": "Current authority read; historical statements require amendments, not acceptance inference.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/light.md.docx": {
+      "sha256": "e82f16c8b43f25c9a34715811bc4a8b6ca1dc7ef7734ebb9241c7ce2da9095a1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential body/table text read including algorithms. Historical Rare category and power assertions are superseded by current Tier balance; no numerical four-Tier awakening weights.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/skills/schools/lightning.md.docx": {
+      "sha256": "27ea57a15993b31b2c40117eac70f190b1c3645649d37493b484d624ccb65c2e",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full sequential body/table text read including algorithms. Historical Rare category and power assertions are superseded by current Tier balance; no numerical four-Tier awakening weights.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/00-architecture-and-index.md": {
+      "sha256": "74cc20d61a30c2814107e90099ab207d6ccb31ace26a24774740c5e9ff35e679",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/02-skill-loadout-and-magic-items.md": {
+      "sha256": "b644fd70bef922be4016eb0a4170f89f045e5941294d5c5d9477f73c2a5517bc",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/03-modern-magic-lore-and-art-direction.md": {
+      "sha256": "721a0d4720d09f8724f522208d778bf407ae06f7a347d397aecf87b712ab4fb9",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/04-item-catalog.md": {
+      "sha256": "e7354440750fcbbb0ac905e791091575ef7a56e23338b03542f46123a2750e8a",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/04-mana-and-cultivation-spec.md": {
+      "sha256": "d62c5b6fe0c54a8cf2148eeac71790912b0d432026f5df18fc0aeff8ec9d7749",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/arcana_world_2d_png_asset_guidelines.md": {
+      "sha256": "8934bf9a14b5032fcc26abefbb29d1e9561463dcbc9a16f795f8e0daecab569c",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/Arcana_World_Entity_Overview.md": {
+      "sha256": "be6294cb8dc16831d00708810802aad043d90ed644792a98ea1edd3a4862ee6b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/FIRE_SKILLS_CODE_AND_VFX_IMPLEMENTATION.md": {
+      "sha256": "c8f8c0a2591c8f88b5a3d36f44310305218fac70c3e0c807c6cd90e59db01668",
+      "status": "FULL_SEMANTIC_REVIEW",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/IMPLEMENTATION_CHANGELOG.md": {
+      "sha256": "fe798b36d25c7b9fdbb467b09fe5f8492a0a6262ec353c2d0a44305c308cf4fd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/MASTER_ITEM_ASSET_AUDIT.md": {
+      "sha256": "07dc2d757cd8bdf00a73f51fdfa1069b461762e0d4c0a8ecd443ded94a5bb08a",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/SKILL_OVERHAUL_AUDIT_2026-10-30.md": {
+      "sha256": "096eb9a1124026a538b3cd525ffe35b627a1a708fbecf3cdee21916a88531775",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/SUMMON_CREATURE_ASSET_EXCLUSIONS.md": {
+      "sha256": "fb89a6a52c4a6216fc2a851e5650f228ec822c0d624dfebfe285508999483995",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/WATER_MAGIC_IMPLEMENTATION.md": {
+      "sha256": "d419116f7f0c68205be3f2af4a05a616282fde9794d17ffe40ded24e2faebf09",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/WATER_VFX_ASSET_MANIFEST.md": {
+      "sha256": "aec8d7527b06af76bd42502f136c0d0a4f3802297655e3484ea12f05e986aa33",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/00_MASTER_INDEX.md": {
+      "sha256": "af7d09501a9f05402da73824c4a39d19873507f6804e17f244c323209a4cdfd0",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/01_GAME_LORE_AND_WORLD_SETTING.md": {
+      "sha256": "b7bc47cf1263ec49a8bdbd549e8bf66f1bd6afae2dbe2cd2c0467f4b71dbc9fc",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md": {
+      "sha256": "bfe095e3d4fbb1760377404e93ac99281543fe9e05b94dd5a4553727ee0210a7",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md": {
+      "sha256": "960ebe9f9d85813ca43491038f8e0155f68927d80b34bc4217bd3872cbd155bb",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md": {
+      "sha256": "8adf674b5a51e853906a26a0dd08c7e862f830a1c9b916decd4d4bc62a811d3d",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/05_MATERIALS_AND_ITEM_CATALOG.md": {
+      "sha256": "abf8d33c0bed1af606d68d8fd541be9fe438eeff1ffc51067c7d98d204c361ef",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/06_BLOCKS_AND_MAGITECH_MACHINES.md": {
+      "sha256": "981ecddecbe5a71cc23f6ba26c95dc49d3518f51d472c1f0c09ad504abf8da03",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/07_STRUCTURES_AND_WORLDGEN.md": {
+      "sha256": "6013c9708b2cbf281c1ed07b814e5adb9b7584b32713c9f9129fb66a26bc8292",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/08_ENTITIES_MOBS_AND_BEAST_TAMING.md": {
+      "sha256": "70203bc3a41215c2f4a08ba806599eb261273ce524d4ebd8a87facf28e42d98b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/09_PROFESSIONS_AND_SKILL_TREES.md": {
+      "sha256": "aeea5eee7d7045599cd44d8af3341d786bc69cba3c5a600de090087fa8ab48cf",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/10_BIOMES_CATALOG.md": {
+      "sha256": "665510e5e5f02029f30cd8bf6a1ec58a0d03baed447323ca49a76fb98f8b71e1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/archive_old_docs/pre_imp11_backup/11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md": {
+      "sha256": "20fc300714821c4875e311d98753520ac08b2034dd48c405384539c49fd075c8",
+      "status": "FULL_SEMANTIC_REVIEW",
+      "notes": "Complete text reviewed; for duplicate Fire DOCX / backup11, fully-read counterpart plus all differing clauses. Historical source, not automatic current gameplay authority.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md": {
+      "sha256": "a5ec8ae1fa35fd13e5e999c619c5cdd2d3e9ec873925ef0a2dcfd8bb035e07aa",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/ONBOARDING_SPEC.md": {
+      "sha256": "12610d9494547836ff9759a1cebf79344b675cc3ed4916884237cc1bcfaa4699",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/PLAYER_STATE_SPEC.md": {
+      "sha256": "a68eb703dfab7bd4bef59f62cece46ade81137c993197c86e7f0309d8a4ffe1b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/SKILL_EXECUTION_SPEC.md": {
+      "sha256": "8d185f7bf1d4826e86568ffff0a208c55600e140627082e9462a1162153bc5ef",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/NETWORK_PROTOCOL_SPEC.md": {
+      "sha256": "c0853f53f22b682e4b928a0bef3a10081c8f1ca55e624588b39e91de5e4ebc88",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/PERSISTENCE_AND_RECOVERY_SPEC.md": {
+      "sha256": "c00be78e03023813c9f067db839dc1e5a78f103f61ebe485b9d2c051177ad5ea",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R2_OPEN_GATES.md": {
+      "sha256": "5020efbed8a53c219b4d764e90142c78f6324b950bc133762ddd7e94c891e3bd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R0_BASELINE_REPORT.md": {
+      "sha256": "a61dc02be65e7b0c493e15a7a2bd5cb1a23ea4ad50e34fe09c1e59c3101de2cd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R0_DISPOSITION.md": {
+      "sha256": "b9816568f6b5109ea0ff30f599b50e3f95941b3adae21723ecbaaaa93b84e648",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R0_RUNTIME_MAP.md": {
+      "sha256": "6c3691d71dd8e022a1a0f4f811fdaeec0eeee87809359771efa6d5553c54e064",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R0_VERSION_CONTROL.md": {
+      "sha256": "672f417b8f58b4a31485431f4a0bbff141b7138fd55c819b47375ecc4871c92d",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R1A_OWNER_COMPLETION.md": {
+      "sha256": "6c3999fecdc9d64db274d05fd4cc32eb427c1e5d9bd0099aa41465444c500daf",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R1A_RECONCILIATION.md": {
+      "sha256": "4284327042426aa802c10cf8b32d992b8e52ac882d5a1815995c188690ac4cb2",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R1B_ACCEPTANCE_REPORT.md": {
+      "sha256": "17b2e357d106817fa79c03d458196b98f45876177540483d1d4b9f385053c70b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R1_RECONCILIATION_BACKLOG.md": {
+      "sha256": "b8fb5f60b06958ca032567c04ad12979001785f4e096e168d783f1af6351ecac",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R2_PRE_IMPLEMENTATION.md": {
+      "sha256": "4b395c9bbd3f29082e09157b5faf7b0ce98e4b5fc6c090df07b64417449f5d35",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R1B_TECHNICAL_CONTRACT.md": {
+      "sha256": "23fba67100904e7a3ce0ddbd42d9c0c6f3a940dc6aa2ad0bbe8359f50ae0ec1e",
+      "status": "FULL_SEMANTIC_REVIEW",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R2_IMPLEMENTATION_REPORT.md": {
+      "sha256": "21520f9724fd94782a8d903f762bd5a11cf53078a76f941bf9731d69adeba913",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/R0_R2_REAUDIT_REPORT.md": {
+      "sha256": "a1d0ab0c3635e9d82ed345d15d07626c7585581abb0559db76caf3cfd213509f",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/GUI_DESIGN_SYSTEM.md": {
+      "sha256": "3f78af4a044561ed38abc79ce8272fa039911d16bb965c1c2c09279f95c51a23",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/GUI_COMPONENT_CATALOG.md": {
+      "sha256": "97d68a2ccfd03cf0b0dae9764ab5ad1b3f780e92fe5377db0ea96e9484ba4edf",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/GUI_SCREEN_MANIFEST.md": {
+      "sha256": "5173b60d74240e70f26b27be35a96cc056e724fdd5293a815d4fe000ee5b5b7b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/NAMING_AND_PROJECT_STRUCTURE_STANDARD.md": {
+      "sha256": "d1da3b003e6b9a3f45ed5e084bfc6317865ae6392860772db549069994bb18a5",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/OWNER_BLOCKBENCH_TASKS.md": {
+      "sha256": "98cedca1e1981430d5d7ff4fba17962cbb7e525a8df59e80b723f2bc8b32f51e",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/ASSET_QUALITY_REVIEW.md": {
+      "sha256": "2f3cd228272bd03e85e4ceb550131572c1cf6c44ea44e6b559a71487ae0c358b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/REMAKE_ROADMAP.md": {
+      "sha256": "5fbbdf4c5bd020f6dfac27b2ac92deaf399e0e20f49bd4a54a240a162bad12da",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md": {
+      "sha256": "533b3c0dff9618bb9d8956053bda4a198c0a92dd3530fa82b1fda94138737c40",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": false,
+      "changed_since_review": true
+    },
+    "docs/audit/phase_a1_audit/01_OWNER_DECISION_REGISTER.md": {
+      "sha256": "75ee2cdc2a96b68203fc5f11a601553e79ebe82182e59ee30d3ee5eb0d1efa6b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/02_SSOT_CONFLICT_REGISTER.md": {
+      "sha256": "4a39254beff3c79ac2141d6b86e10b8d21f16df5f717316fed75f9f7a9b398e3",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/03_SCHEMA_COMPATIBILITY_IMPACT_ANALYSIS.md": {
+      "sha256": "44b5e215958e4481ea957ab2e0932ecd0e7710dde4eac08ed7a30f50295a1f84",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/04_BOSS_CC_IMPACT_ANALYSIS.md": {
+      "sha256": "5007a8866f7a3e7d6ea45813a33a0e2f3204f26229984e9c950dac818097c777",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/05_RADIAL_WHEEL_KEYBIND_VERIFICATION.md": {
+      "sha256": "f70c974d248033f54cc5c12cbcc654ef427fb28ccaa354e297451a9f076cfa5d",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/06_BASELINE_PROTECTION_REPORT.md": {
+      "sha256": "708fcc0dda059defe64691aa4f2debf449ff14606e0a5d88c167a83f251f0ecc",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/07_PHASE_A1_VALIDATION_REPORT.md": {
+      "sha256": "7f95e8a88fc340d2f8f6aa5b7884b27fd364ca0a94fc4a179e8f0f40a9bb2d78",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_audit/08_NEXT_PHASE_READINESS_ASSESSMENT.md": {
+      "sha256": "7d2899c2b4cfbca091c2b090dfbf72d066d3aaaf51a9ff00b668e4b47d8c9b7e",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_gate12/01_ZIP_BACKUP_VERIFICATION.md": {
+      "sha256": "67ced7e15e4f3840e2ed34858bb998dab482e52c09fd11f6237c2c7cfc2bb9db",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_gate12/02_SHA256_BASELINE_MANIFEST.md": {
+      "sha256": "16b8310715229f6b58b49e12c1c5bd54154539298dcd3f716d656995d0c09763",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_gate12/03_APPROVED_FILE_CHANGELOG.md": {
+      "sha256": "2d90c5848a2429f501659aee63a9a97a19157e9f94a3368a58a4983d7faa94af",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_gate12/04_VALIDATION_RESULTS.md": {
+      "sha256": "07ad3a45b48afe7c539fd46e57167a92f0827e5e0b0a7e66ea74b9dc45a1e0c9",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a1_gate12/05_REMAINING_BLOCKERS.md": {
+      "sha256": "aaea1526a41201940cfa32c41dd6230e1fe0ec235189271b9c96c11c61bb1c38",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a2_plan/01_DEPENDENCY_AND_BLOCKER_MATRIX.md": {
+      "sha256": "675d37a340cf1fef643ed96d70db7a9e8fbd063f393125f9aa30af1349e7cf3d",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a2_plan/02_PHASED_REMEDIATION_ROADMAP.md": {
+      "sha256": "951b766eececa8c809523285cedd3acfdd7818722c101bdd21c87369fe90050c",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_a_audit/PHASE_A_COMPLIANCE_AUDIT.md": {
+      "sha256": "2e4336e88013a136fc4afe1a41c74961e90ab05e978e8567aef8346d5d851968",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1r_runtime/PHASE_B1R_RUNTIME_ACCEPTANCE_REPORT.md": {
+      "sha256": "763a5a50206a2ad83c81a76ead982baf4d27c3efcd602b4e6d0b92155b961913",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/01_PRE_B1_BACKUP_VERIFICATION.md": {
+      "sha256": "c15225f04411bfc3a98570674c93959097147452fe44e1c0b7dfb613fd88c632",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/02_AUDIO_REPAIR_REPORT.md": {
+      "sha256": "822d0f7c260063edc329a584a2e44692fbdc41de600338552de35bef1382a76b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/03_LOCALIZATION_PARITY_REPORT.md": {
+      "sha256": "360641b9163c5b7d2ed3ff972b937af61eace465191eb67c02e5a8f3f68ed525",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/04_HUD_KEYBIND_COMPLIANCE_REPORT.md": {
+      "sha256": "f7864a0b95e5dde204289a4940674426ede720ba8196e5fdaaad3938db1a1e84",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/05_BUILD_AND_RUNTIME_VALIDATION.md": {
+      "sha256": "1fde73b2029929268fde55bb6b18605ad1526454369c0bf90d6e1815eb3f0cf3",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/06_FILE_CHANGELOG_AND_REGRESSION_REPORT.md": {
+      "sha256": "2d26a442abc97703629223ec8a84ab44f35ac45fd629a91a867ffab035192720",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/audit/phase_b1_reports/07_PHASE_B1_COMPLETION_SUMMARY.md": {
+      "sha256": "a7cf6aabf6cdf3a39c94d4e4d75b233f64b0e5df373ba3f8e18020e9b043c5c3",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/DOCUMENT_AUDIT.md": {
+      "sha256": "0263a6862c5012ac94d0e9ded86964d8bf26f2d30863ee687691d819520329b9",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/DOCUMENT_VALIDATION_REPORT.md": {
+      "sha256": "97ee408e95fb64cce0a040a1a1c1c1379a31f4f73822936677c3c25836ad4947",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/ARCANA_WORLD_FULL_DOCUMENT_REVIEW_AND_RECOMMENDATIONS.md": {
+      "sha256": "4dff108b7143d43ff042862ffa8e03a182e8a7360f6ea8aa6262914a4c2bc88c",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/biome.schema.json": {
+      "sha256": "254423d9d8f0ef37625cd9d16459a747d9054e30360aff94be1a90477e9e0528",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/entity.schema.json": {
+      "sha256": "0ccf520252875262d491f5d5b9efc454a470f578d5c4d062e1aaefaa9d020fc3",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/infusion_catalog.schema.json": {
+      "sha256": "2acc2b99a1af506c4067c4a2bbdbceb593a141550ede4a96ebb2d13e4850537f",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/item.schema.json": {
+      "sha256": "846ba34de4f87c72577f020737497a8322a928ffdc8454f370a02d389188eb09",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/machine.schema.json": {
+      "sha256": "84947d5fd0f48854732f0a3db84e6670c2295d6661baa9d60a136888dd8ff5d2",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/skill.schema.json": {
+      "sha256": "b27a3301ad1628eca5b8141c73d9630cc65457f9a2e7edb8423923b3082e9b00",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/schemas/structure.schema.json": {
+      "sha256": "a40eb5b5d523437e2760b0f4d92bad8beee97ea834b1d84685ce9dee58a630ff",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/scripts/validate_docs.py": {
+      "sha256": "30526353f8ac2a0019a5c94d6a8fd00212d0a5fe3879438e7bd97898d3f520b1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text reviewed; retained historical contract reviewed against fully-read functional counterpart plus all old-only clauses. Historical reports are not current implementation instructions or acceptance.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": false,
+      "changed_since_review": true
+    },
+    "docs/implementation_plan/02_ASSET_INVENTORY_AND_MIGRATION.md": {
+      "sha256": "6e5e7dfd57a7c7f697ac7bf00a2347109b260f10e06549ca0d3f1ffca1119c0b",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/06_ASSET_CREATION_PLAN.md": {
+      "sha256": "fec28e1bb038f6730d44ef98402212d2ba17dbda4f45d6cd1894f171c97721fa",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/07_SKILL_VFX_IMPLEMENTATION_PLAN.md": {
+      "sha256": "644857da0b91c8b4493efb8cb1a5837da50ec9266349269a283bb6d4f4fa4ff9",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/RUNTIME_VALIDATION_RUNBOOK.md": {
+      "sha256": "9ea61ee655201b0c694085c7f022292ec3193d19726579c0050ac9eb6c1299c4",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/PROJECT_AUDIT.md": {
+      "sha256": "698ea4681bbf72253f1a4d02c244b3090b0ad822d4966c4c25a48572c9247f0a",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/00_PROJECT_AUDIT_SUMMARY.md": {
+      "sha256": "af0303061523e1504606e0272f52132e3f3548b7b6b02a67db2493997ca891d1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/01_CODE_REUSE_AND_REPLACEMENT_MATRIX.md": {
+      "sha256": "3cbdcca86b314956456f23f64f24fad4ab11fd83f310e90a8c52b94f1b2622bd",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/03_DOCUMENT_CLEANUP_PLAN.md": {
+      "sha256": "7c88683b0fda973a3947e1bbe5cfaf08fa0ac91d8ff85be4abb1cfb006c921df",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/04_SYSTEM_DEPENDENCY_MAP.md": {
+      "sha256": "e80eccfbbe593898f67fed0a6a609474c777f4c028b93a2de41f2284761f914d",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/08_RISKS_AND_OWNER_DECISIONS.md": {
+      "sha256": "83be8f28ce88ed27af9fa6b1315d8809633c915d927ca2ff10b98126a4ba8227",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/09_IMPLEMENTATION_TASK_TRACKER.md": {
+      "sha256": "d7cd74d28e90ced8f3d0b5c4ad8503a201892a56646d0072bc2b6d63190bc9da",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/10_REFERENCE_BENCHMARK_AND_POLISH_PLAN.md": {
+      "sha256": "8f3a5c71da2950a016b5860e61a077fe95c0f912976f68fd037f21c5538d6f47",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/00_PHASE_1_SCOPE_AND_OBJECTIVES.md": {
+      "sha256": "1ed9680f64d98cf4d20cc7fa786b9600b4232e532e8ddd5313bef51b4efd2692",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/01_PHASE_1_SYSTEM_ANALYSIS.md": {
+      "sha256": "c69d11c92e7d32e3c977614483bfa6668762a681bc4443db23f13c9c417271af",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/02_PHASE_1_CODE_ARCHITECTURE.md": {
+      "sha256": "6204bb020c007029bf52af9c17905662049bca89695890d765d90c66a7ba4721",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/03_PHASE_1_CLASS_AND_PACKAGE_PLAN.md": {
+      "sha256": "8c36728bca0bef31de6f847c174a653795f5125ed1cd4be08244f8df655ea071",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/04_PHASE_1_DEPENDENCY_MAP.md": {
+      "sha256": "437eb9d5be47d4ce6c56ddf4c5aedf2d96f09ddcbb6686be91eeeba8eb3b024c",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/05_PHASE_1_ASSET_REQUIREMENTS.md": {
+      "sha256": "7bb0c895bc47bad27e29f73157feee55e64f2ea63a02462f3c7b0af21e031b38",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/06_PHASE_1_TESTING_AND_ACCEPTANCE.md": {
+      "sha256": "57f16b535a7e2085ef0b061a481eb39325e46789105366dbef9511179d0ad189",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/07_PHASE_1_IMPLEMENTATION_TASKS.md": {
+      "sha256": "9d9989e940a05331d4a9a20c6ed03fd356617f4b83a09fc03006988cbe5594a4",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/phase_1/08_PHASE_1_RISKS_AND_UNRESOLVED_DECISIONS.md": {
+      "sha256": "79d354e14052563c06ad9d93006583e31085bdb6b1a482d43a0cca538c5e2b80",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read in sequential chunks, including tables. Historical plans are not authorization for deletion, protected-resource edits or restoring superseded mechanics.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/implementation_plan/05_FULL_IMPLEMENTATION_ROADMAP.md": {
+      "sha256": "e1ed02e1830af7be6c8d2aa56aec500fe7f2e3e3166a3b7dfb685974dc0201d1",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read including all tables/tasks and appendices; historic plans retained without executing deletion/migration proposals.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/REMAKE_PLAN_R0_R9_ORIGINAL.md": {
+      "sha256": "27733401994f357ae5c899505660e68e09e70824244838e1c72714077b5c844e",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read including all tables/tasks and appendices; historic plans retained without executing deletion/migration proposals.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/scripts/validate_governance.py": {
+      "sha256": "8fd24e9b81155c2da74efe6779576a233e47440e2697fa4763e095fd296cd205",
+      "status": "FULL_TEXT_READ",
+      "notes": "Full text read including all tables/tasks and appendices; historic plans retained without executing deletion/migration proposals.",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": true,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "review_hash_matches_current": true
+    },
+    "docs/remake/REMAKE_CONTENT_COMPLETION_MATRIX.md": {
+      "sha256": "f84c2aa3e7429f9dbe4b99c86ff23cefa9a01d0481fe626ec76ae822c71d04a5",
+      "status": "PARTIAL_TEXT_READ",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": false,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "notes": "Header and non-table prose read; literal source-line diagnostic performed. Full per-row semantic reconciliation not complete. CSV counts rechecked:981 content,659 asset. No promotion from diagnostic results."
+    },
+    "docs/remake/REMAKE_ASSET_MASTER_MANIFEST.md": {
+      "sha256": "71ada911b30f2742579151cf8c21c32dc850d70fdb257c2d0aeb100b97c9acd0",
+      "status": "PARTIAL_TEXT_READ",
+      "review_dimensions": {
+        "DISCOVERED": true,
+        "READ_COMPLETE": false,
+        "UNDERSTOOD": null,
+        "CROSS_REFERENCED": null,
+        "SOURCE_CHECKED": null,
+        "CONFLICT_FOUND": null,
+        "OWNER_DECISION_REQUIRED": null,
+        "VERIFIED": null
+      },
+      "notes": "Header and non-table prose read; literal source-line diagnostic performed. Full per-row semantic reconciliation not complete. CSV counts rechecked:981 content,659 asset. No promotion from diagnostic results."
+    }
+  },
+  "remote_sync": {
+    "commit": "66f89eca776ea08740107b3090a5b44a9d915f16",
+    "branch": "remake/r2-foundation",
+    "verified": "git ls-remote matches",
+    "scope": "14 historical evidence files only; original design files were already remote",
+    "phoenix_commit": "5c975acf0d1403023138dc0ad96d0d1f9c887db0"
+  },
+  "cursor": {
+    "next": "Reconcile981content and659asset rows against domain sources/code; finish source/config Git provenance and remaining non-Markdown sources. Re-review changed source hashes. No production changes or probability question yet.",
+    "full_corpus_status": "IN_PROGRESS",
+    "do_not_ask_owner_probability_yet": true
+  },
+  "archive_container_inspection": "All57DOCX inspected: no word/media, headers, footers, footnotes, endnotes or comments parts detected. Body/table paragraphs included in extraction.",
+  "review_protocol": {
+    "authority": "AGENTS.md; Owner Mandatory Documentation-First Development Protocol, 2026-12-17",
+    "dimensions": [
+      "DISCOVERED",
+      "READ_COMPLETE",
+      "UNDERSTOOD",
+      "CROSS_REFERENCED",
+      "SOURCE_CHECKED",
+      "CONFLICT_FOUND",
+      "OWNER_DECISION_REQUIRED",
+      "VERIFIED"
+    ],
+    "legacy_mapping": "FULL_TEXT_READ and FULL_SEMANTIC_REVIEW labels retain their historical text-reading evidence only. They do not establish VERIFIED or completion of independent cross-reference/source checks.",
+    "unknown_policy": "Absent or null dimension means NOT_ASSESSED, not PASS or not applicable.",
+    "production_hold": "Documentation intake/reconciliation and Owner review required before production code or assets resume."
+  }
+}
