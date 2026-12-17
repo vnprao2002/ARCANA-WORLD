@@ -20,6 +20,7 @@ import org.lwjgl.glfw.GLFW;
 public final class ArcanaPresentation {
     private static NbtCompound state = new NbtCompound();
     static NbtCompound stateSnapshot(){return state.copy();}
+    static String activeSchool(){return state.getString("active_school");}
     private static final SpellHud SPELL_HUD=new SpellHud();
     private static final KeyBinding[] SKILL_KEYS=new KeyBinding[4];
     static String boundKey(int slot){

@@ -11,8 +11,7 @@ import net.minecraft.util.Identifier;
 
 /** Compact product HUD: only server-synchronized slots, gating and feedback. */
 final class SpellHud {
-    private static final Identifier FRAME=Identifier.of("arcanaworld","textures/gui/magitech/skill_frame.png");
-    private static final int MANA=0xff58c8cc, GOLD=0xffeec587, TEXT=0xfff0e7d5, DIM=0xff9daab9, BAD=0xffff9d86;
+    private static final int MANA=0xffd499ff, GOLD=0xffffcf89, TEXT=0xfff3e6fa, DIM=0xffb3a2c4, BAD=0xffff9d86;
     private long sequence=Long.MIN_VALUE, resultUntil, hitUntil;
     private int lastSlot=1;
     void clear(){sequence=Long.MIN_VALUE;resultUntil=0;hitUntil=0;lastSlot=1;}
@@ -47,11 +46,10 @@ final class SpellHud {
             if(id.isEmpty())continue;
             String name=Text.translatable("skill."+id.replace(':','.')).getString();
             if(slot==selected)selectedName=name;
-            draw.drawTexture(FRAME,a,y,card,h,0,0,32,32,32,32);
             long cooldown=row.getLong("cooldown");boolean unlocked=row.getBoolean("unlocked");
+            ArcanaTheme.sprite(draw,!unlocked?"slot_locked":slot==selected?"slot_selected":"slot_idle",a,y,card,h);
             boolean dry=state.getDouble("mana")<row.getInt("mana_cost");
-            int border=slot==casting?MANA:slot==selected?GOLD:0xff607480;
-            draw.drawBorder(a,y,card,h,border);
+            if(slot==casting)draw.fill(a+6,y+2,a+card-6,y+3,MANA);
             draw.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+Identifier.of(id).getPath()+".png"),
                 a+4,y+5,16,16,0,0,32,32,32,32);
             if(!unlocked||cooldown>0||dry)draw.fill(a+3,y+4,a+21,y+22,0x990a131e);
@@ -67,8 +65,7 @@ final class SpellHud {
         String header=schoolName+(state.getBoolean("fixture")?" [TEST]":"")+(selectedName.isEmpty()?"":"  /  "+selectedName);
         draw.drawCenteredTextWithShadow(font,font.trimToWidth(header,span-4),sw/2,y-12,TEXT);
         double mana=Math.clamp(state.getDouble("mana")/Math.max(1,state.getInt("max_mana")),0,1);
-        draw.fill(x,y+h+3,x+span,y+h+8,0xe6172431);
-        draw.fill(x+1,y+h+4,x+1+(int)((span-2)*mana),y+h+7,MANA);
+        ArcanaTheme.mana(draw,x,y+h+2,span,mana);
         if(casting>0){
             long remaining=state.getLong("startup");
             String status=remaining>0?Text.translatable("hud.arcanaworld.casting",seconds(remaining)).getString()

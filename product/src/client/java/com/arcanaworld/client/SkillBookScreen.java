@@ -5,7 +5,6 @@ import java.util.Locale;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.text.Text;
@@ -13,7 +12,6 @@ import net.minecraft.util.Identifier;
 
 /** Listens to live server slot data. School tabs remain keyboard accessible. */
 final class SkillBookScreen extends Screen {
-    private static final Identifier FRAME=Identifier.of("arcanaworld","textures/gui/magitech/skill_frame.png");
     private int left,top,panelWidth,panelHeight,rowHeight;
     SkillBookScreen(){super(Text.translatable("screen.arcanaworld.skills"));}
     @Override public boolean shouldPause(){return false;}
@@ -26,36 +24,35 @@ final class SkillBookScreen extends Screen {
         for(int i=0;i<count;i++){
             String id=schools.getCompound(i).getString("id");
             String name=Text.translatable("school."+id.replace(':','.')).getString();
-            var button=ButtonWidget.builder(Text.literal(textRenderer.trimToWidth(name,Math.max(0,w-6))),b->{
+            var button=new ArcanaTheme.Button(left+10+i*(w+3),top+19,w,17,Text.literal(name),b->{
                 if(ClientPlayNetworking.canSend(SelectSchoolPayload.ID))ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
-            }).dimensions(left+10+i*(w+3),top+19,w,17).build();
+            },true,()->id.equals(ArcanaPresentation.activeSchool()));
             addDrawableChild(button);
         }
-        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"),button->close())
-            .dimensions(width/2-34,top+panelHeight-20,68,16).build());
+        addDrawableChild(new ArcanaTheme.Button(width/2-34,top+panelHeight-20,68,16,
+            Text.translatable("gui.done"),button->close(),false,()->false));
     }
     @Override public void render(DrawContext draw,int mouseX,int mouseY,float delta){
         draw.fill(0,0,width,height,0x550b1017);
-        draw.fill(left,top,left+panelWidth,top+panelHeight,0xf313202b);
-        draw.drawBorder(left,top,panelWidth,panelHeight,0xff61878b);
-        draw.fill(left+4,top+2,left+panelWidth-4,top+4,0xffaa8056);
-        draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,top+7,0xfff1cb92);
+        ArcanaTheme.sprite(draw,"panel",left,top,panelWidth,panelHeight);
+        ArcanaTheme.sprite(draw,"crest",width/2-20,top-8,40,14);
+        draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,top+7,0xffffdaa2);
         var state=ArcanaPresentation.stateSnapshot();String active=state.getString("active_school");
         var schools=state.getList("schools",NbtElement.COMPOUND_TYPE);NbtCompound selected=null;
         for(int i=0;i<schools.size();i++)if(schools.getCompound(i).getString("id").equals(active))selected=schools.getCompound(i);
         if(selected!=null){
             String mastery=String.format(Locale.ROOT,"Mastery %d",selected.getInt("mastery_level"));
             String name=Text.translatable("school."+active.replace(':','.')).getString();
-            draw.drawText(textRenderer,textRenderer.trimToWidth(name+"  /  "+mastery,panelWidth-20),left+10,top+39,0xff8ad7d5,false);
+            draw.drawText(textRenderer,textRenderer.trimToWidth(name+"  /  "+mastery,panelWidth-20),left+10,top+39,0xffd2a6ef,false);
             var skills=selected.getList("skills",NbtElement.COMPOUND_TYPE);
             draw.enableScissor(left+3,top+50,left+panelWidth-3,top+panelHeight-23);
             try{
                 for(int i=0;i<skills.size()&&i<4;i++){
                     var skill=skills.getCompound(i);String id=skill.getString("id");if(id.isEmpty())continue;
                     int row=top+51+i*rowHeight,w=panelWidth-20,pad=Math.min(rowHeight-4,24);
-                    draw.fill(left+10,row,left+10+w,row+rowHeight-2,0xff223542);
-                    draw.fill(left+10,row,left+11,row+rowHeight-2,skill.getBoolean("unlocked")?0xff81bcb4:0xff5c6373);
-                    draw.drawTexture(FRAME,left+13,row+1,pad+2,pad+2,0,0,32,32,32,32);
+                    draw.fill(left+10,row,left+10+w,row+rowHeight-2,0xff1e162d);
+                    draw.fill(left+10,row,left+11,row+rowHeight-2,skill.getBoolean("unlocked")?0xff9872b0:0xff514360);
+                    ArcanaTheme.sprite(draw,skill.getBoolean("unlocked")?"slot_idle":"slot_locked",left+13,row+1,pad+2,pad+2);
                     draw.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+Identifier.of(id).getPath()+".png"),
                         left+14,row+2,pad,pad,0,0,32,32,32,32);
                     int tx=left+pad+21,bodyWidth=panelWidth-pad-31;
