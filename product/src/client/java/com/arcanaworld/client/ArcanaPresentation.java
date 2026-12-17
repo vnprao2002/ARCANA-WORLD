@@ -19,6 +19,21 @@ import org.lwjgl.glfw.GLFW;
 /** Presentation consumes only confirmed server state; no local Mana/CD/damage prediction. */
 public final class ArcanaPresentation {
     private static NbtCompound state = new NbtCompound();
+    static NbtCompound stateView(){return state;}
+    static boolean hasSnapshot(){return state.contains("core_realm");}
+    static net.minecraft.text.Text schoolName(String id){return net.minecraft.text.Text.translatable("school."+id.replace(':','.'));}
+    static NbtCompound activeRow(NbtCompound state){
+        String active=state.getString("active_school");
+        if(active.isEmpty())return null;
+        var rows=state.getList("schools",net.minecraft.nbt.NbtElement.COMPOUND_TYPE);
+        for(int i=0;i<rows.size();i++)if(active.equals(rows.getCompound(i).getString("id")))return rows.getCompound(i);
+        return null;
+    }
+    static boolean hudVisible(MinecraftClient client){
+        return client.player!=null&&client.world!=null&&client.currentScreen==null&&!client.options.hudHidden
+            &&!client.getDebugHud().shouldShowDebugHud()&&!client.player.isSpectator();
+    }
+    static final ArcanaMap MAP=new ArcanaMap();
     static NbtCompound stateSnapshot(){return state.copy();}
     static String activeSchool(){return state.getString("active_school");}
     private static final SpellHud SPELL_HUD=new SpellHud();
@@ -34,9 +49,18 @@ public final class ArcanaPresentation {
     private static final LinkedHashMap<UUID,Visual> VISUALS=new LinkedHashMap<>();
     private static KeyBinding cast;
     private static final KeyBinding[] otherCasts=new KeyBinding[3];
-    private static KeyBinding skillBook,stance;
+    private static KeyBinding skillBook,stance,dashboard,wheel;
     public static void register() {
         com.arcanaworld.client.vfx.SpellWorldVfx.register();
+        ArcanaUiSettings.load();
+        dashboard=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.dashboard",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_J,"category.arcanaworld.skills"));
+        wheel=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.radial_wheel",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_G,"category.arcanaworld.skills"));
+        ClientPlayNetworking.registerGlobalReceiver(OpenOfficialPayload.ID,(payload,context)->context.client().execute(()->{
+            var client=context.client();
+            if(client.world!=null&&client.player!=null&&client.currentScreen==null
+                &&client.world.getEntityById(payload.entityId()) instanceof com.arcanaworld.entities.ArcanaNpcEntity)
+                client.setScreen(new ArcanaServicesScreen(null,true));
+        }));
         // No undocumented default binding: Owner can map this in Vanilla Controls.
         cast=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_1",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         for(int i=0;i<3;i++)otherCasts[i]=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_"+(i+2),InputUtil.Type.KEYSYM,
@@ -87,6 +111,10 @@ public final class ArcanaPresentation {
             Identifier current=client.world==null?null:client.world.getRegistryKey().getValue();
             if(!Objects.equals(current,dimension)){VISUALS.clear();dimension=current;}
             VISUALS.values().removeIf(visual->ticks-visual.start>6);
+            MAP.tick(client,ticks,(client.currentScreen instanceof ArcanaDashboard screen&&screen.wantsMap())
+                ||(ArcanaUiSettings.enabled(ArcanaUiSettings.Option.MINIMAP)&&hudVisible(client)));
+            while(dashboard.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new ArcanaDashboard());
+            while(wheel.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new SchoolWheelScreen(wheel));
             while(cast.wasPressed())if(client.player!=null && client.currentScreen==null && ClientPlayNetworking.canSend(CastIntentPayload.ID))
                 ClientPlayNetworking.send(new CastIntentPayload(0,client.player.getRotationVec(1),Optional.empty()));
             for(int i=0;i<3;i++)while(otherCasts[i].wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(CastIntentPayload.ID))
@@ -95,7 +123,11 @@ public final class ArcanaPresentation {
             while(stance.wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(ToggleStancePayload.ID))
                 ClientPlayNetworking.send(new ToggleStancePayload((byte)1));
         });
-        HudRenderCallback.EVENT.register((draw,counter)->SPELL_HUD.render(draw,MinecraftClient.getInstance(),state,ticks,SKILL_KEYS));
+        HudRenderCallback.EVENT.register((draw,counter)->{
+            var client=MinecraftClient.getInstance();
+            SPELL_HUD.render(draw,client,state,ticks);
+            ArcanaWorldHud.render(draw,client,state);
+        });
         WorldRenderEvents.LAST.register(context->{
             if(VISUALS.isEmpty() || context.matrixStack()==null)return;
             var client=MinecraftClient.getInstance(); if(client.world==null)return;
@@ -142,5 +174,5 @@ public final class ArcanaPresentation {
             RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
         });
     }
-    private static void clear(){SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }

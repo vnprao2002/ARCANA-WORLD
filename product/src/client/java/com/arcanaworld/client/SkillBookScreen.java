@@ -19,7 +19,10 @@ final class SkillBookScreen extends Screen {
     private ArcanaTheme.Button previous,next;
     private int left,top,panelWidth,panelHeight,rowHeight,visibleRows,firstRow,page;
     private String renderedSchool="";
-    SkillBookScreen(){super(Text.translatable("screen.arcanaworld.skills"));}
+    private final Screen back;
+    SkillBookScreen(){this(null);}
+    SkillBookScreen(Screen back){super(Text.translatable("screen.arcanaworld.skills"));this.back=back;}
+    @Override public void close(){if(client!=null)client.setScreen(back);}
     @Override public boolean shouldPause(){return false;}
     // Screen.render in 1.21.1 draws background (including blur) before its widgets.
     // The book paints its own background before any content instead.

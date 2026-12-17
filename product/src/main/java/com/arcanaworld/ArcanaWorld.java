@@ -23,6 +23,8 @@ public final class ArcanaWorld implements ModInitializer {
         com.arcanaworld.magic.SpellPassives.register();
         com.arcanaworld.combat.CombatControlActions.register();
         com.arcanaworld.progression.NatureRewardDelivery.register();
+        net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
+            com.arcanaworld.network.OpenOfficialPayload.ID,com.arcanaworld.network.OpenOfficialPayload.CODEC);
         // Unfinished training remains preserved but must not auto-place unrendered NPCs in skill work.
         if(Boolean.getBoolean("arcanaworld.developmentTraining")){
             com.arcanaworld.training.TrainingCoordinator.register();

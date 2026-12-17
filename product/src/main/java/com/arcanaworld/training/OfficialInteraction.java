@@ -19,6 +19,7 @@ public final class OfficialInteraction {
     private record Dialog(UUID official,net.minecraft.registry.RegistryKey<net.minecraft.world.World> world){}
     private static final Map<UUID,Dialog> DIALOGS=new HashMap<>();
     private OfficialInteraction(){}
+    public static boolean enabled(){return Boolean.getBoolean("arcanaworld.developmentTraining");}
     public static void register(){
         ServerLifecycleEvents.SERVER_STOPPED.register(server->DIALOGS.clear());
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->DIALOGS.remove(handler.player.getUuid()));
@@ -45,15 +46,26 @@ public final class OfficialInteraction {
         return ok?1:0;
     }
     public static void open(ServerPlayerEntity player,ArcanaNpcEntity official){
-        DIALOGS.put(player.getUuid(),new Dialog(official.getUuid(),official.getWorld().getRegistryKey()));
-        player.sendMessage(Text.translatable("npc.arcanaworld.registration_official"),false);
+        if(!player.isAlive()||player.isSpectator())return;
+        boolean training=enabled();
+        if(training)DIALOGS.put(player.getUuid(),new Dialog(official.getUuid(),official.getWorld().getRegistryKey()));
+        var payload=new com.arcanaworld.network.OpenOfficialPayload(official.getId());
+        boolean screen=net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player,payload.getId());
+        if(screen)net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,payload);
+        if(!training){
+            if(!screen)player.sendMessage(Text.translatable("ui.arcanaworld.npc.training_off"),false);
+            return;
+        }
         var state=ArcanaServer.stateOf(player);
-        player.sendMessage(Text.translatable("training.arcanaworld.status",state.training().state().name()),false);
-        switch(state.training().state()){
-            case NOT_STARTED,CANCELLED -> player.sendMessage(button("training.arcanaworld.start","/arcana_training start"),false);
-            case FAILED -> {player.sendMessage(button("training.arcanaworld.start","/arcana_training start"),false);player.sendMessage(button("training.arcanaworld.cancel","/arcana_training cancel"),false);}
-            case PREPARING,ACTIVE -> player.sendMessage(button("training.arcanaworld.cancel","/arcana_training cancel"),false);
-            case COMPLETED -> player.sendMessage(Text.translatable("training.arcanaworld.completed"),false);
+        if(!screen){
+            player.sendMessage(Text.translatable("npc.arcanaworld.registration_official"),false);
+            player.sendMessage(Text.translatable("training.arcanaworld.status",state.training().state().name()),false);
+            switch(state.training().state()){
+                case NOT_STARTED,CANCELLED -> player.sendMessage(button("training.arcanaworld.start","/arcana_training start"),false);
+                case FAILED -> {player.sendMessage(button("training.arcanaworld.start","/arcana_training start"),false);player.sendMessage(button("training.arcanaworld.cancel","/arcana_training cancel"),false);}
+                case PREPARING,ACTIVE -> player.sendMessage(button("training.arcanaworld.cancel","/arcana_training cancel"),false);
+                case COMPLETED -> player.sendMessage(Text.translatable("training.arcanaworld.completed"),false);
+            }
         }
         for(var receipt:state.natureReceipts().entrySet())if(receipt.getValue().isEmpty()){
             player.sendMessage(Text.translatable("training.arcanaworld.pending_nature"),false);

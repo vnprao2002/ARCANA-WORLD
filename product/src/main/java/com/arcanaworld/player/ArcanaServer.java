@@ -347,11 +347,19 @@ public final class ArcanaServer {
         delta.putBoolean("damage_known",false);delta.putInt("mastery_level",0);delta.putLong("mastery_exp",0);delta.putLong("mastery_threshold",0);
         delta.putInt("mana_cost",0);delta.putDouble("damage",0);delta.putInt("elemental_realm",0);
         delta.putString("active_school",s.state.activeSchool());delta.putInt("core_realm",s.state.coreRealm());
+        delta.putBoolean("in_combat",now-s.state.lastCombatTick()<160);
+        var training=s.state.training();
+        delta.putBoolean("training_enabled",com.arcanaworld.training.OfficialInteraction.enabled());
+        delta.putString("training_state",training.state().name().toLowerCase(java.util.Locale.ROOT));
+        delta.putBoolean("training_reward",training.rewardDelivered());
+        delta.putInt("pending_nature",(int)s.state.natureReceipts().values().stream().filter(String::isEmpty).count());
         var schoolRows=new net.minecraft.nbt.NbtList();
         for(var entry:new TreeMap<>(s.state.schools()).entrySet()){
             var row=new NbtCompound();var school=MagicSchool.byId(entry.getKey());var progress=entry.getValue();var passive=s.state.magic().passive(school);
             row.putString("id",entry.getKey());row.putInt("elemental_realm",progress.elementalRealm());row.putInt("mastery_level",progress.mastery().mastery().level());
-            row.putLong("mastery_exp",progress.mastery().mastery().experienceMilli());row.putBoolean("stance_alternate",passive.alternate());
+            row.putLong("mastery_exp",progress.mastery().mastery().experienceMilli());
+            row.putLong("mastery_threshold",com.arcanaworld.progression.SchoolMastery.thresholdMilli(progress.mastery().mastery().level()));
+            row.putLong("elemental_exp",progress.elementalExperienceMilli());row.putBoolean("stance_alternate",passive.alternate());
             row.putInt("passive_charge",passive.charge());row.putLong("passive_cooldown",Math.max(0,passive.cooldownEnd()-now));
             row.putLong("stance_cooldown",Math.max(0,passive.stanceCooldownEnd()-now));
             var skillRows=new net.minecraft.nbt.NbtList();
