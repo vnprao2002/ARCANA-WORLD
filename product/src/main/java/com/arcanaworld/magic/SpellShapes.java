@@ -93,7 +93,7 @@ public final class SpellShapes {
             }
             case "SPHERE","CYLINDER","RECTANGLE_ZONE","GRID","CLOUD","RAIN","SKYFALL","BLADE_STORM","HEXAGON","ECLIPSE","HORIZON","GENESIS","TIME_FIELD","GRAVITY_FIELD","SINGULARITY","STASIS","TRAP","DOME"->area(c);
             case "EPIDEMIC"->{var list=rayTargets(c,c.origin,c.direction,p.value("range"),.5);if(!list.isEmpty()){
-                var target=list.getFirst();float before=target.getHealth();if(SpellCombat.hit(c,target,p.value("damage"),0,false))SpellLinks.epidemic(c,target,before);}}
+                var target=list.getFirst();if(SpellCombat.hit(c,target,p.value("damage"),0,false))SpellLinks.epidemic(c,target);}}
             case "TETHER"->{var list=rayTargets(c,c.origin,c.direction,p.value("range"),.5);if(!list.isEmpty())SpellLinks.tether(c,list.getFirst());}
             case "PARADOX"->{var list=rayTargets(c,c.origin,c.direction,p.value("range"),.5);if(!list.isEmpty())SpellLinks.paradox(c,list.getFirst());}
             case "CLUSTER_NOVA"->{
@@ -189,6 +189,7 @@ public final class SpellShapes {
         if(p.has("terrain"))TemporaryConstructs.terrain(c);
         if(kind.equals("TIME_FIELD"))SpellFields.add(c,c.point,p.value("radius"),p.ticks("duration"),true);
         if(kind.equals("GRAVITY_FIELD")||kind.equals("SINGULARITY"))SpellFields.add(c,c.point,p.value("radius"),p.ticks("duration"),false);
+        if(p.id().equals("arcanaworld:plant_bramble_patch"))SpellFields.addBramble(c,rectangularArea(c),p.ticks("duration"));
         int duration=(int)p.optional("duration",0);if(duration==0)return;
         final boolean[] sprung={false};
         var controlled=new HashSet<UUID>();
@@ -241,11 +242,17 @@ public final class SpellShapes {
             if(age%5==0)for(var target:list){
                 if(fireBurn&&remaining>0)SpellCombat.burn(c,target,p.value("dps"),remaining);
                 if(p.has("slow")&&!kind.equals("TIME_FIELD"))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale),6);
-                if(p.has("vision_reduction"))CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,p.value("vision_reduction"),6);
+                if(p.has("vision_reduction")&&target instanceof net.minecraft.entity.mob.MobEntity){
+                    int ticks=kind.equals("ECLIPSE")?Math.max(0,p.ticks("vision_ticks")-age):6;
+                    CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,p.value("vision_reduction"),ticks);
+                }
                 if(p.has("wet_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.WET,p.ticks("wet_ticks"),0,c.owner.getUuid(),c.spec.id(),c.id,false);
                 if(p.has("armor_reduction")&&SpellCombat.biological(target))EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),p.value("armor_reduction"),c.owner.getUuid(),c.spec.id(),c.id,false);
             }
-        },()->occupancy.values().forEach(target->leaveField(c,kind,target)));
+        },()->{
+            occupancy.values().forEach(target->leaveField(c,kind,target));
+            SpellFields.remove(c);
+        });
     }
     private static void leaveField(SpellCast c,String kind,LivingEntity target){
         if(kind.equals("HORIZON"))EntityCombatStatuses.gravityZone(target,c.id,false);
@@ -253,11 +260,16 @@ public final class SpellShapes {
     }
     private static List<LivingEntity> targets(SpellCast c){
         var p=c.program;return switch(p.shape()){
-            case "RECTANGLE_ZONE","GRID"->box(c,c.point.add(0,p.value("height")/2,0).subtract(flat(c).multiply(p.value("length")/2)),flat(c),p.value("width"),p.value("height"),p.value("length"));
+            case "RECTANGLE_ZONE","GRID"->SkillTargets.oriented(c.world,rectangularArea(c),p.targets(),e->SpellCombat.valid(c,e));
             case "CYLINDER","RAIN","HORIZON"->SkillTargets.cylinder(c.world,c.point.add(0,-1,0),p.value("radius"),p.value("height"),p.targets(),e->SpellCombat.valid(c,e));
             case "HEXAGON"->SkillTargets.sphere(c.world,c.point,p.value("radius"),p.targets(),e->SpellCombat.valid(c,e)&&hexContains(c,e));
             default->sphere(c,c.point,p.value("radius"));
         };
+    }
+    private static OrientedBox rectangularArea(SpellCast c){
+        var p=c.program;var facing=flat(c);
+        var rear=c.point.add(0,p.value("height")/2,0).subtract(facing.multiply(p.value("length")/2));
+        return volume(rear,facing,p.value("width"),p.value("height"),p.value("length"));
     }
     private static boolean hexContains(SpellCast c,LivingEntity entity){
         var delta=entity.getPos().subtract(c.point);double angle=Math.atan2(delta.z,delta.x),sector=Math.PI/3;

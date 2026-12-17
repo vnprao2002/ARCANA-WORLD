@@ -52,15 +52,21 @@ public final class SpellCombat {
             confirmChronoCast(c,target);
             facts.add(new PassiveRules.Target(target.getUuid(),true,SpellProgress.hostile(target),false,SpellProgress.dummy(target),target.isInvulnerable(),wet,bio,!bio));
             var reaction=ElementalReactions.onHit(ledger,new ElementalReactions.Incoming(c.spec.school(),base*c.damageScale,
-                shieldBefore,false,CombatConditions.has(target,CombatConditions.Kind.MAGNETIC),target instanceof BossControlTarget),now);
+                shieldBefore,c.spec.school()==MagicSchool.FIRE&&SpellFields.inBramble(c,target),
+                CombatConditions.has(target,CombatConditions.Kind.MAGNETIC),target instanceof BossControlTarget),now);
             if(reaction.isPresent()){
                 var result=reaction.get();
+                if(result.kind()==ElementalReactions.Kind.WILDFIRE_BLOOM)EntityCombatStatuses.syncRootDuration(target);
                 for(var key:new StatusKey[]{StatusKey.WET,StatusKey.CHILL,StatusKey.FREEZE})if(!ledger.has(key,now))target.removeStatusEffect(ControlEffects.entry(key));
                 raw(c,target,result.damageSchool(),result.primaryDamage());
                 for(var status:result.statuses())EntityCombatStatuses.applySpell(target,status.key(),status.ticks(),status.potency(),c.owner.getUuid(),c.spec.id(),c.id,!bio);
                 if(result.healingReduction()>0)EntityCombatStatuses.healingPenalty(target,result.healingReduction(),result.healingReductionTicks());
                 for(var splash:result.secondary())for(var victim:SkillTargets.sphere(c.world,target.getBoundingBox().getCenter(),splash.radius(),splash.maxTargets(),e->valid(c,e)&&(!splash.excludePrimary()||e!=target)))raw(c,victim,splash.school(),splash.damage());
                 SpellProgress.confirm(c.world.getServer(),c.owner.getUuid(),c.id,c.spec.id(),target,true);
+            }
+            if(c.spec.school()==MagicSchool.FIRE&&ledger.has(StatusKey.WET,now)){
+                target.removeStatusEffect(ControlEffects.entry(StatusKey.WET));
+                ledger.remove(StatusKey.WET);
             }
             if(applyHitEffects)effects(c,target);
         }
@@ -109,7 +115,7 @@ public final class SpellCombat {
         if(p.has("glowing_ticks"))target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING,p.ticks("glowing_ticks"),0,false,false));
         if(p.has("blind_ticks")&&target instanceof MobEntity)target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,p.ticks("blind_ticks"),0,false,false));
         if(p.has("accuracy_reduction")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.ACCURACY,Math.min(1,p.value("accuracy_reduction")*c.effectScale),p.ticks("accuracy_ticks"));
-        if(p.has("vision_reduction")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,Math.min(1,p.value("vision_reduction")*c.effectScale),(int)p.optional("vision_ticks",20));
+        if(p.has("vision_reduction")&&!p.shape().equals("ECLIPSE")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,Math.min(1,p.value("vision_reduction")*c.effectScale),(int)p.optional("vision_ticks",20));
         if(p.has("push")){var away=target.getPos().subtract(c.point);if(away.horizontalLengthSquared()==0)away=c.direction;SpellTasks.force(c,target,new Vec3d(away.x,0,away.z).normalize().multiply(p.value("push")));}
         if(p.has("lift"))SpellTasks.force(c,target,new Vec3d(0,p.value("lift"),0));
         if(p.has("suspend_ticks")&&!p.shape().equals("GRAVITY_FIELD")){
@@ -146,10 +152,14 @@ public final class SpellCombat {
         for(var ally:allies){
             double heal=c.parameter("ally_heal",0)+c.parameter("ally_heal_fraction",0)*ally.getMaxHealth();if(heal>0)ally.heal((float)heal);
             if(c.program.has("cleanse_burn"))cleanseTidalWave(ally);
-            if(c.program.has("cleanse_one"))ally.getStatusEffects().stream().filter(s->!s.getEffectType().value().isBeneficial()).sorted(Comparator.comparing(s->s.getEffectType().getIdAsString())).findFirst().ifPresent(s->{
-                var type=s.getEffectType();ally.removeStatusEffect(type);
-                for(var key:StatusKey.values())if(ControlEffects.entry(key).equals(type))EntityCombatStatuses.ledger(ally).remove(key);
-            });
+            if(c.program.has("cleanse_one")){
+                var effect=ally.getStatusEffects().stream().filter(s->!s.getEffectType().value().isBeneficial())
+                    .sorted(Comparator.comparing(s->s.getEffectType().getIdAsString())).findFirst();
+                if(effect.isPresent()){
+                    var type=effect.get().getEffectType();ally.removeStatusEffect(type);
+                    for(var key:StatusKey.values())if(ControlEffects.entry(key).equals(type))EntityCombatStatuses.ledger(ally).remove(key);
+                }else SpellLinks.cleanseEpidemic(ally);
+            }
             if(c.program.has("resistance"))CombatConditions.apply(ally,c.id,CombatConditions.Kind.RESISTANCE,c.program.value("resistance"),c.program.ticks("resistance_ticks"));
         }
     }

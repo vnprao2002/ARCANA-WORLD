@@ -9,7 +9,7 @@ import net.minecraft.entity.damage.DamageSource;
 /** Attached single-target mechanics: no six overlapping copies of one capped explosion. */
 public final class SpellLinks {
     private record Echo(SpellCast cast,LivingEntity target,DamageEcho damage){}
-    private record Epidemic(SpellCast cast,LivingEntity target,float before,double threshold,long end){}
+    private record Epidemic(SpellCast cast,LivingEntity target,EpidemicMark mark){}
     private static final class Tether{final SpellCast cast;final LivingEntity target;BloodTether data;Tether(SpellCast c,LivingEntity t){cast=c;target=t;data=new BloodTether(c.id,c.owner.getUuid(),t.getUuid(),c.world.getRegistryKey().getValue().toString(),now(c)+c.program.ticks("duration"),c.program.value("transfer_cap"));}}
     private static final List<Echo> ECHO=new ArrayList<>();private static final List<Epidemic> EPIDEMIC=new ArrayList<>();private static final List<Tether> TETHERS=new ArrayList<>();
     private SpellLinks(){}
@@ -21,7 +21,15 @@ public final class SpellLinks {
         SpellCombat.confirmChronoCast(c,target);
         ECHO.add(new Echo(c,target,new DamageEcho(new DamageEcho.Snapshot(c.id,target.getUuid(),now(c)+c.program.ticks("duration"),c.program.value("damage"),c.program.value("stored_fraction"),c.program.value("total_cap"),DamageEcho.Ceiling.TOTAL,0,false))));
     }
-    public static void epidemic(SpellCast c,LivingEntity target,float before){EPIDEMIC.add(new Epidemic(c,target,before,target.getMaxHealth()*c.program.value("health_loss_fraction"),now(c)+c.program.ticks("duration")));}
+    public static void epidemic(SpellCast c,LivingEntity target){
+        if(!target.isAlive()||!SpellCombat.biological(target))return;
+        var mark=new EpidemicMark(target.getHealth(),target.getMaxHealth()*c.program.value("health_loss_fraction"),
+            now(c)+c.program.ticks("duration"));
+        EPIDEMIC.add(new Epidemic(c,target,mark));
+    }
+    static boolean cleanseEpidemic(LivingEntity target){
+        return EPIDEMIC.removeIf(mark->mark.target==target);
+    }
     public static void tether(SpellCast c,LivingEntity target){
         TETHERS.removeIf(t->t.cast.owner.getUuid().equals(c.owner.getUuid()));
         var tether=new Tether(c,target);TETHERS.add(tether);
@@ -50,10 +58,17 @@ public final class SpellLinks {
             }
         }
         for(var mark:new ArrayList<>(EPIDEMIC)){
-            if(mark.before-mark.target.getHealth()>=mark.threshold){
-                var c=mark.cast;c.point=mark.target.getBoundingBox().getCenter();
-                SpellCombat.hitMany(c,SkillTargets.sphere(c.world,c.point,c.program.value("radius"),c.program.targets(),e->SpellCombat.valid(c,e)),c.program.value("secondary"),1,false);EPIDEMIC.remove(mark);
-            }else if(!mark.target.isAlive()||mark.target.isRemoved()||now(mark.cast)>=mark.end)EPIDEMIC.remove(mark);
+            var c=mark.cast;var target=mark.target;
+            boolean present=target.getWorld()==c.world&&(!target.isRemoved()||!target.isAlive())
+                &&c.world.isChunkLoaded(target.getBlockPos());
+            var result=mark.mark.evaluate(now(c),target.getHealth(),present,target.isAlive());
+            if(result==EpidemicMark.State.ACTIVE)continue;
+            EPIDEMIC.remove(mark);
+            if(result==EpidemicMark.State.DETONATE){
+                c.point=target.getBoundingBox().getCenter();
+                SpellCombat.hitMany(c,SkillTargets.sphere(c.world,c.point,c.program.value("radius"),c.program.targets(),e->SpellCombat.valid(c,e)),
+                    c.program.value("secondary"),1,false);
+            }
         }
     }
     public static void clear(){ECHO.clear();EPIDEMIC.clear();TETHERS.clear();}

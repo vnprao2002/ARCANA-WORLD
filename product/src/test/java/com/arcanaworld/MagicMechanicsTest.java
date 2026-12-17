@@ -101,4 +101,20 @@ class MagicMechanicsTest {
         assertEquals(0,refund.state().charge());
         assertEquals(List.of(new PassiveRules.CooldownRefund(2)),refund.effects());
     }
+    @Test void epidemicUsesPostApplicationHealthAndCannotDetonateAfterExpiry(){
+        var mark=new EpidemicMark(35,7.5,40);
+        assertEquals(EpidemicMark.State.ACTIVE,mark.evaluate(10,35,true,true));
+        assertEquals(EpidemicMark.State.ACTIVE,mark.evaluate(39,27.51,true,true));
+        assertEquals(EpidemicMark.State.DETONATE,mark.evaluate(40,27.5,true,true));
+        assertEquals(EpidemicMark.State.REMOVE,mark.evaluate(41,0,true,false));
+        assertEquals(EpidemicMark.State.REMOVE,mark.evaluate(39,0,false,false));
+    }
+    @Test void fireCanTriggerWildfireFromBrambleContactWithoutRoot(){
+        var ledger=new StatusLedger();
+        var fire=new ElementalReactions.Incoming(MagicSchool.FIRE,8,false,true,false,false);
+        var bloom=ElementalReactions.onHit(ledger,fire,10).orElseThrow();
+        assertEquals(ElementalReactions.Kind.WILDFIRE_BLOOM,bloom.kind());
+        assertEquals(5,bloom.secondary().getFirst().maxTargets());
+        assertTrue(ElementalReactions.onHit(ledger,fire,11).isEmpty());
+    }
 }

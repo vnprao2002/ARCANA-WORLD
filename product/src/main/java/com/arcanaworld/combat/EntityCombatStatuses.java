@@ -28,6 +28,15 @@ public final class EntityCombatStatuses {
         return ACTIVE.computeIfAbsent(entity,key->new StatusLedger());
     }
     public static boolean has(LivingEntity entity,StatusKey key){return entity.hasStatusEffect(ControlEffects.entry(key));}
+    public static void syncRootDuration(LivingEntity entity){
+        var type=ControlEffects.entry(StatusKey.ROOTED);var nativeRoot=entity.getStatusEffect(type);
+        if(nativeRoot==null)return;
+        long now=clock(entity);var reduced=ledger(entity).get(StatusKey.ROOTED,now);
+        int ticks=reduced==null?0:(int)Math.min(Integer.MAX_VALUE,reduced.expiresAt()-now);
+        if(ticks>=nativeRoot.getDuration())return;
+        entity.removeStatusEffect(type);
+        if(ticks>0)entity.addStatusEffect(new StatusEffectInstance(type,ticks,nativeRoot.getAmplifier(),false,false,true));
+    }
     public static boolean hardControlled(LivingEntity entity){return has(entity,StatusKey.FREEZE)||has(entity,StatusKey.ELECTROCUTED)||CombatConditions.hardControl(entity);}
     public static void gravityZone(LivingEntity entity,UUID cast,boolean present){
         if(present){GRAVITY_ZONES.computeIfAbsent(entity,key->new HashSet<>()).add(cast);return;}
