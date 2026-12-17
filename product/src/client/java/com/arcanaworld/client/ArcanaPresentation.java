@@ -36,6 +36,17 @@ public final class ArcanaPresentation {
         stance=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.toggle_passive_stance",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSyncPayload.ID,(payload,context)->context.client().execute(()->{
             state.copyFrom(payload.delta()); long failure=state.getLong("failure_tick");
+            var local=context.client().player;
+            if(local!=null){
+                String school=state.getString("active_school");
+                boolean alternate=false;
+                var schools=state.getList("schools",net.minecraft.nbt.NbtElement.COMPOUND_TYPE);
+                for(int i=0;i<schools.size();i++){
+                    var row=schools.getCompound(i);
+                    if(school.equals(row.getString("id"))){alternate=row.getBoolean("stance_alternate");break;}
+                }
+                com.arcanaworld.magic.SpellPassives.clientView(local.getUuid(),school,alternate);
+            }
             if(failure!=failureTick && state.getString("result").equals("CAST_FAILED_INSUFFICIENT_MANA")) {
                 flashUntil=ticks+8;
                 if(context.client().player!=null)context.client().player.playSound(com.arcanaworld.presentation.ArcanaSounds.MANA_DEPLETED,.35f,1);
@@ -137,5 +148,5 @@ public final class ArcanaPresentation {
             RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
         });
     }
-    private static void clear(){state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }

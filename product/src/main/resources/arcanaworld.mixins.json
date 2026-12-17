@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": ["LivingDamageMixin", "StatusPersistenceMixin", "PoisonDamageMixin",
     "PlayerInventoryReceiptMixin", "PlayerReceiptCopyMixin", "PlayerManagerSaveInvoker",
-    "LoanInventoryMixin", "LoanScreenMixin", "LoanDeathDropMixin", "WorldEntityManagerAccessor", "CombatControlMixin", "CombatMobActionsMixin", "SpellArmorMixin"],
+    "LoanInventoryMixin", "LoanScreenMixin", "LoanDeathDropMixin", "WorldEntityManagerAccessor", "CombatControlMixin", "CombatMobActionsMixin", "SpellArmorMixin",
+    "LivingDamageLayersMixin", "PlayerDamageLayersMixin", "PassiveDamageEventsMixin", "PlayerAirControlMixin"],
   "injectors": {"defaultRequire": 1}
 }

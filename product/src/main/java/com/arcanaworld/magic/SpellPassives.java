@@ -58,7 +58,7 @@ public final class SpellPassives {
         }
     }
     public static void afterEnemyDamage(ServerPlayerEntity p,DamageSource source,float before,float after){
-        if(!enemy(p,source)||active(p).isEmpty())return;var school=MagicSchool.byId(active(p));if(school==MagicSchool.EARTH)return;
+        if(after>=before||!enemy(p,source)||active(p).isEmpty())return;var school=MagicSchool.byId(active(p));if(school==MagicSchool.EARTH)return;
         var state=ArcanaServer.stateOf(p);if(school==MagicSchool.PLANT&&state.magic().rescueUntil()-200==now(p))return;
         boolean melee=source.isOf(DamageTypes.PLAYER_ATTACK)||source.isOf(DamageTypes.MOB_ATTACK)||source.isOf(DamageTypes.MOB_ATTACK_NO_AGGRO);
         var attacker=source.getAttacker();var result=PassiveRules.onEnemyDamage(school,state.magic().passive(school),now(p),before,after,p.getMaxHealth(),0,false,melee,attacker==null?null:attacker.getUuid());

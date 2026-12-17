@@ -9,7 +9,7 @@ import net.minecraft.registry.tag.DamageTypeTags;
 public final class DamageLayers {
     private DamageLayers(){}
     public static float afterEffects(LivingEntity target,DamageSource source,float amount){
-        if(target.getWorld().isClient)return amount;
+        if(target.getWorld().isClient||amount<=0||source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY))return amount;
         com.arcanaworld.magic.SpellPassives.beforeEnemyDamage(target,source);
         double reduction=CombatConditions.amount(target,CombatConditions.Kind.RESISTANCE)+com.arcanaworld.magic.SpellPassives.physicalResistance(target,source);
         if(source.isIn(DamageTypeTags.IS_PROJECTILE))reduction+=CombatConditions.amount(target,CombatConditions.Kind.PROJECTILE_RESISTANCE);
@@ -20,9 +20,9 @@ public final class DamageLayers {
         amount=com.arcanaworld.magic.SpellLinks.redirect(target,source,amount);
         return CombatConditions.shield(target,amount,source);
     }
-    public static float equivalentAbsorption(float actual,DamageSource source){return source instanceof SpellDamage spell?(float)(actual/spell.absorptionMultiplier()):actual;}
+    public static float equivalentAbsorption(float actual,DamageSource source){return source instanceof SpellDamage spell&&!source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)?(float)(actual/spell.absorptionMultiplier()):actual;}
     public static float remainingAbsorption(LivingEntity target,float proposed,DamageSource source){
-        if(!(source instanceof SpellDamage spell))return proposed;
+        if(!(source instanceof SpellDamage spell)||source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY))return proposed;
         float actual=target.getAbsorptionAmount();return Math.max(0,actual-(float)((actual-proposed)*spell.absorptionMultiplier()));
     }
 }

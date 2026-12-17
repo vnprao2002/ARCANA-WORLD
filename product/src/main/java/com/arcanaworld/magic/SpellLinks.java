@@ -23,18 +23,20 @@ public final class SpellLinks {
     }
     public static void epidemic(SpellCast c,LivingEntity target,float before){EPIDEMIC.add(new Epidemic(c,target,before,target.getMaxHealth()*c.program.value("health_loss_fraction"),now(c)+c.program.ticks("duration")));}
     public static void tether(SpellCast c,LivingEntity target){
-        TETHERS.removeIf(t->t.cast.owner.getUuid().equals(c.owner.getUuid()));TETHERS.add(new Tether(c,target));
+        TETHERS.removeIf(t->t.cast.owner.getUuid().equals(c.owner.getUuid()));
+        var tether=new Tether(c,target);TETHERS.add(tether);
         SpellTasks.add(c,SpellTasks.Kind.MARK,age->{
-            if(!c.ownerPresent()||!target.isAlive()||target.getWorld()!=c.world||target.squaredDistanceTo(c.owner)>Math.pow(c.program.value("break_range"),2))return false;
+            if(!TETHERS.contains(tether)||!c.ownerPresent()||!target.isAlive()||target.getWorld()!=c.world||target.squaredDistanceTo(c.owner)>Math.pow(c.program.value("break_range"),2))return false;
             int duration=c.program.ticks("duration"), pulse=TimedDamage.pulseTicks(age,duration);
             if(pulse>0)SpellCombat.hit(c,target,c.program.value("dps")*pulse/20,age,false);
             return age<duration;
-        },natural->TETHERS.removeIf(t->t.cast==c));
+        },natural->TETHERS.remove(tether));
     }
     public static float redirect(LivingEntity actor,DamageSource source,float amount){
         if(source instanceof SpellDamage spell&&spell.redirected())return amount;
         for(var tether:new ArrayList<>(TETHERS))if(tether.cast.owner==actor){
-            var c=tether.cast;if(!tether.data.valid(now(c),actor.getWorld().getRegistryKey().getValue().toString(),actor.squaredDistanceTo(tether.target),actor.isAlive(),tether.target.isAlive()))continue;
+            var c=tether.cast;
+            if(!c.ownerPresent()||tether.target.getWorld()!=c.world||!tether.data.valid(now(c),actor.getWorld().getRegistryKey().getValue().toString(),actor.squaredDistanceTo(tether.target),actor.isAlive(),tether.target.isAlive()))continue;
             var transfer=tether.data.transfer(amount,false);if(transfer.toTarget()<=0)return amount;
             if(tether.target.damage(SpellDamage.redirected(c.world,c.id,c.owner.getUuid(),actor),(float)transfer.toTarget())){tether.data=transfer.tether();return (float)transfer.toCaster();}
         }return amount;
