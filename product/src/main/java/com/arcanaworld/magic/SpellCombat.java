@@ -102,10 +102,15 @@ public final class SpellCombat {
         if(!valid(c,target))return;var delta=center.subtract(target.getPos());double distance=delta.length();if(distance==0)return;
         target.move(MovementType.SELF,delta.multiply(Math.min(distance,MagicBalance.CURRENT.gentlePullBlocksPerTick())/distance));target.velocityModified=true;
     }
+    static void extinguishBurn(LivingEntity ally){
+        ally.removeStatusEffect(ControlEffects.entry(StatusKey.BURN));
+        EntityCombatStatuses.ledger(ally).remove(StatusKey.BURN);
+        ally.extinguish();
+    }
     public static void allies(SpellCast c,Vec3d center,double radius){
         for(var ally:SkillTargets.sphere(c.world,center,radius,c.program.targets(),e->e.isAlive()&&allied(c,e))){
             double heal=c.parameter("ally_heal",0)+c.parameter("ally_heal_fraction",0)*ally.getMaxHealth();if(heal>0)ally.heal((float)heal);
-            if(c.program.has("cleanse_burn")){ally.removeStatusEffect(ControlEffects.entry(StatusKey.BURN));EntityCombatStatuses.ledger(ally).remove(StatusKey.BURN);ally.removeStatusEffect(ControlEffects.entry(StatusKey.ACID_CORROSION));EntityCombatStatuses.ledger(ally).remove(StatusKey.ACID_CORROSION);ally.extinguish();}
+            if(c.program.has("cleanse_burn")){extinguishBurn(ally);ally.removeStatusEffect(ControlEffects.entry(StatusKey.ACID_CORROSION));EntityCombatStatuses.ledger(ally).remove(StatusKey.ACID_CORROSION);}
             if(c.program.has("cleanse_one"))ally.getStatusEffects().stream().filter(s->!s.getEffectType().value().isBeneficial()).sorted(Comparator.comparing(s->s.getEffectType().getIdAsString())).findFirst().ifPresent(s->{ally.removeStatusEffect(s.getEffectType());});
             if(c.program.has("resistance"))CombatConditions.apply(ally,c.id,CombatConditions.Kind.RESISTANCE,c.program.value("resistance"),c.program.ticks("resistance_ticks"));
         }

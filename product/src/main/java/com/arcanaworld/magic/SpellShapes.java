@@ -104,12 +104,16 @@ public final class SpellShapes {
         }
     }
     private static void mobility(SpellCast c,boolean blink){
-        double distance=c.program.value("range");var direction=new Vec3d(c.direction.x,0,c.direction.z).normalize();var origin=c.owner.getPos(),destination=origin;
+        double distance=c.program.value("range");var direction=flat(c);var origin=c.owner.getPos();
+        var destination=origin;
         for(double d=.25;d<=distance;d+=.25){var candidate=origin.add(direction.multiply(d));if(!safe(c,c.owner,candidate))break;destination=candidate;}
         if(blink)c.owner.requestTeleport(destination.x,destination.y,destination.z);else SpellTasks.force(c,c.owner,destination.subtract(origin));
         c.point=origin;var targets=box(c,origin.add(0,c.owner.getHeight()/2,0),direction,c.parameter("width",2*c.parameter("radius",1)),c.parameter("height",1.8),origin.distanceTo(destination));
         SpellCombat.hitMany(c,targets,c.program.value("damage"),0,false);
-        c.owner.removeStatusEffect(ControlEffects.entry(StatusKey.ROOTED));EntityCombatStatuses.ledger(c.owner).remove(StatusKey.ROOTED);
+        if(blink){
+            c.owner.removeStatusEffect(ControlEffects.entry(StatusKey.ROOTED));
+            EntityCombatStatuses.ledger(c.owner).remove(StatusKey.ROOTED);
+        }
     }
     private static void swap(SpellCast c){
         var targets=rayTargets(c,c.origin,c.direction,c.program.value("range"),.25);if(targets.isEmpty())return;var target=targets.getFirst();
@@ -128,9 +132,22 @@ public final class SpellShapes {
         if(kind.equals("REALITY_CLEAVE")||kind.equals("ERUPTION_LINE")){
             SpellCombat.hitMany(c,box(c,start,c.direction,p.value("width"),p.value("height"),length),p.value("damage"),0,false);return;
         }
-        SpellTasks.add(c,SpellTasks.Kind.PROJECTILE,age->{double advanced=age*MagicBalance.CURRENT.projectileSpeedBlocksPerTick();if(advanced>length)return false;
+        boolean cleansesBurn=kind.equals("WAVE")&&p.has("cleanse_burn");
+        Set<UUID> cleansed=new HashSet<>();
+        SpellTasks.add(c,SpellTasks.Kind.PROJECTILE,age->{
+            double advanced=age*MagicBalance.CURRENT.projectileSpeedBlocksPerTick();
+            if(advanced>length)return false;
             var rear=start.add(c.direction.multiply(advanced));c.point=rear;
-            SpellCombat.hitMany(c,box(c,rear,c.direction,p.value("width"),p.value("height"),Math.min(1,length-advanced+.001)),p.value("damage"),0,true);return advanced<length;
+            var slice=volume(rear,c.direction,p.value("width"),p.value("height"),Math.min(1,length-advanced+.001));
+            SpellCombat.hitMany(c,SkillTargets.oriented(c.world,slice,p.targets(),target->SpellCombat.valid(c,target)),p.value("damage"),0,true);
+            if(cleansesBurn){
+                for(var ally:SkillTargets.oriented(c.world,slice,p.targets(),
+                        target->target!=c.owner&&SpellCombat.allied(c,target)&&!cleansed.contains(target.getUuid()))){
+                    SpellCombat.extinguishBurn(ally);
+                    cleansed.add(ally.getUuid());
+                }
+            }
+            return advanced<length;
         },natural->SpellVisuals.main(c,SpellVisualPayload.END,c.point,0));
     }
     private static void area(SpellCast c){
@@ -182,8 +199,13 @@ public final class SpellShapes {
     private static Vec3d flat(SpellCast c){var result=new Vec3d(c.direction.x,0,c.direction.z);return result.lengthSquared()==0?new Vec3d(0,0,1):result.normalize();}
     private static List<LivingEntity> sphere(SpellCast c,Vec3d center,double radius){return SkillTargets.sphere(c.world,center,radius,c.program.targets(),e->SpellCombat.valid(c,e));}
     private static List<LivingEntity> box(SpellCast c,Vec3d rear,Vec3d direction,double width,double height,double length){
-        if(length<=0)return List.of();var flat=new Vec3d(direction.x,0,direction.z);if(flat.lengthSquared()==0)flat=new Vec3d(0,0,1);flat=flat.normalize();
-        return SkillTargets.oriented(c.world,new OrientedBox(rear.x,rear.y,rear.z,flat.x,flat.z,width,height,length),c.program.targets(),e->SpellCombat.valid(c,e));
+        if(length<=0)return List.of();
+        return SkillTargets.oriented(c.world,volume(rear,direction,width,height,length),c.program.targets(),e->SpellCombat.valid(c,e));
+    }
+    private static OrientedBox volume(Vec3d rear,Vec3d direction,double width,double height,double length){
+        var horizontal=new Vec3d(direction.x,0,direction.z);
+        if(horizontal.lengthSquared()==0)horizontal=new Vec3d(0,0,1);
+        return new OrientedBox(rear.x,rear.y,rear.z,horizontal.x,horizontal.z,width,height,length);
     }
     public static Vec3d ground(SpellCast c,Vec3d point){
         var pos=BlockPos.ofFloored(point);for(int y=0;y<6;y++){var sample=pos.down(y);if(!c.world.isChunkLoaded(sample))break;

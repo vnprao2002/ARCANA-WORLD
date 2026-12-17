@@ -35,6 +35,7 @@ public final class SpellRuntime {
         if(isCasting(player)){ArcanaServer.feedback(player,"ALREADY_CASTING");return;}
         var program=SkillResources.program(spec.id());
         if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.feedback(player,"GROUNDED");return;}
+        if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.feedback(player,"ROOTED");return;}
         if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.feedback(player,"COOLDOWN");return;}
         int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),program.shape().equals("SWAP")));
         if(state.mana()<cost){ArcanaServer.feedback(player,"CAST_FAILED_INSUFFICIENT_MANA");return;}
