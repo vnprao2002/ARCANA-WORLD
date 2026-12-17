@@ -16,7 +16,8 @@ import org.joml.Matrix4f;
 /** Original product VFX; visual snapshots never create damage, collision, or local Mana changes. */
 public final class SpellWorldVfx {
     private enum Art {
-        METEOR("fire_meteor_cataclysm","meteor",true), WALL("ice_glacial_wall","frost_wall",false),
+        SPARK("fire_spark_slash","spark_slash",false), VORTEX("fire_thermal_vortex","thermal_vortex",false),
+        SERPENT("fire_serpent_surge","fire_serpent",false), METEOR("fire_meteor_cataclysm","meteor",true), WALL("ice_glacial_wall","frost_wall",false),
         GRID("lightning_pylon_array","thunder_grid",false), DRAGON("blood_crimson_dragon","crimson_dragon",true),
         BLADES("metal_sword_storm","blade_storm",false);
         final Identifier skill,texture; final boolean ultimate;
@@ -53,7 +54,19 @@ public final class SpellWorldVfx {
     private static void accept(MinecraftClient client,SpellVisualPayload p){
         if(client.world==null||!client.world.getRegistryKey().getValue().equals(p.dimension()))return;
         if(!Objects.equals(dimension,p.dimension())){clear();dimension=p.dimension();}
-        var art=Art.of(p.skill());if(art==null)return;
+        var art=Art.of(p.skill());
+        if(p.phase()==SpellVisualPayload.IMPACT&&!p.instance().equals(p.cast())){
+            if(client.player!=null&&client.player.getUuid().equals(p.owner()))com.arcanaworld.client.ArcanaPresentation.confirmedSpellHit();
+            if(art!=null)accents(client,art,p);
+            if(art==Art.SPARK&&particleBudget>0){
+                particleBudget--;
+                var pos=p.origin();
+                client.world.playSound(pos.x,pos.y,pos.z,com.arcanaworld.presentation.ArcanaSounds.SPARK_IMPACT,
+                    net.minecraft.sound.SoundCategory.PLAYERS,.30f,1,false);
+            }
+            return;
+        }
+        if(art==null)return;
         if(p.phase()==SpellVisualPayload.END){
             ACTIVE.remove(p.instance());ENDED.put(p.instance(),tick+200);
             if(ENDED.size()>ENDED_LIMIT)ENDED.remove(ENDED.keySet().iterator().next());
@@ -62,8 +75,7 @@ public final class SpellWorldVfx {
         if(ENDED.containsKey(p.instance()))return;
         var prior=ACTIVE.get(p.instance());
         if(p.phase()==SpellVisualPayload.UPDATE&&prior==null)return;
-        // Individual hit packets are not area impacts. Meteor area impact uses the cast's own ID.
-        if(p.phase()==SpellVisualPayload.IMPACT&&(!p.instance().equals(p.cast())||art!=Art.METEOR))return;
+        if(p.phase()==SpellVisualPayload.IMPACT&&art!=Art.METEOR&&art!=Art.SERPENT)return;
         if(p.phase()!=SpellVisualPayload.UPDATE&&prior!=null&&prior.payload.phase()==p.phase()){
             if(p.phase()!=SpellVisualPayload.TELEGRAPH)return;
         }
@@ -74,10 +86,15 @@ public final class SpellWorldVfx {
             }else return;
         }
         long start=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.started:tick;
-        int ttl=p.phase()==SpellVisualPayload.IMPACT?Math.max(6,p.duration()):p.duration();
+        int ttl=art==Art.SPARK?7:p.phase()==SpellVisualPayload.IMPACT?Math.max(6,p.duration()):p.duration();
         var prev=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.payload.origin():p.origin();
         ACTIVE.put(p.instance(),new Effect(art,p,prev,start,tick,tick+Math.max(1,ttl)));
         if(p.phase()==SpellVisualPayload.RELEASE||p.phase()==SpellVisualPayload.IMPACT)accents(client,art,p);
+        if(art==Art.SPARK&&p.phase()==SpellVisualPayload.RELEASE){
+            var pos=p.origin();
+            client.world.playSound(pos.x,pos.y,pos.z,com.arcanaworld.presentation.ArcanaSounds.SPARK_RELEASE,
+                net.minecraft.sound.SoundCategory.PLAYERS,.60f,1,false);
+        }
     }
     private static void accents(MinecraftClient client,Art art,SpellVisualPayload p){
         var world=client.world;if(world==null)return;
@@ -85,6 +102,7 @@ public final class SpellWorldVfx {
         boolean throttled=client.getCurrentFps()<45||ACTIVE.values().stream().filter(e->e.art.ultimate).count()>4;
         int count=Math.min(particleBudget,throttled?3:6);particleBudget-=count;
         var type=switch(art){
+            case SPARK,VORTEX,SERPENT->ParticleTypes.FLAME;
             case METEOR->p.phase()==SpellVisualPayload.IMPACT?ParticleTypes.FLAME:ParticleTypes.SMOKE;
             case WALL->ParticleTypes.SNOWFLAKE;case GRID->ParticleTypes.ELECTRIC_SPARK;
             case DRAGON->ParticleTypes.CRIMSON_SPORE;case BLADES->ParticleTypes.CRIT;
@@ -121,6 +139,38 @@ public final class SpellWorldVfx {
         double age=Math.max(0,now-e.started), life=Math.max(1,e.expiry-e.started), phase=Math.clamp(age/life,0,1);
         int alpha=(int)(215*(1-Math.max(0,phase-.70)/.30));
         switch(e.art){
+            case SPARK->{
+                double length=p.dimensions().z, width=p.dimensions().x*.5;
+                double advance=length*Math.min(1,.18+phase*.82);
+                var center=at.add(flat.multiply(advance)).add(0,.03,0);
+                plane(mesh,m,center,side.multiply(Math.max(.3,width)),flat.multiply(.46),alpha);
+                plane(mesh,m,center.add(0,.16,0),side.multiply(Math.max(.3,width)),new Vec3d(0,.26,0),alpha);
+            }
+            case VORTEX->{
+                double radius=p.dimensions().x*.5;
+                ring(mesh,m,at.add(0,.07,0),radius,.36,low?24:44,age*.09,Math.max(95,alpha));
+                int ribbons=low?3:6;
+                for(int i=0;i<ribbons;i++){
+                    double theta=age*.16+i*2*Math.PI/ribbons;
+                    var radial=new Vec3d(Math.cos(theta),0,Math.sin(theta));
+                    var tangent=new Vec3d(-radial.z,0,radial.x);
+                    var node=at.add(radial.multiply(radius*(.48+.12*Math.cos(age*.15+i)))).add(0,.55+.25*Math.sin(theta),0);
+                    plane(mesh,m,node,tangent.multiply(.66),new Vec3d(0,.38,0),alpha);
+                }
+            }
+            case SERPENT->{
+                if(p.phase()==SpellVisualPayload.IMPACT){
+                    ring(mesh,m,at.add(0,.14,0),p.dimensions().x*.5*Math.min(1,.36+age*.18),.36,low?20:40,age*.08,alpha);
+                }else{
+                    plane(mesh,m,at,side.multiply(.7),new Vec3d(0,.52,0),Math.max(165,alpha));
+                    int segments=low?3:7;
+                    for(int i=1;i<=segments;i++){
+                        double taper=1-i/9.0;
+                        var coil=at.subtract(flat.multiply(i*.43)).add(side.multiply(Math.sin(age*.55-i*.85)*.32));
+                        plane(mesh,m,coil,side.multiply(taper*.63),new Vec3d(0,taper*.32,0),Math.max(0,alpha-i*15));
+                    }
+                }
+            }
             case METEOR->{
                 if(p.phase()==SpellVisualPayload.TELEGRAPH){
                     ring(mesh,m,at.add(0,.07,0),Math.max(.1,p.dimensions().x*.5),.22,low?24:48,0,Math.max(168,alpha));

@@ -21,34 +21,37 @@ public final class SpellRuntime {
     private SpellRuntime(){}
     public static boolean isCasting(ServerPlayerEntity player){var c=PENDING.get(player.getUuid());return c!=null&&(c.lifecycle.phase()==CastLifecycle.Phase.STARTUP||c.lifecycle.phase()==CastLifecycle.Phase.EMITTING);}
     public static long startup(ServerPlayerEntity player,long now){var c=PENDING.get(player.getUuid());return c==null?0:Math.max(0,c.lifecycle.releaseAt()-now);}
+    public static int castingSlot(ServerPlayerEntity player){
+        var c=PENDING.get(player.getUuid());return c!=null&&isCasting(player)?c.spec.slot():0;
+    }
     private static long now(ServerPlayerEntity player){return player.getServer().getOverworld().getTime();}
     public static void cast(ServerPlayerEntity player,CastIntentPayload intent){
         long now=now(player);var requests=INTENTS.computeIfAbsent(player.getUuid(),k->new ArrayDeque<>());
         while(!requests.isEmpty()&&requests.peekFirst()<=now-20)requests.removeFirst();
-        if(requests.size()>=10){ArcanaServer.feedback(player,"RATE_LIMIT");return;}requests.addLast(now);
+        if(requests.size()>=10){ArcanaServer.castFeedback(player,intent.slot()+1,"RATE_LIMIT");return;}requests.addLast(now);
         var aim=intent.aim();
         if(!ArcanaServer.storageAvailable(player)||!player.isAlive()||player.isSpectator()||EntityCombatStatuses.hardControlled(player)
-                ||intent.slot()<0||intent.slot()>3||!Double.isFinite(aim.lengthSquared())||aim.lengthSquared()==0){ArcanaServer.feedback(player,"INVALID_INTENT");return;}
-        var state=ArcanaServer.stateOf(player);if(state.activeSchool().isEmpty()){ArcanaServer.feedback(player,"LOCKED_SCHOOL");return;}
+                ||intent.slot()<0||intent.slot()>3||!Double.isFinite(aim.lengthSquared())||aim.lengthSquared()==0){ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_INTENT");return;}
+        var state=ArcanaServer.stateOf(player);if(state.activeSchool().isEmpty()){ArcanaServer.castFeedback(player,intent.slot()+1,"LOCKED_SCHOOL");return;}
         var spec=SkillResources.fullCatalog().slot(MagicSchool.byId(state.activeSchool()),intent.slot()+1);var progress=state.schools().get(spec.school().id());
-        if(progress==null||!spec.available(state.coreRealm(),progress.elementalRealm())){ArcanaServer.feedback(player,"LOCKED_SKILL");return;}
-        if(isCasting(player)){ArcanaServer.feedback(player,"ALREADY_CASTING");return;}
+        if(progress==null||!spec.available(state.coreRealm(),progress.elementalRealm())){ArcanaServer.castFeedback(player,intent.slot()+1,"LOCKED_SKILL");return;}
+        if(isCasting(player)){ArcanaServer.castFeedback(player,intent.slot()+1,"ALREADY_CASTING");return;}
         var program=SkillResources.program(spec.id());
-        if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.feedback(player,"GROUNDED");return;}
-        if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.feedback(player,"ROOTED");return;}
-        if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.feedback(player,"COOLDOWN");return;}
+        if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.castFeedback(player,intent.slot()+1,"GROUNDED");return;}
+        if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.castFeedback(player,intent.slot()+1,"ROOTED");return;}
+        if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.castFeedback(player,intent.slot()+1,"COOLDOWN");return;}
         int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),program.shape().equals("SWAP")));
-        if(state.mana()<cost){ArcanaServer.feedback(player,"CAST_FAILED_INSUFFICIENT_MANA");return;}
+        if(state.mana()<cost){ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_FAILED_INSUFFICIENT_MANA");return;}
         Vec3d point;
         if(intent.target().isPresent()){
-            var target=intent.target().get();if(!player.getServerWorld().isChunkLoaded(target)||player.squaredDistanceTo(Vec3d.ofCenter(target))>Math.pow(program.value("range")+1.5,2)){ArcanaServer.feedback(player,"INVALID_TARGET");return;}
+            var target=intent.target().get();if(!player.getServerWorld().isChunkLoaded(target)||player.squaredDistanceTo(Vec3d.ofCenter(target))>Math.pow(program.value("range")+1.5,2)){ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;}
             point=Vec3d.ofCenter(target);
         }else point=targetPoint(player,program.value("range"));
         var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now);
         if(program.id().equals("arcanaworld:fire_meteor_cataclysm"))cast.point=SpellShapes.ground(cast,point);
         var cds=new HashMap<>(state.cooldowns());cds.put(spec.id(),cast.lifecycle.readyAt());
         if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
-        PENDING.put(player.getUuid(),cast);ArcanaServer.feedback(player,"CAST_STARTED");
+        PENDING.put(player.getUuid(),cast);ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_STARTED");
         if(cast.lifecycle.mode()==CastLifecycle.Mode.SKYFALL)SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,cast.point,spec.castTicks());
         if(spec.castTicks()==0)release(cast,now);
     }
@@ -57,10 +60,10 @@ public final class SpellRuntime {
         c.origin=c.program.shape().equals("BOX")?c.owner.getBoundingBox().getCenter():c.owner.getEyePos();c.direction=c.owner.getRotationVec(1).normalize();
         if(c.program.shape().equals("BOX"))c.direction=Vec3d.fromPolar(0,c.owner.getYaw());
         if(c.owner.squaredDistanceTo(c.point)>Math.pow(c.program.value("range")+1.5,2)&&!c.program.shape().startsWith("SELF")){
-            c.lifecycle.finishEmission();ArcanaServer.feedback(c.owner,"INVALID_TARGET");return;
+            c.lifecycle.finishEmission();ArcanaServer.castFeedback(c.owner,c.spec.slot(),"INVALID_TARGET");return;
         }
         SpellShapes.execute(c);if(c.lifecycle.mode()!=CastLifecycle.Mode.SEQUENTIAL)c.lifecycle.finishEmission();
-        ArcanaServer.feedback(c.owner,"CAST_RELEASED");
+        ArcanaServer.castFeedback(c.owner,c.spec.slot(),"CAST_RELEASED");
     }
     public static void interrupt(LivingEntity actor,CastLifecycle.Cause cause){
         if(!(actor instanceof ServerPlayerEntity player))return;var c=PENDING.get(player.getUuid());if(c==null)return;
@@ -68,7 +71,7 @@ public final class SpellRuntime {
         if(outcome.cancelled()){
             ArcanaServer.update(player,s->{var cds=new HashMap<>(s.cooldowns());cds.put(c.spec.id(),outcome.cooldownEnd());
                 return s.with(Math.min(PlayerArcana.maximumMana(s.coreRealm()),s.mana()+outcome.manaRefund()),cds,s.schools(),s.lastCombatTick(),s.regenBlockedUntil());});
-            SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);PENDING.remove(player.getUuid());ArcanaServer.feedback(player,"INTERRUPTED");
+            SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);PENDING.remove(player.getUuid());ArcanaServer.castFeedback(player,c.spec.slot(),"INTERRUPTED");
         }
     }
     public static Vec3d targetPoint(ServerPlayerEntity player,double range){

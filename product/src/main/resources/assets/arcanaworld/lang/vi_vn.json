@@ -163,5 +163,22 @@
   "death.attack.arcanaworld.chrono_magic": "%1$s bị hạ gục bởi ma pháp",
   "death.attack.arcanaworld.chrono_magic.player": "%1$s bị ma pháp của %2$s hạ gục",
   "death.attack.arcanaworld.chaos_magic": "%1$s bị hạ gục bởi ma pháp",
-  "death.attack.arcanaworld.chaos_magic.player": "%1$s bị ma pháp của %2$s hạ gục"
+  "death.attack.arcanaworld.chaos_magic.player": "%1$s bị ma pháp của %2$s hạ gục",
+  "hud.arcanaworld.casting": "Đang niệm · %s",
+  "hud.arcanaworld.channeling": "Đang tung chuỗi chiêu…",
+  "hud.arcanaworld.mana": "Mana %s / %s",
+  "hud.arcanaworld.feedback.cast_started": "Bắt đầu niệm",
+  "hud.arcanaworld.feedback.cast_released": "Đã tung chiêu",
+  "hud.arcanaworld.feedback.cast_failed_insufficient_mana": "Không đủ Mana",
+  "hud.arcanaworld.feedback.cooldown": "Chiêu đang hồi",
+  "hud.arcanaworld.feedback.already_casting": "Đang thi triển chiêu khác",
+  "hud.arcanaworld.feedback.interrupted": "Đã bị ngắt chiêu",
+  "hud.arcanaworld.feedback.invalid_target": "Mục tiêu ngoài tầm",
+  "hud.arcanaworld.feedback.invalid_intent": "Lúc này chưa thể tung chiêu",
+  "hud.arcanaworld.feedback.grounded": "Đang bị ghì xuống đất",
+  "hud.arcanaworld.feedback.rooted": "Đang bị trói chân",
+  "hud.arcanaworld.feedback.rate_limit": "Bấm lệnh quá nhanh",
+  "hud.arcanaworld.feedback.locked_school": "Chưa thức tỉnh hệ phép",
+  "hud.arcanaworld.feedback.locked_skill": "Chưa mở chiêu",
+  "hud.arcanaworld.feedback.storage_error": "Không lưu được trạng thái nhân vật"
 }

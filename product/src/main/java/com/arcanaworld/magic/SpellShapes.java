@@ -27,7 +27,10 @@ public final class SpellShapes {
             return;
         }
         if(shape.equals("DRAGON_RUSH"))duration=(int)Math.ceil(p.value("length")/MagicBalance.CURRENT.projectileSpeedBlocksPerTick())+2;
-        SpellVisuals.main(c,SpellVisualPayload.RELEASE,c.point,duration);
+        // Spark's sweep starts at the release origin, not the target or the player's feet.
+        // Projectile shapes emit their own release snapshot at the confirmed projectile origin.
+        if(!Set.of("SERPENT","EXPLODING_PROJECTILE","RECURSIVE_VORTEX","PROJECTILE","ORGANIC_PROJECTILE","ERUPTION_PROJECTILE","MORPHING_PROJECTILE").contains(shape))
+            SpellVisuals.main(c,SpellVisualPayload.RELEASE,shape.equals("BOX")?c.origin:c.point,duration);
         switch(shape){
             case "BOX"->SpellCombat.hitMany(c,box(c,c.origin,c.direction,p.value("width"),p.value("height"),p.value("length")),p.value("damage"),0,false);
             case "PROJECTILE","ORGANIC_PROJECTILE","ERUPTION_PROJECTILE","MORPHING_PROJECTILE"->{
@@ -54,10 +57,13 @@ public final class SpellShapes {
             });
             case "SERPENT","EXPLODING_PROJECTILE","RECURSIVE_VORTEX"->SpellTasks.projectile(c,0,c.origin,c.direction,c.parameter("width",1),p.value("range"),1,target->false,point->{
                 c.point=point;SpellCombat.hitMany(c,sphere(c,point,p.value("radius")),p.value("damage"),0,true);
-                if(shape.equals("SERPENT"))SpellTasks.later(c,2,()->{
+                if(shape.equals("SERPENT")){
+                    SpellVisuals.main(c,SpellVisualPayload.IMPACT,point,12);
+                    SpellTasks.later(c,2,()->{
                     var ring=sphere(c,point,p.value("radius")).stream().filter(e->e.squaredDistanceTo(point)>=Math.pow(Math.max(0,p.value("radius")-1),2)).toList();
                     SpellCombat.hitMany(c,ring,p.value("secondary"),1,false);
-                });
+                    });
+                }
                 if(shape.equals("RECURSIVE_VORTEX"))SpellTasks.zone(c,p.ticks("duration"),age->{
                     var union=new LinkedHashSet<LivingEntity>();for(int i=0;i<p.ticks("children");i++){
                         double angle=age*2*Math.PI/p.ticks("duration")+i*2*Math.PI/p.ticks("children");

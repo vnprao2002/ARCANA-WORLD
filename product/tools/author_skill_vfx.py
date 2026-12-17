@@ -106,10 +106,66 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
 
 
+def spark_slash(x, y):
+    u = (x + .5 - 16) / 16
+    curve = 9 + 13*u*u
+    d = (y+.5) - curve
+    thickness = max(0, 4.4*(1-abs(u)))
+    if abs(d)>thickness+1.2:
+        return (0, 0, 0, 0)
+    if -1.4 < d < 1.1:
+        return (255, 239, 170, 250)
+    if d < 1.8:
+        return (244, 151, 42, 215)
+    return (167, 47, 25, 120)
+
+
+def thermal_vortex(x, y):
+    ridge = 16 + 5*math.sin(x*.37) + 2*math.sin(x*.87)
+    d = y-ridge
+    if abs(d)>6:
+        return (0, 0, 0, 0)
+    if abs(d)<1.3:
+        return (255, 226, 150, 252)
+    if abs(d)<3.1:
+        return (255, 127, 43, 212)
+    return (175, 47, 31, 100)
+
+
+def fire_serpent(x, y):
+    a, b = (x + .5 - 16) / 16, (y + .5 - 16) / 16
+    d=abs(a)*.69+abs(b)*.58
+    if d>1.02:
+        return (0, 0, 0, 0)
+    horn=.40<abs(a)<.77 and b<-.30 and abs(a+b+0.3)<1.25
+    eye=.19<abs(a)<.42 and -.28<b<-.03
+    if eye or horn:
+        return (255, 236 if eye else 174, 108, 248)
+    tone=(x//4+y//4)%3
+    return (239-tone*28, 86+tone*15, 28+tone*8, 222 if d<.75 else 110)
+
+
+def skill_frame(x, y):
+    perimeter=min(x,y,31-x,31-y)
+    if perimeter==0:
+        return (28,42,51,248)
+    if perimeter==1:
+        if (x<=5 or x>=26) and (y<=5 or y>=26):
+            return (192,141,85,255)
+        return (91,113,117,255)
+    if y==2 or y==29:
+        return (54,86,94,255)
+    if x==3 and 4<y<26:
+        return (36,74,80,224)
+    return (16+(x+y)%3,27+(31-y)//7,39+(31-y)//6,245)
+
+
 if __name__ == "__main__":
     for key, painter in [("meteor", meteor), ("frost_wall", frost), ("thunder_grid", lightning),
-                         ("crimson_dragon", blood), ("blade_storm", blade)]:
+                         ("crimson_dragon", blood), ("blade_storm", blade), ("spark_slash", spark_slash),
+                         ("thermal_vortex", thermal_vortex), ("fire_serpent", fire_serpent)]:
         write_png(ASSETS / "textures/vfx/spells" / (key+".png"), 32, painter)
+    write_png(ASSETS / "textures/gui/magitech/skill_frame.png", 32, skill_frame)
     variants = {}
     for number, style in enumerate(styles):
         name = "temporary_construct_" + style

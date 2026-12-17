@@ -48,7 +48,9 @@ public final class ArcanaServer {
         final Deque<Long> schoolIntents=new ArrayDeque<>(),stanceIntents=new ArrayDeque<>();
         Pending pending;
         boolean locked;
-        long lastSync = -20, lastFailure = -10;
+        long lastSync = -20, lastFailure = -10, castFeedbackSequence;
+        int castFeedbackSlot;
+        String castFeedbackResult = "";
         String result = "READY";
         NbtCompound lastSent;
         Session(PlayerArcanaStore store, PlayerArcana state) { this.store=store; this.state=state; this.committed=state; }
@@ -66,7 +68,17 @@ public final class ArcanaServer {
     }
     public static boolean isCasting(ServerPlayerEntity player) { return session(player).pending!=null||SpellRuntime.isCasting(player); }
     public static void markCombat(ServerPlayerEntity player){combat(player);}
-    public static void feedback(ServerPlayerEntity player,String result){var s=session(player);reject(s,result,clock(player.getServer()));}
+    public static void feedback(ServerPlayerEntity player,String result){
+        var s=session(player);reject(s,result,clock(player.getServer()));
+    }
+    public static void castFeedback(ServerPlayerEntity player,int slot,String result){
+        var s=session(player);long now=clock(player.getServer());
+        s.result=result;
+        if(result.equals("CAST_FAILED_INSUFFICIENT_MANA"))s.lastFailure=now;
+        s.castFeedbackSlot=Math.clamp(slot,0,4);
+        s.castFeedbackResult=result;
+        s.castFeedbackSequence++;
+    }
     public static boolean periodicDamage(LivingEntity target,DamageSource source,float amount){
         boolean old=processingDot;processingDot=true;try{return target.damage(source,amount);}finally{processingDot=old;}
     }
@@ -346,6 +358,7 @@ public final class ArcanaServer {
             for(var spec:SkillResources.fullCatalog().schools().get(school).skills()){
                 var skillRow=new NbtCompound();skillRow.putString("id",spec.id());skillRow.putInt("slot",spec.slot());
                 skillRow.putBoolean("unlocked",spec.available(s.state.coreRealm(),progress.elementalRealm()));
+                skillRow.putInt("windup",spec.castTicks());
                 skillRow.putInt("mana_cost",com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()
                     +PassiveRules.spatialManaReduction(school,spec.id().equals("arcanaworld:spatial_swap_matrix"))));
                 skillRow.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault(spec.id(),0L)-now));skillRows.add(skillRow);
@@ -356,6 +369,10 @@ public final class ArcanaServer {
         delta.putDouble("mana",s.state.mana());delta.putInt("max_mana",PlayerArcana.maximumMana(s.state.coreRealm()));delta.putString("result",s.result);delta.putLong("failure_tick",s.lastFailure);
         delta.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault("arcanaworld:fire_spark_slash",0L)-now));
         delta.putLong("startup",Math.max(SpellRuntime.startup(player,now),s.pending==null?0:Math.max(0,s.pending.releaseAt-now)));
+        delta.putInt("casting_slot",SpellRuntime.castingSlot(player));
+        delta.putInt("cast_feedback_slot",s.castFeedbackSlot);
+        delta.putString("cast_feedback",s.castFeedbackResult);
+        delta.putLong("cast_feedback_seq",s.castFeedbackSequence);
         if(!s.state.activeSchool().isEmpty()){
             var active=s.state.schools().get(s.state.activeSchool());var mastery=active.mastery().mastery();
             delta.putInt("mastery_level",mastery.level());delta.putLong("mastery_exp",mastery.experienceMilli());

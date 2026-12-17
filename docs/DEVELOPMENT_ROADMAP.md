@@ -772,3 +772,11 @@ Use the separate branch. From `product/`, use JDK 21 and `gradlew.bat runClient`
 | Light | A combat-lethal hit returns 10% max HP, not invulnerability. Confirm the ICD survives relog and that other rescue sources are not consumed on the successful Light hit; Void and kill bypass it. |
 
 Keep the full group gate open: remaining per-ID corner cases (e.g. Entropy Bolt's transformation, Colossus sequencing), unverified Mastery choice/respec and cross-source rescue integration, and the other active skills' native VFX/SFX/art and runtime behavior. Do not merge based on this checkpoint alone.
+
+### Owner playtest follow-up: HUD and Fire release feedback
+
+The owner reproduced an invisible cast and an unreadable HUD in a real product singleplayer session. The logs show a Fire fixture and inbound spell-visual packets; they do not show an exception during those casts or prove a mob took damage. The client lacked renderers for the three normal Fire skills, and the old HUD displayed a single Spark Slash cooldown even when the player pressed a different slot.
+
+This follow-up displays all four server-confirmed slots, their icons, key labels, lock state, Mana/cooldown and a short result for windup, release, rejection or interruption. The independent reticle marker requires a server-confirmed target hit. Added original Java + custom textures + bounded native accents for Spark Slash, Thermal Vortex and Serpent Surge, and aligned the existing Meteor channel with those cues. The skill book uses the same live data. No balancing, IDs, save schema or default keyboard bindings changed.
+
+Re-test on the dedicated product worktree: grant the Fire fixture, bind the missing slots in Controls, then use slot 2 (default R) aimed at nearby ground; look for the Vortex ring and the slot's own timer. Try Spark facing a mob within four blocks and then facing empty space: visually release both times, but the hit marker only appears on a confirmed hit. Compare Serpent impact and Meteor warning; open Skill Interface at a small window size. Build evidence: direct Java 21 compile of all 121 main/client files and 44 existing unit tests. No local Minecraft run of this follow-up; remaining schools do not all have native authored effects.

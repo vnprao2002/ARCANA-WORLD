@@ -163,5 +163,22 @@
   "death.attack.arcanaworld.chrono_magic": "%1$s was overcome by arcane power",
   "death.attack.arcanaworld.chrono_magic.player": "%1$s was overcome by %2$s's arcane power",
   "death.attack.arcanaworld.chaos_magic": "%1$s was overcome by arcane power",
-  "death.attack.arcanaworld.chaos_magic.player": "%1$s was overcome by %2$s's arcane power"
+  "death.attack.arcanaworld.chaos_magic.player": "%1$s was overcome by %2$s's arcane power",
+  "hud.arcanaworld.casting": "Casting · %s",
+  "hud.arcanaworld.channeling": "Casting sequence…",
+  "hud.arcanaworld.mana": "Mana %s / %s",
+  "hud.arcanaworld.feedback.cast_started": "Cast started",
+  "hud.arcanaworld.feedback.cast_released": "Spell released",
+  "hud.arcanaworld.feedback.cast_failed_insufficient_mana": "Not enough Mana",
+  "hud.arcanaworld.feedback.cooldown": "Spell is on cooldown",
+  "hud.arcanaworld.feedback.already_casting": "Already casting",
+  "hud.arcanaworld.feedback.interrupted": "Interrupted",
+  "hud.arcanaworld.feedback.invalid_target": "Target out of reach",
+  "hud.arcanaworld.feedback.invalid_intent": "Cannot cast right now",
+  "hud.arcanaworld.feedback.grounded": "Grounded",
+  "hud.arcanaworld.feedback.rooted": "Rooted",
+  "hud.arcanaworld.feedback.rate_limit": "Too many inputs",
+  "hud.arcanaworld.feedback.locked_school": "School not awakened",
+  "hud.arcanaworld.feedback.locked_skill": "Spell not unlocked",
+  "hud.arcanaworld.feedback.storage_error": "Player state could not be saved"
 }

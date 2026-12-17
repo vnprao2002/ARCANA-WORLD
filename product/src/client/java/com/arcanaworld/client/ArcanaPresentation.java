@@ -20,6 +20,13 @@ import org.lwjgl.glfw.GLFW;
 public final class ArcanaPresentation {
     private static NbtCompound state = new NbtCompound();
     static NbtCompound stateSnapshot(){return state.copy();}
+    private static final SpellHud SPELL_HUD=new SpellHud();
+    private static final KeyBinding[] SKILL_KEYS=new KeyBinding[4];
+    static String boundKey(int slot){
+        if(slot<1||slot>4||SKILL_KEYS[slot-1].isUnbound())return "–";
+        return SKILL_KEYS[slot-1].getBoundKeyLocalizedText().getString();
+    }
+    public static void confirmedSpellHit(){SPELL_HUD.hit(ticks);}
     private static long ticks, flashUntil, failureTick=Long.MIN_VALUE;
     private static Identifier dimension;
     private record Visual(CastReleasePayload release, long start) {}
@@ -33,10 +40,11 @@ public final class ArcanaPresentation {
         cast=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_1",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         for(int i=0;i<3;i++)otherCasts[i]=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_"+(i+2),InputUtil.Type.KEYSYM,
             i==0?GLFW.GLFW_KEY_R:GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
+        SKILL_KEYS[0]=cast;System.arraycopy(otherCasts,0,SKILL_KEYS,1,otherCasts.length);
         skillBook=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.skill_interface",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         stance=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.toggle_passive_stance",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSyncPayload.ID,(payload,context)->context.client().execute(()->{
-            state.copyFrom(payload.delta()); long failure=state.getLong("failure_tick");
+            state.copyFrom(payload.delta());SPELL_HUD.update(state,ticks); long failure=state.getLong("failure_tick");
             var local=context.client().player;
             if(local!=null){
                 String school=state.getString("active_school");
@@ -86,23 +94,7 @@ public final class ArcanaPresentation {
             while(stance.wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(ToggleStancePayload.ID))
                 ClientPlayNetworking.send(new ToggleStancePayload((byte)1));
         });
-        HudRenderCallback.EVENT.register((draw,counter)->{
-            var client=MinecraftClient.getInstance();
-            if(client.player==null || client.currentScreen!=null || client.options.hudHidden || !state.getBoolean("registered") || client.getDebugHud().shouldShowDebugHud())return;
-            int x=8,y=Math.max(8,client.getWindow().getScaledHeight()-160),w=182;
-            draw.fill(x,y,x+w,y+66,0xd91c242e);draw.fill(x,y,x+2,y+66,ticks<flashUntil?0xffe64a43:0xffb57949);
-            draw.fill(x+4,y+20,x+w-5,y+27,0xff101820);
-            int manaWidth=(int)((w-9)*Math.clamp(state.getDouble("mana")/Math.max(1,state.getInt("max_mana")),0,1));
-            draw.fill(x+4,y+20,x+4+manaWidth,y+27,ticks<flashUntil?0xffe64a43:0xff389ca4);
-            draw.drawText(client.textRenderer,net.minecraft.text.Text.translatable("school."+state.getString("active_school").replace(':','.')).getString()+"  C"+state.getInt("core_realm")+" / E"+state.getInt("elemental_realm")+(state.getBoolean("fixture")?"  [TEST]":""),x+7,y+5,0xffd9be93,false);
-            draw.drawText(client.textRenderer,String.format(Locale.ROOT,"Mana %.1f / %d",state.getDouble("mana"),state.getInt("max_mana")),x+7,y+30,0xffe0e6e9,false);
-            String progress=state.getInt("mastery_level")==1000?"MAX":String.format(Locale.ROOT,"%.2f / %.0f",state.getLong("mastery_exp")/1000.0,state.getLong("mastery_threshold")/1000.0);
-            draw.drawText(client.textRenderer,"Mastery "+state.getInt("mastery_level")+"  "+progress,x+7,y+41,0xff99cbd0,false);
-            if(state.getBoolean("damage_known"))draw.drawText(client.textRenderer,String.format(Locale.ROOT,"Dmg %.3f  Cost %d  CD %.1fs",state.getDouble("damage"),state.getInt("mana_cost"),state.getLong("cooldown")/20.0),x+7,y+53,0xffe0e6e9,false);
-            String result=state.getString("result");
-            if(result.equals("CAST_FAILED_INSUFFICIENT_MANA") || result.equals("INTERRUPTED") || result.equals("STORAGE_ERROR"))
-                draw.drawText(client.textRenderer,net.minecraft.text.Text.translatable("cast.arcanaworld."+result.toLowerCase(Locale.ROOT)),x+7,y+71,0xffff8c7c,true);
-        });
+        HudRenderCallback.EVENT.register((draw,counter)->SPELL_HUD.render(draw,MinecraftClient.getInstance(),state,ticks,SKILL_KEYS));
         WorldRenderEvents.LAST.register(context->{
             if(VISUALS.isEmpty() || context.matrixStack()==null)return;
             var client=MinecraftClient.getInstance(); if(client.world==null)return;
@@ -149,5 +141,5 @@ public final class ArcanaPresentation {
             RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
         });
     }
-    private static void clear(){com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }
