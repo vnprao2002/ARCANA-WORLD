@@ -154,6 +154,30 @@ public final class ArcanaServer {
                         s.result="FIXTURE_ENABLED"; s.lastSync=-20; sync(player,clock(player.getServer())); return 1;
                     } return 0;
                 })))))
+                .then(literal("school").then(argument("school",com.mojang.brigadier.arguments.StringArgumentType.word())
+                    .suggests((context,builder)->{
+                        for(var school:MagicSchool.values()){
+                            String name=school.id().substring("arcanaworld:".length());
+                            if(name.startsWith(builder.getRemainingLowerCase()))builder.suggest(name);
+                        }
+                        return builder.buildFuture();
+                    }).executes(context -> {
+                        var player=context.getSource().getPlayerOrThrow();
+                        var s=session(player);
+                        if(!s.state.fixture()&&!s.state.equals(PlayerArcana.unregistered())){
+                            context.getSource().sendError(Text.literal("Use a fresh development world; will not overwrite existing progression."));
+                            return 0;
+                        }
+                        String requested=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"school");
+                        final MagicSchool school;
+                        try{school=MagicSchool.byId("arcanaworld:"+requested);}
+                        catch(IllegalArgumentException rejected){context.getSource().sendError(Text.literal("Unknown magic school: "+requested));return 0;}
+                        SpellRuntime.interrupt(player,CastLifecycle.Cause.SCHOOL_SWITCH);
+                        if(!s.commit(PlayerArcana.fullSkillFixture(school)))return 0;
+                        s.pending=null;s.result="FIXTURE_ENABLED";s.lastSync=-20;sync(player,clock(player.getServer()));
+                        context.getSource().sendFeedback(()->Text.literal("Development fixture: "+school.id()+", all four slots unlocked."),false);
+                        return 1;
+                    })))
                 .then(literal("cast").executes(context -> { var p=context.getSource().getPlayerOrThrow(); cast(p,new CastIntentPayload(0,p.getRotationVec(1),Optional.empty())); return 1; }))
                 .then(literal("stats").executes(context -> {var p=context.getSource().getPlayerOrThrow();var s=session(p);context.getSource().sendFeedback(()->Text.literal(s.state.toString()+" pending="+s.pending),false);return 1;})));
         });

@@ -40,6 +40,13 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         var school = new School(1, 0, new MasteryAwards(new SchoolMastery("arcanaworld:fire", mastery, 0, Map.of())).snapshot());
         return new PlayerArcana(221, true, core, Map.of("arcanaworld:fire", school), "arcanaworld:fire", mana, Map.of(), -160, 0, Map.of(),com.arcanaworld.training.TrainingProgress.fresh(),MagicState.fresh());
     }
+    /** Explicit development-world fixture; never assigned automatically. */
+    public static PlayerArcana fullSkillFixture(com.arcanaworld.magic.MagicSchool school){
+        var id=school.id();
+        var progress=new School(4,0,new MasteryAwards(new SchoolMastery(id,1,0,Map.of())).snapshot());
+        return new PlayerArcana(221,true,6,Map.of(id,progress),id,maximumMana(6),Map.of(),-160,0,
+            Map.of(),com.arcanaworld.training.TrainingProgress.fresh(),MagicState.fresh());
+    }
     public static int maximumMana(int core) { return switch (core) { case 1 -> 100; case 2 -> 250; case 3 -> 450; case 4 -> 800; case 5 -> 1500; case 6 -> 3000; default -> throw new IllegalArgumentException("Core realm"); }; }
     public double regeneration(long now) {
         if (now < regenBlockedUntil) return 0;

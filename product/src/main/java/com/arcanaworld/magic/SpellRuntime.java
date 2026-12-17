@@ -45,6 +45,7 @@ public final class SpellRuntime {
             point=Vec3d.ofCenter(target);
         }else point=targetPoint(player,program.value("range"));
         var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now);
+        if(program.id().equals("arcanaworld:fire_meteor_cataclysm"))cast.point=SpellShapes.ground(cast,point);
         var cds=new HashMap<>(state.cooldowns());cds.put(spec.id(),cast.lifecycle.readyAt());
         if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
         PENDING.put(player.getUuid(),cast);ArcanaServer.feedback(player,"CAST_STARTED");

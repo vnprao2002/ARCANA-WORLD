@@ -13,7 +13,7 @@ public final class TemporaryConstructBlock extends BlockWithEntity {
     public static final IntProperty STYLE=IntProperty.of("style",0,3);
     public static final MapCodec<TemporaryConstructBlock> CODEC=createCodec(TemporaryConstructBlock::new);
     public TemporaryConstructBlock(Settings settings){super(settings);setDefaultState(getStateManager().getDefaultState().with(STYLE,0));}
-    @Override protected MapCodec<? extends Block> getCodec(){return CODEC;}
+    @Override protected MapCodec<? extends BlockWithEntity> getCodec(){return CODEC;}
     @Override protected BlockRenderType getRenderType(BlockState state){return BlockRenderType.MODEL;}
     @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder){builder.add(STYLE);}
     @Override public BlockEntity createBlockEntity(BlockPos pos,BlockState state){return new TemporaryConstructEntity(pos,state);}

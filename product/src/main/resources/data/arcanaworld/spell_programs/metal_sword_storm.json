@@ -7,5 +7,6 @@
   "max_targets": 10,
   "radius": 4.5,
   "secondary": 11,
-  "duration": 60
+  "duration": 60,
+  "secondary_spacing": 20
 }

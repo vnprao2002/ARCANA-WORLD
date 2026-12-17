@@ -9,6 +9,7 @@ import java.nio.file.*;
 import java.util.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.nbt.*;
@@ -23,7 +24,7 @@ public final class TemporaryConstructs {
     public static final TemporaryConstructBlock BLOCK=Registry.register(Registries.BLOCK,Identifier.of("arcanaworld","temporary_construct"),
         new TemporaryConstructBlock(AbstractBlock.Settings.create().strength(-1,3600000).nonOpaque().dropsNothing()));
     public static final BlockEntityType<TemporaryConstructEntity> ENTITY_TYPE=Registry.register(Registries.BLOCK_ENTITY_TYPE,Identifier.of("arcanaworld","temporary_construct"),
-        BlockEntityType.Builder.create(TemporaryConstructEntity::new,BLOCK).build(null));
+        FabricBlockEntityTypeBuilder.create(TemporaryConstructEntity::new,BLOCK).build());
     private record Entry(String dimension,long position,String original,UUID owner,UUID cast,long expiry,int style){}
     private static final LinkedHashMap<String,Entry> JOURNAL=new LinkedHashMap<>();
     private static final Gson JSON=new Gson();private static Path file;private static boolean blocked;
@@ -35,11 +36,16 @@ public final class TemporaryConstructs {
         try(var channel=FileChannel.open(pending,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE)){while(bytes.hasRemaining())channel.write(bytes);channel.force(true);}
         Files.move(pending,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
     }
-    public static void wall(SpellCast c){
-        var forward=new Vec3d(c.direction.x,0,c.direction.z).normalize();var side=new Vec3d(forward.z,0,-forward.x);
-        var center=SpellShapes.ground(c,c.owner.getPos().add(forward.multiply(c.program.value("range"))));var positions=new LinkedHashSet<BlockPos>();
-        for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)positions.add(BlockPos.ofFloored(center.add(side.multiply(x))).up(y));
-        install(c,positions,(int)c.parameter("wall_material",0),true);
+    public static boolean wall(SpellCast c){
+        var forward=new Vec3d(c.direction.x,0,c.direction.z).normalize();
+        if(forward.lengthSquared()==0)forward=Vec3d.fromPolar(0,c.owner.getYaw());
+        var side=new Vec3d(forward.z,0,-forward.x);
+        var center=SpellShapes.ground(c,c.owner.getPos().add(forward.multiply(c.program.value("range"))));
+        var positions=new LinkedHashSet<BlockPos>();
+        int width=c.program.ticks("width"),height=c.program.ticks("height");
+        for(int x=0;x<width;x++)for(int y=0;y<height;y++)positions.add(BlockPos.ofFloored(center.add(side.multiply(x-(width-1)/2.0))).up(y));
+        c.point=center;
+        return install(c,positions,c.program.ticks("wall_material"),true);
     }
     public static void terrain(SpellCast c){
         var positions=new LinkedHashSet<BlockPos>();positions.add(BlockPos.ofFloored(SpellShapes.ground(c,c.point)).down());
@@ -48,18 +54,27 @@ public final class TemporaryConstructs {
         }
         install(c,positions,c.program.value("terrain")==1?2:3,false);
     }
-    private static void install(SpellCast c,Collection<BlockPos> candidates,int style,boolean wall){
-        if(blocked||file==null)return;var prepared=new ArrayList<Entry>();var originals=new HashMap<Long,BlockState>();
+    private static boolean install(SpellCast c,Collection<BlockPos> candidates,int style,boolean wall){
+        if(blocked||file==null)return false;var prepared=new ArrayList<Entry>();var originals=new HashMap<Long,BlockState>();
+        var contacts=new LinkedHashSet<net.minecraft.entity.LivingEntity>();
         long expiry=c.world.getServer().getOverworld().getTime()+(long)c.parameter("duration",100);
         for(var pos:candidates){
             if(!c.world.isChunkLoaded(pos)||!c.world.getWorldBorder().contains(pos)||!c.world.canPlayerModifyAt(c.owner,pos)||c.world.getBlockEntity(pos)!=null)continue;
             var original=c.world.getBlockState(pos);
             if(original.getHardness(c.world,pos)<0||(wall&&!original.isReplaceable())||!PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(c.world,c.owner,pos,original,null))continue;
-            if(wall&&!c.world.getOtherEntities(null,new Box(pos),e->e instanceof net.minecraft.entity.LivingEntity).isEmpty())continue;
+            if(wall){
+                var occupied=c.world.getEntitiesByClass(net.minecraft.entity.LivingEntity.class,new Box(pos),net.minecraft.entity.LivingEntity::isAlive);
+                if(!occupied.isEmpty()){
+                    if(c.program.value("damage")>0)for(var target:occupied)if(SpellCombat.valid(c,target))contacts.add(target);
+                    continue;
+                }
+            }
             var entry=new Entry(c.world.getRegistryKey().getValue().toString(),pos.asLong(),NbtHelper.fromBlockState(original).toString(),c.owner.getUuid(),c.id,expiry,style);
             prepared.add(entry);originals.put(pos.asLong(),original);if(prepared.size()==24)break;
         }
-        if(prepared.isEmpty())return;
+        if(prepared.isEmpty()){
+            wallContact(c,contacts);return false;
+        }
         try{
             for(var entry:prepared)JOURNAL.put(key(c.world,BlockPos.fromLong(entry.position)),entry);persist();
             var previous=JOURNAL.values().stream().filter(e->e.owner.equals(c.owner.getUuid())&&!e.cast.equals(c.id)).toList();
@@ -69,7 +84,15 @@ public final class TemporaryConstructs {
                 if(c.world.getBlockEntity(pos) instanceof TemporaryConstructEntity entity)entity.initialize(originals.get(entry.position),c.id,c.owner.getUuid(),expiry);
             }
             persist();
-        }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);}
+        }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);return false;}
+        wallContact(c,contacts);
+        return true;
+    }
+    private static void wallContact(SpellCast c,Collection<net.minecraft.entity.LivingEntity> contacts){
+        if(contacts.isEmpty())return;
+        var targets=contacts.stream().sorted(Comparator.comparingDouble((net.minecraft.entity.LivingEntity target)->target.squaredDistanceTo(c.point))
+            .thenComparing(net.minecraft.entity.LivingEntity::getUuid)).limit(c.program.targets()).toList();
+        SpellCombat.hitMany(c,targets,c.program.value("damage"),0,false);
     }
     public static void restore(ServerWorld world,BlockPos pos,BlockState fallback){
         try{

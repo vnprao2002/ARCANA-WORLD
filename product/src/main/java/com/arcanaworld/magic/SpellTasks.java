@@ -45,11 +45,13 @@ public final class SpellTasks {
             Predicate<LivingEntity> hit,Consumer<Vec3d> finish){
         var flight=ProjectileFlight.straight(v(start),v(direction),range,c.projectileSpeed);var instance=UUID.randomUUID();var contacts=new HashSet<UUID>();
         final Vec3d[] position={start};
+        final boolean[] discarded={false};
         SpellVisuals.send(c,instance,SpellVisualPayload.RELEASE,start,direction,new Vec3d(width,width,range),100);
         add(c,Kind.PROJECTILE,age->{
             SpellFields.gravity(c,flight,position[0]);
             var frame=flight.advance((x,z)->c.world.isChunkLoaded(new BlockPos(x<<4,0,z<<4)),SpellFields.temporal(c,position[0]));
-            if(frame.isEmpty())return false;var a=nativeVector(frame.get().start());var b=nativeVector(frame.get().end());
+            if(frame.isEmpty()){discarded[0]=true;return false;}
+            var a=nativeVector(frame.get().start());var b=nativeVector(frame.get().end());
             var block=c.world.raycast(new RaycastContext(a,b,RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,c.owner));
             boolean stopped=block.getType()!=HitResult.Type.MISS;if(stopped)b=block.getPos();final Vec3d end=b;
             var targets=c.world.getEntitiesByClass(LivingEntity.class,new Box(a,b).expand(width/2),e->SpellCombat.valid(c,e)&&!contacts.contains(e.getUuid())
@@ -66,7 +68,30 @@ public final class SpellTasks {
             if(contacts.size()>=maximumContacts)return false;position[0]=b;
             if(age%2==0)SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,direction,new Vec3d(width,width,range),100-age);
             return !stopped&&!frame.get().finalSegment();
-        },natural->{SpellVisuals.send(c,instance,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0);if(natural)finish.accept(position[0]);});
+        },natural->{SpellVisuals.send(c,instance,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0);if(natural&&!discarded[0])finish.accept(position[0]);});
+    }
+    public static void skyfall(SpellCast c,Vec3d target,double height,Consumer<Vec3d> impact){
+        double speed=MagicBalance.CURRENT.projectileSpeedBlocksPerTick();
+        int duration=(int)Math.ceil(height/speed);
+        var direction=new Vec3d(0,-1,0);
+        var dimensions=new Vec3d(c.program.value("radius")*2,height,c.program.value("radius")*2);
+        var visualId=UUID.randomUUID();
+        var position=new Vec3d[]{target.add(0,height,0)};
+        SpellVisuals.main(c,SpellVisualPayload.TELEGRAPH,target,duration+1);
+        SpellVisuals.send(c,visualId,SpellVisualPayload.RELEASE,position[0],direction,dimensions,duration);
+        add(c,Kind.PROJECTILE,age->{
+            if(!c.world.isChunkLoaded(BlockPos.ofFloored(target)))return false;
+            if(age==0)return true;
+            var next=target.add(0,Math.max(0,height-age*speed),0);
+            var collision=c.world.raycast(new RaycastContext(position[0],next,RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,c.owner));
+            if(collision.getType()!=HitResult.Type.MISS){
+                position[0]=collision.getPos();impact.accept(position[0]);return false;
+            }
+            position[0]=next;
+            if(age>=duration){impact.accept(next);return false;}
+            SpellVisuals.send(c,visualId,SpellVisualPayload.UPDATE,next,direction,dimensions,duration-age);
+            return true;
+        },natural->SpellVisuals.send(c,visualId,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0));
     }
     public static void force(SpellCast c,LivingEntity target,Vec3d displacement){
         final Vec3d[] remaining={displacement};add(c,Kind.GENERAL,age->{

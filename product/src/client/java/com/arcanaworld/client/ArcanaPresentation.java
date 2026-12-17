@@ -28,6 +28,7 @@ public final class ArcanaPresentation {
     private static final KeyBinding[] otherCasts=new KeyBinding[3];
     private static KeyBinding skillBook,stance;
     public static void register() {
+        com.arcanaworld.client.vfx.SpellWorldVfx.register();
         // No undocumented default binding: Owner can map this in Vanilla Controls.
         cast=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_1",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         for(int i=0;i<3;i++)otherCasts[i]=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cast_skill_"+(i+2),InputUtil.Type.KEYSYM,

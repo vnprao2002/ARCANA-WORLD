@@ -5,6 +5,6 @@
   "mixins": ["LivingDamageMixin", "StatusPersistenceMixin", "PoisonDamageMixin",
     "PlayerInventoryReceiptMixin", "PlayerReceiptCopyMixin", "PlayerManagerSaveInvoker",
     "LoanInventoryMixin", "LoanScreenMixin", "LoanDeathDropMixin", "WorldEntityManagerAccessor", "CombatControlMixin", "CombatMobActionsMixin", "SpellArmorMixin",
-    "LivingDamageLayersMixin", "PlayerDamageLayersMixin", "PassiveDamageEventsMixin", "PlayerAirControlMixin"],
+    "LivingDamageLayersMixin", "PlayerDamageLayersMixin", "PassiveDamageEventsMixin", "PlayerAirControlMixin", "LightRescueMixin"],
   "injectors": {"defaultRequire": 1}
 }

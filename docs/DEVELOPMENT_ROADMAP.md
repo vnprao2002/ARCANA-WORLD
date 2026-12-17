@@ -748,3 +748,27 @@ from Gradle task, not copied from the old project. No commit/push or old save mu
 - docs/integrated_rework/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md: 7370efd55b47e26f87f9a44733ee4f0ff95f8908ff91e7231f07f1ec7c4db53a
 - docs/integrated_rework/DESIGN_DECISION_LOG.md: 2ad757cdaeda0130583eb5af77f73bad6d25adbd8812c5c96e9aaa6365ee971a
 - product/src/main/resources/data/arcanaworld/progression/mastery_balance.json: fee1bb89b1f6e59631dce94a50896fd6d1fc11fa09ab979a1edc4c50b87cc0a3
+
+## Product skill conformance and Owner playtest checkpoint
+
+Continuation on `codex/skill-doc-conformance-20261218` from `a2aff57`, with the original checkpoint and `main` unchanged. Authority: File 03 §2, §3.2, §5–§9; File 02 §6.2; OAD-SPELL-EXECUTION-01; VFX art direction. No new registry, packet, or save IDs.
+
+- Static audit: 17 schools / 68 unique active IDs and 60 execution labels; all dispatch, and all 68 cast-times, Mana costs and cooldowns match File 03. This is not 68 behavioral passes. The 17 passives/Mastery rules were reviewed separately from active coverage.
+- Resolved this batch: independent Meteor descent and collision-triggered impact; contact-only Glacial Wall damage without replacing occupied cells; Pylon Grid entry Slow; Crimson Dragon lateral displacement; Sword Storm repeats during the existing three-second window without increasing its 11 secondary damage. Sword Storm quick pulses use a 20-tick STARTING_VALUE spacing. Meteor fall starts one authored blast radius above its marked point, using the existing base projectile speed (STARTING_VALUE). Light's existing persisted passive now runs at the native pre-Totem lethal check; the complete Phoenix and Vanilla chain remains unverified.
+- Original product Java VFX + drawn textures + bounded Minecraft particles: Meteor, Glacial Wall, Pylon Grid, Crimson Dragon and Sword Storm only. The four temporary construct styles have original block textures and model references. No blanket fallback is counted as art; neither screen art nor all other skill effects are claimed complete.
+- Verification: Java 21 compiled the product's main and client sources directly with remapped Minecraft 1.21.1 and Fabric API; 44 product JUnit tests passed. Verified deterministic regeneration of five VFX textures and four temporary block textures. Gradle/Loom assembly, Mixin application, actual gameplay, motion, art, multiplayer and performance are not verified by these checks. No game was launched.
+
+### Owner's singleplayer check (new disposable world)
+
+Use the separate branch. From `product/`, use JDK 21 and `gradlew.bat runClient` (development fixtures enabled there). In a fresh test world with cheats enabled, use `/arcana_fixture school fire` (or `ice`, `lightning`, `blood`, `metal`, `light`, or any other school ID without the namespace). It grants all four slots **only** in an explicit development fixture and refuses existing non-fixture progression. Bind the cast keys in Controls and use normal inputs. Do not use this fixture to certify awakening/economy.
+
+| School | Observe through normal cast input |
+| --- | --- |
+| Fire | Telegraph → distinguishable meteor descent → one impact → bounded burned terrain. Interrupt during windup and repeat under a roof / near unloaded terrain. |
+| Ice | Damage only on legal wall contact, no block placed through occupied targets or protected containers; original terrain returns. |
+| Lightning | Enter grid from outside, leave and re-enter. Check the Slow boundary separately from periodic damage and visual grid footprint. |
+| Blood | Cast down the center between two foes; both should move sideways away from the sweep line. Check one fixed heal on a valid hit. |
+| Metal | First hit, three rotating damage pulses, no damage after expiry; keep the approved total damage. |
+| Light | A combat-lethal hit returns 10% max HP, not invulnerability. Confirm the ICD survives relog and that other rescue sources are not consumed on the successful Light hit; Void and kill bypass it. |
+
+Keep the full group gate open: remaining per-ID corner cases (e.g. Entropy Bolt's transformation, Colossus sequencing), unverified Mastery choice/respec and cross-source rescue integration, and the other active skills' native VFX/SFX/art and runtime behavior. Do not merge based on this checkpoint alone.

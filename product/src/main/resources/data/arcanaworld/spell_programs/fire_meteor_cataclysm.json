@@ -9,5 +9,6 @@
   "dps": 3.5,
   "duration": 100,
   "push": 3,
-  "terrain": 1
+  "terrain": 1,
+  "fall_height": 10
 }

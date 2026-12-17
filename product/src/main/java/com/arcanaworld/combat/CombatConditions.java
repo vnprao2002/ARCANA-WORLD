@@ -48,6 +48,10 @@ public final class CombatConditions {
         return (float)remaining;
     }
     public static void remove(LivingEntity entity,Kind kind){var list=ACTIVE.get(entity);if(list!=null){list.removeIf(b->b.kind==kind);refresh(entity);}}
+    public static void removeFromCast(LivingEntity entity,UUID cast,Kind kind){
+        var list=ACTIVE.get(entity);
+        if(list!=null&&list.removeIf(buff->buff.cast.equals(cast)&&buff.kind==kind))refresh(entity);
+    }
     public static void removeCast(LivingEntity entity,UUID cast){var list=ACTIVE.get(entity);if(list!=null){list.removeIf(b->b.cast.equals(cast));refresh(entity);}}
     private static void attribute(LivingEntity entity,net.minecraft.registry.entry.RegistryEntry<EntityAttribute> type,Identifier id,double value){
         var attribute=entity.getAttributeInstance(type);if(attribute==null)return;attribute.removeModifier(id);

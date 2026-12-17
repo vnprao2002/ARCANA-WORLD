@@ -117,4 +117,38 @@ class MagicMechanicsTest {
         assertEquals(5,bloom.secondary().getFirst().maxTargets());
         assertTrue(ElementalReactions.onHit(ledger,fire,11).isEmpty());
     }
+    @Test void swordStormSpendsItsSecondaryBudgetAcrossThreePulses(){
+        double total=0;var pulses=new ArrayList<Integer>();
+        for(int age=0;age<=65;age++){
+            int ticks=TimedDamage.pulseTicks(age,60,20);
+            if(ticks>0){pulses.add(age);total+=11*ticks/60.0;}
+        }
+        assertEquals(List.of(20,40,60),pulses);
+        assertEquals(11,total,1e-9);
+    }
+    @Test void dragonRushEjectsFromEitherSideOfItsCorridor(){
+        assertEquals(1.75,SweepMotion.lateralEjection(1,4.5,1),1e-9);
+        assertEquals(-1.75,SweepMotion.lateralEjection(-1,4.5,1),1e-9);
+        assertEquals(2.75,SweepMotion.lateralEjection(0,4.5,1),1e-9);
+        assertEquals(0,SweepMotion.lateralEjection(3,4.5,1),1e-9);
+    }
+    @Test void lightRescueUsesExactHealthCooldownAndRejectsBypass(){
+        var fresh=PassiveState.fresh();
+        assertTrue(PassiveRules.fatalLight(MagicSchool.LIGHT,fresh,1500,50,true,true).effects().isEmpty());
+        assertTrue(PassiveRules.fatalLight(MagicSchool.LIGHT,fresh,1500,50,false,false).effects().isEmpty());
+        assertTrue(PassiveRules.fatalLight(MagicSchool.FIRE,fresh,1500,50,true,false).effects().isEmpty());
+        var result=PassiveRules.fatalLight(MagicSchool.LIGHT,fresh,1500,50,true,false);
+        assertEquals(List.of(new PassiveRules.Rescue(5,200)),result.effects());
+        assertEquals(19500,result.state().cooldownEnd());
+        assertTrue(PassiveRules.fatalLight(MagicSchool.LIGHT,result.state(),19499,50,true,false).effects().isEmpty());
+    }
+    @Test void explicitDevelopmentFixturesUnlockAllFourSlotsAcrossAllSeventeenSchools(){
+        var catalog=catalog();
+        for(var school:MagicSchool.values()){
+            var fixture=com.arcanaworld.player.PlayerArcana.fullSkillFixture(school);
+            assertTrue(fixture.fixture());assertEquals(school.id(),fixture.activeSchool());
+            var progress=fixture.schools().get(school.id());
+            for(int slot=1;slot<=4;slot++)assertTrue(catalog.slot(school,slot).available(fixture.coreRealm(),progress.elementalRealm()));
+        }
+    }
 }

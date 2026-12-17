@@ -57,6 +57,25 @@ public final class SpellPassives {
             CombatConditions.apply(p,key(p,MagicSchool.EARTH),CombatConditions.Kind.KNOCKBACK,.30,50);
         }
     }
+    public enum FatalInterception { PASS, RESCUED, LOCKED_OUT }
+    /** Native pre-Totem hook. Persist the ICD and shared lockout before setting HP. */
+    public static FatalInterception tryLightRescue(ServerPlayerEntity player,DamageSource source){
+        if(player.getHealth()>0||player.isSpectator()||source.isOf(DamageTypes.OUT_OF_WORLD)
+                ||source.isOf(DamageTypes.GENERIC_KILL)||source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return FatalInterception.PASS;
+        var state=ArcanaServer.stateOf(player);long now=now(player);
+        if(now<state.magic().rescueUntil())return FatalInterception.LOCKED_OUT;
+        if(!state.activeSchool().equals(MagicSchool.LIGHT.id()))return FatalInterception.PASS;
+        var outcome=PassiveRules.fatalLight(MagicSchool.LIGHT,state.magic().passive(MagicSchool.LIGHT),now,
+            player.getMaxHealth(),enemy(player,source),false);
+        for(var effect:outcome.effects())if(effect instanceof PassiveRules.Rescue rescue){
+            if(!ArcanaServer.update(player,s->s.withMagic(s.magic().with(MagicSchool.LIGHT,outcome.state())
+                .withRescue(now+rescue.graceTicks()))))return FatalInterception.PASS;
+            player.setHealth((float)rescue.retainedHealth());
+            return FatalInterception.RESCUED;
+        }
+        return FatalInterception.PASS;
+    }
     public static void afterEnemyDamage(ServerPlayerEntity p,DamageSource source,float before,float after){
         if(after>=before||!enemy(p,source)||active(p).isEmpty())return;var school=MagicSchool.byId(active(p));if(school==MagicSchool.EARTH)return;
         var state=ArcanaServer.stateOf(p);if(school==MagicSchool.PLANT&&state.magic().rescueUntil()-200==now(p))return;

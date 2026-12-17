@@ -7,6 +7,7 @@ import net.minecraft.entity.*;
 import net.minecraft.entity.effect.*;
 import net.minecraft.entity.mob.*;
 import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.passive.GolemEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Vec3d;
 
@@ -39,14 +40,17 @@ public final class SpellCombat {
             boolean ownerPresent=c.ownerPresent();
             var state=ownerPresent?ArcanaServer.stateOf(c.owner):null;double pen=c.parameter("armor_pen",0);
             if(state!=null&&c.spec.school()==MagicSchool.METAL&&state.activeSchool().equals(MagicSchool.METAL.id()))pen+=PassiveRules.modifiers(MagicSchool.METAL,state.magic().passive(MagicSchool.METAL)).armorPenetration();
-            if(state!=null&&state.activeSchool().equals(MagicSchool.SHADOW.id()))multiplier*=PassiveRules.ambushMultiplier(MagicSchool.SHADOW,state.magic().passive(MagicSchool.SHADOW),
-                target instanceof MobEntity mob?mob.getTarget()!=c.owner:!target.canSee(c.owner));
+            if(state!=null&&c.spec.school()==MagicSchool.SHADOW&&state.activeSchool().equals(MagicSchool.SHADOW.id())
+                    &&!c.ambushSpent&&now-state.lastCombatTick()>=160&&SpellProgress.hostile(target))
+                multiplier*=PassiveRules.ambushMultiplier(MagicSchool.SHADOW,state.magic().passive(MagicSchool.SHADOW),
+                    target instanceof MobEntity mob?mob.getTarget()!=c.owner:!target.canSee(c.owner));
             var attacker=ownerPresent?c.owner:null;
             var source=new SpellDamage(c.world,c.id,c.spec.school(),c.owner.getUuid(),attacker,attacker,pen,projectile);
             boolean shieldBefore=target.getAbsorptionAmount()>0||CombatConditions.has(target,CombatConditions.Kind.SHIELD);
             if(c.spec.school()==MagicSchool.SOUND&&shieldBefore&&now>=ledger.snapshot().reactionReadyAt())source.amplifyShield(1.5);
             boolean success=base>0&&target.damage(source,(float)(base*c.damageScale*multiplier));
             if(!success)continue;
+            if(c.spec.school()==MagicSchool.SHADOW&&SpellProgress.hostile(target))c.ambushSpent=true;
             applied.add(target);c.hitVictims.add(target.getUuid());SpellVisuals.impact(c,target);
             SpellProgress.confirm(c.world.getServer(),c.owner.getUuid(),c.id,c.spec.id(),target,false);
             confirmChronoCast(c,target);
@@ -101,15 +105,20 @@ public final class SpellCombat {
     }
     public static void effects(SpellCast c,LivingEntity target){
         var p=c.program;boolean bio=biological(target);UUID owner=c.owner.getUuid();
+        double disrupt=1;
+        if(c.spec.school()==MagicSchool.SOUND&&c.ownerPresent()){
+            var state=ArcanaServer.stateOf(c.owner);
+            if(state.activeSchool().equals(MagicSchool.SOUND.id()))disrupt=PassiveRules.modifiers(MagicSchool.SOUND,state.magic().passive(MagicSchool.SOUND)).soundControlMultiplier();
+        }
         if(p.has("wet_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.WET,p.ticks("wet_ticks"),0,owner,c.spec.id(),c.id,false);
         if(p.has("burn_dps"))burn(c,target,p.value("burn_dps"),p.ticks("burn_ticks"));
         if(p.has("bleed_dps"))EntityCombatStatuses.applySpell(target,StatusKey.BLEEDING,p.ticks("bleed_ticks"),p.value("bleed_dps")*c.damageScale*(target instanceof ServerPlayerEntity?.75:1),owner,c.spec.id(),c.id,!bio);
-        if(p.has("slow")&&!p.shape().equals("TIME_FIELD"))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale),(int)p.optional("slow_ticks",20));
+        if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(p.shape()))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale*disrupt),(int)p.optional("slow_ticks",20));
         if(p.has("armor_reduction")&&bio)EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),Math.min(.15,p.value("armor_reduction")*c.effectScale),owner,c.spec.id(),c.id,false);
         if(p.has("root_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.ROOTED,p.ticks("root_ticks"),0,owner,c.spec.id(),c.id,false);
         if(p.has("freeze_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.FREEZE,p.ticks("freeze_ticks"),0,owner,c.spec.id(),c.id,false);
         if(p.has("stun_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.STUN,0,p.ticks("stun_ticks"));
-        if(p.has("stagger_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.STUN,0,p.ticks("stagger_ticks"));
+        if(p.has("stagger_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.STUN,0,(int)Math.ceil(p.ticks("stagger_ticks")*disrupt));
         if(p.has("magnetic_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.MAGNETIC,0,p.ticks("magnetic_ticks"));
         if(p.has("entropy_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.ENTROPY_MARK,p.ticks("entropy_ticks"),.1,owner,c.spec.id(),c.id,false);
         if(p.has("glowing_ticks"))target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING,p.ticks("glowing_ticks"),0,false,false));
