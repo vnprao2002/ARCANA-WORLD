@@ -45,9 +45,9 @@ Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500�
    - Lượng EXP cần thiết để thăng từ cấp $L$ lên $L + 1$ ($1 \le L < 100$) được tính theo hàm bậc hai phân đoạn:
      $$\text{EXP}_{\text{next}}(L) = \left\lfloor 50 + 15 \times L + 1.2 \times L^2 \right\rfloor$$
    - **Bảng Mốc EXP Tham Chiếu:**
-     - **Bậc 1 — Tập Sự (`Lv 1 -> 30`):** Cấp 1 cần `66 EXP`; Cấp 30 cần `1.580 EXP` (Tổng tích lũy Bậc 1 $\approx 19.500\text{ EXP}$, tương đương ~2–3 giờ chơi tự nhiên).
-     - **Bậc 2 — Lành Nghề (`Lv 31 -> 70`):** Cấp 50 cần `3.800 EXP`; Cấp 70 cần `6.980 EXP` (Tổng tích lũy đến hết Bậc 2 $\approx 195.000\text{ EXP}$).
-     - **Bậc 3 — Đại Sư (`Lv 71 -> 100`):** Cấp 99 lên 100 cần `13.298 EXP` (Tổng tích lũy toàn trình `Lv 1 -> 100` $\approx 498.000\text{ EXP}$).
+     - **Bậc 1 — Tập Sự (`Lv 1 -> 30`):** Cấp 1 cần `66 EXP`; Cấp 30 cần `1.580 EXP` (Tổng từ Lv 1 đến Lv 30 $=18.229\text{ EXP}$, cộng các bước $L=1..29$; ước lượng ~2–3 giờ chơi tự nhiên chưa có đo runtime).
+     - **Bậc 2 — Lành Nghề (`Lv 31 -> 70`):** Cấp 50 cần `3.800 EXP`; Cấp 70 cần `6.980 EXP` (Tổng từ Lv 1 đến Lv 70 $=173.921\text{ EXP}$, cộng các bước $L=1..69$).
+     - **Bậc 3 — Đại Sư (`Lv 71 -> 100`):** Cấp 99 lên 100 cần `13.296 EXP` (Tổng tích lũy toàn trình `Lv 1 -> 100` $473.180\text{ EXP}$ (tổng $\sum_{L=1}^{99}\text{EXP}_{\text{next}}(L)$ theo công thức trên)).
 3. **Quy Tắc Suy Giảm EXP Theo Bậc Công Thức & Chống AFK Macro (`Anti-AFK & Trivial Recipe Decay` — `FINAL`):**
    - **Suy giảm khi lặp lại công thức cấp thấp (`Tier Gap Decay`):** Nếu cấp nghề hiện tại của người chơi vượt quá cấp khuyến nghị của công thức chế tạo trên `25 cấp`, lượng EXP nghề nhận được giảm `50%`; vượt quá `40 cấp` thì giảm về **`0 EXP`** (ngăn việc đứng đập hàng nghìn thỏi đồng cấp 1 để lên Đại Sư Lv 100).
    - **Suy giảm khi spam cùng 1 công thức liên tiếp (`Same-Recipe Repetition Decay`):** Trong cửa sổ `10 phút`, từ lần chế tạo thứ `21` trở đi của cùng một `recipe_id`, EXP nhận được giảm xuống `25%`.
