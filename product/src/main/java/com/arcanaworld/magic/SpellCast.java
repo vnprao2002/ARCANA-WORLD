@@ -22,7 +22,7 @@ public final class SpellCast {
     public final Set<UUID> impactVisuals=new HashSet<>();
     public final Set<UUID> hitVictims=new HashSet<>();
     private final Map<Integer,CastHitLedger> pulses=new HashMap<>();
-    public boolean masteryHit,passiveProc,healed,ended;
+    public boolean masteryHit,passiveProc,chronoSettled,healed,ended;
     public SpellCast(ServerPlayerEntity owner,SpellSpec spec,SpellProgram program,Vec3d aim,Vec3d target,int paid,int cooldown,long now){
         this.owner=owner;world=owner.getServerWorld();this.spec=spec;this.program=program;paidMana=paid;start=now;
         var mastery=com.arcanaworld.player.ArcanaServer.stateOf(owner).schools().get(spec.school().id()).mastery().mastery();
@@ -32,7 +32,7 @@ public final class SpellCast {
         utilityScale=1+.08*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.UTILITY).count();
         origin=owner.getBoundingBox().getCenter();direction=aim.normalize();point=target;
         CastLifecycle.Mode mode=switch(program.shape()){
-            case "SKYFALL","RAIN","CONSTELLATION_BURST","GENESIS"->CastLifecycle.Mode.SKYFALL;
+            case "SKYFALL","RAIN","CONSTELLATION_BURST","GENESIS","HORIZON","PILLAR"->CastLifecycle.Mode.SKYFALL;
             case "RAY_SEQUENCE","PROJECTILE_SEQUENCE","CLONE_SEQUENCE","PORTAL_BARRAGE"->CastLifecycle.Mode.SEQUENTIAL;
             case "WALL","ROOT_PATCH","ERUPTION_PROJECTILE","ERUPTION_LINE","ERUPTION_SPHERE","EMERGENCE"->CastLifecycle.Mode.GROUND;
             case "SERPENT","RECURSIVE_VORTEX","EPIDEMIC","PARADOX","CHAIN","CLUSTER_NOVA","MORPHING_PROJECTILE"->CastLifecycle.Mode.TRANSFORMING;

@@ -19,7 +19,7 @@ public final class EntityCombatStatuses {
     }
     private static final Map<LivingEntity,StatusLedger> ACTIVE=new WeakHashMap<>();
     private static final Map<LivingEntity,Saved> HEALING=new WeakHashMap<>();
-    private static final Set<LivingEntity> GRAVITY_ZONE=Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Map<LivingEntity,Set<UUID>> GRAVITY_ZONES=new WeakHashMap<>();
     private static final Gson JSON=new Gson();
     private EntityCombatStatuses(){}
     private static long clock(LivingEntity entity){return entity.getServer().getOverworld().getTime();}
@@ -29,7 +29,19 @@ public final class EntityCombatStatuses {
     }
     public static boolean has(LivingEntity entity,StatusKey key){return entity.hasStatusEffect(ControlEffects.entry(key));}
     public static boolean hardControlled(LivingEntity entity){return has(entity,StatusKey.FREEZE)||has(entity,StatusKey.ELECTROCUTED)||CombatConditions.hardControl(entity);}
-    public static void gravityZone(LivingEntity entity,boolean present){if(present)GRAVITY_ZONE.add(entity);else GRAVITY_ZONE.remove(entity);}
+    public static void gravityZone(LivingEntity entity,UUID cast,boolean present){
+        if(present){GRAVITY_ZONES.computeIfAbsent(entity,key->new HashSet<>()).add(cast);return;}
+        var zones=GRAVITY_ZONES.get(entity);
+        if(zones!=null&&zones.remove(cast)&&zones.isEmpty())GRAVITY_ZONES.remove(entity);
+    }
+    public static void removeFromCast(LivingEntity entity,StatusKey key,UUID cast){
+        var active=ACTIVE.get(entity);if(active==null)return;
+        var effect=active.snapshot().effects().get(key);
+        if(effect!=null&&cast.equals(effect.cast())){
+            active.remove(key);
+            entity.removeStatusEffect(ControlEffects.entry(key));
+        }
+    }
     public static int apply(LivingEntity entity,StatusKey key,int ticks,double potency,UUID owner,String skill,boolean bloodImmune){
         return applySpell(entity,key,ticks,potency,owner,skill,null,bloodImmune);
     }
@@ -74,14 +86,14 @@ public final class EntityCombatStatuses {
             // Damage may kill an entity and invoke another status callback, so iterate a stable snapshot.
             for(var entry:new ArrayList<>(ACTIVE.entrySet())){
                 var entity=entry.getKey();var statuses=entry.getValue();
-                if(entity.isRemoved()||!entity.isAlive()){ACTIVE.remove(entity);HEALING.remove(entity);GRAVITY_ZONE.remove(entity);continue;}
+                if(entity.isRemoved()||!entity.isAlive()){ACTIVE.remove(entity);HEALING.remove(entity);GRAVITY_ZONES.remove(entity);continue;}
                 long now=clock(entity);
                 var managed=Set.copyOf(statuses.snapshot().effects().keySet());
                 for(var key:StatusKey.values()){
                     var effect=statuses.get(key,now);
                     if(effect!=null&&!entity.hasStatusEffect(ControlEffects.entry(key)))statuses.remove(key);
                 }
-                for(var pulse:statuses.tick(now,entity.getHealth()>=entity.getMaxHealth(),entity.isTouchingWater()||has(entity,StatusKey.WET),GRAVITY_ZONE.contains(entity))){
+                for(var pulse:statuses.tick(now,entity.getHealth()>=entity.getMaxHealth(),entity.isTouchingWater()||has(entity,StatusKey.WET),GRAVITY_ZONES.containsKey(entity))){
                     var school=pulse.status()==StatusKey.BURN?MagicSchool.FIRE:MagicSchool.BLOOD;
                     var world=(ServerWorld)entity.getWorld();
                     var type=RegistryKey.of(RegistryKeys.DAMAGE_TYPE,Identifier.of("arcanaworld",school.name().toLowerCase(Locale.ROOT)+"_magic"));
@@ -97,6 +109,6 @@ public final class EntityCombatStatuses {
             }
             HEALING.entrySet().removeIf(entry->entry.getKey().isRemoved()||clock(entry.getKey())>=entry.getValue().healingPenaltyUntil);
         });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server->{ACTIVE.clear();HEALING.clear();GRAVITY_ZONE.clear();});
+        ServerLifecycleEvents.SERVER_STOPPED.register(server->{ACTIVE.clear();HEALING.clear();GRAVITY_ZONES.clear();});
     }
 }

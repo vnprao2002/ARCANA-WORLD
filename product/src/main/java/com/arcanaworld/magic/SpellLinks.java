@@ -18,6 +18,7 @@ public final class SpellLinks {
         if(taken<=0)return;for(var echo:new ArrayList<>(ECHO))if(echo.target==entity)echo.damage.damageReceived(taken,source instanceof SpellDamage damage&&damage.cast().equals(echo.cast.id));
     });}
     public static void paradox(SpellCast c,LivingEntity target){
+        SpellCombat.confirmChronoCast(c,target);
         ECHO.add(new Echo(c,target,new DamageEcho(new DamageEcho.Snapshot(c.id,target.getUuid(),now(c)+c.program.ticks("duration"),c.program.value("damage"),c.program.value("stored_fraction"),c.program.value("total_cap"),DamageEcho.Ceiling.TOTAL,0,false))));
     }
     public static void epidemic(SpellCast c,LivingEntity target,float before){EPIDEMIC.add(new Epidemic(c,target,before,target.getMaxHealth()*c.program.value("health_loss_fraction"),now(c)+c.program.ticks("duration")));}
@@ -25,8 +26,9 @@ public final class SpellLinks {
         TETHERS.removeIf(t->t.cast.owner.getUuid().equals(c.owner.getUuid()));TETHERS.add(new Tether(c,target));
         SpellTasks.add(c,SpellTasks.Kind.MARK,age->{
             if(!c.ownerPresent()||!target.isAlive()||target.getWorld()!=c.world||target.squaredDistanceTo(c.owner)>Math.pow(c.program.value("break_range"),2))return false;
-            if(age>0&&age%20==0)SpellCombat.hit(c,target,c.program.value("dps")*Math.min(20,c.program.ticks("duration")-age+20)/20,age/20,false);
-            return age<c.program.ticks("duration");
+            int duration=c.program.ticks("duration"), pulse=TimedDamage.pulseTicks(age,duration);
+            if(pulse>0)SpellCombat.hit(c,target,c.program.value("dps")*pulse/20,age,false);
+            return age<duration;
         },natural->TETHERS.removeIf(t->t.cast==c));
     }
     public static float redirect(LivingEntity actor,DamageSource source,float amount){

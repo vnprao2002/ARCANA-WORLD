@@ -34,23 +34,35 @@ public final class SpellTasks {
         },natural->{});
     }
     public static void zone(SpellCast c,int duration,IntConsumer tick){
-        add(c,Kind.ZONE,age->{if(age>duration)return false;tick.accept(age);return age<duration;},natural->SpellVisuals.main(c,SpellVisualPayload.END,c.point,0));
+        zone(c,duration,tick,()->{});
+    }
+    public static void zone(SpellCast c,int duration,IntConsumer tick,Runnable cleanup){
+        add(c,Kind.ZONE,age->{if(age>duration)return false;tick.accept(age);return age<duration;},natural->{
+            cleanup.run();SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);
+        });
     }
     public static void projectile(SpellCast c,int phase,Vec3d start,Vec3d direction,double width,double range,int maximumContacts,
-            Consumer<LivingEntity> hit,Consumer<Vec3d> finish){
+            Predicate<LivingEntity> hit,Consumer<Vec3d> finish){
         var flight=ProjectileFlight.straight(v(start),v(direction),range,c.projectileSpeed);var instance=UUID.randomUUID();var contacts=new HashSet<UUID>();
         final Vec3d[] position={start};
         SpellVisuals.send(c,instance,SpellVisualPayload.RELEASE,start,direction,new Vec3d(width,width,range),100);
         add(c,Kind.PROJECTILE,age->{
+            SpellFields.gravity(c,flight,position[0]);
             var frame=flight.advance((x,z)->c.world.isChunkLoaded(new BlockPos(x<<4,0,z<<4)),SpellFields.temporal(c,position[0]));
             if(frame.isEmpty())return false;var a=nativeVector(frame.get().start());var b=nativeVector(frame.get().end());
             var block=c.world.raycast(new RaycastContext(a,b,RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,c.owner));
             boolean stopped=block.getType()!=HitResult.Type.MISS;if(stopped)b=block.getPos();final Vec3d end=b;
-            SpellFields.gravity(c,flight,position[0]);
             var targets=c.world.getEntitiesByClass(LivingEntity.class,new Box(a,b).expand(width/2),e->SpellCombat.valid(c,e)&&!contacts.contains(e.getUuid())
                 &&(e.getBoundingBox().expand(width/2).contains(a)||e.getBoundingBox().expand(width/2).raycast(a,end).isPresent()));
             targets.sort(Comparator.comparingDouble(e->e.squaredDistanceTo(a)));
-            for(var target:targets){if(contacts.size()>=maximumContacts)break;contacts.add(target.getUuid());position[0]=target.getBoundingBox().getCenter();hit.accept(target);}
+            for(var target:targets){
+                if(contacts.size()>=maximumContacts)break;
+                contacts.add(target.getUuid());position[0]=target.getBoundingBox().getCenter();
+                if(hit.test(target)){
+                    var zone=SpellFields.gravityZone(c,flight.snapshot().gravityZone(),position[0]);
+                    SpellCombat.gravityProjectileBonus(c,target,flight.gravityImpactBonus(zone));
+                }
+            }
             if(contacts.size()>=maximumContacts)return false;position[0]=b;
             if(age%2==0)SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,direction,new Vec3d(width,width,range),100-age);
             return !stopped&&!frame.get().finalSegment();

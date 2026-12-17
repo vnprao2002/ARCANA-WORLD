@@ -77,4 +77,28 @@ class MagicMechanicsTest {
         echo.damageReceived(100,false);echo.damageReceived(100,true);
         assertEquals(24,echo.detonate(20,true).orElseThrow());assertTrue(echo.detonate(80,false).isEmpty());
     }
+    @Test void bloodTetherDeliversItsExactFractionalTailOnce(){
+        double total=0;var pulseAges=new ArrayList<Integer>();
+        for(int tick=0;tick<=90;tick++){
+            int pulse=TimedDamage.pulseTicks(tick,70);
+            if(pulse>0){pulseAges.add(tick);total+=3*pulse/20.0;}
+        }
+        assertEquals(List.of(20,40,60,70),pulseAges);
+        assertEquals(10.5,total,1e-9);
+        assertEquals(0,TimedDamage.pulseTicks(101,100));
+    }
+    @Test void chronoRefundWaitsForCombatAndNeverShortensAnUltimate(){
+        var spec=catalog().skill("arcanaworld:chrono_velocity_arrow");
+        var ultimate=catalog().skill("arcanaworld:chrono_absolute_stasis");
+        var state=PassiveState.fresh();
+        assertEquals(0,PassiveRules.chronoCast(state,spec,false,20).state().charge());
+        for(int i=0;i<3;i++)state=PassiveRules.chronoCast(state,spec,true,20).state();
+        assertEquals(3,state.charge());
+        var ult=PassiveRules.chronoCast(state,ultimate,true,1500);
+        assertEquals(3,ult.state().charge());
+        assertTrue(ult.effects().isEmpty());
+        var refund=PassiveRules.chronoCast(ult.state(),spec,true,20);
+        assertEquals(0,refund.state().charge());
+        assertEquals(List.of(new PassiveRules.CooldownRefund(2)),refund.effects());
+    }
 }
