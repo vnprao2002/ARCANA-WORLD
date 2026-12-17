@@ -192,3 +192,27 @@ Current priority: audit current source/doc authority; preserve the hybrid Spark 
 Two-client validation remains Owner-deferred while EULA is unresolved; full-load workload remains dependent on actual later content. These are not waived Full R2/R3 acceptance gates. No mandatory Blockbench delegation without a suitable failed AI attempt and complete handoff specification.
 
 Source: Owner attachment d7ac1a02-7d69-416d-9c77-bce99f398b14, SHA256 b40fc2accaec73aeb2c6c23b98a6190047c185a45a9cd3bc602c7962041e31ee. Screenshots are reference art, not production assets or in-game evidence.
+
+## OAD-AUDIT-01 - Bounded R2/R3 development authorized (2026-12-16)
+
+Owner authorizes ordinary code, documentation and asset corrections within existing R2/R3 contracts; keep the current foundation. Prioritize SYS-01 recovery coverage, SYS-02 encoding, SYS-03 tracker accuracy and SYS-04 input/cast correlation. Audit attribution already implemented; do not invent future mechanics. The audit pause is superseded. Workstreams proceed as balanced, finite batches rather than sequential framework/documentation phases.
+
+Concept-first and at most two consecutive targeted polish iterations per asset/batch are approved. Correct the slash to a horizontal world-space sweep without changing damage/range/targets, then review other R3 content. No ART_ACCEPTED without Owner review. Keep future audit gaps explicit; exhaustive review of every later-phase document/asset is not a prerequisite to R3. No R4, main merge, legacy deletion or unauthorized protected changes. Full R2/R3 remain PENDING. Valid meaningful checkpoints may be committed/pushed on the existing branch.
+
+Source: attachment 97bd101c-ebcc-4133-a69a-a9797631e931; SHA256 75184df36b4484124127f4cdef4113d33a4ae223275b96bf2fa82a4840e9c4ec.
+
+## OAD-AWAKENING-01 - Product awakening supersedes Fire-only default
+
+Owner explicitly supersedes the Fire-only production registration exception. Implement canonical catalog-driven random innate awakening; no automatic Fire/Spark grant for other schools, no reroll, and no automatic change/reset of existing players. Preserve reusable loan, receipt and recovery components; the bounded training loop must not become the mandatory product loop. Fire-only regression must be explicitly isolated from production. Preserve previous decisions as history.
+
+This authorizes the dependency/scope adjustment needed for product awakening, not unrestricted implementation of every future milestone. Produce bounded content groups, use affected-scope tests, and keep pending acceptance/art gates truthful. Existing EULA deferral and protected resources remain unchanged.
+
+Implementation gate discovered: File02 section5.1 defines count probabilities, but File03 section3.1 implies school rarity without an authoritative per-school/tier distribution found in the reviewed sources. Archived five-rarity prototype percentages are reference-only and cannot silently define the current four-tier catalog. Do not invent uniform weights. Existing registered player schools remain untouched.
+
+Source SHA256: f82f527b029d885600fad18068d40d2617a141d6740356d541ca43c25125561c.
+
+## OAD-DOC-SCOPE-01 — Finite design intake, independent implementation and acceptance (2026-12-17)
+
+Source: Owner message "ARCANA-WORLD — Documentation Review Scope Correction" in this session. Owner requires full readable design intake and authoritative domain/ID lookup, with dependencies, exceptions and open conflicts recorded. Design states UNREAD / PARTIALLY_READ / UNDERSTOOD / UNDERSTOOD_WITH_OPEN_QUESTIONS / CONFLICT_FOUND are independent of existing implementation and acceptance states. VERIFIED, implemented future content, runtime tests and future art acceptance are not intake completion requirements.
+
+Reuse checkpoint2c09a3c and existing981 content/659 asset row readings; do not restart the corpus, build a competing tracker, demand Git history per unconflicted future ID or audit all R0–R9 implementation now. Record unresolved decisions and continue independent design reading. Complete a finite final batch and present the outcome for Owner review before production. Later tasks re-read their relevant sources, not the whole corpus. No gameplay/asset edits or R4 authorization is supplied by this intake correction; Full R2/R3 gates remain independent.

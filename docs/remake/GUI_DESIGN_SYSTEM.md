@@ -1,5 +1,7 @@
 # GUI design system
 
+> Current scoped precedence (2026-12-17): OAD-AWAKENING-01 supersedes older Fire-only **production default** language below. Canonical random awakening awaits the missing school-selection decision; no automatic Fire/Spark grant to other schools, reroll or reset is approved. Prior loan/training/reward contracts and explicitly isolated Fire regression fixtures remain traceable. This note changes no implementation or gameplay parameter.
+
 ## Authority and scope
 
 Owner approved Modern Magitech Pixel Art / Vanilla Plus for ARCANA-WORLD. This is the lasting UI specification; phase reports are evidence only. Custom first-playable IDs and their bounded onboarding are Owner-approved in OAD-ONBOARDING-01; appearance is subject to OAD-ART-01 and remains unaccepted. Full R2 acceptance remains PENDING.

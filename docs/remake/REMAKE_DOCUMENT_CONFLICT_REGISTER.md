@@ -439,3 +439,66 @@ This section extends this existing register to architecture, evidence, productio
 - Acceptance: Mỗi mutation cóowner; callbacks khởi tạo1lần; không copy logiclegacy.
 - Owner decision: Không.
 - Status: OPEN_AUDIT; implementation paused pending review.
+
+## Current follow-up evidence - 2026-12-16
+
+- OAD-AUDIT-01 supersedes implementation-paused status for authorized R2/R3 work; future-phase findings remain deferred.
+- SYS-02: encoding repaired only in a comment (invalid byte at offset4406 replaced by UTF-8 section sign). Scoped governance completed with zero errors, 16 matching mirrors and 1625 unchanged protected files before subsequent document synchronization. Revalidate at the final checkpoint.
+- SYS-03 correction: ContentStatus overrides already exist and are applied by audit_remake.py. Withdraw the no-Spark-override claim above. Stale generated output, blocked refresh and obsolete asset/test references explain the observed drift. Four ribbon frame paths and per-ID scoped evidence replace obsolete references; regenerated output retains catalog denominators. Registry-to-matrix regression still needs verification.
+- SYS-04: instrumented owner-only request/result correlation and optional real-client diagnostic trace; cause remains unverified until the new client run. No gameplay fix claimed.
+
+
+## Original-source reconciliation observations - 2026-12-16
+
+These observations supplement existing conflicts; cross-reference existing owner resolutions before creating a new decision gate. Full corpus review remains IN_PROGRESS.
+
+| Source and section | Conflicting values / references | Authority and impact | Resolution / Owner status |
+|---|---|---|---|
+| File05 section4.2 Phoenix vs OAD-R2-01/02 | Old LastStand rescue stage; eligible slots still pending | Explicit Owner decisions supersede row; affects rescue integration | Corrected both mirrors; no new approval needed |
+| File05 item076 vs File08 section5.4 | Phylactery50%HP/15s vs spirit6s | File08 entity/equipment behavior SSOT, File05 item identity; inspect existing decision trail | Pending full authority reconciliation; do not implement guessed blend |
+| File05 items081/084 vs File08 section5.4 | Horn4damage/ICD4s vs3.5; fangPoison1/s3s+heal-15% vsarmor-10% | Shared item/entity effect contract must be made explicit | Pending reconciliation; no new Owner approval requested yet |
+| File07 section4.3 vs File05 full catalog | blueprint_mana_pylon, blueprint_tier5_weapons, sound_dampening_fiber absent from216IDs; multiple obsolete ordinal numbers | RegistryID beats ordinal; cannot cut designed references simply to match count | Preserve sources; trace original catalogs before changing membership |
+| File09 section2.2 | floor(50+15L+1.2L^2) atL99=13296, example13298 | Formula vs illustrative number; progression consumer is future scope | Resolved arithmetic only: L99=13296; sums L1..29=18229, L1..69=173921, L1..99=473180. Both mirrors synchronized; formula and STARTING_VALUE unchanged; playtime estimate remains unmeasured |
+| File09 section5.3 | Buyback35%-50% rule vs20/60 and30/90 examples (33.33%) | Economy safety and exact prices may conflict | Keep unresolved until domain/decision review; no hidden price default |
+| File10 section4.2 | primeval terrainY[-20,45] vs worldgen[-20,40]; deepslate terrain[-60,-10] vs worldgen[-60,-15] | Distinguish terrain shape from biome sampling bounds before calling contradiction | Semantic clarification pending; do not equate terrain and placement automatically |
+
+### Archived sources: historical differences are not new Owner decisions
+
+- `docs/vfx/VFX_DDP_CAST_CORRELATION.md` and the Phase2.1 reports: universal cast token absent in the historical payload. Current TC-04/07 define remake cast/session/event identity. Resolution: preserve historical failure/evidence; apply current contract only to remake consumers. No new protocol or gameplay approval required for this classification.
+- `docs/archive_old_docs/skills/ASSET_MANIFEST*.docx`: old task-level no-asset instruction and64x64 proposed icons. Resolution: historical reference, superseded for current production by explicit Owner asset/UI decisions; do not execute archived instructions as current requests.
+- Archived balance/interaction/school DOCX: T1-T6 progression,24skills/school, Heat/Flow/Density, target caps up to64 and2.25 area scale differ from current17schools/68skills/global caps. Resolution: historical design, not a mandate to restore legacy handlers or add its IDs to the current catalog. Preserve visual references and provenance; no scope cut inferred.
+- Archived `water.md.docx` skill24 and `earth.md.docx` skill24 show `(6 + resource*0.24)*3` alongside a stated maximum30hearts at resource100; the formula gives90. Resolution: record historical arithmetic inconsistency; neither number becomes a current skill parameter. No Owner probability question while full-source tracing remains pending.
+
+
+### Implementation-plan source reconciliation - 2026-12-17
+
+| Source / section | Difference and impact | Authority / handling | Approval status |
+|---|---|---|---|
+| implementation_plan/02 sections2.4,3.2,5; 06 sections1.2-1.3,5 | Historical Python ban, mandatory64px icons, dog-to-panther/wolf model mappings and archive moves | Later explicit Owner decisions permit script-authored production assets, require16px UI icons and per-ID art review. Candidate reuse is not ART_ACCEPTED. Preserve originals; do not rename protected assets or execute old migration instructions. | No new approval required to classify as superseded proposal; no asset changes made |
+| implementation_plan/07 sections2.3,3.1,6.2,8.1 | Mandatory8layers for every skill; world-time cooldown; fixed110degree Spark sweep; proposed reuse of serpent for Blood | Current functional contracts and Owner horizontal world-space slash direction govern remake consumers. Eight-layer composition and110degrees are historical presentation proposals, not new damage geometry. Blood model reuse explicitly awaited approval in source. | Blood reuse remains unapproved; no new manager or gameplay values selected |
+| implementation_plan/06 sections2.3,4.1 | Claims75 missing items but groups overlap existing122 and six machines under a five-item heading; claims7ores+5deepslate while table actually lists four additional deepslate variants | Historical aggregate arithmetic is not catalog membership authority. Use unique registry IDs in current manifest; do not add or remove IDs to force totals. | Recorded; current manifests still require full review |
+| implementation_plan/05 Phase2 (read portion) | LastStand in fatal rescue chain, Phoenix25percent/ordinal093, schema220 and world-time cooldown | Superseded by Owner OAD-R2-01/02 and current persistence/player contracts: defensive LastStand; Light->Phoenix->Totem->Death; Phoenix30percent; logical clock. Keep historical body for provenance. | Existing decisions; not reopened |
+| audit phase_a1/phase_a2 Owner registers and implementation_plan/05 Phase3 | BossCC100/50 then10s vs100/50/25 then8s; historical roadmap itself mixes8s immunity and10s Unstoppable | Old audit explicitly left DecisionB pending. Do not silently choose one because a later implementation plan repeats it. Cross-reference existing domain conflict before implementation. | Unresolved source conflict; no question until source review completes |
+
+These classifications do not complete the full-corpus audit. Asset existence, palette counts and cube counts do not prove art acceptance, provenance/licensing or current runtime quality. No archived deletion instruction was executed.
+
+## Design intake conclusion and grouped questions — 2026-12-17
+
+The finite intake is complete with open questions under OAD-DOC-SCOPE-01. Older instructions to postpone every question until raw runtime/log/art verification finishes are superseded. No approval, implementation or numerical resolution is implied below. Original clauses remain intact; current Owner decisions continue to control their exact scope.
+
+| Key / priority / phase | Sources and conflicting or missing requirement | Authority / impact | Handling and Owner status |
+|---|---|---|---|
+| DESIGN-AWAKENING / current R3 | File02 section5.1 school-count probabilities; File03 section3.1 current17 schools/four tiers; archived GDD sections13–15 five rarity groups/20 rollable schools | OAD-AWAKENING-01 requires random catalog awakening; no approved mapping of archived weights to current catalog found in canonical docs, all DOCX families, decisions or available history | OWNER_DECISION_REQUIRED: define school-selection distribution/weights. Do not substitute uniform code behavior, infer weights from count probabilities, reroll players or grant Fire by default. This is the immediate product-awakening design gate, not a global R2/R3 blocker |
+| DESIGN-SPATIAL-DROP / R8 | File05 spatial_shard row (line465 at intake): MiniBoss25%; File08 Void Stalker drop row (line108):100% | Shared acquisition/loot design; neither file number nor current code resolves whether these are distinct sources | CONFLICT_FOUND; Owner clarification before affected loot production. May be additive sources, so do not delete either or force a shared percentage |
+| DESIGN-VAULT-SOURCES / R8 | File07 section3 overview guarantees key/blueprint/mold; detailed section4.3 uses weighted pools. File05 blackbox source floor3 vs File07 detailed guaranteed floor2 | Encounter/reward sources conflict or have different scopes not explicitly reconciled | OPEN_QUESTION; preserve weighted values as weights, not percentages; resolve guarantee scope/floor before affected implementation |
+| DESIGN-MACHINE-HEAT / R7 | File06 FSM heatCycles +=1, thresholds20/45; module heat formula1.25/0.625 per batch; Speed+Efficiency lookup16 cycles | Machine counter unit, heat accumulation and cooling interaction undefined across clauses | OWNER_DECISION_REQUIRED at machine batch; no hard-coded blended formula; current R3 independent |
+| DESIGN-BOSS-SOURCE / R8 | File05 chaos_sovereign_avatar drop source vs File08 entropy_sovereign canonical boss | No approved identity alias located; baseline history does not prove equivalence | OPEN_QUESTION; no silent alias/rename or13th master mob created |
+| DESIGN-BEAST-EQUIPMENT / R8 | File05 items076/081/084 vs File08 section5.4: phylactery50%HP/15s vs spirit6s; horn4 damage/ICD4s vs3.5; fang poison+healing reduction vs armor reduction | Shared behavioral contract remains inconsistent | OWNER_DECISION_REQUIRED before affected content; do not blend values. Whistle24/36 command targeting,128 recall and capsule recall are different operations, not a reopened numeric decision; safety remains existing TBD |
+| DESIGN-ECONOMY / R7 | File09 section5.3 buyback35–50% vs20/60 and30/90 examples (33.33%) | Rule and exact-price example conflict; corrected EXP arithmetic is separate | OPEN_QUESTION before price implementation; no inferred price default |
+| DESIGN-COMBAT / affected boss/armor batch | Existing register: boss CC100/50 then10s vs100/50/25 then8s; same-tick Chaos armor/LastStand interaction | Prior DecisionB remains unresolved; approved defensive Last Stand and fatal chain are settled | Carry existing questions, no new shield/rescue balance decision or reopening Light→Phoenix→Totem→Death |
+| DESIGN-ARENA-BEAST / R8 | Existing TBD-INS-ARENA, ARENA-TIMEOUT/WIPE, ARENA-REWARD, BEAST-RECALL | Arena insurance/reward/timeout and safe recall need their scoped contract | Defer decisions to affected batch; not reasons to re-audit whole corpus or block independent R2/R3 |
+| DESIGN-IDENTITY-LOOKUP / documentation, later content | File07 sections4.2–4.3 explicit ranges omit17 identities from generated matrix; File01 section6 names8 lore docs, section4.6 references quest_redemption_supply_delivery; File08 boss child ember_serpent_add; File07 miasma_stalker reference | Matrix is not exhaustive final catalog. Preserve explicit source references; child/planning/reference IDs are not additional master count assertions | OUTDATED_DOCUMENTATION / OPEN_QUESTION only for ambiguous aliases/allocation. Reading ledger records omitted IDs and source; generator expansion and production identity allocation remain bounded future work. Do not cut source content to fit981 rows |
+
+**Phase-deferred checks, not missing design understanding:** actual two-client/EULA testing; revised-source crash matrix; save/network workload profiling; ore data/fortune/silk predicates and natural acquisition; per-ID runtime handlers; per-ID concept/material/UV/rig/animation/audio and Owner art review. Generic child rows can lag existing parent evidence; do not convert them to accepted content automatically. Terrain shape Y bounds and biome sampling bounds are distinct unless the specific implementation contract makes them identical.
+
+Known cross-source resolutions retained: historical taming <=15% proposal is superseded by current matching <25% clauses; old VFX cast/timeline and64px mandatory icon proposals are historical; Owner-approved38 infusions, Phoenix/LastStand, loan/receipt/loot and Hold G are not reopened. Lore/quest detail lacking an exact reward/identity is recorded as undefined, not fabricated.

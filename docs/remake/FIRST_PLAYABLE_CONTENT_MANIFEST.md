@@ -1,5 +1,7 @@
 # First playable content manifest
 
+> Current scoped precedence (2026-12-17): OAD-AWAKENING-01 supersedes older Fire-only **production default** language below. Canonical random awakening awaits the missing school-selection decision; no automatic Fire/Spark grant to other schools, reroll or reset is approved. Prior loan/training/reward contracts and explicitly isolated Fire regression fixtures remain traceable. This note changes no implementation or gameplay parameter.
+
 Base170d186; current branch `remake/r2-foundation` (interface work originated on `codex/first-playable-interface`; checkpoint335b1e5). Owner permits conditional R3 entry; Full R2 remains PENDING. **Custom content IDs and scoped onboarding are OWNER_APPROVED (OAD-ONBOARDING-01).** The attached Conditional R3 Implementation prompt explicitly requires ID approval before gameplay code. Shared UI components, sprites and a read-only skill-library preview are independently authorized.
 
 ## Revised custom-content proposal — supersedes rejected Vanilla-first selection

@@ -1,5 +1,7 @@
 # Registration and training contract
 
+> Current scoped precedence (2026-12-17): OAD-AWAKENING-01 supersedes older Fire-only **production default** language below. Canonical random awakening awaits the missing school-selection decision; no automatic Fire/Spark grant to other schools, reroll or reset is approved. Prior loan/training/reward contracts and explicitly isolated Fire regression fixtures remain traceable. This note changes no implementation or gameplay parameter.
+
 Authority: Owner decisions OAD-ONBOARDING-01, the canonical catalogs and the art gate OAD-ART-01. This contract describes the bounded first-playable access path; it does not replace final awakening, forging, worldgen, quests or progression. R3 and Full R2 acceptance remain PENDING.
 
 ## Content and ordinary entrypoints
