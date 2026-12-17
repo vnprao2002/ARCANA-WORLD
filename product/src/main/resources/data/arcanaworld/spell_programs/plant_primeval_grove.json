@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:plant_primeval_grove",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "SELF_GROVE",
+  "damage": 28,
+  "max_targets": 16,
+  "radius": 14,
+  "duration": 100,
+  "ally_heal_fraction": 0.2,
+  "lift": 1.5
+}

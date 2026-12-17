@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:earth_spike_line",
+  "parameter_status": "STARTING_VALUE",
+  "range": 15,
+  "shape": "ERUPTION_LINE",
+  "damage": 17.5,
+  "max_targets": 8,
+  "width": 2,
+  "height": 3,
+  "length": 15,
+  "lift": 2
+}

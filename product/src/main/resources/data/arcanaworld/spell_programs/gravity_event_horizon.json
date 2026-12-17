@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:gravity_event_horizon",
+  "parameter_status": "STARTING_VALUE",
+  "range": 24,
+  "shape": "HORIZON",
+  "damage": 14,
+  "max_targets": 16,
+  "radius": 12,
+  "height": 6,
+  "secondary": 30,
+  "secondary_delay": 50,
+  "duration": 50,
+  "grounded_ticks": 50
+}

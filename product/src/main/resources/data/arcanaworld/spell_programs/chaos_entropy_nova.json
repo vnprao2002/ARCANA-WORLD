@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:chaos_entropy_nova",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "CLUSTER_NOVA",
+  "damage": 14,
+  "max_targets": 12,
+  "radius": 4,
+  "secondary": 8,
+  "children": 8,
+  "child_radius": 3
+}

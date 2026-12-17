@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.arcanaworld.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["LivingDamageMixin", "StatusPersistenceMixin", "PoisonDamageMixin",
+    "PlayerInventoryReceiptMixin", "PlayerReceiptCopyMixin", "PlayerManagerSaveInvoker",
+    "LoanInventoryMixin", "LoanScreenMixin", "LoanDeathDropMixin", "WorldEntityManagerAccessor", "CombatControlMixin", "CombatMobActionsMixin", "SpellArmorMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,10 @@
+.gradle/
+.gradle-user/
+.gradle-native/
+build/
+run-client/
+run-server/
+.tools/
+!tools/
+!tools/**
+__pycache__/

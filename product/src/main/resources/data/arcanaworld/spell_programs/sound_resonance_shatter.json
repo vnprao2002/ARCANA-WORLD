@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:sound_resonance_shatter",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "RESONANCE_BURST",
+  "damage": 19.5,
+  "max_targets": 8,
+  "radius": 5,
+  "armor_reduction": 0.12,
+  "armor_ticks": 80
+}

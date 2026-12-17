@@ -1,6 +1,6 @@
 # ARCANA WORLD — BÁO CÁO KIỂM CHỨNG 5 TẦNG, MA TRẬN HỒI QUY & CỔNG PHÁT HÀNH (DOCUMENT_VALIDATION_REPORT)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -114,3 +114,4 @@ Một bản dựng của Arcana World **chỉ được phép phát hành (`RELEA
 8. **[Gate 08 — Server Tick Budget `<= 3.50 ms/tick`]:** Báo cáo Spark Profiler xác nhận tổng thời gian tick của mod $\le 3.50\text{ ms/tick}$ trong kịch bản tải chuẩn.
 9. **[Gate 09 — Save Migration Verified]:** Đã kiểm thử nạp save từ phiên bản cũ xác nhận không mất vật phẩm, không xóa Enchant Vanilla và tự động ánh xạ các ID cũ qua `LEGACY_ID_ALIASES`.
 10. **[Gate 10 — Zero Critical/High Open Issues]:** Không còn bất kỳ lỗi mức `CRITICAL` hoặc `HIGH` nào đang ở trạng thái `OPEN`.
+

@@ -1,6 +1,6 @@
 # ARCANA WORLD — HỆ THỐNG 4 NGHỀ NGHIỆP, GIAO DIỆN NPC 3-TAB & KINH TẾ NGƯỜI CHƠI (09_PROFESSIONS_AND_SKILL_TREES)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -284,3 +284,4 @@ Bảng dưới đây minh họa 4 lối chơi nghề nghiệp điển hình, ch�
   - Chuẩn hóa toàn bộ thuật ngữ `Pet` sang **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)** (`A-05`); đồng bộ quy tắc bão hòa `instant_mana_capsule` cửa sổ `30.0s` (`A-03`).
   - Bổ sung **Vòng đời Nghề nghiệp, Công thức EXP Lv 1–100 & Quy tắc chống AFK Crafting**, cùng **Bảng Cam kết Không khóa Nội dung Cốt lõi (`Non-Mandatory Profession Guarantee`)**.
   - Bổ sung **Bảng Schema Kỹ thuật Đầy đủ cho toàn bộ 36 Perks (4 Nghề × 9 Perks)**, **Kinh tế Người chơi & Giao dịch NPC Nguyên tử (`Atomic NPC Trade`, `Buyback 35%–50%`, `Daily Cap 24.000 ticks`)** và **4 Hướng Xây dựng Nghề nghiệp Mẫu**.
+

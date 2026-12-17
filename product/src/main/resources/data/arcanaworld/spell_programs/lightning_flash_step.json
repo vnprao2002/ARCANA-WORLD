@@ -1,0 +1,9 @@
+{
+  "skill_id": "arcanaworld:lightning_flash_step",
+  "parameter_status": "STARTING_VALUE",
+  "range": 11,
+  "shape": "BLINK",
+  "damage": 7.5,
+  "max_targets": 4,
+  "radius": 2.5
+}

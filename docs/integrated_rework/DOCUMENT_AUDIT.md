@@ -1,6 +1,6 @@
 # ARCANA WORLD — BÁO CÁO KIỂM TOÁN TÀI LIỆU, PHÂN LOẠI LỖI & THEO DÕI KHẮC PHỤC (DOCUMENT_AUDIT)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -54,7 +54,7 @@ Toàn bộ 10 vấn đề P0 phát hiện trong đợt rà soát độc lập (`
 | **`AUD-P0-A07`**<br>*(A-07)* | `UNVERIFIED_CLAIM`<br>**MEDIUM** | Toàn bộ 16 file (Header trạng thái) | Gắn nhãn chung `CONFIRMED & LOCKED` cho cả file trong khi bên trong có các thông số `STARTING_VALUE` và `TBD`. | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) (Mục 1.1 & 1.2) | Tách phần đầu của cả 16 file thành 3 dòng trạng thái tường minh: `Design Status`, `Parameter Status` (`FINAL / STARTING_VALUE / TBD`) và `Implementation Status` (`SPEC_READY`). | **`VERIFIED`**<br>*(Static Check Pass)* |
 | **`AUD-P0-A08`**<br>*(A-08)* | `IMPLEMENTATION_RISK`<br>**MEDIUM** | `00_MASTER_INDEX.md`, `DOCUMENT_AUDIT.md` | Sử dụng đường dẫn tuyệt đối ổ đĩa cục bộ `file:///` chỉ mở được trên một máy. | Quy chuẩn Markdown đa nền tảng | Thay thế 100% liên kết tuyệt đối bằng đường dẫn tương đối trong repo (`./01_GAME_LORE...`, `../archive_old_docs/...`). | **`VERIFIED`**<br>*(0 hardcoded paths left)* |
 | **`AUD-P0-A09`**<br>*(A-09)* | `CONTRADICTION`<br>**MEDIUM** | `SYSTEM_ARCHITECTURE.md` (Mục 2, dòng 69), `02` (Mục 7) | Còn ghi tổng vật phẩm là `194+ Vật phẩm` thay vì con số chuẩn `216 Vật phẩm` của File `05`. | [05_MATERIALS_AND_ITEM...](./05_MATERIALS_AND_ITEM_CATALOG.md) (`001`–`216`) | Đồng bộ mọi nơi tham chiếu tổng số vật phẩm thành **`216 Vật phẩm Quy chuẩn (`001`–`216`)`**. | **`VERIFIED`**<br>*(Static Check Pass)* |
-| **`AUD-P0-A10`**<br>*(A-10)* | `MISSING_SPEC`<br>**HIGH** | Toàn bộ dự án | Chưa có bộ JSON Schema và script kiểm tra tự động để bắt lỗi trùng/khuyết ID, lệch số lượng và hỏng liên kết. | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) (Mục 6 — Phase 1 Gate) | Tạo bộ JSON Schema tại `../schemas/*.schema.json` và công cụ kiểm chứng tự động `../scripts/validate_docs.py`. | **`VERIFIED`**<br>*(Script Executed & Passed)* |
+| **`AUD-P0-A10`**<br>*(A-10)* | `MISSING_SPEC`<br>**HIGH** | Toàn bộ dự án | Chưa có bộ JSON Schema và script kiểm tra tự động để bắt lỗi trùng/khuyết ID, lệch số lượng và hỏng liên kết. | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) (Mục 6 — Phase 1 Gate) | Tạo bộ JSON Schema tại `.../schemas/*.schema.json` và công cụ kiểm chứng tự động `../scripts/validate_docs.py`. | **`VERIFIED`**<br>*(Script Executed & Passed)* |
 
 ---
 
@@ -107,3 +107,5 @@ Công cụ này tự động quét cả 16 file Markdown để xác minh:
 2. Mọi liên kết Markdown nội bộ đều trỏ tới file tồn tại thực tế.
 3. Đủ chính xác **17 Hệ Ma Pháp**, **17 Nội Tại**, **68 Kỹ Năng Chủ Động**, **28 Vũ Khí**, **17 Công Cụ**, **38 Phụ Gia Magitech**, **216 Vật Phẩm (`001`–`216`)**, **19 Khối Máy Móc**, **5 Mô-Đun Nâng Cấp**, **10 Công Trình Custom**, **9 Quần Xã**.
 4. Mọi file đều đồng nhất các hằng số P0 (`28` vũ khí, `216` vật phẩm, `ore_ember_deep`, `ore_ember_barrens_exposed`, cửa sổ bão hòa `30.0s`, Stance CD `6.0s–8.0s`, thuật ngữ `Linh Thú`).
+
+

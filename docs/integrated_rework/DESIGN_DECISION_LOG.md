@@ -1,6 +1,6 @@
 # ARCANA WORLD — NHẬT KÝ QUYẾT ĐỊNH THIẾT KẾ, TRUY VẾT LỊCH SỬ & CỔNG QUYẾT ĐỊNH TBD (DESIGN_DECISION_LOG)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 **Design Status:** Owner Approved cho OAD-R1A-01..08; các TBD phụ được theo dõi riêng.
 **Parameter Status:** FINAL / STARTING_VALUE / TBD theo từng quyết định.
@@ -149,7 +149,7 @@ Theo quy tắc số 21 tại Mục XIV của File `11`, AI **tuyệt đối khô
 | **`A-07`** | Phân tách nhãn trạng thái `LOCKED`, `STARTING_VALUE`, `TBD` | Gắn nhãn theo 3 lớp độc lập (`Design Status`, `Parameter Status`, `Implementation Status`) ở tất cả 16 file | **`RESOLVED & SYNCED`** |
 | **`A-08`** | Đường dẫn liên kết nội bộ trong tài liệu | Chuyển 100% đường dẫn `file:///D:/...` sang **đường dẫn tương đối chuẩn repo (`./...`)** | **`RESOLVED & SYNCED`** |
 | **`A-09`** | Đồng bộ các con số tổng hợp ở Master Index & Architecture | `17` Hệ, `68` Active Skills, `17` Passives, `28` Vũ khí, `17` Công cụ, `35` Phụ gia, `216` Items, `19` Máy/Khối, `5` Modules, `8+1` Biomes, `1` Dimension | **`RESOLVED & SYNCED`** |
-| **`A-10`** | Bộ JSON Schema & Trình kiểm tra tự động | Đã bổ sung `./schemas/*.schema.json` và `./scripts/validate_docs.py` kiểm tra tự động 100% ID, liên kết và số lượng | **`RESOLVED & SYNCED`** |
+| **`A-10`** | Bộ JSON Schema & Trình kiểm tra tự động | Đã bổ sung `../schemas/*.schema.json` và `./scripts/validate_docs.py` kiểm tra tự động 100% ID, liên kết và số lượng | **`RESOLVED & SYNCED`** |
 
 
 ## OAD-UI-01 — Conditional first playable and production interface (Owner approved)
@@ -216,3 +216,107 @@ Source SHA256: f82f527b029d885600fad18068d40d2617a141d6740356d541ca43c25125561c.
 Source: Owner message "ARCANA-WORLD — Documentation Review Scope Correction" in this session. Owner requires full readable design intake and authoritative domain/ID lookup, with dependencies, exceptions and open conflicts recorded. Design states UNREAD / PARTIALLY_READ / UNDERSTOOD / UNDERSTOOD_WITH_OPEN_QUESTIONS / CONFLICT_FOUND are independent of existing implementation and acceptance states. VERIFIED, implemented future content, runtime tests and future art acceptance are not intake completion requirements.
 
 Reuse checkpoint2c09a3c and existing981 content/659 asset row readings; do not restart the corpus, build a competing tracker, demand Git history per unconflicted future ID or audit all R0–R9 implementation now. Record unresolved decisions and continue independent design reading. Complete a finite final batch and present the outcome for Owner review before production. Later tasks re-read their relevant sources, not the whole corpus. No gameplay/asset edits or R4 authorization is supplied by this intake correction; Full R2/R3 gates remain independent.
+
+## OAD-DEVELOPMENT-01 — New product implementation approved (2026-12-17)
+
+Owner approved modular monolith/domain architecture, server authority, persistence/transaction/
+recovery, roadmap A–G, concurrent gameplay/UI/2D/3D/animation/VFX/audio and A1 scope/acceptance.
+Canonical schemas: docs/schemas. Validator and obsolete Remake-reference cleanup are authorized.
+No legacy design/history retrieval or implicit old-code/architecture/asset reuse; reuse requires
+separate approval with rationale. No fixed art revision limit. Q1–Q8 gameplay values remain open.
+Fire is test-only. No old-data deletion without backup/permission; no commit/push authorization.
+
+## OAD-SPEAR-01 — Server-confirmed Anti-Charge (Owner approved, 2026-12-17)
+
+arcana_spear deals +25% damage only on a successful hit during an active server-confirmed
+CHARGE or POUNCE attack directed at the spear wielder. Running, ordinary jumping, knockback,
+fleeing and charges directed at another player do not qualify. Mobs, Bosses and Spirit Beasts
+share the server attack-intent capability. No stun, cancellation or extra effect is granted.
+
+## OAD-CAST-01 — Shared release snapshot (Owner approved, 2026-12-17)
+
+Spark Slash retains4 ticks startup and1.5m width ×1.5m height ×4m length. At release, server
+samples body center and current horizontal facing; rear face starts at body center and extends
+forward4m. Aim can change during startup. Freeze origin/facing at release. Combat, animation
+and VFX use that same confirmed snapshot. Damage a target at most once per cast; preserve
+existing target cap, damage/Mana/cooldown/interrupt rules. Use shared oriented-box geometry.
+
+## OAD-MASTERY-01 — Foundation integration and delegated balancing (2026-12-17)
+
+Owner requires Mastery in A1 cast/combat/progression/persistence/UI and linked-mechanic review
+for every feature. Separate Core Realm, Elemental/School stage+EXP and School Mastery+EXP.
+Do not hardcode one Mastery level. After scoped review exposed missing Mana/gain details,
+Owner explicitly delegated both: "bạn cứ tự cân bằng" / "bạn tự cân bằng". This supersedes
+the no-invention restriction only for those requested balancing details, not unrelated Q1–Q8.
+
+Chosen STARTING_VALUE: Mastery Mana reduction =0.10×level/1000 +0.10×ManaEfficiencyChoices/3,
+clamped to20%. Choices are at250/500/750; at most one choice per unlocked milestone. This gives
+all builds bounded baseline efficiency and specialization its own share without double-counting
+two20% reductions. Add other permitted reductions once, then global40% cap and File02 ceiling/minimum.
+Damage remains File03's0.20×level/1000 bonus, independent of Core/Elemental level. No new skill CD,
+startup, reach, box-size, target-cap or passive ICD bonus is introduced. Other perk meanings remain
+as specified and require their scoped implementation; +8% stability is not +8% global damage.
+
+Chosen STARTING_VALUE gains:5 Mastery EXP per cast with a confirmed valid hostile combat hit,
+regardless of target count;2 additional EXP once for a server-confirmed elemental reaction from
+that cast;1 EXP per confirmed dummy-training cast. Credit only the cast's awakened school.
+Failed/rejected/missed/canceled casts and duplicate cast-event replays give0. Dummy casts cannot
+also receive hostile-hit/reaction credit. These amounts target sustained real combat rather than
+AoE target-count farming; future playtest tuning preserves separate acceptance evidence.
+Store EXP in milli-EXP (1000 units/EXP) to retain the specified nonstacking tea+25% modifier.
+
+Dummy budget: floor(0.05×EXP threshold of the Mastery level at the first dummy award in that
+world-time day), in whole EXP, per player/school. Day=floor(overworld logical tick/24000).
+Freeze that day's denominator; bonus-adjusted awards consume the same budget, including partial
+last awards. Persist day/budget/used/award identities across restart/death/reconnect; advancing a
+Mastery level or changing dimension cannot reopen it. No Type-D charge, leech or mana_conduit.
+Threshold uses File02 floor(25+0.15×m^1.35); automatic Mastery level-up at enough EXP, cap1000,
+no loss on death. School/Elemental EXP, including the spider's nature receipt, is never Mastery EXP.
+
+## OAD-PRODUCTION-GROUPS-02 — Large production groups (Owner correction, 2026-12-18)
+
+Owner gives complete skill, item and block scopes and ordinary mobs/mini-bosses/bosses as
+EXAMPLES, not an exhaustive list. The rule applies to all designed domains, including core
+game logic/progression, structures, biomes/worldgen, economy, professions, Spirit Beasts,
+quests/NPC services and presentation. Preserve the complete approved product scope and
+sequence substantial domain groups by dependencies. Validate after each large group;
+the entire product need not be finished first. A single skill, Spider or small Spider/loan/NPC/training-reward
+slice is not a group. Stop continuing that slice, preserve unfinished work and prioritize the
+full skill catalog with linked mechanics. Finish the large group before grouped validation;
+organize checks by subarea inside that campaign, without per-skill Minecraft relaunches.
+This changes production order/granularity, not gameplay values, IDs or acceptance standards.
+Game tests must be muted without changing system audio. No EULA acceptance, legacy restoration,
+commit or push. Operational scope and paused-work status remain in DEVELOPMENT_ROADMAP.md.
+
+## OAD-MAGIC-BALANCE-01 — Delegated missing magic tuning (Owner approved, 2026-12-18)
+
+Owner approved the scoped asynchronous question: self-balance missing base projectile speed,
+gentle pull/gather strength, Temporal Charge/Entropy decay and the selection of one Entropy
+effect. Mark these STARTING_VALUE; preserve all existing damage/Mana/cooldown/range/caps.
+
+Values live in product data/arcanaworld/magic/balance.json: base projectile speed1block/tick
+(20m/s), gentle pull0.08block/tick toward the center with displacement clamped to the remaining
+distance and native collision enforcement; Chrono and Entropy each lose1charge/second after
+100ticks outside combat or inactive. Lightning retains its existing5charge/second rate after
+the same5s delay. Decay state is persisted; login does not grant a fresh grace period.
+Entropy uses the declared EXPLOSION→PUSH→SHIELD cycle, one effect per activation, preserving
+File03's4damage/2.5m,1.5m push,4%MaxHP/50ticks and320tick ICD. Cycle position persists across
+reconnect/death and never resets the ICD. No random weights or simultaneous triple proc.
+The global16-target scan cap bounds an Entropy explosion where no smaller per-ID cap is given.
+These are initial tuning choices, not runtime/art/performance acceptance or permission to
+invent unrelated values. Actual per-skill executors and full-group validation remain unfinished.
+
+## OAD-SPELL-EXECUTION-01 — Full skill execution details (Owner approved, 2026-12-18)
+
+Owner approved three concrete resolutions: default PvP damage multiplier0.75 STARTING_VALUE
+where no per-skill override exists; Paradox Reversal24 is the TOTAL explosion ceiling; Blood
+Tether12 is the TOTAL transfer budget per cast. Preserve all other defined values.
+
+Owner also delegated missing hitbox heights, unspecified secondary-pulse timing, epidemic-mark
+lifetime and detailed non-damage/Mana Mastery applications. Record each selection as
+STARTING_VALUE in executable spell data. Do not change specified dimensions, total base
+damage, durations or caps; do not turn8% stability into global damage, enlarge Spark's approved
+box or reduce passive ICD. Technical block/entity ID arcanaworld:temporary_construct is approved
+for reversible spell walls/terrain; it is not a new item/catalog identity.
+
+

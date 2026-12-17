@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:blood_boiling_surge",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "ERUPTION_SPHERE",
+  "damage": 19,
+  "max_targets": 8,
+  "radius": 5,
+  "slow": 0.4,
+  "slow_ticks": 50
+}

@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:chrono_absolute_stasis",
+  "parameter_status": "STARTING_VALUE",
+  "range": 15,
+  "shape": "STASIS",
+  "damage": 0,
+  "max_targets": 16,
+  "radius": 15,
+  "duration": 60,
+  "secondary": 42,
+  "boss_slow": 0.5,
+  "boss_slow_ticks": 40
+}

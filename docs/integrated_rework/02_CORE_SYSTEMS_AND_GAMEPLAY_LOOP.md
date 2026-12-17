@@ -1,6 +1,6 @@
 # ARCANA WORLD — HỆ THỐNG CỐT LÕI, VÒNG LẶP GAMEPLAY, MANA & TIẾN TRÌNH TU LUYỆN (02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -111,6 +111,14 @@ Mỗi hệ ma pháp mà người chơi đã thức tỉnh có một bậc Cảnh
 - Mỗi hệ có một thanh Mastery duy nhất từ **Lv 1 đến Lv 1000**.
 - Áp dụng mô hình **Bounded Mastery Scaling**: Tăng tối đa $+20\%$ sát thương và giảm tối đa $20\%$ chi phí Mana tại Lv 1000.
 - **Quy tắc bắt buộc (`IMP-005`):** Không một nhánh chuyên môn hóa Mastery nào được phép giảm **Internal Cooldown (ICD)** của Nội tại hoặc các hiệu ứng cứu mạng (`light_last_bastion`, `blood_sanguine_instinct`).
+
+**OAD-MASTERY-01 (2026-12-17):** Owner delegated missing Mana and EXP-event balancing.
+Current STARTING_VALUE Mana formula is0.10×MasteryLevel/1000 +0.10×ManaEfficiencyChoices/3,
+at most20%, then combined once with other sources under40% global cap. Choices unlock at
+250/500/750. Per-cast awards:5 EXP for a confirmed valid hostile hit,2 extra for a confirmed
+elemental reaction,1 for dummy training. No award per extra AoE victim or failed/missed cast.
+The decision log defines replay protection, tea+25%, frozen daily dummy denominator/rounding
+and persistence. These are School Mastery EXP, distinct from Elemental/School EXP and Core EXP.
 
 ### 3.4. Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec Cho Cả 3 Trục (Progression, EXP Formulas & Death/Respec Matrix) — `LOCKED` / `STARTING_VALUE`
 
@@ -305,3 +313,4 @@ Khi cả 3 nguồn cứu mạng đều không kích hoạt và người chơi th
 ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
 - **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái ở phần đầu tài liệu (`LOCKED_WITH_TBD`, `FINAL`/`STARTING_VALUE`/`TBD`, `SPEC_READY`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí`, `216 Vật phẩm`, `19 Khối máy móc/chức năng`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec cho cả 3 trục; bổ sung Ma Trận Tương Quan 3 Trục & chứng minh cân bằng Chuyên sâu 1 Hệ vs. Đa Hệ; bổ sung Công thức Mana hoàn chỉnh, thứ tự cộng tuyến tính Cost Reduction trước khi cắt trần `40%` và làm tròn `Math.ceil`; chuẩn hóa Quy tắc Bão hòa `instant_mana_capsule` (Item 155, A-03: cửa sổ `30.0s`, bậc `100% -> 100% -> 50% -> 50% -> 25%` kèm bảng ví dụ 1–5 viên và quy tắc biên); bổ sung Máy trạng thái giao tranh (`COMBAT` vs `OUT_OF_COMBAT` `160 ticks`) và quy tắc `max()` không cộng dồn; bổ sung đặc tả chi tiết `Radial Wheel` & gói tin `SelectActiveSchoolC2SPayload`; bổ sung `Death & Recovery Contract` và Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn.
 - **v2.1.0:** Đồng bộ hóa toàn diện với `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`: bổ sung Global Mana Cost Reduction Cap (`40%`), Out-of-Combat Regen Cap (`+150%`), quy tắc bão hòa thuốc Mana, xóa perk Mastery giảm ICD nội tại và thiết lập thứ tự ưu tiên cứu mạng nguyên tử trên Server.
+

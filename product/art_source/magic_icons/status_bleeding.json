@@ -1,0 +1,53 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "d76779",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "polygon",
+      "points": [
+        [
+          8,
+          26
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          19,
+          17
+        ]
+      ],
+      "color": "main"
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          11,
+          21
+        ],
+        [
+          21,
+          11
+        ]
+      ],
+      "color": "light",
+      "width": 2
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

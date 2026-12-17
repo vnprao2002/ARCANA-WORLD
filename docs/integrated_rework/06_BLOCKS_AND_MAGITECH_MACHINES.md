@@ -1,6 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ KỸ THUẬT KHỐI CHỨC NĂNG, MÁY MÓC MAGITECH, MÔ-ĐUN NÂNG CẤP & HẠ TẦNG ĐÔ THỊ (06_BLOCKS_AND_MAGITECH_MACHINES)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -334,3 +334,4 @@ Khi người chơi lắp 1 hoặc 2 mô-đun khác loại vào `Upgrade Slots [0
   - Đặc tả chi tiết **Quy Tắc Tự Động Hóa Sided Inventory (6 mặt), Công thức Comparator `0–15`, Chống vòng lặp Hopper và Giao dịch nguyên tử chống nhân đôi vật phẩm**.
   - Bổ sung **Công thức Toán học & Thứ tự tính toán của 5 Mô-đun Nâng cấp Máy** cùng bảng tra cứu các tổ hợp 2 mô-đun phổ biến.
   - Làm rõ toàn bộ trường hợp biên của `mana_pylon_node` (hình học 3D, qua ranh giới Chunk, khi Pylon bị phá), `cultivation_meditation_mat` & `qi_gathering_incense` (hủy tức thì khi di chuyển/nhận sát thương, mốc giảm dần Anti-AFK 5/10 phút), và `magitech_sprinkler` (thuật toán ưu tiên cây có tỷ lệ `Age/MaxAge` thấp nhất trước trong tối đa 16 cây hợp lệ).
+

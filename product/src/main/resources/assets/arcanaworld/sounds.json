@@ -1,0 +1,17 @@
+{
+  "skill.fire.spark_slash": {
+    "sounds": [
+      "arcanaworld:magic/fire/spark_release"
+    ]
+  },
+  "skill.fire.spark_slash.impact": {
+    "sounds": [
+      "arcanaworld:magic/fire/spark_impact"
+    ]
+  },
+  "ui.mana_depleted": {
+    "sounds": [
+      "arcanaworld:ui/mana_depleted"
+    ]
+  }
+}

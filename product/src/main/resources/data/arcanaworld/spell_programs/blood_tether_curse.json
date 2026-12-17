@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:blood_tether_curse",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "TETHER",
+  "damage": 0,
+  "max_targets": 1,
+  "dps": 3,
+  "duration": 70,
+  "break_range": 16,
+  "transfer_fraction": 0.2,
+  "transfer_cap": 12
+}

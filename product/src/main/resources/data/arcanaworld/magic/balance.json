@@ -1,0 +1,9 @@
+{
+  "parameterStatus": "STARTING_VALUE",
+  "projectileSpeedBlocksPerTick": 1.0,
+  "gentlePullBlocksPerTick": 0.08,
+  "accumulationDecayDelayTicks": 100,
+  "chronoDecayPerSecond": 1,
+  "entropyDecayPerSecond": 1,
+  "entropyOrder": ["EXPLOSION", "PUSH", "SHIELD"]
+}

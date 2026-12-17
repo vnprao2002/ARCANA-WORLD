@@ -1,6 +1,6 @@
 # ARCANA WORLD — TỔNG MỤC LỤC KIẾN TRÚC, QUY CHUẨN THUẬT NGỮ & LỘ TRÌNH TRIỂN KHAI (00_MASTER_INDEX)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -100,7 +100,7 @@ Mọi AI Agent hoặc kỹ sư khi bắt đầu bất kỳ nhiệm vụ nào tro
 | Mã File | Đường Dẫn Tương Đối Trong Repo | Phiên Bản | Trạng Thái Thiết Kế & Thông Số | Trạng Thái Triển Khai | Phạm Vi Dữ Liệu Độc Quyền (SSOT Scope & Canonical Counts) |
 | :-: | :--- | :---: | :---: | :---: | :--- |
 | **01** | [01_GAME_LORE_AND_WORLD_SETTING.md](./01_GAME_LORE_AND_WORLD_SETTING.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | Timeline 5 thời kỳ, quy luật Mạch Nguyên 3 lớp, ma trận **4 Đại Thế Lực**, hệ thống Danh tiếng (`-1000..+3000`), Quest Framework & Lore Registry. |
-| **02** | [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | `v2.2.0` | `LOCKED_WITH_TBD`<br>`FINAL / STARTING_VALUE / TBD` | `SPEC_READY` | **3 Trục Tiến Trình Độc Lập** (Core Realm 1–6, Elemental Realm 1–4, Mastery 1–1000), công thức Mana (`Cap -40%`, `OOC Regen +150%`), **Bão hòa viên nén Mana cửa sổ `30.0s`**, Máy trạng thái Combat/OOC (`8.0s`) & **Ưu tiên cứu mạng nguyên tử 4 bước**. |
+| **02** | [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | `v2.2.0` | `LOCKED_WITH_TBD`<br>`FINAL / STARTING_VALUE / TBD` | `SPEC_READY` | **3 Trục Tiến Trình Độc Lập** (Core Realm 1–6, Elemental Realm 1–4, Mastery 1–1000), công thức Mana (`Cap -40%`, `OOC Regen +150%`), **Bão hòa viên nén Mana cửa sổ `30.0s`**, Máy trạng thái Combat/OOC (`8.0s`) & **Light -> Phoenix -> Vanilla Totem -> Death (three rescue sources)**. |
 | **03** | [03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **17 Hệ Ma Pháp**, **17 Nội Tại thuộc 4 Kiến trúc (`Type A: 4, Type B: 4, Type C: 6, Type D: 3`)**, Cooldown Stance `6.0s–8.0s`, **68 Kỹ Năng Chủ Động**, Ma trận Tương tác Nguyên tố & Status Effect Registry. |
 | **04** | [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **28 Vũ Khí thuộc 10 Archetypes** (19 gốc + 9 mới), **17 Công Cụ Sinh Tồn** (9 gốc + 8 mới), **10 Bộ Giáp**, **Hybrid Enchanting (Vanilla + 38 Phụ Gia Magitech thuộc 7 Nhóm)** & `eternal_temper` (`60%`, trần `75%`). |
 | **05** | [05_MATERIALS_AND_ITEM_CATALOG.md](./05_MATERIALS_AND_ITEM_CATALOG.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **5 Quặng Cơ Bản + 2 Quặng Trung Cấp** (`ore_ember_deep` ở $Y=-64..-16$ & `ore_ember_barrens_exposed` ở $Y=-16..+40$), **216 Vật Phẩm Quy Chuẩn (`001`–`216`)**, Ma trận Phụ thuộc 14 cột & Bảng Migration. |
@@ -186,3 +186,4 @@ Phase sau **tuyệt đối không được bắt đầu** nếu Phase trước c
    - **v2.0.0:** Hợp nhất tài liệu Rework gốc và bộ đặc tả 00–10.
    - **v2.1.0:** Đồng bộ 20 quyết định khóa (`IMP-001`..`IMP-020`) từ File `11`.
    - **v2.2.0 (Hiện tại — Implementation-Ready Baseline):** Khắc phục triệt để 10 vấn đề P0 (`A-01`..`A-10`), bổ sung đầy đủ Schema, Máy trạng thái, Trường hợp biên (P1) và Từ điển thuật ngữ, Quy ước ID, Chuẩn cân bằng toàn cục, JSON Schemas & Trình kiểm chứng tự động (P2).
+

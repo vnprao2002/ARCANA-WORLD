@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:lightning_jolt",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "CHAIN",
+  "damage": 8,
+  "max_targets": 3,
+  "bounce_range": 5,
+  "bounce_multiplier": 0.75
+}

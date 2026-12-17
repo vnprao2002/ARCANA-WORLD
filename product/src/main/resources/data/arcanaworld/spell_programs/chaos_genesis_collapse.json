@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:chaos_genesis_collapse",
+  "parameter_status": "STARTING_VALUE",
+  "range": 26,
+  "shape": "GENESIS",
+  "damage": 48,
+  "max_targets": 16,
+  "radius": 14,
+  "duration": 100,
+  "pull": 0.08,
+  "terrain": 2
+}

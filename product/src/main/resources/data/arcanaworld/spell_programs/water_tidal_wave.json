@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:water_tidal_wave",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "WAVE",
+  "damage": 15,
+  "max_targets": 10,
+  "width": 6,
+  "height": 3.5,
+  "length": 16,
+  "push": 4,
+  "cleanse_burn": 1
+}

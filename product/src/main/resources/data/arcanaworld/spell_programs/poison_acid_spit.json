@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:poison_acid_spit",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "EXPLODING_PROJECTILE",
+  "damage": 7.5,
+  "max_targets": 3,
+  "width": 0.4,
+  "radius": 1.5,
+  "armor_reduction": 0.1,
+  "armor_ticks": 60
+}

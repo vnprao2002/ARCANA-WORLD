@@ -1,0 +1,1164 @@
+{
+  "format_version": 1,
+  "source": "docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md",
+  "source_sha256": "9712843edebbcb4d09ecc3853cead22726d57d14ec26ed5f6a9c898adac6173d",
+  "schools": [
+    {
+      "id": "arcanaworld:fire",
+      "tier": 1,
+      "passive_id": "arcanaworld:fire_ember_affinity",
+      "passive_architecture": "ALWAYS",
+      "skills": [
+        {
+          "id": "arcanaworld:fire_spark_slash",
+          "name_vi": "Hỏa Thiểm Kiếm",
+          "slot": 1,
+          "cast_ticks": 4,
+          "mana_cost": 14,
+          "cooldown_ticks": 24,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Frequent Slash · `01. Instant`",
+          "geometry_spec": "`4.0m` · Box `1.5×1.5×4.0m`",
+          "damage_spec": "`8.0 Fire`",
+          "behavior_spec": "Áp dụng Burn nội tại · Max `3`"
+        },
+        {
+          "id": "arcanaworld:fire_thermal_vortex",
+          "name_vi": "Vòng Xoáy Hỏa Tụ",
+          "slot": 2,
+          "cast_ticks": 10,
+          "mana_cost": 42,
+          "cooldown_ticks": 160,
+          "archetypes": [
+            2
+          ],
+          "role_spec": "Area Pull · `02. Environmental`",
+          "geometry_spec": "`8.0m` · Sphere `5.0m`",
+          "damage_spec": "`4.0 Fire/s` × `3.0s` (`12.0` tổng)",
+          "behavior_spec": "Kéo nhẹ về tâm · Max `8`"
+        },
+        {
+          "id": "arcanaworld:fire_serpent_surge",
+          "name_vi": "Hỏa Xà Trùng Kích",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 70,
+          "cooldown_ticks": 280,
+          "archetypes": [
+            11
+          ],
+          "role_spec": "Burst AoE · `11. Transformation`",
+          "geometry_spec": "`22.0m` · 3D Serpent $\\rightarrow$ Vòng `4.0m`",
+          "damage_spec": "`16.0 Fire` + `5.0 Fire` (vòng phụ)",
+          "behavior_spec": "Burn `2.0 dmg/s` (`3.0s`) · Max `8`"
+        },
+        {
+          "id": "arcanaworld:fire_meteor_cataclysm",
+          "name_vi": "Hỏa Ngục Thiên Tai",
+          "slot": 4,
+          "cast_ticks": 30,
+          "mana_cost": 170,
+          "cooldown_ticks": 1100,
+          "archetypes": [
+            5
+          ],
+          "role_spec": "Ultimate · `05. Skyfall`",
+          "geometry_spec": "`30.0m` · Sphere `10.0m`",
+          "damage_spec": "`38.0 Fire` + `3.5/s` trong `5.0s`",
+          "behavior_spec": "Knockback `3.0m`, `TemporaryBlockEntity` đất cháy `5.0s` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:water",
+      "tier": 1,
+      "passive_id": "arcanaworld:water_tidal_response",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:water_jet_needle",
+          "name_vi": "Tiễn Thủy Áp",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 12,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            3
+          ],
+          "role_spec": "Ranged Pierce · `03. Sequential`",
+          "geometry_spec": "`20.0m` · 3 tia Ray `0.3m`",
+          "damage_spec": "`2.6 × 3 = 7.8 Water`",
+          "behavior_spec": "Gắn `Wet` `4.0s` · Max `2/tia`"
+        },
+        {
+          "id": "arcanaworld:water_bubble_prison",
+          "name_vi": "Thủy Ngục Trọng Áp",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 48,
+          "cooldown_ticks": 200,
+          "archetypes": [
+            11
+          ],
+          "role_spec": "Single CC · `11. Transformation`",
+          "geometry_spec": "`12.0m` · Sphere `1.5m`",
+          "damage_spec": "`7.0 Water`",
+          "behavior_spec": "Treo quái thường `2.5s` (Boss: Slow `40%`) · Max `1`"
+        },
+        {
+          "id": "arcanaworld:water_tidal_wave",
+          "name_vi": "Sóng Thần Xuyên Phá",
+          "slot": 3,
+          "cast_ticks": 12,
+          "mana_cost": 68,
+          "cooldown_ticks": 300,
+          "archetypes": [
+            6
+          ],
+          "role_spec": "Line Push · `06. Ground Eruption`",
+          "geometry_spec": "`16.0m` · Sóng `6.0×3.5m`",
+          "damage_spec": "`15.0 Water`",
+          "behavior_spec": "Đẩy lùi `4.0m`, xóa cháy đồng minh · Max `10`"
+        },
+        {
+          "id": "arcanaworld:water_leviathan_maelstrom",
+          "name_vi": "Vực Sâu Thôn Tính",
+          "slot": 4,
+          "cast_ticks": 25,
+          "mana_cost": 180,
+          "cooldown_ticks": 1200,
+          "archetypes": [
+            4
+          ],
+          "role_spec": "Ultimate · `04. Summoning`",
+          "geometry_spec": "`24.0m` · Cylinder `12.0m`",
+          "damage_spec": "`34.0 Water` + `2.5/s` trong `4.0s`",
+          "behavior_spec": "Kéo xoáy nước `4.0s`, gắn `Wet` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:earth",
+      "tier": 1,
+      "passive_id": "arcanaworld:earth_stone_anchor",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:earth_pebble_burst",
+          "name_vi": "Nham Thạch Đạn",
+          "slot": 1,
+          "cast_ticks": 5,
+          "mana_cost": 15,
+          "cooldown_ticks": 26,
+          "archetypes": [
+            6
+          ],
+          "role_spec": "Stagger · `06. Ground Eruption`",
+          "geometry_spec": "`14.0m` · Projectile `0.8m`",
+          "damage_spec": "`8.5 Earth`",
+          "behavior_spec": "Khựng nhẹ `0.3s` · Max `2`"
+        },
+        {
+          "id": "arcanaworld:earth_bulwark_wall",
+          "name_vi": "Địa Chấn Thiết Tường",
+          "slot": 2,
+          "cast_ticks": 4,
+          "mana_cost": 40,
+          "cooldown_ticks": 240,
+          "archetypes": [
+            6
+          ],
+          "role_spec": "Terrain Wall · `06. Eruption`",
+          "geometry_spec": "Cách `3.0m` · Tường `5×3×1m`",
+          "damage_spec": "`0.0` (Chặn projectile `5.0s`)",
+          "behavior_spec": "Đặt $\\le 15$ `TemporaryBlockEntity`"
+        },
+        {
+          "id": "arcanaworld:earth_spike_line",
+          "name_vi": "Địa Long Thần Tốc",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 65,
+          "cooldown_ticks": 280,
+          "archetypes": [
+            8
+          ],
+          "role_spec": "Line Knockup · `08. Chain`",
+          "geometry_spec": "Đường thẳng `15.0m × 2.0m`",
+          "damage_spec": "`17.5 Earth`",
+          "behavior_spec": "Hất tung `2.0m` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:earth_continental_fracture",
+          "name_vi": "Thiên Địa Sụp Đổ",
+          "slot": 4,
+          "cast_ticks": 20,
+          "mana_cost": 185,
+          "cooldown_ticks": 1300,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Ultimate · `13. Invisible`",
+          "geometry_spec": "Bán kính `14.0m`",
+          "damage_spec": "`38.0 Earth`",
+          "behavior_spec": "Choáng `2.0s` (Diminishing CC) · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:wind",
+      "tier": 1,
+      "passive_id": "arcanaworld:wind_lightness",
+      "passive_architecture": "ALWAYS",
+      "skills": [
+        {
+          "id": "arcanaworld:wind_razor_blade",
+          "name_vi": "Phong Nhận Cắt Gió",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 10,
+          "cooldown_ticks": 16,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Rapid Harass · `01. Instant`",
+          "geometry_spec": "`18.0m` · Lưỡi gió `1.8m`",
+          "damage_spec": "`6.5 Wind`",
+          "behavior_spec": "Đẩy nhẹ `0.8m` · Max `3`"
+        },
+        {
+          "id": "arcanaworld:wind_slipstream_dash",
+          "name_vi": "Vòng Xoáy Gia Tốc",
+          "slot": 2,
+          "cast_ticks": 0,
+          "mana_cost": 28,
+          "cooldown_ticks": 120,
+          "archetypes": [
+            11
+          ],
+          "role_spec": "Mobility Dash · `11. Transform`",
+          "geometry_spec": "Lướt `10.0m` · Rộng `1.5m`",
+          "damage_spec": "`5.0 Wind`",
+          "behavior_spec": "Làm chậm kẻ bám đuôi `25%` `2.0s`"
+        },
+        {
+          "id": "arcanaworld:wind_typhoon_vortex",
+          "name_vi": "Cuồng Phong Loạn Trảm",
+          "slot": 3,
+          "cast_ticks": 6,
+          "mana_cost": 60,
+          "cooldown_ticks": 260,
+          "archetypes": [
+            15
+          ],
+          "role_spec": "Recursive AoE · `15. Recursive`",
+          "geometry_spec": "`16.0m` · Lốc `3.0m` $\\rightarrow$ 4 lốc `2.0m`",
+          "damage_spec": "`11.0 Wind` + `2.5/s` trong `4.0s`",
+          "behavior_spec": "Quét xoay tròn · Max `10`"
+        },
+        {
+          "id": "arcanaworld:wind_vacuum_tempest",
+          "name_vi": "Bão Tố Chân Không",
+          "slot": 4,
+          "cast_ticks": 18,
+          "mana_cost": 170,
+          "cooldown_ticks": 1000,
+          "archetypes": [
+            14
+          ],
+          "role_spec": "Ultimate · `14. Constellation`",
+          "geometry_spec": "Vùng lục giác bán kính `12.0m`",
+          "damage_spec": "`2.0 × 20 nhát = 40.0 Wind` (`4.0s`)",
+          "behavior_spec": "Gom nhẹ vào tâm lục giác · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:plant",
+      "tier": 1,
+      "passive_id": "arcanaworld:plant_living_bark",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:plant_thorn_dart",
+          "name_vi": "Gai Bào Tử Độc",
+          "slot": 1,
+          "cast_ticks": 3,
+          "mana_cost": 14,
+          "cooldown_ticks": 24,
+          "archetypes": [
+            7
+          ],
+          "role_spec": "Poke & Sustain · `07. Organic`",
+          "geometry_spec": "`16.0m` · Dart `0.4m`",
+          "damage_spec": "`7.0 Nature` (+ Hồi `1.0 HP`)",
+          "behavior_spec": "Chỉ hồi máu trên quái thật · Max `1`"
+        },
+        {
+          "id": "arcanaworld:plant_grasping_roots",
+          "name_vi": "Dây Leo Trói Buộc",
+          "slot": 2,
+          "cast_ticks": 5,
+          "mana_cost": 38,
+          "cooldown_ticks": 180,
+          "archetypes": [
+            7
+          ],
+          "role_spec": "Multi-Root · `07. Organic`",
+          "geometry_spec": "`12.0m` · Bán kính `3.5m`",
+          "damage_spec": "`6.5 Nature`",
+          "behavior_spec": "Root khóa di chuyển `2.2s` · Max `4`"
+        },
+        {
+          "id": "arcanaworld:plant_bramble_patch",
+          "name_vi": "Bụi Gai Cuồng Bạo",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 65,
+          "cooldown_ticks": 260,
+          "archetypes": [
+            8
+          ],
+          "role_spec": "Hazard Zone · `08. Chain`",
+          "geometry_spec": "`14.0m` · Thảm gai `8.0×8.0m`",
+          "damage_spec": "`4.5 Nature/s` × `4.0s` (`18.0` tổng)",
+          "behavior_spec": "Slow `25%` trong vùng gai · Max `10`"
+        },
+        {
+          "id": "arcanaworld:plant_primeval_grove",
+          "name_vi": "Rừng Cây Thần Cổ Đại",
+          "slot": 4,
+          "cast_ticks": 22,
+          "mana_cost": 180,
+          "cooldown_ticks": 1200,
+          "archetypes": [
+            7
+          ],
+          "role_spec": "Ultimate Support · `07. Organic`",
+          "geometry_spec": "Bán kính `14.0m`",
+          "damage_spec": "`28.0 Nature` + Hồi `20% Max HP` đồng minh",
+          "behavior_spec": "Hất tung `1.5m`, tồn tại `5.0s` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:lightning",
+      "tier": 2,
+      "passive_id": "arcanaworld:lightning_voltage_reservoir",
+      "passive_architecture": "ACCUMULATION",
+      "skills": [
+        {
+          "id": "arcanaworld:lightning_jolt",
+          "name_vi": "Tia Chớp Xung Kích",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 16,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            8
+          ],
+          "role_spec": "Chain Burst · `08. Chain`",
+          "geometry_spec": "`18.0m` (nảy `5.0m`)",
+          "damage_spec": "`8.0 Lightning` (nảy giảm `25%`)",
+          "behavior_spec": "Cộng `20 Voltage` · Max `1+2`"
+        },
+        {
+          "id": "arcanaworld:lightning_flash_step",
+          "name_vi": "Lôi Bộ Thần Tốc",
+          "slot": 2,
+          "cast_ticks": 0,
+          "mana_cost": 38,
+          "cooldown_ticks": 140,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Blink Mobility · `01. Instant`",
+          "geometry_spec": "Dịch chuyển `11.0m`",
+          "damage_spec": "`7.5 Lightning`",
+          "behavior_spec": "Cộng `15 Voltage` · Max `4`"
+        },
+        {
+          "id": "arcanaworld:lightning_pylon_array",
+          "name_vi": "Thập Nhị Lôi Trụ",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 72,
+          "cooldown_ticks": 300,
+          "archetypes": [
+            9
+          ],
+          "role_spec": "Arena Cage · `09. Multi-Point`",
+          "geometry_spec": "`14.0m` · Lưới vuông `6.0×6.0m`",
+          "damage_spec": "`5.0 Lightning/s` × `4.0s` (`20.0`)",
+          "behavior_spec": "Slow `35%` kẻ cắt lưới · Max `8`"
+        },
+        {
+          "id": "arcanaworld:lightning_thunder_lance",
+          "name_vi": "Thiên Lôi Tru Diệt",
+          "slot": 4,
+          "cast_ticks": 24,
+          "mana_cost": 185,
+          "cooldown_ticks": 1100,
+          "archetypes": [
+            5
+          ],
+          "role_spec": "Ultimate EMP · `05. Skyfall`",
+          "geometry_spec": "`28.0m` · Sphere nổ `10.0m`",
+          "damage_spec": "`44.0 Lightning`",
+          "behavior_spec": "Choáng EMP `1.8s` + Cộng `35 Voltage` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:ice",
+      "tier": 2,
+      "passive_id": "arcanaworld:ice_frost_reaction",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:ice_shard_flurry",
+          "name_vi": "Mảnh Băng Sắc Lạnh",
+          "slot": 1,
+          "cast_ticks": 4,
+          "mana_cost": 15,
+          "cooldown_ticks": 24,
+          "archetypes": [
+            3
+          ],
+          "role_spec": "Multi-Shard · `03. Sequential`",
+          "geometry_spec": "`18.0m` · 3 mũi băng `0.4m`",
+          "damage_spec": "`2.8 × 3 = 8.4 Ice`",
+          "behavior_spec": "Slow `15%` `2.0s` · Max `1/mảnh`"
+        },
+        {
+          "id": "arcanaworld:ice_glacial_wall",
+          "name_vi": "Tường Băng Vĩnh Cửu",
+          "slot": 2,
+          "cast_ticks": 5,
+          "mana_cost": 42,
+          "cooldown_ticks": 200,
+          "archetypes": [
+            6
+          ],
+          "role_spec": "Frost Barrier · `06. Eruption`",
+          "geometry_spec": "Cách `4.0m` · Tường `5×3×1m`",
+          "damage_spec": "`6.0 Ice`",
+          "behavior_spec": "`TemporaryBlockEntity` `5.0s`"
+        },
+        {
+          "id": "arcanaworld:ice_blizzard_nova",
+          "name_vi": "Bão Tuyết Gầm Thét",
+          "slot": 3,
+          "cast_ticks": 10,
+          "mana_cost": 75,
+          "cooldown_ticks": 320,
+          "archetypes": [
+            12
+          ],
+          "role_spec": "Suspended AoE · `12. Suspension`",
+          "geometry_spec": "`16.0m` · 12 mảnh hội tụ `5.0m`",
+          "damage_spec": "`19.0 Ice`",
+          "behavior_spec": "Freeze `1.2s` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:ice_absolute_zero",
+          "name_vi": "Kỷ Băng Hà Tận Diệt",
+          "slot": 4,
+          "cast_ticks": 25,
+          "mana_cost": 190,
+          "cooldown_ticks": 1200,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Ultimate Freeze · `13. Invisible`",
+          "geometry_spec": "Sphere bán kính `12.0m`",
+          "damage_spec": "`18.0 Ice` (đóng băng) + `24.0 Ice` (vỡ)",
+          "behavior_spec": "Freeze `2.0s` (Diminishing CC) · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:metal",
+      "tier": 2,
+      "passive_id": "arcanaworld:metal_guard_assault",
+      "passive_architecture": "STANCE",
+      "skills": [
+        {
+          "id": "arcanaworld:metal_shrapnel_needle",
+          "name_vi": "Phi Kiếm Thép",
+          "slot": 1,
+          "cast_ticks": 3,
+          "mana_cost": 15,
+          "cooldown_ticks": 22,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Armor Pierce · `01. Instant`",
+          "geometry_spec": "`20.0m` · Kiếm thép `0.5m`",
+          "damage_spec": "`8.5 Metal`",
+          "behavior_spec": "Xuyên `15%` giáp · Max `2`"
+        },
+        {
+          "id": "arcanaworld:metal_magnetic_grasp",
+          "name_vi": "Từ Tính Bắt Giữ",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 40,
+          "cooldown_ticks": 160,
+          "archetypes": [
+            2
+          ],
+          "role_spec": "Pull & Bind · `02. Environmental`",
+          "geometry_spec": "Cone `60°` dài `10.0m`",
+          "damage_spec": "`7.0 Metal`",
+          "behavior_spec": "Kéo nhẹ & giữ chân `1.8s` · Max `5`"
+        },
+        {
+          "id": "arcanaworld:metal_sword_storm",
+          "name_vi": "Vạn Kiếm Quy Tông",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 72,
+          "cooldown_ticks": 300,
+          "archetypes": [
+            15
+          ],
+          "role_spec": "Blade Storm · `15. Recursive`",
+          "geometry_spec": "`16.0m` · Bán kính kiếm xoay `4.5m`",
+          "damage_spec": "`10.0` + `11.0` (`3.0s` xoay) = `21.0`",
+          "behavior_spec": "Cắt liên hoàn · Max `10`"
+        },
+        {
+          "id": "arcanaworld:metal_colossus_aegis",
+          "name_vi": "Pháo Đài Sắt Colossus",
+          "slot": 4,
+          "cast_ticks": 20,
+          "mana_cost": 180,
+          "cooldown_ticks": 1100,
+          "archetypes": [
+            3
+          ],
+          "role_spec": "Ultimate Cleave · `03. Sequential`",
+          "geometry_spec": "Hình nón rộng `8.0×10.0m`",
+          "damage_spec": "`40.0 Metal` + Lá chắn `15% Max HP` (`4.0s`)",
+          "behavior_spec": "Đẩy lùi `3.5m` + Choáng `1.2s` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:poison",
+      "tier": 2,
+      "passive_id": "arcanaworld:poison_toxic_affinity",
+      "passive_architecture": "ALWAYS",
+      "skills": [
+        {
+          "id": "arcanaworld:poison_acid_spit",
+          "name_vi": "Tia Axit Ăn Mòn",
+          "slot": 1,
+          "cast_ticks": 3,
+          "mana_cost": 14,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Acid Glob · `01. Instant`",
+          "geometry_spec": "`16.0m` · Nổ nhỏ `1.5m`",
+          "damage_spec": "`7.5 Acid`",
+          "behavior_spec": "Giảm `10%` giáp `3.0s` · Max `3`"
+        },
+        {
+          "id": "arcanaworld:poison_miasma_veil",
+          "name_vi": "Màn Khói Độc Bào Tử",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 42,
+          "cooldown_ticks": 180,
+          "archetypes": [
+            7
+          ],
+          "role_spec": "Smoke Blind · `07. Organic`",
+          "geometry_spec": "`12.0m` · Sphere khói `4.5m`",
+          "damage_spec": "`3.0 Poison/s` × `4.0s` (`12.0`)",
+          "behavior_spec": "Giảm tầm nhìn AI & Slow `20%` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:poison_epidemic_burst",
+          "name_vi": "Lây Nhiễm Độc Tố",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 70,
+          "cooldown_ticks": 280,
+          "archetypes": [
+            8
+          ],
+          "role_spec": "Chain Contagion · `08. Chain`",
+          "geometry_spec": "`15.0m` (nổ lan `5.0m`)",
+          "damage_spec": "`12.0 Acid` + Nổ lan `9.0 Acid`",
+          "behavior_spec": "Nổ khi mục tiêu mất `15% HP` · Max `6`"
+        },
+        {
+          "id": "arcanaworld:poison_plague_deluge",
+          "name_vi": "Mưa Axit Tận Diệt",
+          "slot": 4,
+          "cast_ticks": 24,
+          "mana_cost": 185,
+          "cooldown_ticks": 1100,
+          "archetypes": [
+            5
+          ],
+          "role_spec": "Ultimate Rain · `05. Skyfall`",
+          "geometry_spec": "`24.0m` · Cylinder `10.0m`",
+          "damage_spec": "`20.0 Acid` + `4.5/s` trong `5.0s` (`42.5`)",
+          "behavior_spec": "Giảm `15%` giáp vùng mưa · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:light",
+      "tier": 2,
+      "passive_id": "arcanaworld:light_last_bastion",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:light_beam_lance",
+          "name_vi": "Tia Sáng Thánh Khiết",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 15,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Piercing Beam · `01. Instant`",
+          "geometry_spec": "`24.0m` · Beam `0.5×24.0m`",
+          "damage_spec": "`8.0 Light` (`+25%` vs Undead)",
+          "behavior_spec": "Gắn `Glowing` `3.0s` · Max `4`"
+        },
+        {
+          "id": "arcanaworld:light_purifying_bloom",
+          "name_vi": "Hào Quang Hồi Phục",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 48,
+          "cooldown_ticks": 180,
+          "archetypes": [
+            2
+          ],
+          "role_spec": "Cleanse & Heal · `02. Gathering`",
+          "geometry_spec": "Bán kính `6.0m` quanh người",
+          "damage_spec": "Hồi `6.0 HP` (`3 Tim`) đồng minh",
+          "behavior_spec": "Xóa 1 debuff thường · Max `6`"
+        },
+        {
+          "id": "arcanaworld:light_solar_flare",
+          "name_vi": "Vầng Thái Dương Thiêu Rụi",
+          "slot": 3,
+          "cast_ticks": 10,
+          "mana_cost": 72,
+          "cooldown_ticks": 300,
+          "archetypes": [
+            14
+          ],
+          "role_spec": "Blind Burst · `14. Constellation`",
+          "geometry_spec": "`16.0m` · Sphere nổ `5.0m`",
+          "damage_spec": "`18.5 Light`",
+          "behavior_spec": "Làm mù quái thường `2.0s` · Max `10`"
+        },
+        {
+          "id": "arcanaworld:light_divine_retribution",
+          "name_vi": "Phán Quyết Thánh Thần",
+          "slot": 4,
+          "cast_ticks": 24,
+          "mana_cost": 190,
+          "cooldown_ticks": 1200,
+          "archetypes": [
+            5
+          ],
+          "role_spec": "Ultimate Pillar · `05. Skyfall`",
+          "geometry_spec": "`25.0m` · Trụ đường kính `8.0m`",
+          "damage_spec": "`38.0 Light` + Giảm `30%` dmg nhận (`3.0s`)",
+          "behavior_spec": "Hồi `6.0 HP` đồng minh trong trụ · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:shadow",
+      "tier": 3,
+      "passive_id": "arcanaworld:shadow_veil_assault",
+      "passive_architecture": "STANCE",
+      "skills": [
+        {
+          "id": "arcanaworld:shadow_dagger_strike",
+          "name_vi": "Ám Nhẫn Thọc Sâu",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 16,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            10
+          ],
+          "role_spec": "Shadow Spike · `10. Emergence`",
+          "geometry_spec": "`15.0m` · Mũi dao bóng `1.2m`",
+          "damage_spec": "`8.5 Shadow`",
+          "behavior_spec": "Tương tác Ambush Stance · Max `2`"
+        },
+        {
+          "id": "arcanaworld:shadow_grave_grasp",
+          "name_vi": "Vực Sâu Kéo Xuống",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 45,
+          "cooldown_ticks": 180,
+          "archetypes": [
+            10
+          ],
+          "role_spec": "Area Root · `10. Emergence`",
+          "geometry_spec": "`12.0m` · Vùng tròn `4.0m`",
+          "damage_spec": "`7.5 Shadow`",
+          "behavior_spec": "Root giữ chân `2.0s` · Max `6`"
+        },
+        {
+          "id": "arcanaworld:shadow_mirage_slash",
+          "name_vi": "Ảnh Phân Thân Trảm",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 78,
+          "cooldown_ticks": 320,
+          "archetypes": [
+            9
+          ],
+          "role_spec": "Multi-Clone · `09. Multi-Point`",
+          "geometry_spec": "`14.0m` · 3 phân thân hội tụ `4.5m`",
+          "damage_spec": "`7.0 × 3 = 21.0 Shadow`",
+          "behavior_spec": "Giảm `15%` chính xác quái · Max `6`"
+        },
+        {
+          "id": "arcanaworld:shadow_eclipse_annihilation",
+          "name_vi": "Màn Đêm Vĩnh Cửu",
+          "slot": 4,
+          "cast_ticks": 20,
+          "mana_cost": 195,
+          "cooldown_ticks": 1300,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Ultimate Eclipse · `13. Invisible`",
+          "geometry_spec": "Sphere bán kính `14.0m`",
+          "damage_spec": "`44.0 Shadow` (6 đợt chém trong `3.0s`)",
+          "behavior_spec": "Giảm tầm nhìn AI `50%` trong `3.5s` · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:sound",
+      "tier": 3,
+      "passive_id": "arcanaworld:sound_resonance_modes",
+      "passive_architecture": "STANCE",
+      "skills": [
+        {
+          "id": "arcanaworld:sound_ripple_dart",
+          "name_vi": "Sóng Xung Kích Siêu Tần",
+          "slot": 1,
+          "cast_ticks": 2,
+          "mana_cost": 15,
+          "cooldown_ticks": 18,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Cone Interrupt · `01. Instant`",
+          "geometry_spec": "Cone `45°` dài `12.0m`",
+          "damage_spec": "`7.8 Sound`",
+          "behavior_spec": "Ngắt chiêu + Khựng `0.3s` · Max `4`"
+        },
+        {
+          "id": "arcanaworld:sound_barrier_wall",
+          "name_vi": "Tường Âm Tiêu Chấn",
+          "slot": 2,
+          "cast_ticks": 4,
+          "mana_cost": 42,
+          "cooldown_ticks": 160,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Projectile Dampen · `13. Invisible`",
+          "geometry_spec": "Vòm cầu `3.5m` quanh người",
+          "damage_spec": "`6.0 Sound` (dội lại kẻ áp sát)",
+          "behavior_spec": "Giảm `50%` dmg đạn đạo `3.0s`"
+        },
+        {
+          "id": "arcanaworld:sound_resonance_shatter",
+          "name_vi": "Cộng Hưởng Phá Hủy",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 75,
+          "cooldown_ticks": 300,
+          "archetypes": [
+            8
+          ],
+          "role_spec": "Frequency Burst · `08. Chain`",
+          "geometry_spec": "`16.0m` · Nổ cộng hưởng `5.0m`",
+          "damage_spec": "`19.5 Sound`",
+          "behavior_spec": "Giảm `12%` giáp `4.0s` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:sound_cacophony_ruin",
+          "name_vi": "Bản Giao Hưởng Hủy Diệt",
+          "slot": 4,
+          "cast_ticks": 22,
+          "mana_cost": 190,
+          "cooldown_ticks": 1200,
+          "archetypes": [
+            12
+          ],
+          "role_spec": "Ultimate Sonic · `12. Suspension`",
+          "geometry_spec": "Bán kính `14.0m`",
+          "damage_spec": "`42.0 Sound`",
+          "behavior_spec": "Choáng `1.8s` (Diminishing CC) · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:blood",
+      "tier": 3,
+      "passive_id": "arcanaworld:blood_sanguine_instinct",
+      "passive_architecture": "CONDITIONAL",
+      "skills": [
+        {
+          "id": "arcanaworld:blood_spike_lance",
+          "name_vi": "Huyết Nhận Phóng Lao",
+          "slot": 1,
+          "cast_ticks": 4,
+          "mana_cost": 16,
+          "cooldown_ticks": 22,
+          "archetypes": [
+            3
+          ],
+          "role_spec": "Piercing Lance · `03. Sequential`",
+          "geometry_spec": "`18.0m` · Giáo `0.6×2.5m`",
+          "damage_spec": "`8.5 Blood`",
+          "behavior_spec": "Chảy máu `1.0/s` `2.0s` · Max `2`"
+        },
+        {
+          "id": "arcanaworld:blood_tether_curse",
+          "name_vi": "Huyết Chú Trói Buộc",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 48,
+          "cooldown_ticks": 240,
+          "archetypes": [
+            11
+          ],
+          "role_spec": "Tether Link · `11. Transform`",
+          "geometry_spec": "`12.0m` (đứt nếu `>16m`)",
+          "damage_spec": "`3.0 Blood/s` × `3.5s` (`10.5`)",
+          "behavior_spec": "Chuyển `20%` dmg nhận sang mục tiêu (trần `12 dmg`) · Max `1`"
+        },
+        {
+          "id": "arcanaworld:blood_boiling_surge",
+          "name_vi": "Biển Máu Sôi Trào",
+          "slot": 3,
+          "cast_ticks": 10,
+          "mana_cost": 76,
+          "cooldown_ticks": 320,
+          "archetypes": [
+            6
+          ],
+          "role_spec": "Snare Eruption · `06. Eruption`",
+          "geometry_spec": "`14.0m` · Vùng tròn `5.0m`",
+          "damage_spec": "`19.0 Blood`",
+          "behavior_spec": "Slow `40%` trong `2.5s` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:blood_crimson_dragon",
+          "name_vi": "Huyết Long Bộc Phát",
+          "slot": 4,
+          "cast_ticks": 24,
+          "mana_cost": 195,
+          "cooldown_ticks": 1300,
+          "archetypes": [
+            4
+          ],
+          "role_spec": "Ultimate Rush · `04. Summoning`",
+          "geometry_spec": "Đường càn quét `4.5×24.0m`",
+          "damage_spec": "`42.0 Blood` (+ Hồi `6.0 HP` cố định)",
+          "behavior_spec": "Đẩy dạt hai bên đường bay · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:gravity",
+      "tier": 3,
+      "passive_id": "arcanaworld:gravity_polarity",
+      "passive_architecture": "STANCE",
+      "skills": [
+        {
+          "id": "arcanaworld:gravity_pulse_blast",
+          "name_vi": "Xung Lực Đẩy Lùi",
+          "slot": 1,
+          "cast_ticks": 3,
+          "mana_cost": 16,
+          "cooldown_ticks": 24,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Repulse Wave · `01. Instant`",
+          "geometry_spec": "Cone `60°` dài `8.0m`",
+          "damage_spec": "`8.2 Gravity`",
+          "behavior_spec": "Đẩy lùi `5.0m` · Max `5`"
+        },
+        {
+          "id": "arcanaworld:gravity_zero_field",
+          "name_vi": "Vùng Vô Trọng Lực",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 50,
+          "cooldown_ticks": 220,
+          "archetypes": [
+            12
+          ],
+          "role_spec": "Levitation Zone · `12. Suspension`",
+          "geometry_spec": "`14.0m` · Sphere `5.0m`",
+          "damage_spec": "`7.0 Gravity`",
+          "behavior_spec": "Treo quái thường `2.5s` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:gravity_singularity_pull",
+          "name_vi": "Điểm Kỳ Dị Hút Ép",
+          "slot": 3,
+          "cast_ticks": 10,
+          "mana_cost": 82,
+          "cooldown_ticks": 340,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Black Hole Pull · `13. Invisible`",
+          "geometry_spec": "`18.0m` · Lỗ đen hút `6.0m`",
+          "damage_spec": "`20.0 Gravity`",
+          "behavior_spec": "Gom quái & tên `1.5s` · Max `12`"
+        },
+        {
+          "id": "arcanaworld:gravity_event_horizon",
+          "name_vi": "Chân Trời Sự Kiện Sụp Đổ",
+          "slot": 4,
+          "cast_ticks": 26,
+          "mana_cost": 200,
+          "cooldown_ticks": 1400,
+          "archetypes": [
+            5
+          ],
+          "role_spec": "Ultimate Crush · `05. Skyfall`",
+          "geometry_spec": "`24.0m` · Cylinder `12.0m`",
+          "damage_spec": "`14.0` (đè ép) + `30.0` (sụp nổ) = `44.0`",
+          "behavior_spec": "Ghì xuống sàn (Grounded `2.5s`) · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:spatial",
+      "tier": 4,
+      "passive_id": "arcanaworld:spatial_stability",
+      "passive_architecture": "ALWAYS",
+      "skills": [
+        {
+          "id": "arcanaworld:spatial_rift_blade",
+          "name_vi": "Vết Rách Không Gian",
+          "slot": 1,
+          "cast_ticks": 3,
+          "mana_cost": 18,
+          "cooldown_ticks": 24,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Pierce Slash · `01. Instant`",
+          "geometry_spec": "`16.0m` · Vết cắt `2.5×0.8m`",
+          "damage_spec": "`9.2 Spatial`",
+          "behavior_spec": "Xuyên `20%` giáp · Max `3`"
+        },
+        {
+          "id": "arcanaworld:spatial_swap_matrix",
+          "name_vi": "Hoán Đổi Tọa Độ",
+          "slot": 2,
+          "cast_ticks": 4,
+          "mana_cost": 48,
+          "cooldown_ticks": 180,
+          "archetypes": [
+            1
+          ],
+          "role_spec": "Position Swap · `01. Instant`",
+          "geometry_spec": "`20.0m` (Line of Sight)",
+          "damage_spec": "`10.0 Spatial` (nổ vị trí cũ)",
+          "behavior_spec": "Được giảm `5%` Mana từ Passive"
+        },
+        {
+          "id": "arcanaworld:spatial_gate_barrage",
+          "name_vi": "Cổng Đa Chiều Khai Hỏa",
+          "slot": 3,
+          "cast_ticks": 10,
+          "mana_cost": 85,
+          "cooldown_ticks": 360,
+          "archetypes": [
+            9
+          ],
+          "role_spec": "Portal Barrage · `09. Multi-Point`",
+          "geometry_spec": "`20.0m` · 8 cổng hội tụ `5.0m`",
+          "damage_spec": "`2.8 × 8 = 22.4 Spatial`",
+          "behavior_spec": "Slow `25%` `2.0s` · Max `8`"
+        },
+        {
+          "id": "arcanaworld:spatial_reality_severance",
+          "name_vi": "Xé Toạc Thực Tại",
+          "slot": 4,
+          "cast_ticks": 28,
+          "mana_cost": 210,
+          "cooldown_ticks": 1500,
+          "archetypes": [
+            4
+          ],
+          "role_spec": "Ultimate Cleave · `04. Summoning`",
+          "geometry_spec": "Đường cắt `8.0×22.0m`",
+          "damage_spec": "`46.0 Spatial`",
+          "behavior_spec": "Kéo nhẹ vào vết cắt + Xuyên `30%` giáp · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:chrono",
+      "tier": 4,
+      "passive_id": "arcanaworld:chrono_temporal_rhythm",
+      "passive_architecture": "ACCUMULATION",
+      "skills": [
+        {
+          "id": "arcanaworld:chrono_velocity_arrow",
+          "name_vi": "Mũi Tên Gia Tốc",
+          "slot": 1,
+          "cast_ticks": 6,
+          "mana_cost": 16,
+          "cooldown_ticks": 20,
+          "archetypes": [
+            12
+          ],
+          "role_spec": "Delayed Snipe · `12. Suspension`",
+          "geometry_spec": "`26.0m` · Ray `0.4×26.0m`",
+          "damage_spec": "`9.0 Chrono`",
+          "behavior_spec": "Cộng `1 Temporal Charge` · Max `2`"
+        },
+        {
+          "id": "arcanaworld:chrono_deceleration_zone",
+          "name_vi": "Vùng Trì Hoãn Thời Gian",
+          "slot": 2,
+          "cast_ticks": 6,
+          "mana_cost": 50,
+          "cooldown_ticks": 200,
+          "archetypes": [
+            13
+          ],
+          "role_spec": "Slow Field · `13. Invisible`",
+          "geometry_spec": "`14.0m` · Sphere `6.0m`",
+          "damage_spec": "`6.0 Chrono`",
+          "behavior_spec": "Slow quái & đạn `50%` `3.0s` · Max `10`"
+        },
+        {
+          "id": "arcanaworld:chrono_paradox_reversal",
+          "name_vi": "Đảo Nghược Nhân Quả",
+          "slot": 3,
+          "cast_ticks": 8,
+          "mana_cost": 85,
+          "cooldown_ticks": 360,
+          "archetypes": [
+            15
+          ],
+          "role_spec": "Echo Burst · `15. Recursive`",
+          "geometry_spec": "`16.0m` · Sphere `5.0m`",
+          "damage_spec": "`12.0` + `25%` dmg nhận trong `4s` (trần `24.0`)",
+          "behavior_spec": "Cộng `1 Charge` · Max `6`"
+        },
+        {
+          "id": "arcanaworld:chrono_absolute_stasis",
+          "name_vi": "Ngưng Đọng Thời Không",
+          "slot": 4,
+          "cast_ticks": 30,
+          "mana_cost": 215,
+          "cooldown_ticks": 1500,
+          "archetypes": [
+            12
+          ],
+          "role_spec": "Ultimate Stasis · `12. Suspension`",
+          "geometry_spec": "Sphere bán kính `15.0m`",
+          "damage_spec": "`42.0 Chrono` (nổ khi hết Stasis)",
+          "behavior_spec": "Khóa quái thường `3.0s` (Boss: Slow `50%` `2.0s`) · Max `16`"
+        }
+      ]
+    },
+    {
+      "id": "arcanaworld:chaos",
+      "tier": 4,
+      "passive_id": "arcanaworld:chaos_entropy_cycle",
+      "passive_architecture": "ACCUMULATION",
+      "skills": [
+        {
+          "id": "arcanaworld:chaos_entropy_bolt",
+          "name_vi": "Hỗn Mang Trùng Kích",
+          "slot": 1,
+          "cast_ticks": 4,
+          "mana_cost": 18,
+          "cooldown_ticks": 22,
+          "archetypes": [
+            11
+          ],
+          "role_spec": "Morphing Bolt · `11. Transform`",
+          "geometry_spec": "`20.0m` · Mũi giáo `0.8m`",
+          "damage_spec": "`9.5 Chaos`",
+          "behavior_spec": "Cộng `1 Entropy` · Max `3`"
+        },
+        {
+          "id": "arcanaworld:chaos_rift_trap",
+          "name_vi": "Dị Điểm Hỗn Loạn",
+          "slot": 2,
+          "cast_ticks": 8,
+          "mana_cost": 52,
+          "cooldown_ticks": 200,
+          "archetypes": [
+            4
+          ],
+          "role_spec": "Anomaly Trap · `04. Summoning`",
+          "geometry_spec": "`14.0m` · Bẫy tròn `4.0m`",
+          "damage_spec": "`11.0 Chaos`",
+          "behavior_spec": "Slow `30%` & giảm `10%` kháng `3.0s` · Max `6`"
+        },
+        {
+          "id": "arcanaworld:chaos_entropy_nova",
+          "name_vi": "Bão Tố Phân Rã",
+          "slot": 3,
+          "cast_ticks": 12,
+          "mana_cost": 88,
+          "cooldown_ticks": 360,
+          "archetypes": [
+            15
+          ],
+          "role_spec": "Cluster Nova · `15. Recursive`",
+          "geometry_spec": "`18.0m` · Tâm `4.0m` + 8 tia `3.0m`",
+          "damage_spec": "`14.0` (tâm) + `8.0` (tia) = `22.0`",
+          "behavior_spec": "Cộng `1 Entropy` · Max `12`"
+        },
+        {
+          "id": "arcanaworld:chaos_genesis_collapse",
+          "name_vi": "Khởi Nguyên Diệt Thế",
+          "slot": 4,
+          "cast_ticks": 35,
+          "mana_cost": 220,
+          "cooldown_ticks": 1500,
+          "archetypes": [
+            14,
+            4
+          ],
+          "role_spec": "Ultimate Void · `14 + 04`",
+          "geometry_spec": "`26.0m` · Trận đồ `14.0m`",
+          "damage_spec": "`48.0 Chaos`",
+          "behavior_spec": "Kéo về tâm + `TemporaryBlockEntity` `5.0s` · Max `16`"
+        }
+      ]
+    }
+  ]
+}

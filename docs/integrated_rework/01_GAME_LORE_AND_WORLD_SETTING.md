@@ -1,6 +1,6 @@
 # ARCANA WORLD — TÀI LIỆU LORE, THẾ GIỚI QUAN & XUNG ĐỘT THẾ LỰC (01_GAME_LORE_AND_WORLD_SETTING)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -296,3 +296,4 @@ Lore trong Arcana World không truyền tải qua các đoạn hội thoại dà
 ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
 - **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái (`Design Status`, `Parameter Status`, `Implementation Status`); bổ sung Bảng Timeline Lịch Sử 5 Thời Kỳ, Quy luật Vũ trụ học của Mạch Nguyên & Ma trận Kiến thức 3 Lớp, Ma trận Đặc tả Toàn diện 4 Đại Thế Lực, Hệ thống Danh tiếng Phe phái (`Faction Standing` `-1000` đến `+3000`) kèm cơ chế Ân xá bảo toàn nội dung cốt lõi, `Quest Framework Schema` cùng 6 Chuỗi Nhiệm vụ Giới thiệu Hệ thống và `Lore Delivery Registry`; đồng bộ toàn bộ đường dẫn tương đối và con số chuẩn toàn cục.
 - **v2.0.0:** Hợp nhất toàn diện Lore từ `GAMEPLAY_LORE_AND_SYSTEMS_REWORK.md.docx` và `01_GAME_LORE_AND_WORLD_SETTING.md` (V1.0); khôi phục hệ thống Xung Đột Nhiệm Vụ Hai Phe; bổ sung giải thích Lore cho 5 Quặng cơ bản, Máy móc Magitech và Viện Thức Tỉnh Cộng Hưởng.
+

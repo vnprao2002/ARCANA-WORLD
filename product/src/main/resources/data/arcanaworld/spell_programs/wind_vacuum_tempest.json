@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:wind_vacuum_tempest",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "HEXAGON",
+  "damage": 2,
+  "max_targets": 16,
+  "radius": 12,
+  "shots": 20,
+  "spacing": 4,
+  "duration": 80,
+  "pull": 0.08
+}

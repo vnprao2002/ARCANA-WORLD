@@ -1,0 +1,8 @@
+{
+  "status": "CANDIDATE_NOT_ART_ACCEPTED",
+  "generator": "product/tools/author_assets.py",
+  "inputs": "Original authored palette and cuboid geometry; no legacy or Vanilla asset copied",
+  "concept": "product/art_source/concepts/magitech_direction.png",
+  "concept_method": "Built-in imagegen; original modern magitech pixel-art HUD/spear/biological spider/official concept",
+  "limitations": "Spear model/material candidate only; no spider/NPC production rig or animation yet; Minecraft visual acceptance not run"
+}

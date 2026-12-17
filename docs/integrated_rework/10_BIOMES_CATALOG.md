@@ -1,6 +1,6 @@
 # ARCANA WORLD — DANH MỤC QUẦN XÃ, THUẬT TOÁN MULTI-NOISE <=12%, ĐỊA CHẤT QUẶNG & MÔI TRƯỜNG THẾ GIỚI (10_BIOMES_CATALOG)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -235,3 +235,4 @@ Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500�
   - Bổ sung **Định nghĩa Toán học chính xác của `Biome Coverage <= 12.0%`** (đo theo `262.144` cột chunk bề mặt trong vùng `[-4096, +4096]`, tách biệt rõ 2 Biome hang ngầm và 1 Biome chiều không gian đấu trường).
   - Bổ sung **Hàm băm xác định SplitMix64 `mixHash(worldSeed, Rx, Rz)`**, thứ tự ưu tiên phân giải `#1 -> #6`, bán kính mảng tối thiểu `48 blocks` và nội suy biên màu sương mù/cỏ.
   - Bổ sung **Bảng Kết quả Kiểm chứng Quét 10 Seeds (`Min: 9.9% · Median: 10.8% · Max: 11.4%`)**, **Bảng Định nghĩa Kiểu dữ liệu cho 21 trường Biome (`Worldgen JSON` vs `Server Hook` vs `Client Visual`)** và làm rõ `ore_ember_barrens_exposed` là `PlacedFeature` bổ sung độc lập bên cạnh `ore_ember_deep`.
+

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Arcana World — Automated Documentation & SSOT Validator (A-10)
-Checks all 16 specification documents in `docs/integrated_rework/` and `docs/` for:
-  1. Existence of all 16 core Markdown files and 7 JSON Schemas.
+Checks all 16 specification documents in `docs/integrated_rework/`, using `docs/schemas/`, for:
+  1. Existence of all 16 core Markdown files and 8 JSON Schemas (7 catalog + runtime slash).
   2. Zero hardcoded `file:///D:/` absolute paths (A-08).
   3. Valid relative Markdown links (A-10).
   4. Multi-layer Status Governance headers (`Design Status`, `Parameter/Validation Status`) (A-07).
@@ -14,14 +14,13 @@ Checks all 16 specification documents in `docs/integrated_rework/` and `docs/` f
      - Mana Capsule Saturation `30.0s` window
      - Atomic Lifesaving Priority (`light_last_bastion` -> `phoenix_rebirth_feather_charm` -> `Totem`)
      - Dimension `arcanaworld:rift_arena` != Biome `arcanaworld:rift_arena_biome`
-  6. 1:1 Synchronization between `docs/integrated_rework/` and `docs/`.
+  6. Only current canonical documents are required; no mirrors or sync mutations.
 """
 
 from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -52,6 +51,8 @@ EXPECTED_SCHEMAS = [
     "entity.schema.json",
     "biome.schema.json",
     "structure.schema.json",
+    "skill_definition.schema.json",
+    "magic_catalog.schema.json",
 ]
 
 
@@ -99,7 +100,7 @@ def check_links_and_p0(rework_dir: Path, errors: list[str]) -> None:
                 errors.append(f"[LINK] Broken relative link in {fname} -> '{target}'")
 
         # 3. Check A-07: Status header separation
-        header_block = "\n".join(lines[:20])
+        header_block = text.split("---", 1)[0]
         if "Design Status" not in header_block and "Trạng thái Thiết kế" not in header_block:
             errors.append(f"[A-07] Missing separated 'Design Status' header in {fname}")
 
@@ -117,12 +118,21 @@ def check_links_and_p0(rework_dir: Path, errors: list[str]) -> None:
 
 
 def check_ssot_catalogs(rework_dir: Path, errors: list[str]) -> None:
+    # Exact catalog rows, rather than any occurrence of ordinal text.
+    item_text = (rework_dir / "05_MATERIALS_AND_ITEM_CATALOG.md").read_text(encoding="utf-8-sig")
+    item_rows = re.findall(r"^\| \*\*(\d{3})\*\* \| `([a-z0-9_]+)`", item_text, re.M)
+    if len(item_rows) != 216 or len({row[0] for row in item_rows}) != 216 or len({row[1] for row in item_rows}) != 216:
+        errors.append("[ITEMS] Expected 216 unique numbered canonical item IDs")
     # Check File 03: 17 schools & 17 passives
     f03 = (rework_dir / "03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md").read_text(encoding="utf-8")
     for i in range(1, 18):
         if f"#### {i}. " not in f03:
             errors.append(f"[SSOT-03] Missing Magic School section header '#### {i}. ' in File 03")
 
+    skill_rows = re.findall(r"^\| \*\*Skill ID & Tên\*\* \| (.+)$", f03, re.M)
+    skill_ids = [identifier for row in skill_rows for identifier in re.findall(r"`([a-z0-9_]+)`", row)]
+    if len(skill_ids) != 68 or len(set(skill_ids)) != 68:
+        errors.append("[SKILLS] Expected 68 unique skill IDs in the canonical skill tables")
     # OAD-R2-03 exact infusion identity check
     infusion_text=(rework_dir / "04_WEAPONS_TOOLS_FORGING_ENCHANTING.md").read_text(encoding="utf-8")
     infusion_ids=re.findall(r"^\| \*\*[A-G]\d\*\* \| `([a-z0-9_]+)`",infusion_text,re.M)
@@ -164,29 +174,9 @@ def check_ssot_catalogs(rework_dir: Path, errors: list[str]) -> None:
             errors.append(f"[SSOT-18] Missing rift_arena / rift_arena_biome separation in {fn}")
 
 
-def sync_and_verify_root(docs_dir: Path, rework_dir: Path, do_sync: bool, errors: list[str]) -> None:
-    if do_sync:
-        for sub in ("schemas", "scripts"):
-            src_sub = docs_dir / sub
-            dst_sub = rework_dir / sub
-            if src_sub.exists() and src_sub.resolve() != dst_sub.resolve():
-                shutil.copytree(src_sub, dst_sub, dirs_exist_ok=True)
-    for fname in EXPECTED_MD_FILES:
-        src = rework_dir / fname
-        dst = docs_dir / fname
-        if not src.exists():
-            continue
-        if do_sync:
-            shutil.copy2(src, dst)
-        if not dst.exists():
-            errors.append(f"[SYNC] Missing root copy: {dst}")
-        elif src.read_text(encoding="utf-8") != dst.read_text(encoding="utf-8"):
-            errors.append(f"[SYNC] Root copy out of sync with integrated_rework: {fname}")
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Arcana World documentation suite.")
-    parser.add_argument("--sync", action="store_true", help="Copy integrated_rework/*.md to docs/*.md before checking")
+
     args = parser.parse_args()
 
     script_path = Path(__file__).resolve()
@@ -197,10 +187,11 @@ def main() -> int:
     schemas_dir = docs_dir / "schemas"
 
     errors: list[str] = []
-    sync_and_verify_root(docs_dir, rework_dir, args.sync, errors)
+
     check_schemas(schemas_dir, errors)
     check_links_and_p0(rework_dir, errors)
-    check_ssot_catalogs(rework_dir, errors)
+    if all((rework_dir / name).exists() for name in EXPECTED_MD_FILES):
+        check_ssot_catalogs(rework_dir, errors)
 
     if errors:
         print(f"VALIDATION FAILED with {len(errors)} error(s):")
@@ -210,15 +201,17 @@ def main() -> int:
 
     print("======================================================================")
     print("ARCANA WORLD DOCUMENTATION & STATIC VALIDATOR — SCOPED STATIC CHECKS PASSED")
-    print("  • 16/16 Specification Markdown files verified (v2.2.0)")
-    print("  • 7 schema files checked by implemented assertions; not validation of all runtime data against schemas")
-    print("  • Item ordinal coverage 001..216 found; not unique registry-ID or recipe validation")
+    print("  • 16/16 Specification Markdown files passed implemented presence/header/link checks (v2.2.0)")
+    print(f"  • {len(EXPECTED_SCHEMAS)} schema files checked by implemented assertions; not validation of all runtime data against schemas")
+    print("  • 216 unique item IDs and 68 unique skill IDs checked in canonical tables; recipes/runtime not validated")
     print("  • 17 school section headers and 38 unique infusion IDs checked; passive/skill/weapon/tool identity counts are not asserted here")
     print("  • 0 broken relative links, 0 hardcoded file:///D:/ paths, no failures in implemented assertions (not exhaustive semantic proof)")
-    print("  • docs/integrated_rework/ <-> docs/ 1:1 synchronized")
+    print("  • Canonical documents only; no deleted mirrors required or created")
     print("======================================================================")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+

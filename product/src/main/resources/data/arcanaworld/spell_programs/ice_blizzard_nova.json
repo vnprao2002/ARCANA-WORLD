@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:ice_blizzard_nova",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "CONVERGENCE",
+  "damage": 19,
+  "max_targets": 8,
+  "radius": 5,
+  "visual_shards": 12,
+  "freeze_ticks": 24
+}

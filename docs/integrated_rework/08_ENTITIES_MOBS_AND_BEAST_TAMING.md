@@ -1,6 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ QUÁI VẬT DỊ BIẾN, MINI-BOSS, WORLD BOSS 3-PHASE & LINH THÚ (08_ENTITIES_MOBS_AND_BEAST_TAMING)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -272,3 +272,4 @@ Khi Đại Sư nghề `Rift Stalker` (Lv 100) kích hoạt Perk *Song Thú Đồ
 ## Caustic Spider loot clarification — OAD-ONBOARDING-01
 
 Owner-approved quantities and routing supersede unspecified quantities in the summary table: independent rolls of 1 raw_verdant (50%) and 1 caustic_mushroom_extract (35%); 1 minecraft:string (100%); total25 poison/plant EXP. One awakened eligible school receives25; with both the player chooses one; with neither a unique persistent receipt waits indefinitely. Never credit Fire or auto-awaken. Tutorial encounter first-victory-only and durable receipt rules are defined in the Decision Log; natural spiders retain their normal loot policy.
+

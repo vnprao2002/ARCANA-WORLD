@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:light_solar_flare",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "CONSTELLATION_BURST",
+  "damage": 18.5,
+  "max_targets": 10,
+  "radius": 5,
+  "blind_ticks": 40
+}

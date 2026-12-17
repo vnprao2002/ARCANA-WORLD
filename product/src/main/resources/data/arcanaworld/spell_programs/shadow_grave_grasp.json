@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:shadow_grave_grasp",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "ROOT_PATCH",
+  "damage": 7.5,
+  "max_targets": 6,
+  "radius": 4,
+  "root_ticks": 40
+}

@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:lightning_pylon_array",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "GRID",
+  "damage": 0,
+  "max_targets": 8,
+  "width": 6,
+  "height": 3,
+  "length": 6,
+  "dps": 5,
+  "duration": 80,
+  "slow": 0.35
+}

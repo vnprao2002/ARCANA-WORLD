@@ -1,6 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ HỆ THỐNG KỸ NĂNG, 4 KIẾN TRÚC NỘI TẠI & DANH MỤC 17 HỆ MA PHÁP (03_MAGIC_SCHOOLS_AND_SKILL_CATALOG)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -102,6 +102,28 @@ Mọi kỹ năng trong 68 kỹ năng đều được phân bổ ngân sách dự
 
 ### 3.4. Schema Chuẩn Hóa Cho Toàn Bộ 68 Kỹ Năng (`SkillDefinition Schema`) — `LOCKED`
 Mọi kỹ năng trong `data/arcanaworld/skills/<skill_id>.json` tuân thủ schema dữ liệu máy đọc được dưới đây:
+
+**Runtime serialization (OAD-DEVELOPMENT-01):** File03 remains the behavior authority.
+The new product maps `school` → `school_id` and `cast_time_ticks` → `cast_ticks` without
+changing values. Cooldown/effect durations remain integer ticks. The implemented slash
+executor uses [the runtime slash schema](../schemas/skill_definition.schema.json);
+[skill.schema.json](../schemas/skill.schema.json) describes the older catalog representation,
+not this loader. The complete17-school/68-skill/17-passive catalog is now serialized separately
+under [magic_catalog.schema.json](../schemas/magic_catalog.schema.json) and loaded from
+`data/arcanaworld/magic/catalog.json`. It retains each ID's exact behavior/geometry/damage text;
+catalog loading is not executable-behavior completion. Distinct non-slash executors remain
+unfinished and must never silently fall back to Spark Slash.
+
+**OAD-CAST-01:** Spark Slash samples body center/horizontal facing at release after4 ticks.
+The1.5×1.5×4m box starts at its rear face at body center, then stays frozen for that cast.
+Animation/VFX share the server release transform; each target is damaged at most once, max3.
+Use shared oriented-box geometry, not a Spark-only shape routine.
+
+**OAD-MASTERY-01:** Base8.0 damage uses §3.1 school Mastery scaling, not a fixed final damage.
+Owner delegated missing Mana/gain balancing; the linked decision records STARTING_VALUE
+formulas, per-cast awards, dummy accounting and persistence. Preserve §3.2's other perks,
+File02 global caps and all interruption/lifecycle rules. UI exposes Mastery level/EXP and
+derived skill statistics; no client-supplied level or EXP is authoritative.
 
 ```json
 {
@@ -487,3 +509,4 @@ Toàn bộ 68 kỹ năng sử dụng tập cơ chế thi triển chuẩn hóa tr
 ## 11. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
 - **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái (`Design Status`, `Parameter Status`, `Implementation Status`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí (10 Archetypes)`, `17 Công cụ sinh tồn`, `38 Phụ gia Magitech (7 nhóm)`, `216 Vật phẩm (001–216)`, `19 Khối máy móc/chức năng`, `5 Mô-đun nâng cấp máy`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung `SkillDefinition Schema` chuẩn hóa và `Role Dictionary` 8 vai trò cùng bảng ngân sách Tier; bổ sung `Elemental Reaction Matrix` (6 phản ứng chuẩn + ICD `3.0s`/mục tiêu) và `Status Effect Registry` (11 hiệu ứng chuẩn); bổ sung `Cast Mechanism & Interrupt Contract` và `Server Effect & Entity Limits` (`Max 12 Projectiles`, `Max 16 AoE Targets`, `Max 24 TempBlocks/player`); chuẩn hóa quy tắc đầy đủ cho `Type B Manual Stance` (`6.0s–8.0s`, Lv 750 giảm `1.0s`, keybind `[TBD-02-04]`); bổ sung Bảng Cân bằng 17 Hệ và mở rộng Bảng Kiểm thử lên đủ 10 kịch bản biên.
 - **v2.1.0:** Tái thiết kế toàn bộ 17 Nội tại theo 4 Kiến trúc (`Type A Always Active`, `Type B Manual Stance`, `Type C Conditional Reaction`, `Type D Accumulation`) đúng từng chữ của Mục 2.3–2.4 File `11`; xóa bỏ perk Mastery giảm ICD nội tại (`IMP-005`); loại bỏ `Tier Multiplier` khỏi công thức sát thương mặc định và cân bằng lại toàn bộ 68 kỹ năng theo Role (`IMP-006`).
+

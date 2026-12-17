@@ -1,6 +1,6 @@
 # ARCANA WORLD — KIẾN TRÚC TỔNG THỂ HỆ THỐNG & KỸ THUẬT FABRIC 1.21.1 (SYSTEM_ARCHITECTURE)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -258,5 +258,7 @@ Với quy mô **20 người chơi trực tuyến đồng thời** và **100 máy
 - Cung cấp lệnh quản trị `/arcanadebug profile` và `/arcanadebug dump_state <player>` (yêu cầu quyền OP Level 2) để kiểm tra trực tiếp các trần toàn cục và trạng thái Nội tại khi test trong game.
 
 ### 8.2. Kiến Trúc Dữ Liệu Hướng Cấu Hình (Data-Driven Pipeline & JSON Schemas)
-- Toàn bộ thông số của **68 Kỹ năng**, **216 Vật phẩm**, **38 Phụ gia Enchant**, **19 Máy móc**, **12 Thực thể** và **9 Quần xã** phải được định nghĩa qua file JSON trong `src/main/resources/data/arcanaworld/` và phải được kiểm tra tự động bằng bộ Schema tại [./schemas/](./schemas/) cùng công cụ [./scripts/validate_docs.py](./scripts/validate_docs.py).
+- Toàn bộ thông số của **68 Kỹ năng**, **216 Vật phẩm**, **38 Phụ gia Enchant**, **19 Máy móc**, **12 Thực thể** và **9 Quần xã** phải được định nghĩa qua file JSON trong `src/main/resources/data/arcanaworld/` và phải được kiểm tra tự động bằng bộ Schema tại [../schemas/](../schemas/) cùng công cụ [./scripts/validate_docs.py](./scripts/validate_docs.py).
 - Hỗ trợ lệnh `/reload` của Minecraft cho các công thức máy móc, bảng rơi vật phẩm (Loot Tables) và thông số cân bằng kỹ năng (`STARTING_VALUE`) mà không cần khởi động lại toàn bộ game.
+
+

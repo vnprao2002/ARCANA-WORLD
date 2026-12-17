@@ -1,0 +1,74 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "6dc9c6",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "ring",
+      "center": [
+        16,
+        16
+      ],
+      "radius": 14,
+      "color": "frame"
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          7,
+          25
+        ],
+        [
+          25,
+          7
+        ]
+      ],
+      "color": "main",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          6,
+          20
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          11,
+          25
+        ]
+      ],
+      "color": "light",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          26,
+          11
+        ]
+      ],
+      "color": "light",
+      "width": 2
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:poison_miasma_veil",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "CLOUD",
+  "damage": 0,
+  "max_targets": 8,
+  "radius": 4.5,
+  "dps": 3,
+  "duration": 80,
+  "slow": 0.2,
+  "vision_reduction": 0.2
+}

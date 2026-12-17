@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:plant_bramble_patch",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "RECTANGLE_ZONE",
+  "damage": 0,
+  "max_targets": 10,
+  "width": 8,
+  "height": 3,
+  "length": 8,
+  "dps": 4.5,
+  "duration": 80,
+  "slow": 0.25
+}

@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:plant_grasping_roots",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "ROOT_PATCH",
+  "damage": 6.5,
+  "max_targets": 4,
+  "radius": 3.5,
+  "root_ticks": 44
+}

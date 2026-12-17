@@ -1,6 +1,6 @@
 # ARCANA WORLD — ĐẶC TẢ CẢI TIẾN TỔNG THỂ & CHỈ THỊ TRIỂN KHAI (11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -902,7 +902,7 @@ Không để cả ba nguồn cùng cộng một lượng lớn HP/Damage.
 
 ### Chế Độ Song Thú (`Dual Spirit Beast Mode` — Ngân Sách Chung `1.35x`)
 
-Khi Đại Sư `Rift Stalker` (Lv 71+) triệu hồi đồng thời **2 Linh Thú**:
+Khi Đại Sư `Rift Stalker` (Lv 100, OAD-R1A) triệu hồi đồng thời **2 Linh Thú**:
 - Mỗi Linh Thú bắt buộc thuộc **2 vai trò chiến thuật khác nhau** (`TANK_VANGUARD`, `MELEE_STRIKER`, `RANGED_SUPPORT`).
 - Tổng ngân sách sức mạnh chiến đấu của cả hai được khóa ở **`1.35x`** so với 1 Linh Thú đơn lẻ (tức mỗi Linh Thú hoạt động ở mức **`67.5%` Max HP** và **`67.5%` Tổng Sát Thương**).
 - **Ví dụ số học cụ thể (`EXAMPLE`):**
@@ -1244,7 +1244,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 2. Chuẩn hóa công thức damage theo Role.
 3. Đo DPS/utility của 68 active skills.
 4. Điều chỉnh theo role, không giảm đồng loạt.
-5. Đồng bộ Global Caps và chuỗi ưu tiên cứu mạng nguyên tử 4 bước.
+5. Đồng bộ Global Caps và Light -> Phoenix -> Vanilla Totem -> Death (three rescue sources; Last Stand is a nonfatal shield).
 6. Kiểm thử PvE, Boss và PvP.
 
 ## Phase 4 — Weapons and Tools
@@ -1400,3 +1400,4 @@ Arcana World được hoàn thiện theo hướng **nhiều lựa chọn gamepla
 - 38 Phụ gia Magitech kết hợp hài hòa với Enchant Vanilla dưới sự kiểm soát của Compatibility Matrix và Global Caps.
 - Mana, Mastery, Profession, Linh Thú (`Spirit Beast`) và Máy móc Magitech cùng tuân thủ Shared Power Budget và 100% Server Authority.
 - Toàn bộ 16 tài liệu đã được chuẩn hóa ở phiên bản `v2.2.0` kèm bộ JSON Schema và công cụ kiểm chứng tự động `./scripts/validate_docs.py`.
+

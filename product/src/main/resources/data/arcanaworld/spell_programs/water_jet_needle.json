@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:water_jet_needle",
+  "parameter_status": "STARTING_VALUE",
+  "range": 20,
+  "shape": "RAY_SEQUENCE",
+  "damage": 2.6,
+  "max_targets": 2,
+  "width": 0.3,
+  "shots": 3,
+  "spacing": 2,
+  "wet_ticks": 80
+}

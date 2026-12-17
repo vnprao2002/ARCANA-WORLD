@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:water_bubble_prison",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "SINGLE",
+  "damage": 7,
+  "max_targets": 1,
+  "radius": 1.5,
+  "suspend_ticks": 50,
+  "boss_slow": 0.4
+}

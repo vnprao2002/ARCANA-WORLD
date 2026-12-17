@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:fire_serpent_surge",
+  "parameter_status": "STARTING_VALUE",
+  "range": 22,
+  "shape": "SERPENT",
+  "damage": 16,
+  "max_targets": 8,
+  "radius": 4,
+  "width": 1,
+  "secondary": 5,
+  "burn_dps": 2,
+  "burn_ticks": 60
+}

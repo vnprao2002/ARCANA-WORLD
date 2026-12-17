@@ -1,6 +1,6 @@
 # ARCANA WORLD — HỆ THỐNG 28 VŨ KHÍ (10 ARCHETYPES), 17 CÔNG CỤ, 10 BỘ GIÁP & HỆ THỐNG ENCHANT HYBRID (04_WEAPONS_TOOLS_FORGING_ENCHANTING)
 
-> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
 
 ## R1A — Owner Approved, 2026-12-15
 
@@ -425,3 +425,10 @@ Bảng dưới đây định nghĩa bộ kịch bản kiểm thử nghiệm thu 
   - Bổ sung **Kinh Tế Độ Bền, Chi Phí Sửa Chữa & Material Sink Cuối Game** cho Tier 1–Tier 6, công thức trần giữ độ bền `75%` và trạng thái `Sứt Mẻ (Damaged — 1 Durability)` cùng bảng tổng hợp **10 Bộ Áo Giáp & Trang Bị Bảo Hộ**.
   - Bổ sung **Bảng Quy Tắc An Toàn Kỹ Thuật Cho 17 Công Cụ Sinh Tồn** (tương tác `Fortune`/`Silk Touch`, danh sách đen Block cấm phá, cơ chế hủy trên ranh giới Chunk/Claim và công thức trừ độ bền thực tế).
   - Bổ sung **Schema JSON `EnchantDefinition` máy đọc được**, quy tắc di trú trang bị Vanilla/save cũ không làm mất Enchant của người chơi, **Máy trạng thái 5 bước & Giao dịch nguyên tử của `magitech_anvil`** (đảm bảo không bao giờ mất vũ khí gốc khi đập QTE thất bại hoặc rớt mạng) và **Ma Trận Kiểm Thử `WPN-TEST-01`..`08`**.
+## OAD-SPEAR-01 — Server-confirmed Anti-Charge (Owner approved, 2026-12-17)
+
+arcana_spear deals +25% damage only on a successful hit during an active server-confirmed
+CHARGE or POUNCE attack directed at the spear wielder. Running, ordinary jumping, knockback,
+fleeing and charges directed at another player do not qualify. Mobs, Bosses and Spirit Beasts
+share the server attack-intent capability. No stun, cancellation or extra effect is granted.
+

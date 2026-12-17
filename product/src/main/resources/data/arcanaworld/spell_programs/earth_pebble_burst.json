@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:earth_pebble_burst",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "ERUPTION_PROJECTILE",
+  "damage": 8.5,
+  "max_targets": 2,
+  "width": 0.8,
+  "stagger_ticks": 6
+}

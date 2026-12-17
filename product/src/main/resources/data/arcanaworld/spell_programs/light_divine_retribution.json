@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:light_divine_retribution",
+  "parameter_status": "STARTING_VALUE",
+  "range": 25,
+  "shape": "PILLAR",
+  "damage": 38,
+  "max_targets": 16,
+  "radius": 4,
+  "height": 12,
+  "ally_heal": 6,
+  "resistance": 0.3,
+  "resistance_ticks": 60
+}

@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:shadow_dagger_strike",
+  "parameter_status": "STARTING_VALUE",
+  "range": 15,
+  "shape": "EMERGENCE",
+  "damage": 8.5,
+  "max_targets": 2,
+  "width": 1.2,
+  "height": 3
+}

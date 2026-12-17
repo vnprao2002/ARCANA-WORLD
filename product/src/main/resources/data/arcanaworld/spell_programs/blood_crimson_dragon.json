@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:blood_crimson_dragon",
+  "parameter_status": "STARTING_VALUE",
+  "range": 24,
+  "shape": "DRAGON_RUSH",
+  "damage": 42,
+  "max_targets": 16,
+  "width": 4.5,
+  "height": 4.5,
+  "length": 24,
+  "heal_on_hit": 6
+}

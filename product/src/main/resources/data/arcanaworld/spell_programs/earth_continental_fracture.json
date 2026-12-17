@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:earth_continental_fracture",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "SELF_SPHERE",
+  "damage": 38,
+  "max_targets": 16,
+  "radius": 14,
+  "stun_ticks": 40
+}

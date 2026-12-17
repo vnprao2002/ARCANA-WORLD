@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:gravity_zero_field",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "GRAVITY_FIELD",
+  "damage": 7,
+  "max_targets": 8,
+  "radius": 5,
+  "duration": 50,
+  "suspend_ticks": 50
+}

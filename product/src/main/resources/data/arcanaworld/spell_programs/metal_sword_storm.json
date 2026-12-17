@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:metal_sword_storm",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "BLADE_STORM",
+  "damage": 10,
+  "max_targets": 10,
+  "radius": 4.5,
+  "secondary": 11,
+  "duration": 60
+}

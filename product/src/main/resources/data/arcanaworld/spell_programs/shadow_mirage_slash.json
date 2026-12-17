@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:shadow_mirage_slash",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "CLONE_SEQUENCE",
+  "damage": 7,
+  "max_targets": 6,
+  "radius": 4.5,
+  "shots": 3,
+  "spacing": 2,
+  "accuracy_reduction": 0.15,
+  "accuracy_ticks": 60
+}

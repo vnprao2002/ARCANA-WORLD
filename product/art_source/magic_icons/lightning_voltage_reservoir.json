@@ -1,0 +1,51 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "dcd675",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "ring",
+      "center": [
+        16,
+        16
+      ],
+      "radius": 14,
+      "color": "frame"
+    },
+    {
+      "kind": "polygon",
+      "points": [
+        [
+          18,
+          5
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          18,
+          12
+        ]
+      ],
+      "color": "main"
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

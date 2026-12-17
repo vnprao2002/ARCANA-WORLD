@@ -29,7 +29,7 @@ The renderers use the five-beat language where the existing payload duration sup
 
 ## Shared interface art direction
 
-GUI/HUD uses the Owner-approved Modern Magitech Pixel Art / Vanilla Plus specification in [GUI_DESIGN_SYSTEM.md](../remake/GUI_DESIGN_SYSTEM.md). VFX and GUI production accompany gameplay from the first playable onward. A shared atlas is not proof of a skill icon, effect motion or complete content asset acceptance.
+GUI/HUD uses the surviving Modern Magitech Pixel Art / Vanilla Plus direction and the [approved production roadmap and current art constraints](../DEVELOPMENT_ROADMAP.md). The former GUI_DESIGN_SYSTEM is unavailable; its absent layout details are not inferred. VFX and GUI production accompany gameplay from the first playable onward. A shared atlas is not proof of a skill icon, effect motion or complete content asset acceptance.
 
 ## Production quality evidence
 
@@ -41,4 +41,5 @@ Spark Slash uses a moving flame ribbon with a colored32x16 material, a bright co
 
 Perform one correction/verification pass for obvious silhouette and motion defects, then return to gameplay acceptance work. Minor presentation issues stay ART_REVIEW_PENDING for review/R5; they do not justify repeated camera-fixture iterations. R4 still validates five mechanics and R6 refines/completes the remaining63 active skills. Framework validation and content/art acceptance remain independent.
 
-The existing [asset master manifest](../remake/REMAKE_ASSET_MASTER_MANIFEST.md) defines the cross-domain concept/material/authoring/geometry/UV/animation/runtime/art-review gate. VFX build or event coverage never implies ART_ACCEPTED; the current first-playable effect remains a candidate requiring motion/readability review. This does not expand the five-skill scope or alter gameplay timelines.
+The [approved production roadmap](../DEVELOPMENT_ROADMAP.md) defines the current cross-domain concept/material/authoring/geometry/UV/animation/runtime/art-review gate; the removed asset manifest is not restored or treated as a current source. VFX build or event coverage never implies ART_ACCEPTED. Previous effect implementation descriptions above are historical candidates, not selected new-product components; OAD-DEVELOPMENT-01 requires separate approval before legacy reuse. New product work follows roadmap A–G rather than former R phases and has no fixed art-iteration cap.
+
