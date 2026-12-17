@@ -53,7 +53,7 @@ public final class SpellRuntime {
         if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
         PENDING.put(player.getUuid(),cast);ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_STARTED");
         if(cast.lifecycle.mode()==CastLifecycle.Mode.SKYFALL)SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,cast.point,spec.castTicks());
-        else if(spec.school()==MagicSchool.FIRE&&spec.castTicks()>0){
+        else if(spec.school()==MagicSchool.FIRE&&spec.slot()!=1&&spec.castTicks()>0){
             var origin=program.shape().equals("SPHERE")?cast.point:player.getEyePos();
             SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
         }
@@ -64,8 +64,10 @@ public final class SpellRuntime {
         c.origin=c.program.shape().equals("BOX")?c.owner.getBoundingBox().getCenter():c.owner.getEyePos();c.direction=c.owner.getRotationVec(1).normalize();
         if(c.program.shape().equals("BOX"))c.direction=Vec3d.fromPolar(0,c.owner.getYaw());
         if(c.owner.squaredDistanceTo(c.point)>Math.pow(c.program.value("range")+1.5,2)&&!c.program.shape().startsWith("SELF")){
-            c.lifecycle.finishEmission();ArcanaServer.castFeedback(c.owner,c.spec.slot(),"INVALID_TARGET");return;
+            c.lifecycle.finishEmission();SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);
+            ArcanaServer.castFeedback(c.owner,c.spec.slot(),"INVALID_TARGET");return;
         }
+        if(c.spec.school()==MagicSchool.FIRE&&c.spec.slot()==1)c.owner.swingHand(net.minecraft.util.Hand.MAIN_HAND,true);
         SpellShapes.execute(c);if(c.lifecycle.mode()!=CastLifecycle.Mode.SEQUENTIAL)c.lifecycle.finishEmission();
         ArcanaServer.castFeedback(c.owner,c.spec.slot(),"CAST_RELEASED");
     }

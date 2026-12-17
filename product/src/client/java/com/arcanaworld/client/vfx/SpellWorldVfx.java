@@ -1,6 +1,7 @@
 package com.arcanaworld.client.vfx;
 
 import com.arcanaworld.network.SpellVisualPayload;
+import com.arcanaworld.presentation.ArcanaSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,8 +21,6 @@ public final class SpellWorldVfx {
         SERPENT("fire_serpent_surge","fire_serpent",false), METEOR("fire_meteor_cataclysm","meteor",true), WALL("ice_glacial_wall","frost_wall",false),
         GRID("lightning_pylon_array","thunder_grid",false), DRAGON("blood_crimson_dragon","crimson_dragon",true),
         BLADES("metal_sword_storm","blade_storm",false), FIRE_HIT(null,"fire_impact",false);
-        private static final Identifier RUNE_TEXTURE=Identifier.of("arcanaworld","textures/vfx/spells/fire_rune.png");
-        private static final Identifier PILLAR_TEXTURE=Identifier.of("arcanaworld","textures/vfx/spells/flame_pillar.png");
         final Identifier skill,texture; final boolean ultimate;
         Art(String id,String sprite,boolean ultimate){
             skill=id==null?null:Identifier.of("arcanaworld",id);
@@ -65,9 +64,7 @@ public final class SpellWorldVfx {
                 ACTIVE.putIfAbsent(p.instance(),new Effect(Art.FIRE_HIT,p,p.origin(),tick,tick,tick+7));
             if(art==Art.SPARK&&particleBudget>0){
                 particleBudget--;
-                var pos=p.origin();
-                client.world.playSound(pos.x,pos.y,pos.z,com.arcanaworld.presentation.ArcanaSounds.SPARK_IMPACT,
-                    net.minecraft.sound.SoundCategory.PLAYERS,.30f,1,false);
+                sound(client,p,ArcanaSounds.SPARK_IMPACT,.30f);
             }
             return;
         }
@@ -81,9 +78,9 @@ public final class SpellWorldVfx {
         var prior=ACTIVE.get(p.instance());
         if(p.phase()==SpellVisualPayload.UPDATE&&prior==null)return;
         if(p.phase()==SpellVisualPayload.IMPACT&&art!=Art.METEOR&&art!=Art.SERPENT)return;
-        if(p.phase()!=SpellVisualPayload.UPDATE&&prior!=null&&prior.payload.phase()==p.phase()){
-            if(p.phase()!=SpellVisualPayload.TELEGRAPH)return;
-        }
+        if(p.phase()!=SpellVisualPayload.UPDATE&&prior!=null&&prior.payload.phase()==p.phase()
+                &&!(art==Art.METEOR&&p.phase()==SpellVisualPayload.TELEGRAPH
+                    &&prior.payload.direction().lengthSquared()>0&&p.direction().lengthSquared()==0))return;
         if(prior==null&&ACTIVE.size()==LIMIT){
             if(p.phase()==SpellVisualPayload.TELEGRAPH){
                 var decorative=ACTIVE.entrySet().stream().filter(e->e.getValue().payload.phase()!=SpellVisualPayload.TELEGRAPH).findFirst();
@@ -91,18 +88,42 @@ public final class SpellWorldVfx {
             }else return;
         }
         long start=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.started:tick;
-        int ttl=art==Art.SPARK?7:p.phase()==SpellVisualPayload.IMPACT?Math.max(6,p.duration()):p.duration();
+        int ttl=art==Art.SPARK?9:p.phase()==SpellVisualPayload.IMPACT?Math.max(6,p.duration()):p.duration();
         var prev=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.payload.origin():p.origin();
         ACTIVE.put(p.instance(),new Effect(art,p,prev,start,tick,tick+Math.max(1,ttl)));
         if(p.phase()==SpellVisualPayload.RELEASE||p.phase()==SpellVisualPayload.IMPACT)accents(client,art,p);
-        if(art==Art.SPARK&&p.phase()==SpellVisualPayload.RELEASE){
-            var pos=p.origin();
-            client.world.playSound(pos.x,pos.y,pos.z,com.arcanaworld.presentation.ArcanaSounds.SPARK_RELEASE,
-                net.minecraft.sound.SoundCategory.PLAYERS,.60f,1,false);
+        if(art.fire())fireSound(client,art,p);
+    }
+    private static void fireSound(MinecraftClient client,Art art,SpellVisualPayload p){
+        switch(p.phase()){
+            case SpellVisualPayload.TELEGRAPH->{
+                if(art==Art.SERPENT)sound(client,p,ArcanaSounds.SERPENT_GATHER,.45f);
+                if(art==Art.METEOR&&p.direction().lengthSquared()>0)sound(client,p,ArcanaSounds.METEOR_GATHER,.55f);
+            }
+            case SpellVisualPayload.RELEASE->{
+                switch(art){
+                    case SPARK->sound(client,p,ArcanaSounds.SPARK_RELEASE,.62f);
+                    case VORTEX->sound(client,p,ArcanaSounds.VORTEX_RELEASE,.52f);
+                    case SERPENT->sound(client,p,ArcanaSounds.SERPENT_RELEASE,.57f);
+                    case METEOR->sound(client,p,ArcanaSounds.METEOR_FALL,.63f);
+                    default->{}
+                }
+            }
+            case SpellVisualPayload.IMPACT->{
+                if(art==Art.SERPENT)sound(client,p,ArcanaSounds.SERPENT_IMPACT,.58f);
+                if(art==Art.METEOR)sound(client,p,ArcanaSounds.METEOR_IMPACT,.78f);
+            }
+            default->{}
         }
+    }
+    private static void sound(MinecraftClient client,SpellVisualPayload p,net.minecraft.sound.SoundEvent sound,float volume){
+        var pos=p.origin();
+        client.world.playSound(pos.x,pos.y,pos.z,sound,net.minecraft.sound.SoundCategory.PLAYERS,volume,1,false);
     }
     private static void accents(MinecraftClient client,Art art,SpellVisualPayload p){
         var world=client.world;if(world==null)return;
+        // Fire remains legible with vanilla particles disabled: its silhouettes are mod meshes.
+        if(art.fire()||art==Art.FIRE_HIT)return;
         var random=new Random(p.instance().getLeastSignificantBits());
         boolean throttled=client.getCurrentFps()<45||ACTIVE.values().stream().filter(e->e.art.ultimate).count()>4;
         int count=Math.min(particleBudget,throttled?3:6);particleBudget-=count;
@@ -134,73 +155,32 @@ public final class SpellWorldVfx {
                     draw(e,mesh,matrix,camera,now,low);
                 var built=mesh.endNullable();if(built!=null)BufferRenderer.drawWithGlobalProgram(built);
             }
-            fireOverlays(matrix,camera,now,low);
+            fireChoreography(matrix,camera,now,low);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
     }
     private static void draw(Effect e,BufferBuilder mesh,Matrix4f m,Vec3d camera,double now,boolean low){
-        var p=e.payload;var at=e.previous.lerp(p.origin(),Math.clamp((now-e.updated)/2,0,1)).subtract(camera);
+        var p=e.payload;var at=position(e,now).subtract(camera);
         var flat=new Vec3d(p.direction().x,0,p.direction().z).normalize();
         if(flat.lengthSquared()==0)flat=new Vec3d(0,0,1);
         var side=new Vec3d(-flat.z,0,flat.x);
         double age=Math.max(0,now-e.started), life=Math.max(1,e.expiry-e.started), phase=Math.clamp(age/life,0,1);
         int alpha=(int)(215*(1-Math.max(0,phase-.70)/.30));
         switch(e.art){
-            case SPARK->{
-                if(p.phase()==SpellVisualPayload.TELEGRAPH)return;
-                double length=p.dimensions().z,width=p.dimensions().x*.5,height=p.dimensions().y*.5;
-                double advance=length*Math.min(1,.14+phase*.86);
-                var center=at.add(flat.multiply(advance));
-                // Hot crescent and two layered afterimages, kept inside the release dimensions.
-                plane(mesh,m,center,side.multiply(width),new Vec3d(0,height,0),alpha);
-                if(!low&&advance>.30)plane(mesh,m,center.subtract(flat.multiply(.28)),
-                    side.multiply(width*.86),new Vec3d(0,height*.86,0),alpha/2);
-            }
+            case SPARK,VORTEX,SERPENT->{ /* Their silhouettes are procedural, not world-facing decals. */ }
             case FIRE_HIT->{
                 double size=.22+phase*.36;
+                // A confirmed target gets a restrained local glint, not a screen flash.
                 for(int i=0;i<(low?1:2);i++){
                     var across=i==0?side:flat;
                     plane(mesh,m,at,across.multiply(size),new Vec3d(0,size,0),alpha);
                 }
             }
-            case VORTEX->{
-                double radius=p.dimensions().x*.5;
-                ring(mesh,m,at.add(0,.07,0),radius,.36,low?24:44,age*.09,Math.max(95,alpha));
-                if(p.phase()==SpellVisualPayload.TELEGRAPH)return;
-                int ribbons=low?3:6;
-                for(int i=0;i<ribbons;i++){
-                    double theta=age*.16+i*2*Math.PI/ribbons;
-                    var radial=new Vec3d(Math.cos(theta),0,Math.sin(theta));
-                    var tangent=new Vec3d(-radial.z,0,radial.x);
-                    var node=at.add(radial.multiply(radius*(.48+.12*Math.cos(age*.15+i)))).add(0,.55+.25*Math.sin(theta),0);
-                    plane(mesh,m,node,tangent.multiply(.66),new Vec3d(0,.38,0),alpha);
-                }
-            }
-            case SERPENT->{
-                if(p.phase()==SpellVisualPayload.TELEGRAPH)return;
-                if(p.phase()==SpellVisualPayload.IMPACT){
-                    ring(mesh,m,at.add(0,.14,0),p.dimensions().x*.5*Math.min(1,.36+age*.18),.36,low?20:40,age*.08,alpha);
-                }else{
-                    plane(mesh,m,at,side.multiply(.7),new Vec3d(0,.52,0),Math.max(165,alpha));
-                    int segments=low?3:7;
-                    for(int i=1;i<=segments;i++){
-                        double taper=1-i/9.0;
-                        var coil=at.subtract(flat.multiply(i*.43)).add(side.multiply(Math.sin(age*.55-i*.85)*.32));
-                        plane(mesh,m,coil,side.multiply(taper*.63),new Vec3d(0,taper*.32,0),Math.max(0,alpha-i*15));
-                    }
-                }
-            }
             case METEOR->{
-                if(p.phase()==SpellVisualPayload.TELEGRAPH){
-                    ring(mesh,m,at.add(0,.07,0),Math.max(.1,p.dimensions().x*.5),.22,low?24:48,0,Math.max(168,alpha));
-                }else if(p.phase()==SpellVisualPayload.IMPACT){
-                    if(age<9)ring(mesh,m,at.add(0,.1,0),Math.max(.4,p.dimensions().x*.5*Math.min(1,.15+age/8)),.5,low?20:40,0,(int)(230*(1-age/9)));
-                }else{
-                    double spin=age*.17;
-                    for(int i=0;i<(low?2:4);i++){
-                        var across=new Vec3d(Math.cos(spin+i*Math.PI/4),0,Math.sin(spin+i*Math.PI/4));
-                        plane(mesh,m,at,across.multiply(2.1),new Vec3d(0,2.1,0),Math.max(alpha,170));
-                        plane(mesh,m,at.add(0,1.65,0),across.multiply(.86),new Vec3d(0,1.1,0),90);
-                    }
+                if(p.phase()!=SpellVisualPayload.RELEASE&&p.phase()!=SpellVisualPayload.UPDATE)return;
+                for(int i=0;i<(low?2:3);i++){
+                    double spin=age*.15+i*Math.PI/3;
+                    var across=new Vec3d(Math.cos(spin),0,Math.sin(spin));
+                    plane(mesh,m,at,across.multiply(1.38),new Vec3d(0,1.56,0),227);
                 }
             }
             case WALL->{
@@ -247,63 +227,215 @@ public final class SpellWorldVfx {
             }
         }
     }
-    private static void fireOverlays(Matrix4f m,Vec3d camera,double now,boolean low){
-        RenderSystem.setShaderTexture(0,Art.RUNE_TEXTURE);
-        var runes=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
-        for(var effect:ACTIVE.values()){
-            var p=effect.payload;
-            if(!effect.art.fire()||p.origin().squaredDistanceTo(camera)>64*64)continue;
-            boolean startup=p.phase()==SpellVisualPayload.TELEGRAPH;
-            if(!startup&&effect.art!=Art.VORTEX)continue;
-            double radius=switch(effect.art){
-                case SPARK,SERPENT->.34;
-                case VORTEX,METEOR->Math.max(.15,p.dimensions().x*.5);
-                default->0;
-            };
-            if(radius==0)continue;
-            var at=p.origin().subtract(camera);
-            if(effect.art==Art.SPARK||effect.art==Art.SERPENT)at=at.add(0,-.25,0);
-            else at=at.add(0,.075,0);
-            double theta=(effect.art==Art.METEOR?0:now-effect.started)*.042;
-            var u=new Vec3d(Math.cos(theta)*radius,0,Math.sin(theta)*radius);
-            var v=new Vec3d(-u.z,0,u.x);
-            plane(runes,m,at,u,v,startup?210:165);
-        }
-        var runeMesh=runes.endNullable();if(runeMesh!=null)BufferRenderer.drawWithGlobalProgram(runeMesh);
-
-        RenderSystem.setShaderTexture(0,Art.PILLAR_TEXTURE);
-        var pillars=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
-        for(var effect:ACTIVE.values()){
-            var p=effect.payload;
-            if(p.origin().squaredDistanceTo(camera)>64*64)continue;
-            boolean vortex=effect.art==Art.VORTEX&&p.phase()==SpellVisualPayload.RELEASE;
-            boolean impact=(effect.art==Art.METEOR||effect.art==Art.SERPENT)&&p.phase()==SpellVisualPayload.IMPACT;
-            if(!vortex&&!impact)continue;
-            double age=now-effect.started;if(impact&&age>=13)continue;
-            double radius=Math.max(.2,p.dimensions().x*.5), centerHeight=impact?(effect.art==Art.METEOR?2.25:1):.48;
-            int count=low?3:7;
-            for(int i=0;i<count;i++){
-                double theta=i*2*Math.PI/count+(vortex?age*.028:0);
-                var radial=new Vec3d(Math.cos(theta),0,Math.sin(theta));
-                var tangent=new Vec3d(-radial.z,0,radial.x);
-                double distance=vortex?radius*.77:radius*Math.min(.42,.05+age*.025);
-                double flameHeight=centerHeight*(.68+.22*Math.sin(theta*3+age*.63));
-                var center=p.origin().subtract(camera).add(radial.multiply(distance)).add(0,flameHeight,0);
-                int alpha=impact?(int)(235*(1-age/13)):155;
-                plane(pillars,m,center,tangent.multiply(vortex?.49:.66),new Vec3d(0,flameHeight,0),alpha);
-                if(!low&&impact)plane(pillars,m,center,radial.multiply(.54),new Vec3d(0,flameHeight,0),alpha/2);
+    private static Vec3d position(Effect e,double now){
+        double interval=e.art==Art.METEOR?1:2;
+        return e.previous.lerp(e.payload.origin(),Math.clamp((now-e.updated)/interval,0,1));
+    }
+    private static final int EMBER=0xf65318, FLAME=0xffaa38, CORE=0xffedb0;
+    private static void fireChoreography(Matrix4f m,Vec3d camera,double now,boolean low){
+        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_COLOR);
+        for(var e:ACTIVE.values()){
+            var p=e.payload;
+            if(!e.art.fire()||p.origin().squaredDistanceTo(camera)>64*64)continue;
+            var at=position(e,now).subtract(camera);
+            var forward=p.direction().normalize();
+            var flat=new Vec3d(forward.x,0,forward.z).normalize();
+            if(flat.lengthSquared()==0)flat=new Vec3d(0,0,1);
+            var side=new Vec3d(-flat.z,0,flat.x);
+            double age=Math.max(0,now-e.started);
+            double t=Math.clamp(age/Math.max(1,e.expiry-e.started),0,1);
+            double radius=p.dimensions().x*.5;
+            boolean startup=p.phase()==SpellVisualPayload.TELEGRAPH, impact=p.phase()==SpellVisualPayload.IMPACT;
+            switch(e.art){
+                case SPARK->sweep(b,m,at,flat,side,p.dimensions(),t,low);
+                case VORTEX->vortex(b,m,at,radius,age,t,startup,low);
+                case SERPENT->{
+                    var up=forward.crossProduct(side).normalize();
+                    if(startup){
+                        // Off-center so the player can see the flame coil in first person.
+                        var hand=at.add(forward.multiply(.94)).add(side.multiply(.28)).add(up.multiply(-.29));
+                        int steps=low?7:12;
+                        Vec3d last=null;
+                        for(int i=0;i<=steps;i++){
+                            double u=i/(double)steps,theta=age*.70+u*8.5;
+                            double r=(.14+.21*t)*(.55+.45*u);
+                            var point=hand.add(forward.multiply(u*.66-.22)).add(side.multiply(Math.cos(theta)*r)).add(up.multiply(Math.sin(theta)*r));
+                            if(last!=null)filament(b,m,last,point,.045+.034*u,FLAME,190);
+                            last=point;
+                        }
+                    }else if(impact){
+                        // The hot knot is immediate; the outer surge follows the real second pulse.
+                        shards(b,m,at,age,Math.min(1.8,radius),low?5:9,.85);
+                        if(age>=2)shock(b,m,at,Math.max(.2,radius),age-2,8,low?12:24,FLAME);
+                    }else{
+                        serpentHead(b,m,at,forward,side,up,age);
+                        int steps=low?8:15;
+                        double travel=Math.min(4.4,Math.max(.50,age*.73));
+                        Vec3d last=at;
+                        for(int i=1;i<=steps;i++){
+                            double u=i/(double)steps,theta=age*.62-i*.49;
+                            var point=at.subtract(forward.multiply(travel*u)).add(side.multiply(Math.sin(theta)*u*.64))
+                                .add(up.multiply(Math.cos(theta)*u*.44));
+                            paired(b,m,last,point,.23*(1-u)+.03,FLAME,(int)(236*(1-.70*u)));
+                            last=point;
+                        }
+                    }
+                }
+                case METEOR->{
+                    if(startup){
+                        boolean falling=p.direction().lengthSquared()==0;
+                        // Thin segmented landing guides instead of a filled, opaque disk.
+                        int markers=low?8:12;
+                        for(int i=0;i<markers;i++){
+                            double theta=i*Math.TAU/markers;
+                            var rim=radial(at,theta,radius,.08);
+                            var inside=radial(at,theta,radius-.46,.13);
+                            filament(b,m,rim,inside,.055,FLAME,falling?200:105+(int)(t*85));
+                        }
+                        if(!falling&&t<.82){
+                            // Widely spaced cinders converge above the chosen point, not beneath the player.
+                            double height=8.5;
+                            int count=low?8:16;
+                            for(int i=0;i<count;i++){
+                                double u=(i/(double)count+.79*t)%1;
+                                double theta=i*2.399963+age*.033,r=radius*(.08+.66*(1-u));
+                                var end=radial(at,theta,r,height*u+.30);
+                                var from=radial(at,theta-.033,r+.48,height*u-.25);
+                                paired(b,m,from,end,.07,EMBER,125+(int)(u*84));
+                            }
+                        }
+                    }else if(impact){
+                        shock(b,m,at,Math.max(.4,radius),age,11,low?18:36,FLAME);
+                        if(age<19)shards(b,m,at,age,Math.min(6,radius),low?8:16,3.4);
+                        // Bounded smolder stays at the real landing site until the damage area ends.
+                        int count=low?6:12;
+                        for(int i=0;i<count;i++){
+                            double theta=i*2.399963,r=radius*(.17+.62*((i*.37)%1));
+                            double rise=(age*.087+i*.31)%1;
+                            var from=radial(at,theta,r,.08+rise*.85);
+                            var to=from.add(.07, .27+rise*.29,.06);
+                            filament(b,m,from,to,.046,EMBER,(int)(155*(1-rise)*Math.min(1,(1-t)*4)));
+                        }
+                    }else{
+                        int count=low?5:10;
+                        for(int i=0;i<count;i++){
+                            double theta=i*2.399963+age*.12;
+                            var a=radial(at,theta, .65+(i%3)*.18, .3+i*.13);
+                            var z=radial(at,theta-.15, .32+(i%4)*.15, 2.9+(i%4)*.45);
+                            paired(b,m,a,z,.16,EMBER,150);
+                        }
+                    }
+                }
+                default->{}
             }
         }
-        var pillarMesh=pillars.endNullable();if(pillarMesh!=null)BufferRenderer.drawWithGlobalProgram(pillarMesh);
+        var mesh=b.endNullable();if(mesh!=null)BufferRenderer.drawWithGlobalProgram(mesh);
     }
-    private static void ring(BufferBuilder b,Matrix4f m,Vec3d at,double radius,double thick,int steps,double twist,int alpha){
-        double inner=Math.max(0,radius-thick);
-        for(int i=0;i<steps;i++){
-            double a=twist+i*Math.PI*2/steps,z=twist+(i+1)*Math.PI*2/steps;
-            var x=new Vec3d(Math.cos(a),0,Math.sin(a));var y=new Vec3d(Math.cos(z),0,Math.sin(z));
-            vertex(b,m,at.add(x.multiply(inner)),0,0,alpha);vertex(b,m,at.add(y.multiply(inner)),1,0,alpha);
-            vertex(b,m,at.add(y.multiply(radius)),1,1,alpha);vertex(b,m,at.add(x.multiply(radius)),0,1,alpha);
+    private static void serpentHead(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d forward,Vec3d side,Vec3d up,double age){
+        // Mirrored voxel facets form a head with a split snout and two swept horns.
+        // All offsets are visual only; the projectile collider keeps its original center.
+        double bite=.10+.07*Math.sin(age*.58);
+        for(int sign=-1;sign<=1;sign+=2){
+            var wing=side.multiply(sign);
+            var rear=at.subtract(forward.multiply(.43)).add(wing.multiply(.11));
+            var cheek=at.subtract(forward.multiply(.04)).add(wing.multiply(.39));
+            var eye=at.add(forward.multiply(.10)).add(wing.multiply(.31)).add(up.multiply(.20));
+            var brow=at.subtract(forward.multiply(.15)).add(wing.multiply(.21)).add(up.multiply(.36));
+            var snout=at.add(forward.multiply(.55)).add(wing.multiply(.15)).add(up.multiply(bite));
+            var jaw=at.add(forward.multiply(.44)).add(wing.multiply(.14)).add(up.multiply(-bite-.15));
+            var chin=at.subtract(forward.multiply(.07)).add(wing.multiply(.27)).add(up.multiply(-.20));
+            faceted(b,m,rear,brow,eye,cheek,EMBER,232);
+            faceted(b,m,brow,at.add(up.multiply(.28)),snout,eye,FLAME,245);
+            faceted(b,m,eye,snout,at.add(forward.multiply(.61)),cheek,FLAME,221);
+            faceted(b,m,cheek,chin,jaw,at.add(forward.multiply(.34)).add(up.multiply(-bite-.21)),EMBER,211);
+            paired(b,m,eye.subtract(forward.multiply(.12)),eye.add(forward.multiply(.10)).add(up.multiply(.07)),.038,CORE,248);
+            var horn=brow.subtract(forward.multiply(.34)).add(wing.multiply(.27)).add(up.multiply(.24));
+            faceted(b,m,rear,brow,horn,horn,FLAME,214);
         }
+    }
+    private static void faceted(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d c,Vec3d d,Vec3d z,int color,int alpha){
+        colored(b,m,a,color,alpha);colored(b,m,c,color,alpha);colored(b,m,d,color,alpha);colored(b,m,z,color,alpha);
+    }
+    private static void sweep(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d flat,Vec3d side,Vec3d dims,double t,boolean low){
+        // Transverse slash smears across the confirmed box rather than pushing a flat crescent toward the eye.
+        int segments=low?10:18;
+        double reach=Math.clamp(.22+2*t,0,1), fade=Math.max(0,1-t);
+        for(int layer=0;layer<(low?1:2);layer++){
+            double end=reach*(layer==0?1:.84);
+            Vec3d last=null;
+            for(int i=0;i<=segments;i++){
+                double u=i/(double)segments*end,edge=u*2-1;
+                double arch=Math.max(0,1-edge*edge);
+                var point=at.add(side.multiply(edge*dims.x*.50))
+                    .add(flat.multiply(dims.z*(.21+.56*arch+Math.min(.20,t*.39)-layer*.075)))
+                    .add(0,dims.y*(edge*.39+.10*arch-layer*.085),0);
+                if(last!=null)paired(b,m,last,point,(layer==0?.13:.08)*(.4+.6*arch),
+                    layer==0?FLAME:EMBER,(int)((layer==0?234:122)*fade));
+                last=point;
+            }
+        }
+    }
+    private static void vortex(BufferBuilder b,Matrix4f m,Vec3d at,double radius,double age,double t,boolean startup,boolean low){
+        int arms=low?3:5,steps=low?8:15;
+        double spin=age*(startup?.095:.21);
+        for(int i=0;i<arms;i++){
+            double rotation=spin+i*Math.TAU/arms;
+            Vec3d last=null;
+            for(int j=0;j<=steps;j++){
+                double u=j/(double)steps;
+                double r=radius*(startup?.17+(.30+.49*t)*u:.16+.80*u);
+                double theta=rotation+u*(startup?1.7:2.65);
+                double wobble=.18*Math.sin(theta*2+age*.38);
+                double height=startup?.04+.22*(1-u):.10+1.72*(1-u)*(1-u)+wobble;
+                var point=radial(at,theta,r,height);
+                if(last!=null)paired(b,m,last,point,(startup?.058:.112)*(1-u*.62),startup?EMBER:FLAME,
+                    (int)((startup?104+76*t:214-85*u)*Math.min(1,(1-t)*(startup?12:5))));
+                last=point;
+            }
+        }
+    }
+    private static void shards(BufferBuilder b,Matrix4f m,Vec3d at,double age,double radius,int count,double height){
+        double t=age/19;
+        for(int i=0;i<count;i++){
+            double theta=i*2.399963;
+            double r=.08+radius*t*(.55+((i*.38)%1)*.45);
+            double rise=.15+height*(1.3*t-t*t)*(.55+((i*.71)%1)*.65);
+            var a=radial(at,theta,r,rise);
+            var z=radial(at,theta,r+.18+radius*.10,rise+.23);
+            paired(b,m,a,z,.09,EMBER,(int)(225*Math.max(0,1-t)));
+        }
+    }
+    private static void shock(BufferBuilder b,Matrix4f m,Vec3d at,double radius,double age,double duration,int count,int color){
+        if(age>=duration)return;
+        double t=Math.clamp(age/duration,0,1),r=radius*(.15+.85*(1-(1-t)*(1-t)));
+        for(int i=0;i<count;i++){
+            var a=radial(at,i*Math.TAU/count,r,.12+.30*(1-t));
+            var z=radial(at,(i+.74)*Math.TAU/count,r,.13+.29*(1-t));
+            filament(b,m,a,z,.09*(1.2-t),color,(int)(218*(1-t)));
+        }
+    }
+    private static Vec3d radial(Vec3d pos,double angle,double radius,double height){
+        return pos.add(Math.cos(angle)*radius,height,Math.sin(angle)*radius);
+    }
+    private static void paired(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,double width,int color,int alpha){
+        filament(b,m,a,z,width,color,alpha);
+        filament(b,m,a,z,width*.32,CORE,Math.min(255,alpha+21));
+    }
+    private static void filament(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,double width,int color,int alpha){
+        if(alpha<=0)return;
+        var axis=z.subtract(a).normalize();
+        var n=axis.crossProduct(new Vec3d(0,1,0)).normalize();
+        if(n.lengthSquared()==0)n=new Vec3d(1,0,0);
+        band(b,m,a,z,n.multiply(width),color,alpha);
+        band(b,m,a,z,axis.crossProduct(n).multiply(width),color,alpha);
+    }
+    private static void band(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,Vec3d n,int color,int alpha){
+        colored(b,m,a.subtract(n),color,alpha);colored(b,m,z.subtract(n),color,alpha);
+        colored(b,m,z.add(n),color,alpha);colored(b,m,a.add(n),color,alpha);
+    }
+    private static void colored(BufferBuilder b,Matrix4f m,Vec3d p,int color,int alpha){
+        b.vertex(m,(float)p.x,(float)p.y,(float)p.z).color(color>>16&255,color>>8&255,color&255,Math.clamp(alpha,0,255));
     }
     private static void plane(BufferBuilder b,Matrix4f m,Vec3d center,Vec3d u,Vec3d v,int alpha){
         vertex(b,m,center.subtract(u).subtract(v),0,1,alpha);vertex(b,m,center.add(u).subtract(v),1,1,alpha);

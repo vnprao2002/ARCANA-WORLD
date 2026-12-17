@@ -77,7 +77,8 @@ public final class SpellTasks {
         var dimensions=new Vec3d(c.program.value("radius")*2,height,c.program.value("radius")*2);
         var visualId=UUID.randomUUID();
         var position=new Vec3d[]{target.add(0,height,0)};
-        SpellVisuals.main(c,SpellVisualPayload.TELEGRAPH,target,duration+1);
+        // The landing marker stays up during descent, without replaying the windup.
+        SpellVisuals.send(c,c.id,SpellVisualPayload.TELEGRAPH,target,Vec3d.ZERO,dimensions,duration+1);
         SpellVisuals.send(c,visualId,SpellVisualPayload.RELEASE,position[0],direction,dimensions,duration);
         add(c,Kind.PROJECTILE,age->{
             if(!c.world.isChunkLoaded(BlockPos.ofFloored(target)))return false;

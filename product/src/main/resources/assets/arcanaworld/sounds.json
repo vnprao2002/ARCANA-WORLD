@@ -13,5 +13,40 @@
     "sounds": [
       "arcanaworld:ui/mana_depleted"
     ]
+  },
+  "skill.fire.vortex_release": {
+    "sounds": [
+      "arcanaworld:magic/fire/vortex_release"
+    ]
+  },
+  "skill.fire.serpent_gather": {
+    "sounds": [
+      "arcanaworld:magic/fire/serpent_gather"
+    ]
+  },
+  "skill.fire.serpent_release": {
+    "sounds": [
+      "arcanaworld:magic/fire/serpent_release"
+    ]
+  },
+  "skill.fire.serpent_impact": {
+    "sounds": [
+      "arcanaworld:magic/fire/serpent_impact"
+    ]
+  },
+  "skill.fire.meteor_gather": {
+    "sounds": [
+      "arcanaworld:magic/fire/meteor_gather"
+    ]
+  },
+  "skill.fire.meteor_fall": {
+    "sounds": [
+      "arcanaworld:magic/fire/meteor_fall"
+    ]
+  },
+  "skill.fire.meteor_impact": {
+    "sounds": [
+      "arcanaworld:magic/fire/meteor_impact"
+    ]
   }
 }
