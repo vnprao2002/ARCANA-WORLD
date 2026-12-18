@@ -1,0 +1,57 @@
+{
+  "scope": "ELEVEN_REAL_CLIENT_FRAMEBUFFER_CASES; ENGLISH_VIETNAMESE_RELOAD_SMALL_WINDOW; NO_FULL_ART_OR_GAMEPLAY_ACCEPTANCE",
+  "files": [
+    {
+      "source": "run-interface-validation/interface-validation.json",
+      "sha256": "ddcedbbd9f31bec0178ec1d115d5321e42a90c779e0f30c4311502375c16232c"
+    },
+    {
+      "source": "art-localization-runtime.log",
+      "sha256": "3bb0561ffd25be3a0b48e58edef9fb5a86c72a6951616c366881ee2304a8d46c"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_0.png",
+      "sha256": "3d1a1233eee62fdc0faf724fa38d7aada4c4181918b412583ecc3269c35cf08f"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_1.png",
+      "sha256": "a36e9a3976d4814ee059bbc1acbba601c3797504a12370e367afa2712b4b266d"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_10.png",
+      "sha256": "cb1a96e1e2da3ebc20d845527ad84fab79ed58c310afdd30188bce69ff04a973"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_2.png",
+      "sha256": "48f2cb832ed11f54c4c841acf9cc30006bcfca9eccddfb7477210e9f7b517f26"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_3.png",
+      "sha256": "a52b407b2b1ef1bc1c861cfa458a1a14073d6b9ea8b53dfdaf4e15eac8094677"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_4.png",
+      "sha256": "27a1e4f17310f83dca0190e6d6d75e73c4d91e24fffa36a112f194ad4c028146"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_5.png",
+      "sha256": "eb9bd2e5d88c9a081ff70618f7ed767b4855070a9113cb04865f8a1b4d74c02c"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_6.png",
+      "sha256": "3abb9902540e80048111a02e4cac0b20723892289e0fc9df3cdece967a4d43e5"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_7.png",
+      "sha256": "0994309fabcbf0997c8ab2c9230f3769db89960bc5b88f2d4ff60e97b32ce963"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_8.png",
+      "sha256": "17c0b6b6d6df706809bb519d528023ad6760480632bf424c587cc8568a7dbe28"
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_9.png",
+      "sha256": "a17371d9f007205863d03abdbb13f66405a3e36458ca7ba26508efb07f44bc54"
+    }
+  ]
+}

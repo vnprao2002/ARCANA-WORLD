@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:plant_thorn_dart",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "ORGANIC_PROJECTILE",
+  "damage": 7,
+  "max_targets": 1,
+  "width": 0.4,
+  "heal_on_hit": 1
+}

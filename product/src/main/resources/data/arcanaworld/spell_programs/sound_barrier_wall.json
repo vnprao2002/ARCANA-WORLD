@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:sound_barrier_wall",
+  "parameter_status": "STARTING_VALUE",
+  "range": 3.5,
+  "shape": "DOME",
+  "damage": 6,
+  "max_targets": 16,
+  "radius": 3.5,
+  "duration": 60,
+  "projectile_resistance": 0.5
+}

@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:wind_slipstream_dash",
+  "parameter_status": "STARTING_VALUE",
+  "range": 10,
+  "shape": "DASH",
+  "damage": 5,
+  "max_targets": 16,
+  "width": 1.5,
+  "height": 1.8,
+  "length": 10,
+  "slow": 0.25,
+  "slow_ticks": 40
+}

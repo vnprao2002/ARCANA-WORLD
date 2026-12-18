@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:wind_typhoon_vortex",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "RECURSIVE_VORTEX",
+  "damage": 11,
+  "max_targets": 10,
+  "radius": 3,
+  "child_radius": 2,
+  "children": 4,
+  "dps": 2.5,
+  "duration": 80
+}

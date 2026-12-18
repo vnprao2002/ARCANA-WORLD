@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:spatial_reality_severance",
+  "parameter_status": "STARTING_VALUE",
+  "range": 22,
+  "shape": "REALITY_CLEAVE",
+  "damage": 46,
+  "max_targets": 16,
+  "width": 8,
+  "height": 3,
+  "length": 22,
+  "pull": 0.08,
+  "armor_pen": 0.3
+}

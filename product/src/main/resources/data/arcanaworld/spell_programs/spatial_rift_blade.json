@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:spatial_rift_blade",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "RIFT_LINE",
+  "damage": 9.2,
+  "max_targets": 3,
+  "width": 2.5,
+  "height": 0.8,
+  "length": 16,
+  "armor_pen": 0.2
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:50" hostname="DESKTOP-KFVSADD" time="0.076">
+  <properties/>
+  <testcase name="testServerSideValidationRejectsUnawakenedSchool()" classname="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" time="0.061"/>
+  <testcase name="testPayloadIdMatchesArchitecture()" classname="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" time="0.001"/>
+  <testcase name="testServerSideValidationAuthorizedSchool()" classname="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" time="0.001"/>
+  <testcase name="testServerSideValidationHandlesNullGracefully()" classname="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" time="0.0"/>
+  <testcase name="testServerSideValidationRejectsNonCanonicalSchool()" classname="com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

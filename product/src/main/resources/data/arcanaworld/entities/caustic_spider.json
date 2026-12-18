@@ -1,0 +1,14 @@
+{
+  "entity_id":"arcanaworld:caustic_spider",
+  "entity_category":"ELITE_MUTANT",
+  "loot_table_id":"arcanaworld:entities/caustic_spider",
+  "despawn_rule":"NATURAL_DISTANCE_DESPAWN",
+  "max_hp":56.0,"armor":2.0,"attack_damage":6.5,"move_speed":0.34,
+  "follow_range":24.0,"knockback_resistance":0.0,"target_scan_range":16.0,
+  "melee_interval_ticks":24,"telegraph_ticks":16,
+  "pounce_range":6.0,"pounce_cooldown_ticks":160,
+  "acid_range":10.0,"acid_cooldown_ticks":240,
+  "acid_armor_reduction":0.15,"acid_slow":0.40,"acid_duration_ticks":70,
+  "fire_multiplier":1.40,"poison_multiplier":0.20,
+  "parameter_status":"STARTING_VALUE"
+}

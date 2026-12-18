@@ -1,0 +1,120 @@
+{
+  "status": "FRAME_SEQUENCE_CAPTURED",
+  "world": "playable_validation_d730be89",
+  "perspective": "front",
+  "f5NativeKeyPulses": 2,
+  "sameCastInstance": 3,
+  "frames": [
+    true,
+    true,
+    true
+  ],
+  "evidence": [
+    {
+      "tick": 221,
+      "kind": "stage",
+      "value": "JOIN"
+    },
+    {
+      "tick": 268,
+      "kind": "stage",
+      "value": "WALK"
+    },
+    {
+      "tick": 305,
+      "kind": "stage",
+      "value": "SETTLE"
+    },
+    {
+      "tick": 345,
+      "kind": "stage",
+      "value": "CAST"
+    },
+    {
+      "tick": 346,
+      "kind": "stage",
+      "value": "CAPTURE"
+    },
+    {
+      "tick": 346,
+      "kind": "frame",
+      "value": "instance\u003d1, age\u003d6.1600027, camera\u003dTHIRD_PERSON_FRONT"
+    },
+    {
+      "tick": 349,
+      "kind": "screenshot",
+      "value": "playable_validation_d730be89_front_95cec75f_attempt_1_late.png"
+    },
+    {
+      "tick": 418,
+      "kind": "release",
+      "value": "Actual server release received"
+    },
+    {
+      "tick": 438,
+      "kind": "attempt",
+      "value": "1:[false, false, true]"
+    },
+    {
+      "tick": 438,
+      "kind": "stage",
+      "value": "CAST"
+    },
+    {
+      "tick": 439,
+      "kind": "stage",
+      "value": "CAPTURE"
+    },
+    {
+      "tick": 480,
+      "kind": "release",
+      "value": "Actual server release received"
+    },
+    {
+      "tick": 481,
+      "kind": "frame",
+      "value": "instance\u003d3, age\u003d0.1800046, camera\u003dFIRST_PERSON"
+    },
+    {
+      "tick": 482,
+      "kind": "frame",
+      "value": "instance\u003d3, age\u003d1.5200046, camera\u003dFIRST_PERSON"
+    },
+    {
+      "tick": 484,
+      "kind": "frame",
+      "value": "instance\u003d3, age\u003d3.1800046, camera\u003dFIRST_PERSON"
+    },
+    {
+      "tick": 487,
+      "kind": "screenshot",
+      "value": "playable_validation_d730be89_front_95cec75f_attempt_2_early.png"
+    },
+    {
+      "tick": 487,
+      "kind": "screenshot",
+      "value": "playable_validation_d730be89_front_95cec75f_attempt_2_middle.png"
+    },
+    {
+      "tick": 489,
+      "kind": "screenshot",
+      "value": "playable_validation_d730be89_front_95cec75f_attempt_2_late.png"
+    },
+    {
+      "tick": 500,
+      "kind": "attempt",
+      "value": "2:[true, true, true]"
+    },
+    {
+      "tick": 500,
+      "kind": "stage",
+      "value": "AFTER"
+    },
+    {
+      "tick": 510,
+      "kind": "screenshot",
+      "value": "playable_validation_d730be89_front_95cec75f_attempt_2_after.png"
+    }
+  ],
+  "scope": "REAL_INTEGRATED_CLIENT; EXISTING_COMPLETED_DISPOSABLE_WORLD; NORMAL_MOVEMENT/F5/Q; UNARMED_CLEAR_VIEW; NO_GAMEPLAY_GRANTS_OR_MULTIPLAYER_ACCEPTANCE"
+}

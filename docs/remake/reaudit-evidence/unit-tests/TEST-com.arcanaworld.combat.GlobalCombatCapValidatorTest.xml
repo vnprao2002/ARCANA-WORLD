@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.combat.GlobalCombatCapValidatorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:52:51" hostname="DESKTOP-KFVSADD" time="0.031">
+  <properties/>
+  <testcase name="Global combat damage reduction and armor penetration caps are enforced" classname="com.arcanaworld.combat.GlobalCombatCapValidatorTest" time="0.009"/>
+  <testcase name="Boss diminishing CC follows 100% -&gt; 50% -&gt; 25% -&gt; 8.0s immunity" classname="com.arcanaworld.combat.GlobalCombatCapValidatorTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

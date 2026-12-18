@@ -1,0 +1,9 @@
+{
+  "status": "CANDIDATE_NOT_ART_ACCEPTED",
+  "generator": "product/tools/author_effects.py",
+  "inputs": "Original equations, deterministic noise and authored color palette; no external samples",
+  "material_contract": "File03 Spark Slash + current VFX_ART_DIRECTION; geometry stays cosmetic",
+  "audio": "Original mono PCM 44.1kHz 16-bit sources, exported and verified as OGG/Vorbis",
+  "encoder": "SoundFile0.13.1, workspace-only official PyPI Windows wheel; SHA256 1e70a05a0626524a69e9f0f4dd2ec174b4e9567f4d8b6c11d38b5c289be36ee9",
+  "limitations": "Minecraft renderer/confirmed-hit routing exists; final motion, mix and art acceptance remain pending"
+}

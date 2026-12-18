@@ -1,4 +1,5 @@
 package com.arcanaworld;
+import com.arcanaworld.runtime.ArcanaRuntime;
 
 import net.fabricmc.api.ModInitializer;
 import com.arcanaworld.network.BossTelegraphS2CPayload;
@@ -49,6 +50,10 @@ public final class ArcanaWorld implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) {
+            com.arcanaworld.runtime.ArcanaRuntime.initialize();
+            return;
+        }
         ArcanaServerConfig.load(java.nio.file.Paths.get("config", "arcanaworld", "server.json"));
         ArcanaDebugCommand.register();
         ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(ArcanaDataLoaders.INSTANCE);

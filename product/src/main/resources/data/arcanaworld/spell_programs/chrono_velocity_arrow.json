@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:chrono_velocity_arrow",
+  "parameter_status": "STARTING_VALUE",
+  "range": 26,
+  "shape": "DELAYED_RAY",
+  "damage": 9,
+  "max_targets": 2,
+  "width": 0.4,
+  "length": 26
+}

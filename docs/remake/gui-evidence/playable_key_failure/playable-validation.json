@@ -1,0 +1,77 @@
+{
+  "status": "FAIL",
+  "world": "playable_validation_4050ab34",
+  "acceptedCasts": 0,
+  "confirmedReleases": 0,
+  "normalKeybindingPulses": 4,
+  "screenshotsRequested": 4,
+  "screenshotsSavedAtReport": 4,
+  "evidence": [
+    {
+      "tick": 564,
+      "kind": "stage",
+      "value": "JOIN"
+    },
+    {
+      "tick": 590,
+      "kind": "actualPlayer",
+      "value": "net.minecraft.client.network.ClientPlayerEntity"
+    },
+    {
+      "tick": 590,
+      "kind": "stage",
+      "value": "OFFICIAL"
+    },
+    {
+      "tick": 656,
+      "kind": "stage",
+      "value": "NEW_DIALOG"
+    },
+    {
+      "tick": 676,
+      "kind": "stage",
+      "value": "REGISTERED"
+    },
+    {
+      "tick": 679,
+      "kind": "stage",
+      "value": "READY_DIALOG"
+    },
+    {
+      "tick": 680,
+      "kind": "screenshot",
+      "value": "registration_new.png"
+    },
+    {
+      "tick": 681,
+      "kind": "screenshot",
+      "value": "registration_ready.png"
+    },
+    {
+      "tick": 699,
+      "kind": "stage",
+      "value": "STARTED"
+    },
+    {
+      "tick": 700,
+      "kind": "stage",
+      "value": "FIGHT"
+    },
+    {
+      "tick": 702,
+      "kind": "screenshot",
+      "value": "training_started.png"
+    },
+    {
+      "tick": 920,
+      "kind": "error",
+      "value": "java.lang.IllegalStateException: No real Spark Slash release observed"
+    },
+    {
+      "tick": 920,
+      "kind": "screenshot",
+      "value": "training_completed.png"
+    }
+  ],
+  "scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE"
+}

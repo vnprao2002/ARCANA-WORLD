@@ -4,3 +4,24 @@ run/
 tools/
 *.iml
 .idea/
+run-r2-server/
+run-r2-client/
+run-r2-gametest/
+run-runtime-server/
+run-runtime-client/
+run-runtime-gametest/
+run-recovery-validation/
+docs/remake/reaudit-evidence/transactions/profile/jfr-events.json
+run-interface-validation/
+run-playable-validation/
+
+# Local authoring/build logs; curated evidence is retained under docs/remake/gui-evidence.
+/art-*.log
+/asset-catalog-audit.log
+/content-build.log
+/content-gametest.log
+/interface-build.log
+/interface-runtime.log
+/interface-probe.log
+/playable-client.log
+/playable-thread-dump.txt

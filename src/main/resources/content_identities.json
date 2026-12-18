@@ -1,0 +1,342 @@
+[
+  {
+    "id": "arcanaworld:blood_boiling_surge",
+    "school": "arcanaworld:blood",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:blood_crimson_dragon",
+    "school": "arcanaworld:blood",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:blood_spike_lance",
+    "school": "arcanaworld:blood",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:blood_tether_curse",
+    "school": "arcanaworld:blood",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:chaos_entropy_bolt",
+    "school": "arcanaworld:chaos",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:chaos_entropy_nova",
+    "school": "arcanaworld:chaos",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:chaos_genesis_collapse",
+    "school": "arcanaworld:chaos",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:chaos_rift_trap",
+    "school": "arcanaworld:chaos",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:chrono_absolute_stasis",
+    "school": "arcanaworld:chrono",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:chrono_deceleration_zone",
+    "school": "arcanaworld:chrono",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:chrono_paradox_reversal",
+    "school": "arcanaworld:chrono",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:chrono_velocity_arrow",
+    "school": "arcanaworld:chrono",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:earth_bulwark_wall",
+    "school": "arcanaworld:earth",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:earth_continental_fracture",
+    "school": "arcanaworld:earth",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:earth_pebble_burst",
+    "school": "arcanaworld:earth",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:earth_spike_line",
+    "school": "arcanaworld:earth",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:fire_meteor_cataclysm",
+    "school": "arcanaworld:fire",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:fire_serpent_surge",
+    "school": "arcanaworld:fire",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:fire_spark_slash",
+    "school": "arcanaworld:fire",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:fire_thermal_vortex",
+    "school": "arcanaworld:fire",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:gravity_event_horizon",
+    "school": "arcanaworld:gravity",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:gravity_pulse_blast",
+    "school": "arcanaworld:gravity",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:gravity_singularity_pull",
+    "school": "arcanaworld:gravity",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:gravity_zero_field",
+    "school": "arcanaworld:gravity",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:ice_absolute_zero",
+    "school": "arcanaworld:ice",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:ice_blizzard_nova",
+    "school": "arcanaworld:ice",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:ice_glacial_wall",
+    "school": "arcanaworld:ice",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:ice_shard_flurry",
+    "school": "arcanaworld:ice",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:light_beam_lance",
+    "school": "arcanaworld:light",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:light_divine_retribution",
+    "school": "arcanaworld:light",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:light_purifying_bloom",
+    "school": "arcanaworld:light",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:light_solar_flare",
+    "school": "arcanaworld:light",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:lightning_flash_step",
+    "school": "arcanaworld:lightning",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:lightning_jolt",
+    "school": "arcanaworld:lightning",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:lightning_pylon_array",
+    "school": "arcanaworld:lightning",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:lightning_thunder_lance",
+    "school": "arcanaworld:lightning",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:metal_colossus_aegis",
+    "school": "arcanaworld:metal",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:metal_magnetic_grasp",
+    "school": "arcanaworld:metal",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:metal_shrapnel_needle",
+    "school": "arcanaworld:metal",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:metal_sword_storm",
+    "school": "arcanaworld:metal",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:plant_bramble_patch",
+    "school": "arcanaworld:plant",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:plant_grasping_roots",
+    "school": "arcanaworld:plant",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:plant_primeval_grove",
+    "school": "arcanaworld:plant",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:plant_thorn_dart",
+    "school": "arcanaworld:plant",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:poison_acid_spit",
+    "school": "arcanaworld:poison",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:poison_epidemic_burst",
+    "school": "arcanaworld:poison",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:poison_miasma_veil",
+    "school": "arcanaworld:poison",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:poison_plague_deluge",
+    "school": "arcanaworld:poison",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:shadow_dagger_strike",
+    "school": "arcanaworld:shadow",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:shadow_eclipse_annihilation",
+    "school": "arcanaworld:shadow",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:shadow_grave_grasp",
+    "school": "arcanaworld:shadow",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:shadow_mirage_slash",
+    "school": "arcanaworld:shadow",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:sound_barrier_wall",
+    "school": "arcanaworld:sound",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:sound_cacophony_ruin",
+    "school": "arcanaworld:sound",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:sound_resonance_shatter",
+    "school": "arcanaworld:sound",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:sound_ripple_dart",
+    "school": "arcanaworld:sound",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:spatial_gate_barrage",
+    "school": "arcanaworld:spatial",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:spatial_reality_severance",
+    "school": "arcanaworld:spatial",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:spatial_rift_blade",
+    "school": "arcanaworld:spatial",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:spatial_swap_matrix",
+    "school": "arcanaworld:spatial",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:water_bubble_prison",
+    "school": "arcanaworld:water",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:water_jet_needle",
+    "school": "arcanaworld:water",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:water_leviathan_maelstrom",
+    "school": "arcanaworld:water",
+    "tier": 4
+  },
+  {
+    "id": "arcanaworld:water_tidal_wave",
+    "school": "arcanaworld:water",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:wind_razor_blade",
+    "school": "arcanaworld:wind",
+    "tier": 1
+  },
+  {
+    "id": "arcanaworld:wind_slipstream_dash",
+    "school": "arcanaworld:wind",
+    "tier": 2
+  },
+  {
+    "id": "arcanaworld:wind_typhoon_vortex",
+    "school": "arcanaworld:wind",
+    "tier": 3
+  },
+  {
+    "id": "arcanaworld:wind_vacuum_tempest",
+    "school": "arcanaworld:wind",
+    "tier": 4
+  }
+]

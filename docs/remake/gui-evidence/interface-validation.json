@@ -1,0 +1,12 @@
+{
+  "Scope": "STATIC_RESOURCE_VALIDATION_ONLY",
+  "Errors": [],
+  "SpriteCount": 66,
+  "LocalizedKeys": 69,
+  "ProtectedFiles": 1625,
+  "ProtectedChanged": [],
+  "AtlasSHA256": "2cee369eb915651c46fcd10edeb38b2780ddf90d1a53afdc1110235a824cdcc5",
+  "Runtime": "PENDING",
+  "Multiplayer": "BLOCKED_OWNER_DEFERRED_EULA",
+  "FullR2Acceptance": "PENDING"
+}

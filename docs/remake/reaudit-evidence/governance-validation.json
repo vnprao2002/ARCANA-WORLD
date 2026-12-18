@@ -1,0 +1,12 @@
+{
+  "Checks": "SCOPED_GOVERNANCE_NOT_FULL_ACCEPTANCE",
+  "Errors": [],
+  "ProtectedFiles": 1625,
+  "ProtectedChanged": [],
+  "BaselineFiles": 2186,
+  "BaselineZipMembersVerified": true,
+  "BaselineZipSHA256": "047410b2ce6ae9c861572779937853329244f84a729df7c63ae42677d21d0772",
+  "OriginalRoadmapSHA256": "27733401994f357ae5c899505660e68e09e70824244838e1c72714077b5c844e",
+  "Mirrors": 16,
+  "FullR2Acceptance": false
+}

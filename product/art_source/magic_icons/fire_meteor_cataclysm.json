@@ -1,0 +1,163 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "ee8141",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          29
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          29,
+          25
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          2
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          29,
+          7
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          7,
+          29
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "polygon",
+      "points": [
+        [
+          7,
+          12
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          10,
+          21
+        ]
+      ],
+      "color": "main"
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          19,
+          12
+        ],
+        [
+          26,
+          5
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          20,
+          17
+        ],
+        [
+          27,
+          11
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          8,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          21,
+          23
+        ]
+      ],
+      "color": "light",
+      "width": 2
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

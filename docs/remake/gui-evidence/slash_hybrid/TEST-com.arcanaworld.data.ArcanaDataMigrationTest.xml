@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.data.ArcanaDataMigrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:33" hostname="DESKTOP-KFVSADD" time="0.072">
+  <properties/>
+  <testcase name="testLegacySaveWithoutSchemaMigratesToVersion2()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.008"/>
+  <testcase name="testMalformedSchemaVersionHandledSafely()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.009"/>
+  <testcase name="testMigrationIsIdempotent()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.0"/>
+  <testcase name="testPreservesExistingLegacyUnrecognizedDataWithoutOverwriting()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.0"/>
+  <testcase name="testPreservesRootKeysForLegacyReaders()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.002"/>
+  <testcase name="testCandidateAliasesInIsolatedMode()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.007"/>
+  <testcase name="testNestedCompoundsAndListsPreservedExactTypes()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.022"/>
+  <testcase name="testFutureSchemaVersionPreservedWithoutDowngrade()" classname="com.arcanaworld.data.ArcanaDataMigrationTest" time="0.012"/>
+  <system-out><![CDATA[[12:28:33] [Test worker/WARN]: [ARC-ERR-MIG-002] Malformed schema_version tag encountered; falling back to schema version 1
+[12:28:33] [Test worker/WARN]: [ARC-ERR-MIG-001] NBT data has schema_version 5 newer than current 2; preserving without downgrade
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

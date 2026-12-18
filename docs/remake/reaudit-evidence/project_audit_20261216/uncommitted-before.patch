@@ -1,0 +1,273 @@
+diff --git a/docs/DESIGN_DECISION_LOG.md b/docs/DESIGN_DECISION_LOG.md
+index a9f6ff4..499b5ee 100644
+--- a/docs/DESIGN_DECISION_LOG.md
++++ b/docs/DESIGN_DECISION_LOG.md
+@@ -182,3 +182,13 @@ The Owner rejects the initial first-playable GUI and rough assets as final produ
+ ## OAD-VFX-01 — Bounded hybrid VFX production (Owner instruction, 2026-12-16)
+ 
+ Use authored PNG flame/trail/impact material, Java world-space motion/geometry, and complementary Minecraft particles/audio. Correct Spark Slash's obvious stationary-stamp/thin-thread defects in one bounded pass without changing gameplay. Preserve source assets and native instance budgets; confirmed-hit presentation comes from the server. Reuse only components needed now, then expand alongside subsequent content. Do not construct another parallel VFX framework or implement future phases prematurely. Remaining minor visual polish stays ART_REVIEW_PENDING; resume first-playable gameplay/durability acceptance instead of repeatedly perfecting one skill. This instruction preserves R0–R9, R4 five-skill validation and R5 presentation work; it does not approve current art or waive runtime/crash/multiplayer gates.
++
++## OAD-PRODUCTION-01 — Full-content production and current correction (Owner instruction, 2026-12-16)
++
++Owner's master correction retains the full R0–R9 catalog, domain-based naming, independent technical/art acceptance and AI-authored editable assets. Do not treat a sample, registry coverage or test count as group completion. Each production batch has exact IDs, dependencies, acceptance and a stop point. Do not open R4 without the existing authorization gate. Preserve legacy, protected files and registry/save/network identities.
++
++Current priority: audit current source/doc authority; preserve the hybrid Spark Slash witness but keep its rejected main silhouette ART_REVIEW_PENDING; verify loan/reward receipt/inventory crash consistency with the existing transaction protocol; then assess remaining R3 blockers and milestone readiness. No endless Spark Slash/framework loop, no premature art acceptance, no newly invented gameplay defaults. The latest visual request specifies a coherent textured flame crescent and animated fire material as the primary shape, with directional embers/impact/audio as support. No increase to damage/range/hitbox or removal of legitimate combat feedback is approved.
++
++Two-client validation remains Owner-deferred while EULA is unresolved; full-load workload remains dependent on actual later content. These are not waived Full R2/R3 acceptance gates. No mandatory Blockbench delegation without a suitable failed AI attempt and complete handoff specification.
++
++Source: Owner attachment d7ac1a02-7d69-416d-9c77-bce99f398b14, SHA256 b40fc2accaec73aeb2c6c23b98a6190047c185a45a9cd3bc602c7962041e31ee. Screenshots are reference art, not production assets or in-game evidence.
+diff --git a/docs/integrated_rework/DESIGN_DECISION_LOG.md b/docs/integrated_rework/DESIGN_DECISION_LOG.md
+index a9f6ff4..499b5ee 100644
+--- a/docs/integrated_rework/DESIGN_DECISION_LOG.md
++++ b/docs/integrated_rework/DESIGN_DECISION_LOG.md
+@@ -182,3 +182,13 @@ The Owner rejects the initial first-playable GUI and rough assets as final produ
+ ## OAD-VFX-01 — Bounded hybrid VFX production (Owner instruction, 2026-12-16)
+ 
+ Use authored PNG flame/trail/impact material, Java world-space motion/geometry, and complementary Minecraft particles/audio. Correct Spark Slash's obvious stationary-stamp/thin-thread defects in one bounded pass without changing gameplay. Preserve source assets and native instance budgets; confirmed-hit presentation comes from the server. Reuse only components needed now, then expand alongside subsequent content. Do not construct another parallel VFX framework or implement future phases prematurely. Remaining minor visual polish stays ART_REVIEW_PENDING; resume first-playable gameplay/durability acceptance instead of repeatedly perfecting one skill. This instruction preserves R0–R9, R4 five-skill validation and R5 presentation work; it does not approve current art or waive runtime/crash/multiplayer gates.
++
++## OAD-PRODUCTION-01 — Full-content production and current correction (Owner instruction, 2026-12-16)
++
++Owner's master correction retains the full R0–R9 catalog, domain-based naming, independent technical/art acceptance and AI-authored editable assets. Do not treat a sample, registry coverage or test count as group completion. Each production batch has exact IDs, dependencies, acceptance and a stop point. Do not open R4 without the existing authorization gate. Preserve legacy, protected files and registry/save/network identities.
++
++Current priority: audit current source/doc authority; preserve the hybrid Spark Slash witness but keep its rejected main silhouette ART_REVIEW_PENDING; verify loan/reward receipt/inventory crash consistency with the existing transaction protocol; then assess remaining R3 blockers and milestone readiness. No endless Spark Slash/framework loop, no premature art acceptance, no newly invented gameplay defaults. The latest visual request specifies a coherent textured flame crescent and animated fire material as the primary shape, with directional embers/impact/audio as support. No increase to damage/range/hitbox or removal of legitimate combat feedback is approved.
++
++Two-client validation remains Owner-deferred while EULA is unresolved; full-load workload remains dependent on actual later content. These are not waived Full R2/R3 acceptance gates. No mandatory Blockbench delegation without a suitable failed AI attempt and complete handoff specification.
++
++Source: Owner attachment d7ac1a02-7d69-416d-9c77-bce99f398b14, SHA256 b40fc2accaec73aeb2c6c23b98a6190047c185a45a9cd3bc602c7962041e31ee. Screenshots are reference art, not production assets or in-game evidence.
+diff --git a/docs/remake/ASSET_QUALITY_REVIEW.md b/docs/remake/ASSET_QUALITY_REVIEW.md
+index 0e4503e..aded33a 100644
+--- a/docs/remake/ASSET_QUALITY_REVIEW.md
++++ b/docs/remake/ASSET_QUALITY_REVIEW.md
+@@ -93,3 +93,14 @@ Only early(age0.08) and late(age3.70) frames of the same cast were captured. Bot
+ Low-load IO still needs investigation:3 transaction samples averaged95.72ms, maximum127.76ms; foundation end-tick maximum114.68ms. These are observations under development instrumentation, not official workload compliance or an established root cause. Preserve durability guarantees when profiling.
+ 
+ Rollback: retain current evidence and uncommitted source snapshot; revert only the bounded slash material/particle/event-hit additions using reviewed file diffs, restoring the pre-change implementation from a saved patch or branch checkpoint. Do not reset the whole worktree, restore protected content wholesale, erase unrelated R3 changes, or run old persistence code against important saves. Use disposable worlds. Current work is uncommitted; source/artifact hashes, rather than HEAD alone, identify this witness.
++
++
++## Owner rejection of the primary flame silhouette — 2026-12-16
++
++The latest Owner review rejects the main composition, not merely its particle density. Retain ART_REVIEW_PENDING with verdict OWNER_REJECTED_MAIN_SILHOUETTE; the technical hybrid witness is preserved but is not positive art acceptance. SpellVisualClient renders only a short head/tail window of SlashSweepGeometry (.35 of the trajectory), with a mostly forward-running path. Combined with rear-camera avatar occlusion this leaves fragments instead of a clear continuous flame blade. No source change is made during the frozen crash matrix.
++
++Required bounded correction: a coherent tapered crescent mesh with a white-yellow core, orange-red flame body and sharp broken tips; authored animated flame material; directional sweep synchronized to the existing server release/native weapon swing. Keep particles subordinate, max150 canonical normal budget, current cast/hit volume and gameplay timing. A38-emission composition is not a global skill budget. The camera must not orient the mesh; an isolated unobstructed cast and a combat sequence must distinguish the primary shape from target/attacker status feedback. An isolated test does not replace the normal gameplay witness.
++
++Source provenance: File03 §7.2 line429 supplies client particle/mesh and150/400 rules; archived arcana_world_2d_png_asset_guidelines.md §6 lines138–149 explains PNG versus behavior and remains reference-only; current Owner instructions explicitly require the hybrid method. No exact historical three-part quotation was found. CausticAcidProjectile.java line26 applies corrosion with default visible status particles; SpellVisualClient's emission path contains no heart/green status emitter. Do not remove legitimate status/damage feedback merely to beautify a capture. Native heart-particle call-site attribution has not been re-traced in this pass.
++
++Production stop rule: finish current loan/reward crash investigation first; do one scoped silhouette correction at the presentation gate, verify a complete motion sequence and retain unresolved art issues explicitly. Do not claim this asset release-ready or turn the requested correction into another VFX engine. No Owner Blockbench escalation is justified by this renderer composition problem.
+diff --git a/docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md b/docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md
+index a24a992..cc1e422 100644
+--- a/docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md
++++ b/docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md
+@@ -1,6 +1,6 @@
+ # First playable content manifest
+ 
+-Base170d186; branch `codex/first-playable-interface`. Owner permits conditional R3 entry; Full R2 remains PENDING. **Custom content IDs and scoped onboarding are OWNER_APPROVED (OAD-ONBOARDING-01).** The attached Conditional R3 Implementation prompt explicitly requires ID approval before gameplay code. Shared UI components, sprites and a read-only skill-library preview are independently authorized.
++Base170d186; current branch `remake/r2-foundation` (interface work originated on `codex/first-playable-interface`; checkpoint335b1e5). Owner permits conditional R3 entry; Full R2 remains PENDING. **Custom content IDs and scoped onboarding are OWNER_APPROVED (OAD-ONBOARDING-01).** The attached Conditional R3 Implementation prompt explicitly requires ID approval before gameplay code. Shared UI components, sprites and a read-only skill-library preview are independently authorized.
+ 
+ ## Revised custom-content proposal — supersedes rejected Vanilla-first selection
+ 
+diff --git a/docs/remake/R2_OPEN_GATES.md b/docs/remake/R2_OPEN_GATES.md
+index 097cd59..b1d3344 100644
+--- a/docs/remake/R2_OPEN_GATES.md
++++ b/docs/remake/R2_OPEN_GATES.md
+@@ -2,7 +2,7 @@
+ 
+ ## Current tracker after completion audit
+ 
+-**Full R2 Acceptance: PENDING. R3 has not started.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status. Current observations and source hashes are in `reaudit-evidence/acceptance/`; the earlier209-test evidence remains historical.
++**Full R2 Acceptance: PENDING. Conditional R3 is implemented in part, not accepted.** Specs use functional names linked in `REMAKE_MASTER_INDEX.md`. The earlier table below is historical and superseded for current status. Current observations and source hashes are in `reaudit-evidence/acceptance/`; the earlier209-test evidence remains historical.
+ 
+ | Gate | Current state | Evidence / next action |
+ |---|---|---|
+@@ -16,7 +16,7 @@
+ | SAVE-R2 / SAVE-XFILE | PHOENIX_RUNTIME_VALIDATED_TESTED_SCOPE | Frozen c45ff70:23/23scenarios plus2runtime fault probes; precise before/after validation, durable commit, idempotent replay, write fences. No global world/power-loss atomicity claim |
+ | Recovery rehearsal | DISPOSABLE_RUNTIME_VALIDATED / LIVE_WORLD_NOT_RUN | Crash/replay interruption, corrupt journal, ambiguous inventory, actual readonly filesystem failure and successful retry; originals preserved. No important Owner world used |
+ | PERF-R2 | PARTIAL_MEASURED / FULL_WORKLOAD_DEFERRED | Journal/recovery/IO and phase percentiles + JFR captured; synchronous transaction stalls measured. No20players/100actualmachines; ENDtick is not total cost |
+-| SKILL-MAP | R4/R6_DEPENDENCY | Zero production handlers; all unsupported skills rejected |
++| SKILL-MAP | R4/R6_DEPENDENCY | One authorized production Spark Slash handler; other67 unsupported skills rejected. Five-mechanism/full catalog acceptance remains R4/R6 |
+ | PAS-R2 sample implementation | FRAMEWORK_SAMPLES_IMPLEMENTED / EMBEDDED_RUNTIME_VALIDATED | Fire A, Gravity B, Ice C, Lightning D; actual entity damage/attributes/decay, reload and death; see current XML. This is not all17content or real-client lifecycle acceptance |
+ | PAS-R2 transport lifecycle | BLOCKED_REAL_CLIENTS | Embedded actor ACK and explicit teleport completion cannot prove reconnect, ordering or privacy over real transport |
+ | CONFIG | R3_DESIGN_GATES | Awakening probability/cost/burden and manual binding; HoldG already settled |
+@@ -24,7 +24,7 @@
+ | Asset rights/quality | PER_ID_REUSE_AND_RELEASE_GATE | File/geometry candidates are not rights/art approval |
+ | Full content IDs | DESIGN_COMPLETENESS_GATE | Recipe/NPC/quest IDs not fully allocated; SPEC references remain explicit |
+ 
+-## Current measured evidence
++## Historical foundation measurements at170d186 — retained evidence
+ 
+ Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pass22/22; four-passive witness is SEEDED at logical tick1238 then RESTORED at1272. These are embedded actors, not two rendered clients.23coordinated-journal scenarios and2additional real filesystem/ambiguity probes pass at frozen c45ff70. Release JAR excludes test/recovery/protocol-probe harnesses. Protected baseline validation checks1625files, including514production asset files and68skillJSON; see latest governance evidence for exact preservation results.
+ 
+@@ -35,7 +35,7 @@ Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pa
+ | Transaction total, final boot1 |7samples; mean43.855ms/p95,p99,max63.144 | MEASURED_SERVER_THREAD_STALL; outside ENDtick counter |
+ | Journal write, final boot1 |21samples; mean9.713ms/p95 17.632/p99,max17.922 | MEASURED_IO_COST, small scene |
+ | Official20players/100actualmachines | No qualifying scene; R7/R8 content dependencies | DEFERRED_DEPENDENCY / NOT_ACCEPTED |
+-| Client rendering | No actual clients/frame capture | NOT_RUN |
++| Client rendering at170d186 | No actual clients/frame capture at that historical checkpoint | HISTORICAL_NOT_RUN; later single-client evidence below |
+ | Real network cost/order/privacy | Dedicated launch stopped at EULA; no two-client transport | BLOCKED_ENVIRONMENT |
+ | Persistence IO/recovery | Per-process/channel mean,p95,p99,max; raw JFR; real filesystem rejection and retry | PHOENIX_CORRECTNESS_VALIDATED / PERFORMANCE_NOT_FULLY_ACCEPTED |
+ 
+@@ -43,7 +43,21 @@ Build and220unit tests/44suites pass. Two final Minecraft GameTest boots each pa
+ 
+ ## Conditional R3 readiness assessment
+ 
+-The observed Phoenix consistency blocker is repaired and validated within the documented scope. Under current Owner steering, environmental two-client deferral and unavailable R7/R8 workload need not stop all development indefinitely. R3 may be reviewed as CONDITIONAL_FOUNDATION_READY once its exact ID manifest/first-loop scope is settled, with all unverified transport/performance gates carried forward. No R3 code has been implemented, no stage scope was silently changed, and this assessment is not FULL_R2_ACCEPTANCE. Frequent transaction consumers require IO/throughput review before implementation; the current synchronous Phoenix path is not a machine/crafting benchmark.
++The observed Phoenix consistency blocker is repaired and validated within the documented scope. Under current Owner steering, environmental two-client deferral and unavailable R7/R8 workload need not stop all development indefinitely. R3 may be reviewed as CONDITIONAL_FOUNDATION_READY once its exact ID manifest/first-loop scope is settled, with all unverified transport/performance gates carried forward. Conditional R3 is now partially implemented under OAD-UI-01/OAD-ONBOARDING-01; it is not FULL_R2_ACCEPTANCE or full first-playable acceptance. Frequent transaction consumers require IO/throughput review before implementation; the current synchronous Phoenix path is not a machine/crafting benchmark.
++
++## Current first-playable evidence and carried gates — 2026-12-16
++
++Checkpoint335b1e5 contains the approved custom-ID gameplay/assets/shared UI. Checkpoint550eb04 adds onboarding crash probes; probe existence is not a PASS.237unit tests/49suites and27Minecraft GameTests passed; one real development client plus integrated server passed a normal-input loop and graceful world reload. See gui-evidence/slash_hybrid/provenance.json. This does not validate two clients, dedicated transport, abrupt crash or final art.
++
++| Gate | Current state | Next action |
++| --- | --- | --- |
++| Loan issue/revoke/completion | CRASH_VALIDATION_IN_PROGRESS | Separate frozen-JVM before/after participant and recovery probes; exact typed loan/ordinary-spear preservation |
++| Onboarding loot/EXP receipt | CRASH_VALIDATION_IN_PROGRESS | Exact inventory quantities, unique receipt, pending25 EXP and idempotent replay |
++| Spark Slash main silhouette | ART_REVIEW_PENDING / OWNER_REJECTED_CURRENT_COMPOSITION | Replace short ribbon-window composition with coherent flame crescent in a bounded future correction; do not increase particle count or gameplay bounds |
++| Single-client lifecycle | PARTIAL_OBSERVED | Loop/reopen witnessed; death/dimension/reload/crash remain independently scoped |
++| MP / full workload | OWNER_DEFERRED / DEPENDENCY_DEFERRED | Existing EULA decision and actual R7/R8 workloads unchanged |
++
++The38-particle figure is this composition's emission maximum, not the canonical per-skill cap150. Green acid status particles are produced by CausticAcidProjectile's corrosion effect (source line26); SpellVisualClient does not emit heart/green status particles. Keep legitimate combat feedback and evaluate the main silhouette separately. Full R2 and R3 acceptance remain PENDING.
+ 
+ ## Historical tracker at6edfb34 — superseded by the table above
+ 
+diff --git a/docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md b/docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md
+index 3e9eb1b..3dd89df 100644
+--- a/docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md
++++ b/docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md
+@@ -4,6 +4,10 @@ Base6edfb34; current decisions OAD-R2-02/03/04 recorded2026-12-15. Resolved desi
+ 
+ | ID | FileSection | ConflictingValues | Authority | Impact | Resolution | OwnerApprovalStatus |
+ | --- | --- | --- | --- | --- | --- | --- |
++| AUDIT-CHILD-01 | CreatureContentRegistry.java:12; SpellPresentationRegistry.java:11–18 vs completion matrix | Registered acid projectile and particle/sound IDs had no independent tracking rows | Actual source identities; File08 Caustic Spider attack; approved Spark Slash composition | Untracked implementation assets/behavior/acceptance | Add separately classified technical children; never count them as extra catalog mobs/skills/items; per-ID verification remains pending | RESOLVED_TRACKING; no new lore/content approval inferred |
++| AUDIT-CAP-01 | FireSparkSlashHandler.java:26–34 vs File03 §7.2 | Initial suspicion of missing16-target limit was too broad: spec requires a bounded spatial query and sorted N<=16, and this handler already filters geometry then limits3 | Exact File03 §7.2 MaxTargetsPerAoEScan wording | No confirmed target-count violation; expand(5) broad-phase box may do unnecessary work | WITHDRAW the missing-cap claim; review tighter prism AABB/profile in mechanics validation without changing nearest3 selection | CAP_SUSPICION_WITHDRAWN; bounding-box optimization remains unmeasured |
++| AUDIT-LOD-01 | SpellVisualClient.java:57–61/77–82 vs File03 §7.2 | Lowering per-instance allowance150→75 alone does not halve an emission pattern totaling38; geometry LOD and particle density are separate | File03 §7.2 and OAD-VFX-01 | FPS/preset runtime behavior may not match density intent | Verify emission density independently of cap; fix in bounded presentation work without applying a second allowance throttle | OPEN_PRESENTATION_VALIDATION |
++| AUDIT-CURRENT-01 | R2_OPEN_GATES.md lines5/19/38/46; SKILL_EXECUTION_SPEC.md line7; FIRST_PLAYABLE_CONTENT_MANIFEST.md line3 | Current-labelled text still says R3 not started/0 handlers/no clients/old branch vs implementation and native witness | OAD-UI-01, OAD-ONBOARDING-01; checkpoints335b1e5/550eb04 and source/evidence | Agents could repeat foundation work or misread current acceptance | Correct current statuses to1 handler/67 unsupported, partial conditional R3, one-client witness; retain original measurements as historical; art/crash/MP gates stay open | RESOLVED_REPORTING_ONLY; no gameplay change |
+ | ART-TOOL-01 | implementation_plan/06_ASSET_CREATION_PLAN.md §1 lines24–29 vs current Owner asset instructions | Old plan bans Python/PIL PNG authoring; Owner explicitly requests editable scripted pixel art/model JSON and PNG+Java+Minecraft VFX | Current Owner instruction > superseded implementation plan, per Master Index | Tool selection and honest provenance | Scripted original pixel assets permitted; keep old plan unchanged/reference-only; technical and art acceptance independent | RESOLVED_BY_EXPLICIT_OWNER_INSTRUCTION; no new approval inferred |
+ | DOC-01 | Downloads REMAKE_PLAN_R0_R9.md vs repo6edfb34 | Original R0–R9 absent in Git; download says DRAFT | Owner task + original hash | Agents could follow old12-phase plan | Import byte-identical original; functional roadmap with explicit overrides | CLOSED_PROVENANCE; no blanket draft approval |
+ | DOC-02 | docs/ vs docs/integrated_rework/16MDpairs | Two copies; whether divergent unknown before this audit | R1A canonical/mirror policy | Two competing authorities | Compare bytes/SHA/NFC text; keep mirrors, no deletion | CLOSED_CHECK;16pairs identical |
+diff --git a/docs/remake/REMAKE_ROADMAP.md b/docs/remake/REMAKE_ROADMAP.md
+index 884e9b1..7ee8336 100644
+--- a/docs/remake/REMAKE_ROADMAP.md
++++ b/docs/remake/REMAKE_ROADMAP.md
+@@ -19,7 +19,7 @@ Management map for the original R0–R9 scope. Origin: `REMAKE_PLAN_R0_R9_ORIGIN
+ 
+ R2 instruments cost from the start. Official total budget<=3.50ms/tick at20players+100machines cannot be certified from an empty foundation; workload execution depends on the actual content later. The acceptance register must show this dependency, never generate a fake machine benchmark to close it.
+ 
+-Current R2 status: four passive samples are implemented and exercised with actual Minecraft entities. Phoenix SAVE-XFILE is repaired at frozen c45ff70 and passes23coordinated-journal scenarios plus2runtime fault probes; Full R2 remains PENDING. Owner explicitly defers EULA and actual two-development-client transport validation; paid-account purchase is not a prerequisite for the prepared offline development route. Full20-player/100-machine performance and production machine/reward transactions remain later-content dependencies. Current Owner steering permits a conditional R3 readiness review while preserving those gates. This does not implement R3, waive acceptance, or change its exact content scope. R3's approved ID manifest/first-loop boundary must be settled before code; frequent transaction consumers need measured IO/throughput review.
++Current R2 status: four passive samples are implemented and exercised with actual Minecraft entities. Phoenix SAVE-XFILE is repaired at frozen c45ff70 and passes23coordinated-journal scenarios plus2runtime fault probes; Full R2 remains PENDING. Owner explicitly defers EULA and actual two-development-client transport validation; paid-account purchase is not a prerequisite for the prepared offline development route. Full20-player/100-machine performance and production machine/reward transactions remain later-content dependencies. Current Owner steering permits a conditional R3 readiness review while preserving those gates. That foundation-only checkpoint did not implement R3. Later OAD-UI-01/OAD-ONBOARDING-01 and checkpoint335b1e5 authorize/implement its scoped first loop; no acceptance or content scope is waived. Frequent transaction consumers still need measured IO/throughput review.
+ 
+ ## Expansion work packages — scheduling proposal, not a new scope decision
+ 
+@@ -42,3 +42,16 @@ The approved custom-ID loop has passed two actual one-client/integrated-server n
+ ## Bounded presentation production
+ 
+ OAD-VFX-01 requires one bounded correction/verification pass for Spark Slash using PNG + Java + complementary Minecraft effects, then a return to R3 gameplay/durability gates. Do not repeatedly iterate camera fixtures to perfect one skill. Minor art remains ART_REVIEW_PENDING. Extend shared components only when another skill needs them. R4 retains five mechanics; R5 handles presentation refinement; R6 retains the remaining63 active skills and full catalog obligations. No new phase or content cut.
++
++
++## Current bounded production batch — 2026-12-16
++
++Scope is the existing R3 custom-ID loop: fire/fire_spark_slash; arcana_spear; caustic_spider and its technical acid projectile; raw_verdant/caustic_mushroom_extract plus canonical Vanilla String; arcana_npc/registration_official; shared registration/library/HUD. No new school/weapon/mob or R4 handler is authorized by this batch.
++
++1. Audit source/doc authority and correct current-versus-historical status conflicts. Retain complete catalog matrices; technical children do not inflate denominators.
++2. Freeze onboarding crash fixture/source. Test four adapters at PREPARED, inventory-first, mod-state-first and APPLIED; add recovery interruption, injected save failure and corrupt-journal preservation. These are technical embedded actors, not actual multiplayer.
++3. Review remaining first-playable death/reconnect/dimension/reload/lease/loan-integrity checks and the unresolved source/art gaps; do not close them by extrapolation.
++4. Keep the Owner-rejected Spark Slash main silhouette ART_REVIEW_PENDING. Correct it in one bounded presentation pass after technical blockers, preserving stats and particle limits; native complete-motion evidence and Owner art review are independent.
++5. Stop this batch at a documented R3 readiness review. Do not open R4 until authorized; later production packages retain all catalog IDs and require explicit per-ID gameplay/assets/integration/tests/art acceptance.
++
++Current mandatory Owner Blockbench handoffs:0; six later candidates remain conditional. Two-client validation stays Owner-deferred; official20-player/100-machine performance awaits real later content. This is a sequencing correction, not a new framework phase or a scope cut.
+diff --git a/docs/remake/asset_quality_overrides.json b/docs/remake/asset_quality_overrides.json
+index 20c0547..e072169 100644
+--- a/docs/remake/asset_quality_overrides.json
++++ b/docs/remake/asset_quality_overrides.json
+@@ -112,7 +112,7 @@
+   "arcanaworld:fire_spark_slash": {
+     "Category": "active_skill",
+     "ArtStatus": "ART_REVIEW_PENDING",
+-    "ArtIssues": "Stationary cutout and thin ribbon rejected. Bounded hybrid pass: colored flame ribbon, bright core, embers/smoke and server-confirmed animated impacts. Art and full motion acceptance pending; no endless camera-fixture polish.",
++    "ArtIssues": "OWNER_REJECTED_MAIN_SILHOUETTE: short trail window does not read as a coherent flame crescent; rear avatar occlusion; lacks full motion sequence. Hybrid method is technically witnessed, composition is not art accepted. Particle count is not the remedy.",
+     "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+     "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+     "AssetFiles": [
+@@ -134,5 +134,49 @@
+     },
+     "TextureTarget": "16x16 skill icon; 32x16 flame ribbon; four 16x16 impact frames",
+     "Format": "PNG + original WAV + Ogg Vorbis; native custom particle"
++  },
++  "arcanaworld:caustic_acid_bubble": {
++    "Category": "projectile",
++    "ArtStatus": "ART_REVIEW_PENDING",
++    "ArtIssues": "Technical child of canonical Caustic Spider acid attack, not a13th combat mob. Billboard asset exists; trajectory/collision/status, lifecycle and visual acceptance are not complete.",
++    "ArtSource": "scripts/assets/build_first_playable_assets.py",
++    "ArtEvidence": "Real combat witness includes corrosion; no isolated projectile motion/impact acceptance.",
++    "AssetFiles": [
++      "src/main/resources/assets/arcanaworld/textures/entity/authored/acid_bubble.png"
++    ],
++    "TextureTarget": "16x16 RGBA",
++    "Format": "PNG + native projectile renderer"
++  },
++  "arcanaworld:skill.spark_slash": {
++    "ArtStatus": "ART_REVIEW_PENDING",
++    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
++    "ArtSource": "scripts/assets/build_first_playable_assets.py",
++    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
++    "AssetFiles": [
++      "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg"
++    ],
++    "TextureTarget": "N/A — audio",
++    "Format": "Editable WAV + Ogg Vorbis",
++    "GeometryUVPivot": "N/A — audio",
++    "RigAnimation": "N/A — audio; release/impact event timing review required"
++  },
++  "arcanaworld:spark_slash": {
++    "ArtStatus": "ART_REVIEW_PENDING",
++    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
++    "ArtSource": "scripts/assets/build_first_playable_assets.py",
++    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
++    "AssetFiles": [
++      "src/main/resources/assets/arcanaworld/particles/spark_slash.json",
++      "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon.png"
++    ]
++  },
++  "arcanaworld:spark_slash_hit": {
++    "ArtStatus": "ART_REVIEW_PENDING",
++    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
++    "ArtSource": "scripts/assets/build_first_playable_assets.py",
++    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
++    "AssetFiles": [
++      "src/main/resources/assets/arcanaworld/particles/spark_slash_hit.json"
++    ]
+   }
+ }
+diff --git a/docs/remake/scripts/audit_remake.py b/docs/remake/scripts/audit_remake.py
+index f868311..70f667a 100644
+--- a/docs/remake/scripts/audit_remake.py
++++ b/docs/remake/scripts/audit_remake.py
+@@ -167,6 +167,12 @@ for folder in ['recipe','loot_table','worldgen/configured_feature','worldgen/pla
+         row=add(kind,id,relative(p),'R7/R8',Design='LEGACY_DATA_CANDIDATE_AUTHORITY_REVIEW_REQUIRED')
+         row['Data']='LEGACY_FILE_PRESENT_NOT_VALIDATED';row['LegacyReference']=relative(p)
+ 
++# Registered implementation children are tracked separately; they are not additional catalog mobs/items/skills.
++add('projectile','caustic_acid_bubble','src/main/java/com/arcanaworld/registry/CreatureContentRegistry.java:12; docs/integrated_rework/08_ENTITIES_MOBS_AND_BEAST_TAMING.md:56','R3/R8',Design='TECHNICAL_CHILD_OF_CAUSTIC_SPIDER_NOT_ADDITIONAL_CATALOG_MOB',Registry='ACTIVE_REMAKE',Data='ENTITY_TYPE_AND_AUTHORED_TEXTURE',Gameplay='IMPLEMENTED_NOT_FULLY_VALIDATED',Integration='CUSTOM_PROJECTILE_RENDERER',Test='PER_ID_COLLISION_STATUS_LIFECYCLE_ACCEPTANCE_PENDING')
++add('sound_event','skill.spark_slash','src/main/java/com/arcanaworld/registry/SpellPresentationRegistry.java:13','R3/R5',Design='TECHNICAL_PRESENTATION_CHILD_OF_FIRE_SPARK_SLASH',Registry='ACTIVE_REMAKE',Data='ORIGINAL_WAV_AND_OGG',Gameplay='COSMETIC_ONLY',Integration='RELEASE_EVENT_SOUND',Test='INVOKED_IN_CLIENT_WITNESS_NOT_AUDIO_QUALITY_ACCEPTANCE')
++for particle in ['spark_slash','spark_slash_hit']:
++    add('particle_type',particle,'src/main/java/com/arcanaworld/registry/SpellPresentationRegistry.java','R3/R5',Design='TECHNICAL_PRESENTATION_CHILD_OF_FIRE_SPARK_SLASH',Registry='ACTIVE_REMAKE',Data='CUSTOM_SPRITE_DEFINITION',Gameplay='COSMETIC_ONLY',Integration='SHARED_CAST_BUDGET_NATIVE_PARTICLE_LIFECYCLE',Test='CLIENT_WITNESS_NOT_ART_ACCEPTANCE')
++
+ raw={'raw_ember','raw_aquamarine','raw_terran','raw_verdant','raw_gale_quartz'}
+ ore={'ember_ore','aquamarine_ore','terran_ore','verdant_ore','gale_quartz_ore'}
+ java='\n'.join(p.read_text(encoding='utf-8') for p in (ROOT/'src').rglob('*.java') if 'remake' not in p.parts)
+@@ -191,7 +197,7 @@ for row in content.values():
+         row['Data']='38_ID_TYPED_METADATA_CATALOG'
+         if id!='last_stand':row['Test']='INFUSION-'+id.upper()+'; EFFECT_ACCEPTANCE_PENDING'
+     if not row['LegacyReference'] and id in java:row['LegacyReference']='SOURCE_TEXT_MENTION_ONLY_NOT_REGISTRATION_PROOF'
+-    if kind not in ['item','block','active_skill','passive','entity','npc_entity','npc_role','school','infusion','perk','profession','biome','structure','modified_vanilla_structure','landmark','vfx_requirement','gui_requirement']:continue
++    if kind not in ['item','block','active_skill','passive','entity','npc_entity','npc_role','school','infusion','perk','profession','biome','structure','modified_vanilla_structure','landmark','vfx_requirement','gui_requirement','projectile','sound_event','particle_type']:continue
+     if kind=='item': paths=[assetroot/'models/item'/f'{id}.json',assetroot/'textures/item'/f'{id}.png'];plan='AUTO_CREATE_3D' if row.get('Subtype')=='weapon' else 'AUTO_CREATE_2D'
+     elif kind=='block':paths=[assetroot/'blockstates'/f'{id}.json',assetroot/'models/block'/f'{id}.json',assetroot/'textures/block'/f'{id}.png'];plan='AUTO_CREATE_3D'
+     elif kind in ['entity','npc_entity']:paths=[assetroot/'textures/entity'/f'{id}.png',assetroot/'geo'/f'{id}.geo.json'];plan='AUTO_CREATE_3D'
+@@ -215,7 +221,7 @@ for row in content.values():
+ 
+ # Independent art evidence; no promotion from build, registry or framework evidence.
+ quality=json.loads((ROOT/'docs/remake/asset_quality_overrides.json').read_text(encoding='utf-8'))
+-visual_categories={'item','block','active_skill','passive','school','entity','npc_entity','infusion','perk','profession','biome','structure'}
++visual_categories={'item','block','active_skill','passive','school','entity','npc_entity','infusion','perk','profession','biome','structure','projectile','particle_type','sound_event'}
+ for row in content.values():
+     review=quality.get(row['ID'],{})
+     for field,value in review.get('ContentStatus',{}).items():row[field]=value

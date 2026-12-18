@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.util.ThrottledLoggerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:37" hostname="DESKTOP-KFVSADD" time="0.019">
+  <properties/>
+  <testcase name="testThrottleSuppression()" classname="com.arcanaworld.util.ThrottledLoggerTest" time="0.002"/>
+  <testcase name="testThrottleDisabledWhenZeroSeconds()" classname="com.arcanaworld.util.ThrottledLoggerTest" time="0.014"/>
+  <testcase name="testDifferentErrorCodesTrackSeparately()" classname="com.arcanaworld.util.ThrottledLoggerTest" time="0.002"/>
+  <system-out><![CDATA[[12:28:37] [Test worker/WARN]: [ARC-ERR-TEST-001] First warning message
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 0
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 1
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 2
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 3
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 4
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 5
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 6
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 7
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 8
+[12:28:37] [Test worker/WARN]: [ARC-ERR-UNTHROTTLED] Unthrottled message 9
+[12:28:37] [Test worker/WARN]: [ARC-ERR-CODE-A] Message A
+[12:28:37] [Test worker/WARN]: [ARC-ERR-CODE-B] Message B
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

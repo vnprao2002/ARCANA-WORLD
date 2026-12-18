@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:ice_shard_flurry",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "PROJECTILE_SEQUENCE",
+  "damage": 2.8,
+  "max_targets": 1,
+  "width": 0.4,
+  "shots": 3,
+  "spacing": 2,
+  "slow": 0.15,
+  "slow_ticks": 40
+}

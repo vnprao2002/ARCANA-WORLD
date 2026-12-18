@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.item.ArcanaIdCardItemTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:34" hostname="DESKTOP-KFVSADD" time="0.438">
+  <properties/>
+  <testcase name="testBuildCardNbtContainsExpectedMetadata()" classname="com.arcanaworld.item.ArcanaIdCardItemTest" time="0.015"/>
+  <testcase name="testTooltipFormattingContainsSoulboundAndIdentityLines()" classname="com.arcanaworld.item.ArcanaIdCardItemTest" time="0.413"/>
+  <testcase name="testTooltipWithDefaultMissingNbt()" classname="com.arcanaworld.item.ArcanaIdCardItemTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

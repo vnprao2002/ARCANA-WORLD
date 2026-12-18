@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:chaos_rift_trap",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "TRAP",
+  "damage": 11,
+  "max_targets": 6,
+  "radius": 4,
+  "duration": 60,
+  "slow": 0.3,
+  "slow_ticks": 60,
+  "entropy_ticks": 60
+}

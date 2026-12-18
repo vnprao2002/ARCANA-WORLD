@@ -1,0 +1,31 @@
+{
+  "palette_rgb": [
+    [
+      78,
+      26,
+      29
+    ],
+    [
+      157,
+      47,
+      25
+    ],
+    [
+      232,
+      83,
+      24
+    ],
+    [
+      255,
+      156,
+      41
+    ],
+    [
+      255,
+      225,
+      134
+    ]
+  ],
+  "generator": "tools/author_effects.py",
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

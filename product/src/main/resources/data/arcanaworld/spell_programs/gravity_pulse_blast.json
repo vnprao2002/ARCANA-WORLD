@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:gravity_pulse_blast",
+  "parameter_status": "STARTING_VALUE",
+  "range": 8,
+  "shape": "CONE",
+  "damage": 8.2,
+  "max_targets": 5,
+  "angle": 60,
+  "height": 3,
+  "push": 5
+}

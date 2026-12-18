@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:poison_epidemic_burst",
+  "parameter_status": "STARTING_VALUE",
+  "range": 15,
+  "shape": "EPIDEMIC",
+  "damage": 12,
+  "max_targets": 6,
+  "radius": 5,
+  "secondary": 9,
+  "health_loss_fraction": 0.15,
+  "duration": 80
+}

@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:water_leviathan_maelstrom",
+  "parameter_status": "STARTING_VALUE",
+  "range": 24,
+  "shape": "CYLINDER",
+  "damage": 34,
+  "max_targets": 16,
+  "radius": 12,
+  "height": 6,
+  "dps": 2.5,
+  "duration": 80,
+  "pull": 0.08,
+  "wet_ticks": 80
+}

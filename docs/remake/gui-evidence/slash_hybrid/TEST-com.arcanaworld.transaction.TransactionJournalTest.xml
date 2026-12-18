@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.transaction.TransactionJournalTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:35" hostname="DESKTOP-KFVSADD" time="1.836">
+  <properties/>
+  <testcase name="completedReceiptNeverOverwritesLaterInventoryOrOtherPlayer()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.331"/>
+  <testcase name="journalPathCannotEscapeWorld()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.015"/>
+  <testcase name="realFilesystemJournalFailureFencesAndPreservesParticipants()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.08"/>
+  <testcase name="recoveryCanBeInterruptedAndReplayedWithoutAnotherConsumption()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.162"/>
+  <testcase name="everyCommitBoundaryRecoversToDefinedState()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="1.036"/>
+  <testcase name="corruptReceiptFailsClosedAndKeepsOriginal()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.118"/>
+  <testcase name="ambiguousInventoryIsPreservedAndNoOtherParticipantIsPatched()" classname="com.arcanaworld.transaction.TransactionJournalTest" time="0.087"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

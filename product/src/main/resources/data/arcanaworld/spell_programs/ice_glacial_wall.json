@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:ice_glacial_wall",
+  "parameter_status": "STARTING_VALUE",
+  "range": 4,
+  "shape": "WALL",
+  "damage": 6,
+  "max_targets": 16,
+  "width": 5,
+  "height": 3,
+  "length": 1,
+  "duration": 100,
+  "wall_material": 1
+}

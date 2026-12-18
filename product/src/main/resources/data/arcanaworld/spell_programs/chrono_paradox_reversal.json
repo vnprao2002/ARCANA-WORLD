@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:chrono_paradox_reversal",
+  "parameter_status": "STARTING_VALUE",
+  "range": 16,
+  "shape": "PARADOX",
+  "damage": 12,
+  "max_targets": 6,
+  "radius": 5,
+  "duration": 80,
+  "stored_fraction": 0.25,
+  "total_cap": 24
+}

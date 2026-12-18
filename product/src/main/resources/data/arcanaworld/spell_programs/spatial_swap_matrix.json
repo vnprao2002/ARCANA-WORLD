@@ -1,0 +1,9 @@
+{
+  "skill_id": "arcanaworld:spatial_swap_matrix",
+  "parameter_status": "STARTING_VALUE",
+  "range": 20,
+  "shape": "SWAP",
+  "damage": 10,
+  "max_targets": 16,
+  "radius": 2.5
+}

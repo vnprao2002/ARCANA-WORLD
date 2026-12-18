@@ -1,0 +1,10 @@
+{
+  "UserDate": "2026-12-15 Asia/Bangkok",
+  "OS": "Microsoft Windows 11 Pro",
+  "RAMGiB": 15.95,
+  "FreeRAMGiB": 2.99,
+  "CPU": "Intel(R) Core(TM) i3-9100F CPU @ 3.60GHz",
+  "Java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)\r\n",
+  "ActualRenderedClientCount": 0,
+  "ClientRenderingMeasured": false
+}

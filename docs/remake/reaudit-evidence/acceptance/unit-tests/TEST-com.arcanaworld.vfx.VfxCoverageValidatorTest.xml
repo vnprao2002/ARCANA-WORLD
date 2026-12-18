@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.vfx.VfxCoverageValidatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:53" hostname="DESKTOP-KFVSADD" time="0.119">
+  <properties/>
+  <testcase name="detectsMissingAndOrphanedRegistrations()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.051"/>
+  <testcase name="validatesVfxReferenceAgainstActualRendererIds()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.0"/>
+  <testcase name="rejectsUnknownSchoolAndWrongNamespaceIdentifiers()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.001"/>
+  <testcase name="detectsPerSchoolNormalUltimateMisclassification()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.008"/>
+  <testcase name="validReferenceSetStillRequiresCanonicalCounts()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.045"/>
+  <testcase name="detectsDuplicateAndInvalidEntries()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.007"/>
+  <testcase name="rejectsSharedOrSwappedVfxReferencesEvenWhenRendererIdsExist()" classname="com.arcanaworld.vfx.VfxCoverageValidatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:lightning_thunder_lance",
+  "parameter_status": "STARTING_VALUE",
+  "range": 28,
+  "shape": "SKYFALL",
+  "damage": 44,
+  "max_targets": 16,
+  "radius": 10,
+  "fall_height": 10,
+  "stun_ticks": 36
+}

@@ -1,10 +1,12 @@
 # ARCANA WORLD — ĐẶC TẢ CẢI TIẾN TỔNG THỂ & CHỈ THỊ TRIỂN KHAI (11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Tên file chính thức:** `11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`  
@@ -35,9 +37,9 @@ Mục tiêu là để đội triển khai hoặc AI lập trình có thể:
 |---|---|
 | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) | Từ điển thuật ngữ chuẩn (`Glossary`), Quy ước ID, Chuẩn cân bằng toàn cục và Lộ trình 8 Phase |
 | [01_GAME_LORE_AND_WORLD_SETTING.md](./01_GAME_LORE_AND_WORLD_SETTING.md) | Timeline 5 thời kỳ, quy luật Mạch Nguyên, Ma trận 4 Thế lực, Danh tiếng & Quest Framework |
-| [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | 3 Trục tiến trình, Kinh tế Mana (`Cap -40%`, `OOC +150%`, Bão hòa `30.0s`), Combat/OOC & Cứu mạng 4 bước |
+| [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | 3 Trục tiến trình, Kinh tế Mana (`Cap -40%`, `OOC +150%`, Bão hòa `30.0s`), Combat/OOC & Cứu mạng 3 nguồn |
 | [03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) | 17 Hệ ma pháp, 68 Kỹ năng chủ động, 17 Nội tại (`Type A/B/C/D`, Stance CD `6–8s`), Phản ứng nguyên tố |
-| [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, 10 Bộ giáp, **35 Phụ gia Magitech** & `eternal_temper` |
+| [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, 10 Bộ giáp, **38 Phụ gia Magitech** & `eternal_temper` |
 | [05_MATERIALS_AND_ITEM_CATALOG.md](./05_MATERIALS_AND_ITEM_CATALOG.md) | 7 Quặng (`ore_ember_deep` & `ore_ember_barrens_exposed`), **216 Vật phẩm (`001`–`216`)** & Ma trận phụ thuộc 14 cột |
 | [06_BLOCKS_AND_MAGITECH_MACHINES.md](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **19 Khối máy móc/chức năng**, Máy trạng thái 8 bước, **5 Mô-đun nâng cấp**, Pylon `24m/16m` & Sprinkler cục bộ |
 | [07_STRUCTURES_AND_WORLDGEN.md](./07_STRUCTURES_AND_WORLDGEN.md) | 4 Cấu trúc Vanilla cải tạo, 10 Công trình Custom, Rift T1–T5 & An toàn phiên đấu `arcanaworld:rift_arena` |
@@ -671,7 +673,7 @@ Có thể bổ sung nguyên tố khác khi xác định được hệ tương �
 | Blast Dampener | Giảm damage nổ | Không miễn nhiễm nổ |
 | Elemental Ward | Kháng một loại nguyên tố | Có lựa chọn nguyên tố, không kháng tất cả |
 | Impact Absorption | Giảm damage từ đòn nặng | Có cooldown hoặc giới hạn theo hit |
-| Last Stand | Tạo lá chắn khi HP thấp | Không stack với Light passive/Totem/Phoenix |
+| Last Stand | Shield sau HP crossing >=20% xuống <20%, vẫn sống | OAD-R2-02: 15%MaxHP/4s/ICD180s, không cứu chí tử, không refresh trong ICD |
 
 ### D. Mobility
 
@@ -900,7 +902,7 @@ Không để cả ba nguồn cùng cộng một lượng lớn HP/Damage.
 
 ### Chế Độ Song Thú (`Dual Spirit Beast Mode` — Ngân Sách Chung `1.35x`)
 
-Khi Đại Sư `Rift Stalker` (Lv 71+) triệu hồi đồng thời **2 Linh Thú**:
+Khi Đại Sư `Rift Stalker` (Lv 100, OAD-R1A) triệu hồi đồng thời **2 Linh Thú**:
 - Mỗi Linh Thú bắt buộc thuộc **2 vai trò chiến thuật khác nhau** (`TANK_VANGUARD`, `MELEE_STRIKER`, `RANGED_SUPPORT`).
 - Tổng ngân sách sức mạnh chiến đấu của cả hai được khóa ở **`1.35x`** so với 1 Linh Thú đơn lẻ (tức mỗi Linh Thú hoạt động ở mức **`67.5%` Max HP** và **`67.5%` Tổng Sát Thương**).
 - **Ví dụ số học cụ thể (`EXAMPLE`):**
@@ -1242,7 +1244,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 2. Chuẩn hóa công thức damage theo Role.
 3. Đo DPS/utility của 68 active skills.
 4. Điều chỉnh theo role, không giảm đồng loạt.
-5. Đồng bộ Global Caps và chuỗi ưu tiên cứu mạng nguyên tử 4 bước.
+5. Đồng bộ Global Caps và Light -> Phoenix -> Vanilla Totem -> Death (three rescue sources; Last Stand is a nonfatal shield).
 6. Kiểm thử PvE, Boss và PvP.
 
 ## Phase 4 — Weapons and Tools
@@ -1256,7 +1258,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 ## Phase 5 — Enchant System
 
 1. Giữ Vanilla Enchanting.
-2. Xây Magitech Infusion (**35 Phụ gia thuộc 7 nhóm**).
+2. Xây Magitech Infusion (**38 Phụ gia thuộc 7 nhóm**).
 3. Tạo registry enchant.
 4. Tạo compatibility matrix và mutually exclusive rules.
 5. Tạo slot cost (1–2 khe, trần cứng 3 khe) và tháo gỡ tại `alchemical_centrifuge`.
@@ -1310,7 +1312,7 @@ Không triển khai đồng loạt mọi hệ thống cùng lúc. Thực hiện 
 | **`IMP-007`** | `LOCKED` | `FINAL` | Giữ nguyên 19 vũ khí gốc (đối chiếu registry ID trong File 04/05; bỏ tham chiếu dải số thứ tự đã sai), sửa lỗi đếm 16 vs 19 | `04`, `05` | `WPN-TEST-01` |
 | **`IMP-008`** | `LOCKED` | `STARTING_VALUE` | Mở rộng thêm 9 vũ khí mới (Items `195`–`203`), tổng **28 Vũ khí thuộc 10 Archetypes** | `04`, `05` | `WPN-TEST-01..04` |
 | **`IMP-009`** | `LOCKED` | `FINAL` | Mở rộng lên **17 Công cụ sinh tồn**; giới hạn block và kiểm tra quyền Claim | `04`, `05` | `WPN-TEST-04` |
-| **`IMP-010`** | `LOCKED` | `FINAL` | Giữ Vanilla Enchanting + Bổ sung **35 Phụ gia Magitech thuộc 7 nhóm** | `04`, `06` | `WPN-TEST-05..08` |
+| **`IMP-010`** | `LOCKED` | `FINAL` | Giữ Vanilla Enchanting + Bổ sung **38 Phụ gia Magitech thuộc 7 nhóm** | `04`, `06` | `WPN-TEST-05..08` |
 | **`IMP-011`** | `LOCKED` | `STARTING_VALUE` | Mọi Enchant có Compatibility Matrix, Mutually Exclusive, Slot Cost & Global Caps | `04` | `WPN-TEST-05`, `WPN-TEST-06` |
 | **`IMP-012`** | `LOCKED` | `FINAL` | Thay `100% Unbreakable` bằng `eternal_temper` (`60%` giữ độ bền, trần `75%`) | `04`, `05`, `08` | `WPN-TEST-07` |
 | **`IMP-013`** | `LOCKED` | `STARTING_VALUE` | Mana Cost Reduction Cap = `40%`; Bão hòa viên nén Mana cửa sổ `30.0s` | `02`, `05`, `06` | `MANA-TEST-01..04` |
@@ -1395,6 +1397,7 @@ Arcana World được hoàn thiện theo hướng **nhiều lựa chọn gamepla
 - Passive tạo bản sắc theo 4 kiến trúc, không trở thành nguồn spam.
 - 28 Vũ khí thuộc 10 Archetypes tạo phong cách chiến đấu rõ rệt, không chỉ cộng chỉ số.
 - 17 Công cụ sinh tồn mở rộng trải nghiệm mà không xóa bỏ giá trị Vanilla hay phá vùng Claim.
-- 35 Phụ gia Magitech kết hợp hài hòa với Enchant Vanilla dưới sự kiểm soát của Compatibility Matrix và Global Caps.
+- 38 Phụ gia Magitech kết hợp hài hòa với Enchant Vanilla dưới sự kiểm soát của Compatibility Matrix và Global Caps.
 - Mana, Mastery, Profession, Linh Thú (`Spirit Beast`) và Máy móc Magitech cùng tuân thủ Shared Power Budget và 100% Server Authority.
 - Toàn bộ 16 tài liệu đã được chuẩn hóa ở phiên bản `v2.2.0` kèm bộ JSON Schema và công cụ kiểm chứng tự động `./scripts/validate_docs.py`.
+

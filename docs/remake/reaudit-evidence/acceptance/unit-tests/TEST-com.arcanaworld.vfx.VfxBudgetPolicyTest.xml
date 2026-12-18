@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.vfx.VfxBudgetPolicyTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:52" hostname="DESKTOP-KFVSADD" time="0.128">
+  <properties/>
+  <testcase name="throttleUsesOneCombinedOrCondition()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.015"/>
+  <testcase name="qualityTargetsAreCosmeticStartingValues()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.006"/>
+  <testcase name="concurrentUltimateThrottleCanMoveDownAndBackUp()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.019"/>
+  <testcase name="multipleEmittersShareOneNormalBudget()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.004"/>
+  <testcase name="legacyReservationCanBeFullyEmitted()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.0"/>
+  <testcase name="qualityAndFpsChangesAreAppliedAtInstanceCreationWithoutDoubleThrottle()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.001"/>
+  <testcase name="legacyPartialEmissionCanSpanReservationsWithoutLeaking()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.0"/>
+  <testcase name="ownedReservationsCanPartiallyEmitAndReleaseSafely()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.0"/>
+  <testcase name="negativeRequestsAreRejectedAndDoNotIncreaseAllowance()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.001"/>
+  <testcase name="repeatedPhaseRequestsShareUltimateBudget()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.001"/>
+  <testcase name="qualityChangesShareOneContext()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.001"/>
+  <testcase name="invalidPresetFallsBackToHigh()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.004"/>
+  <testcase name="normalAndUltimateHardCapsAreLocked()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.001"/>
+  <testcase name="policyReductionReclaimsOutstandingReservations()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.0"/>
+  <testcase name="activeBudgetShrinksAndRecoversWithoutResettingEmittedHistory()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.0"/>
+  <testcase name="multipleLegacyReservationsRemainOrderedWhenFullyEmitted()" classname="com.arcanaworld.vfx.VfxBudgetPolicyTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

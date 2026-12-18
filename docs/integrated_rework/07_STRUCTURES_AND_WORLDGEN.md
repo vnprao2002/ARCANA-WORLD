@@ -1,10 +1,12 @@
 # ARCANA WORLD — ĐẶC TẢ CẤU TRÚC THẾ GIỚI, HẦM NGỤC, VẾT NỨT & ĐẤU TRƯỜNG BOSS (07_STRUCTURES_AND_WORLDGEN)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-018`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -260,3 +262,4 @@ Các địa điểm này là **Biome Features** (không phải tòa nhà nhân t
   - Tách bạch 3 trạng thái (`Design Status`, `Parameter Status`, `Implementation Status`) và chuẩn hóa liên kết tương đối.
   - Bổ sung **Bảng Đăng ký Chuẩn Minecraft 1.21.1 (`Structure, StructureSet & TemplatePool Registry Table`)**, **Quy tắc Chống sinh đè / Chồng lấn cấu trúc (`Exclusion Zones & Slope Check`)** và **Đặc tả Bảng Chiến lợi phẩm (`Loot Table Specification & Anti-Farm Rules`)**.
   - Bổ sung **Vòng đời `ArenaSession` & Quy tắc Solo/Co-op (`1–4 người`, `+35% HP / người thêm`, `Instanced Per-Player Loot`, cứu đồng đội giữa trận, chờ kết nối lại `120s`)** cùng **Quy trình Kiểm thử Đa Seed & Nâng cấp Thế giới cũ (`WG-TEST-07`, `WG-TEST-08`)**.
+

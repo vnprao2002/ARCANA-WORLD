@@ -1,0 +1,46 @@
+{
+  "UserDate": "2026-12-15 Asia/Bangkok",
+  "CapturedUtc": "2026-12-15T10:12:12.395114+00:00",
+  "CodeRevision": "5d2552b11ad1802f62d59824b6a11da543963ad0",
+  "TrackedSourceDiffFromCodeRevision": [],
+  "Command": "gradle build runRuntimeGameTest -Parcanaworld_gametest=true --offline --no-daemon",
+  "UnitSuites": 41,
+  "UnitTests": 209,
+  "UnitFailures": 0,
+  "UnitErrors": 0,
+  "MinecraftProcesses": [
+    {
+      "Boot": "one",
+      "Tests": 12,
+      "Failures": 0
+    },
+    {
+      "Boot": "two",
+      "Tests": 12,
+      "Failures": 0
+    }
+  ],
+  "RestartWitness": [
+    {
+      "Mode": "SEEDED",
+      "Clock": 405,
+      "Deadline": 4005
+    },
+    {
+      "Mode": "RESTORED",
+      "Clock": 598,
+      "Deadline": 4005
+    }
+  ],
+  "ProcessSessions": [
+    "903eccd3-cee3-42b1-bf0d-46ffcbadbd56",
+    "50c95460-f057-42d2-ae80-76599d536d08"
+  ],
+  "ReleaseJarSHA256": "29b37f0da32d46802c02aed1c94f56956182155ca8b8b88c192ab35258159294",
+  "ReleaseJarTestHarnessEntries": [],
+  "NormalDedicatedTwoClientValidated": false,
+  "WholeMinecraftAbruptCrashValidated": false,
+  "CrossFileInventoryAtomicityValidated": false,
+  "OfficialFullWorkloadPerformanceValidated": false,
+  "FullR2Acceptance": false
+}

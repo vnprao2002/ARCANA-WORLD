@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:wind_razor_blade",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "PROJECTILE",
+  "damage": 6.5,
+  "max_targets": 3,
+  "width": 1.8,
+  "push": 0.8
+}

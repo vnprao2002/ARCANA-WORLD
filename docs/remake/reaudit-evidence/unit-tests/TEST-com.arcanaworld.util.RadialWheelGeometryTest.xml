@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.util.RadialWheelGeometryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:53:00" hostname="DESKTOP-KFVSADD" time="0.098">
+  <properties/>
+  <testcase name="adaptiveLayoutsFitAndDoNotOverlapAtAcceptanceSizes()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.045"/>
+  <testcase name="createsSeventeenClockwiseNodesStartingAtTwelveOClock()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.0"/>
+  <testcase name="mapsEverySectorMidpointBackToItsIndex()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.011"/>
+  <testcase name="usesDeterministicClockwiseTieBreakAtSectorBoundary()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.0"/>
+  <testcase name="wrapsDeterministicallyAcrossTheSignedAngleBoundary()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.0"/>
+  <testcase name="selectionDependsOnDirectionNotDistance()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.001"/>
+  <testcase name="clampsRadiusIconAndDeadZoneAtApprovedBounds()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.008"/>
+  <testcase name="mapsTwelveOClockToFire()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.007"/>
+  <testcase name="deadZoneIncludesItsBoundary()" classname="com.arcanaworld.util.RadialWheelGeometryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

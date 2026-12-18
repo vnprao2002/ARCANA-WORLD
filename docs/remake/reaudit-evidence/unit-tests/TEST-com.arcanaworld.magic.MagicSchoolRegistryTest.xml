@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.magic.MagicSchoolRegistryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-15T09:52:59" hostname="DESKTOP-KFVSADD" time="0.021">
+  <properties/>
+  <testcase name="Type B Manual Stance schools match the four canonical stance schools" classname="com.arcanaworld.magic.MagicSchoolRegistryTest" time="0.0"/>
+  <testcase name="Exactly 17 canonical magic schools are registered" classname="com.arcanaworld.magic.MagicSchoolRegistryTest" time="0.014"/>
+  <testcase name="All 17 canonical schools have valid definitions, tiers, and architectures" classname="com.arcanaworld.magic.MagicSchoolRegistryTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

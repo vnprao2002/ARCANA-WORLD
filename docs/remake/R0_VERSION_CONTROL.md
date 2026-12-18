@@ -1,5 +1,7 @@
 # R0 — Version control và rollback
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 ## Mốc bảo toàn
 
 Run baseline: `R0-2026-12-15-01`. Trước khi R0 bắt đầu, `git rev-parse --show-toplevel` trả về không có repository.

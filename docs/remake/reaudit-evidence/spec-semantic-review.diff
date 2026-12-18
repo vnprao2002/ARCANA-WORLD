@@ -1,0 +1,774 @@
+--- 6edfb34/docs/integrated_rework/00_MASTER_INDEX.md
++++ working/docs/integrated_rework/00_MASTER_INDEX.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — TỔNG MỤC LỤC KIẾN TRÚC, QUY CHUẨN THUẬT NGỮ & LỘ TRÌNH TRIỂN KHAI (00_MASTER_INDEX)
++
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+ 
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Baseline (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
+@@ -100,7 +102,7 @@
+ | **01** | [01_GAME_LORE_AND_WORLD_SETTING.md](./01_GAME_LORE_AND_WORLD_SETTING.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | Timeline 5 thời kỳ, quy luật Mạch Nguyên 3 lớp, ma trận **4 Đại Thế Lực**, hệ thống Danh tiếng (`-1000..+3000`), Quest Framework & Lore Registry. |
+ | **02** | [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | `v2.2.0` | `LOCKED_WITH_TBD`<br>`FINAL / STARTING_VALUE / TBD` | `SPEC_READY` | **3 Trục Tiến Trình Độc Lập** (Core Realm 1–6, Elemental Realm 1–4, Mastery 1–1000), công thức Mana (`Cap -40%`, `OOC Regen +150%`), **Bão hòa viên nén Mana cửa sổ `30.0s`**, Máy trạng thái Combat/OOC (`8.0s`) & **Ưu tiên cứu mạng nguyên tử 4 bước**. |
+ | **03** | [03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **17 Hệ Ma Pháp**, **17 Nội Tại thuộc 4 Kiến trúc (`Type A: 4, Type B: 4, Type C: 6, Type D: 3`)**, Cooldown Stance `6.0s–8.0s`, **68 Kỹ Năng Chủ Động**, Ma trận Tương tác Nguyên tố & Status Effect Registry. |
+-| **04** | [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **28 Vũ Khí thuộc 10 Archetypes** (19 gốc + 9 mới), **17 Công Cụ Sinh Tồn** (9 gốc + 8 mới), **10 Bộ Giáp**, **Hybrid Enchanting (Vanilla + 35 Phụ Gia Magitech thuộc 7 Nhóm)** & `eternal_temper` (`60%`, trần `75%`). |
++| **04** | [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **28 Vũ Khí thuộc 10 Archetypes** (19 gốc + 9 mới), **17 Công Cụ Sinh Tồn** (9 gốc + 8 mới), **10 Bộ Giáp**, **Hybrid Enchanting (Vanilla + 38 Phụ Gia Magitech thuộc 7 Nhóm)** & `eternal_temper` (`60%`, trần `75%`). |
+ | **05** | [05_MATERIALS_AND_ITEM_CATALOG.md](./05_MATERIALS_AND_ITEM_CATALOG.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **5 Quặng Cơ Bản + 2 Quặng Trung Cấp** (`ore_ember_deep` ở $Y=-64..-16$ & `ore_ember_barrens_exposed` ở $Y=-16..+40$), **216 Vật Phẩm Quy Chuẩn (`001`–`216`)**, Ma trận Phụ thuộc 14 cột & Bảng Migration. |
+ | **06** | [06_BLOCKS_AND_MAGITECH_MACHINES.md](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **19 Khối Chức Năng & Máy Móc Magitech** (gồm 3 máy sản xuất chính + 1 đe QTE + 8 khối hạ tầng + 7 khối tu luyện/sinh vật), Máy trạng thái 8 bước, **5 Mô-Đun Nâng Cấp Máy**, `mana_pylon_node` (`24m/16m`) & `magitech_sprinkler` (`16 cây/100 ticks`). |
+ | **07** | [07_STRUCTURES_AND_WORLDGEN.md](./07_STRUCTURES_AND_WORLDGEN.md) | `v2.2.0` | `LOCKED`<br>`FINAL / STARTING_VALUE` | `SPEC_READY` | **4 Cấu trúc Vanilla cải tạo**, **10 Công trình/Dungeon Custom**, **4 Điểm tụ linh tự nhiên**, **Cổng Vết Nứt (T1–T5)** và vòng đời phiên đấu an toàn trong Dimension **`arcanaworld:rift_arena`**. |
+@@ -144,7 +146,7 @@
+ 3. **Cấm tái sử dụng ID cũ & Bắt buộc có Migration Alias:** Không bao giờ lấy một ID đã bị loại bỏ để gán cho vật phẩm/kỹ năng có bản chất khác. Mọi ID đổi tên từ bản cũ phải được khai báo trong `DataFixer / Alias Migration Registry` (xem File `05` Mục 6 và `SYSTEM_ARCHITECTURE.md`).
+ 
+ ### 5.2. Bảng Chuẩn Cân Bằng Build Tổng Hợp Toàn Cục (Global Build Balance Benchmark — Mục 3.4 Review)
+-Không chỉ cân bằng từng kỹ năng đơn lẻ, mọi tổ hợp **Build hoàn chỉnh** *(Hệ Ma Pháp + Vũ Khí + Giáp + 35 Phụ Gia Magitech + Nghề Nghiệp + Linh Thú + Vật Phẩm Tiêu Hao)* tại Endgame (Core Realm C6, Mastery Lv 1000, Trang bị T6) phải nằm trong dải chuẩn sau khi đo trên Server:
++Không chỉ cân bằng từng kỹ năng đơn lẻ, mọi tổ hợp **Build hoàn chỉnh** *(Hệ Ma Pháp + Vũ Khí + Giáp + 38 Phụ Gia Magitech + Nghề Nghiệp + Linh Thú + Vật Phẩm Tiêu Hao)* tại Endgame (Core Realm C6, Mastery Lv 1000, Trang bị T6) phải nằm trong dải chuẩn sau khi đo trên Server:
+ 
+ | Chỉ Số Đo Lường Cân Bằng Toàn Cục | Dải Mục Tiêu (Solo Endgame Baseline) | Trần Cứng Tối Đa (`Hard Ceiling`) | Công Cụ / Kịch Bản Kiểm Chứng Chuẩn |
+ | :--- | :---: | :---: | :--- |
+@@ -167,9 +169,9 @@
+ | :---: | :--- | :--- | :--- | :--- | :--- |
+ | **Phase 1**<br>*Data & Governance Baseline* | `SPEC-11`, `00`..`10` | `docs/`, `docs/schemas/`, `docs/scripts/validate_docs.py` | Đồng bộ 16 file `v2.2.0`, bộ JSON Schema và script kiểm chứng tự động. | Chạy `python docs/scripts/validate_docs.py` đạt `100% STATIC_PASS`. | 0 mâu thuẫn P0, 0 lỗi ID/Link, tách rõ trạng thái `DOC` vs `RUNTIME`. |
+ | **Phase 2**<br>*Core Component & Passive Framework* | `SYSTEM_ARCHITECTURE`, `File 02`, `File 03` | `component/`, `magic/passive/`, `network/` | `ArcanaPlayerComponent`, `ArcanaPassiveHandler` (5 bước vòng đời), 17 Nội tại (`Type A, B, C, D`), gói tin đổi Stance `6–8s`. | `PAS-TEST-01` đến `PAS-TEST-10` (Unit + GameTest). | Lưu/tải NBT chuẩn xác; đổi hệ/relog không lỗi ICD hay nhân đôi Charge. |
+-| **Phase 3**<br>*Role-Based Skill Engine & Mana Economy* | `File 02`, `File 03` | `mana/`, `magic/skill/`, `combat/` | `ManaEconomyManager` (`Cap -40%`, `OOC +150%`, Bão hòa viên nén `30s`), `RoleBasedDamageCalculator`, 68 Active Skills & Elemental Reactions. | Kiểm thử toán học công thức Mana, DPS 10s/30s và 4 bước cứu mạng nguyên tử. | 68 kỹ năng chạy đúng Server authority; không còn hệ số nhân Tier mặc định. |
++| **Phase 3**<br>*Role-Based Skill Engine & Mana Economy* | `File 02`, `File 03` | `mana/`, `magic/skill/`, `combat/` | `ManaEconomyManager` (`Cap -40%`, `OOC +150%`, Bão hòa viên nén `30s`), `RoleBasedDamageCalculator`, 68 Active Skills & Elemental Reactions. | Kiểm thử toán học công thức Mana, DPS 10s/30s và 3 nguồn cứu mạng nguyên tử. | 68 kỹ năng chạy đúng Server authority; không còn hệ số nhân Tier mặc định. |
+ | **Phase 4**<br>*Weapons, Survival Tools & Armor* | `File 04`, `File 05` | `item/weapon/`, `item/tool/`, `item/armor/` | 28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn (giới hạn block + kiểm tra Claim), 10 Bộ giáp. | `WPN-TEST-01` đến `WPN-TEST-04` (Reach, Reload, Parry, Claim protection). | Không công cụ nào phá quá giới hạn block hoặc phá vùng Claim/BlockEntity. |
+-| **Phase 5**<br>*Hybrid Enchanting & Magitech Anvil* | `File 04`, `File 06` | `enchant/`, `machine/anvil/` | 35 Phụ gia Magitech (7 nhóm), Ma trận tương thích, `eternal_temper` (`60%`, trần `75%`) và QTE `magitech_anvil` nguyên tử. | `WPN-TEST-05` đến `WPN-TEST-08` (Compatibility, Exclusive, Anvil QTE). | Không mất vũ khí khi trượt QTE; không vượt trần Global Combat Caps. |
++| **Phase 5**<br>*Hybrid Enchanting & Magitech Anvil* | `File 04`, `File 06` | `enchant/`, `machine/anvil/` | 38 Phụ gia Magitech (7 nhóm), Ma trận tương thích, `eternal_temper` (`60%`, trần `75%`) và QTE `magitech_anvil` nguyên tử. | `WPN-TEST-05` đến `WPN-TEST-08` (Compatibility, Exclusive, Anvil QTE). | Không mất vũ khí khi trượt QTE; không vượt trần Global Combat Caps. |
+ | **Phase 6**<br>*Items, Machines, Spirit Beasts & Professions* | `File 05`, `File 06`, `File 08`, `File 09` | `item/`, `machine/`, `spiritbeast/`, `profession/` | Đủ 216 Items, 19 Khối máy móc (State machine 8 bước), 5 Mô-đun nâng cấp, `magitech_sprinkler` cục bộ, Linh Thú `1.35x` & 4 Nghề + NPC 3-Tab. | `MC-TEST-01`..`08` và `PET-TEST-01`..`08`. | `randomTickSpeed` không đổi; Song Thú khóa đúng `67.5%` mỗi con khác vai trò. |
+ | **Phase 7**<br>*Worldgen, Biomes & Boss Arena Safety* | `File 07`, `File 10` | `worldgen/`, `dimension/`, `entity/boss/` | `ArcanaBiomeParameterOverlay` ($\le 12\%$), 2 Placed Features của `ember_ore`, Dimension `arcanaworld:rift_arena` != Biome `arcanaworld:rift_arena_biome`, 2 World Boss 3-Phase. | `WG-TEST-01`..`08` + Quét 10 Seeds độc lập. | Diện tích Biome dị biến bề mặt $\le 12\%$; relog/crash trong Arena hồi hương an toàn. |
+ | **Phase 8**<br>*Final Integration, Migration & Multiplayer QA* | Toàn bộ `00`–`11` | Toàn bộ repo + `gametest/` | Bộ kiểm thử tích hợp, Save Migration Alias, báo cáo Profiling TPS và nghiệm thu Multiplayer. | Chạy full suite `BUILD_VALIDATED`, `RUNTIME_VALIDATED`, `MULTIPLAYER_VALIDATED`. | Đạt đủ 10 tiêu chí `Release Gate` tại `DOCUMENT_VALIDATION_REPORT.md`. |
+--- 6edfb34/docs/integrated_rework/01_GAME_LORE_AND_WORLD_SETTING.md
++++ working/docs/integrated_rework/01_GAME_LORE_AND_WORLD_SETTING.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — TÀI LIỆU LORE, THẾ GIỚI QUAN & XUNG ĐỘT THẾ LỰC (01_GAME_LORE_AND_WORLD_SETTING)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 — Implementation Ready Baseline  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+@@ -16,7 +18,7 @@
+ 
+ ## 1. MỤC ĐÍCH & PHẠM VI TÀI LIỆU (DOCUMENT PURPOSE & SCOPE)
+ 
+-- **Mục đích:** Thiết lập nền tảng thế giới quan (Worldbuilding), lịch sử hình thành Mạch Nguyên qua 5 thời kỳ, quy luật vũ trụ học 3 lớp kiến thức, cấu trúc xã hội ma pháp hiện đại, ma trận đặc tả toàn diện bốn đại thế lực, hệ thống Danh tiếng Phe phái (`Faction Standing`), khung nhiệm vụ (`Quest Framework`), danh mục phân phối Lore (`Lore Delivery Registry`) và giải thích **lý do tồn tại về mặt cốt truyện cho toàn bộ các cơ chế gameplay** (**28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, **35 Phụ gia Magitech (7 nhóm)**, **216 Vật phẩm (`001`–`216`)**, **19 Khối máy móc/chức năng**, **5 Mô-đun nâng cấp máy**, **Linh Thú (`Spirit Beast`)**, Quặng nguyên tố, Thức tỉnh đa hệ, Vết Nứt và Đại Trùm).
++- **Mục đích:** Thiết lập nền tảng thế giới quan (Worldbuilding), lịch sử hình thành Mạch Nguyên qua 5 thời kỳ, quy luật vũ trụ học 3 lớp kiến thức, cấu trúc xã hội ma pháp hiện đại, ma trận đặc tả toàn diện bốn đại thế lực, hệ thống Danh tiếng Phe phái (`Faction Standing`), khung nhiệm vụ (`Quest Framework`), danh mục phân phối Lore (`Lore Delivery Registry`) và giải thích **lý do tồn tại về mặt cốt truyện cho toàn bộ các cơ chế gameplay** (**28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, **38 Phụ gia Magitech (7 nhóm)**, **216 Vật phẩm (`001`–`216`)**, **19 Khối máy móc/chức năng**, **5 Mô-đun nâng cấp máy**, **Linh Thú (`Spirit Beast`)**, Quặng nguyên tố, Thức tỉnh đa hệ, Vết Nứt và Đại Trùm).
+ - **Phạm vi:** Áp dụng cho thiết kế nhiệm vụ, hội thoại NPC, kiến trúc công trình đô thị/hầm ngục, văn bản mô tả vật phẩm (Item Lore/Tooltips) và âm hưởng nghệ thuật (Public Modern Magic + Modern Cosmic Horror).
+ 
+ ---
+@@ -42,7 +44,7 @@
+ | **1. Trước Đại Vết Nứt**<br>*(Pre-Fracture Era)* | Năm `-120` đến `0 AF` | Nền văn minh công nghiệp hậu kỳ đạt giới hạn năng lượng hóa thạch. Các dự án khoan sâu địa chất và máy gia tốc hạt ngầm vô tình chạm tới màng ngăn chiều không gian ở tầng Bedrock `-64m`. | Liên minh Khoa học Tiền thân (tiền thân của *Aether Dynamics* & *Apex Biotech*). | Các di tích hầm ngầm bê tông cốt thép cũ, hệ thống đường sắt ngầm nguyên thủy và những tàn tích phòng thí nghiệm sâu dưới lòng đất. |
+ | **2. Thời Điểm Đại Vết Nứt**<br>*(The Great Fracture)* | Năm `0 AF`<br>*(Năm Khởi Nguyên)* | Màng không gian nứt vỡ đồng loạt từ đỉnh núi `+256m` xuống tầng đá gốc `-64m`. Sóng xung kích năng lượng nguyên thủy tràn ngập Overworld trong 72 giờ đen tối; nhiều đô thị sụp đổ hoặc bị nuốt vào các túi không gian dị thường. | Chính quyền khẩn cấp các đô thị sống sót; các đội cứu hộ bán quân sự đầu tiên. | Các vết rách không gian (Rift Tier 1–5), vùng quần xã dị biến (`Corrupted Biomes` chiếm `< 12%` diện tích Overworld), và `Corrupted Trial Chambers`. |
+ | **3. Phát Hiện Mạch Nguyên**<br>*(Arcane Vein Discovery)* | Năm `01 AF` – `18 AF` | Nhân loại phát hiện dòng năng lượng rò rỉ từ Vết Nứt kết tinh trong địa tầng thành **5 Quặng Nguyên Tố Cơ Bản** và kích發 đột biến sinh học mở ra **Linh Hải Bản Thể** trong cơ thể người lẫn động vật hoang dã. | Các đoàn thám hiểm mỏ tự do, những người thức tỉnh thế hệ đầu và các nhóm buôn lậu sơ khai (*tiền thân The Veil*). | Sự phân bố địa tầng của `ember_ore`, `aquamarine_ore`, `terran_ore`, `verdant_ore`, `gale_quartz_ore`; sự xuất hiện của **Linh Thú (`Spirit Beast`)** và quái vật nhiễm Mạch Nguyên. |
+-| **4. Thể Chế Hóa Ma Pháp & Magitech**<br>*(Institutionalization Era)* | Năm `19 AF` – `55 AF` | Thành lập **Hội Thợ Săn Đô Thị**, ban hành hệ thống **Thẻ Căn Cước Số Hóa (`arcana_id_card`)** và đồng tiền **Arcana Credit (₳)**. Bộ 3 máy Magitech (`induction_smelter`, `hydraulic_densifier`, `alchemical_centrifuge`) và **Buồng Tái Cấu Trúc Cộng Hưởng (`resonance_chamber`)** được thương mại hóa. | **Hội Thợ Săn**, **Radical Research Syndicates**, **The Veil Society**, **Neutral Brokers**. | Trụ sở Hội Thợ Săn, Viện Thức Tỉnh Cộng Hưởng, Cây ATM (`arcana_terminal`), mạng lưới **19 Khối máy móc/chức năng**, **5 Mô-đun nâng cấp máy**, và **35 Phụ gia Magitech (7 nhóm)**. |
++| **4. Thể Chế Hóa Ma Pháp & Magitech**<br>*(Institutionalization Era)* | Năm `19 AF` – `55 AF` | Thành lập **Hội Thợ Săn Đô Thị**, ban hành hệ thống **Thẻ Căn Cước Số Hóa (`arcana_id_card`)** và đồng tiền **Arcana Credit (₳)**. Bộ 3 máy Magitech (`induction_smelter`, `hydraulic_densifier`, `alchemical_centrifuge`) và **Buồng Tái Cấu Trúc Cộng Hưởng (`resonance_chamber`)** được thương mại hóa. | **Hội Thợ Săn**, **Radical Research Syndicates**, **The Veil Society**, **Neutral Brokers**. | Trụ sở Hội Thợ Săn, Viện Thức Tỉnh Cộng Hưởng, Cây ATM (`arcana_terminal`), mạng lưới **19 Khối máy móc/chức năng**, **5 Mô-đun nâng cấp máy**, và **38 Phụ gia Magitech (7 nhóm)**. |
+ | **5. Thời Kỳ Gameplay Hiện Tại**<br>*(Present Gameplay Era)* | Năm `56 AF` – Nay | Áp suất Mạch Nguyên toàn cầu tăng đột biến; các Vết Nứt Cấp 4–5 bắt đầu ổn định thành Đấu Trường Đại Trùm. Xung đột ngầm giữa 4 đại thế lực lên tới đỉnh điểm quanh quyền kiểm soát cổ vật Hỗn Mang và sinh vật thí nghiệm. | Cả 4 Đại Thế Lực + **Người Chơi** (Thợ Săn độc lập vừa đăng ký thẻ căn cước). | Toàn bộ vòng lặp sinh tồn 4 giai đoạn, hệ thống nhiệm vụ nhánh đối nghịch, các cuộc đột kích `Derelict Research Station`, `Sealed Metro Station` và `Rift Boss Arenas`. |
+ 
+ ---
+@@ -195,7 +197,7 @@
+   "quest_type": "MORAL_CHOICE",
+   "giver": {
+     "type": "BLOCK_OR_NPC",
+-    "id": "arcanaworld:bulletin_board",
++    "id": "arcanaworld:bulletin_board_terminal",
+     "faction": "hunter_association"
+   },
+   "prerequisites": {
+@@ -252,8 +254,8 @@
+ | STT | Quest Chain ID (`arcanaworld:`) | Tên Chuỗi Nhiệm Vụ | Hệ Thống Cốt Lõi Được Dẫn Dắt | Nơi Nhận / Điều Kiện Mở | Mục Tiêu Thực Thi Chính | Phần Thưởng Hoàn Thành (`STARTING_VALUE`) |
+ | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **01** | `chain_01_citizen_awakening` | **Đăng Ký Công Dân & Khai Mở Linh Hải** | Thẻ `arcana_id_card`, ATM (`arcana_terminal`), Core Realm 1 & Hệ Ma Pháp đầu tiên. | Tự động kích hoạt khi vào thế giới hoặc tại Trụ sở Hội Thợ Săn gần nhất. | Kích hoạt `arcana_id_card`, rút tiền khởi nghiệp tại ATM, dùng `meridian_opening_pill` đạt Core Realm 1 và thi triển thử Skill 1. | `300 ₳` + `5× instant_mana_capsule` + Mở khóa Bảng Nhiệm Vụ Rank D. |
+-| **02** | `chain_02_elemental_geology` | **Địa Chất Dị Biến & Dây Chuyền Magitech** | 5 Quặng Nguyên Tố, Bộ 3 Máy Magitech (`Smelter`, `Densifier`, `Centrifuge`) & Pylon. | Đạt Core Realm 1; nhận từ NPC Kỹ Sư Hội hoặc Bảng Nhiệm Vụ. | Đào ít nhất 2 loại quặng nguyên tố, lắp đặt `mana_pylon_node` và vận hành `induction_smelter` đúc thỏi hợp kim đầu tiên. | `500 ₳` + `1× speed_upgrade_module` + Sổ tay Địa chất Mạch Nguyên. |
+-| **03** | `chain_03_forging_and_infusion` | **Lò Rèn Cộng Hưởng & Phụ Gia Magitech** | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, Đe Magitech & **35 Phụ gia Magitech (7 nhóm)**. | Hoàn thành `chain_02`; gặp NPC Thợ Rèn tại đô thị. | Rèn 1 vũ khí thuộc 1 trong 10 Archetype và khảm 1 Phụ gia Magitech lên trang bị. | `600 ₳` + Nguyên liệu sửa chữa + Mở khóa công thức phụ gia bậc trung. |
++| **02** | `chain_02_elemental_geology` | **Địa Chất Dị Biến & Dây Chuyền Magitech** | 5 Quặng Nguyên Tố, Bộ 3 Máy Magitech (`Smelter`, `Densifier`, `Centrifuge`) & Pylon. | Đạt Core Realm 1; nhận từ NPC Kỹ Sư Hội hoặc Bảng Nhiệm Vụ. | Đào ít nhất 2 loại quặng nguyên tố, lắp đặt `mana_pylon_node` và vận hành `induction_smelter` đúc thỏi hợp kim đầu tiên. | `500 ₳` + `1× module_speed` + Sổ tay Địa chất Mạch Nguyên. |
++| **03** | `chain_03_forging_and_infusion` | **Lò Rèn Cộng Hưởng & Phụ Gia Magitech** | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, Đe Magitech & **38 Phụ gia Magitech (7 nhóm)**. | Hoàn thành `chain_02`; gặp NPC Thợ Rèn tại đô thị. | Rèn 1 vũ khí thuộc 1 trong 10 Archetype và khảm 1 Phụ gia Magitech lên trang bị. | `600 ₳` + Nguyên liệu sửa chữa + Mở khóa công thức phụ gia bậc trung. |
+ | **04** | `chain_04_multi_school_resonance`| **Tần Số Sóng Não & Đa Hệ Cộng Hưởng** | Viện Thức Tỉnh (`resonance_chamber`), Vòng Chọn Hệ (`Radial Wheel`) & 4 Kiến trúc Nội tại (A/B/C/D). | Đạt Core Realm 2; gặp Viện Trưởng tại `Elemental Awakening Institute`. | Khảo sát `resonance_chamber`, thực hành chuyển đổi hệ trên `Radial Wheel` hoặc thử nghiệm chuyển Stance nội tại. | `800 ₳` + Phiếu giảm `20%` phí thức tỉnh hệ thứ 2 đầu tiên + `condensation_seal_pill`. |
+ | **05** | `chain_05_spirit_beast_pact` | **Khế Ước Sinh Linh & Nghề Nghiệp Chuyên Môn**| Hệ thống **Linh Thú (`Spirit Beast`)** (Thuần hóa, 3 Vai trò, Tiến hóa) & 4 Nghề nghiệp. | Đạt Core Realm 2; gặp NPC Huấn Luyện Sư / Thương Nhân 3-Tab. | Chọn 1 Nghề chuyên môn, làm suy yếu và thuần hóa thành công **Linh Thú (`Spirit Beast`)** đầu tiên, thử lệnh `Follow`/`Assist`. | `750 ₳` + Thức ăn chăm sóc Linh Thú + Điểm kinh nghiệm Nghề khởi đầu. |
+ | **06** | `chain_06_rift_breach_protocol` | **Giao Thức Phong Tỏa Vết Nứt & Độ Kiếp** | Đột Phá Lôi Kiếp (Core Realm 4), `Corrupted Trial Chambers` & Đấu Trường Đại Trùm Vết Nứt. | Đạt Core Realm 3 (mở đủ 3 Skill + 1 Ultimate). | Chinh phục 1 cấu trúc dị biến, vượt qua thử thách Đột Phá và tiến vào Vết Nứt Cấp 1–2 hạ gục Boss. | `2.000 ₳` + Huy hiệu Thợ Săn Rank B + Vật liệu chế tạo trang bị cấp cao. |
+@@ -282,7 +284,7 @@
+ - **Tổng mục lục, Lộ trình 8 Phase & Quy chuẩn toàn dự án:** Xem file nguồn chính thức `./00_MASTER_INDEX.md`.
+ - **Hệ thống Tiền tệ ₳, Uy tín, Kinh tế Mana & Tiến trình 3 Trục:** Xem file nguồn chính thức `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`.
+ - **Cấu trúc 17 Hệ Ma Pháp, 17 Nội tại & 68 Kỹ năng chủ động:** Xem file nguồn chính thức `./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md`.
+-- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn & 35 Phụ gia Magitech (7 nhóm):** Xem file nguồn chính thức `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
++- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn & 38 Phụ gia Magitech (7 nhóm):** Xem file nguồn chính thức `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+ - **216 Vật phẩm (`001`–`216`), Thẻ từ, Huy hiệu & Mẫu vật cấm:** Xem file nguồn chính thức `./05_MATERIALS_AND_ITEM_CATALOG.md`.
+ - **19 Khối máy móc/chức năng & 5 Mô-đun nâng cấp máy:** Xem file nguồn chính thức `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
+ - **Công trình Trụ sở Hội Thợ Săn, Viện Thức Tỉnh & Trạm Nghiên Cứu:** Xem file nguồn chính thức `./07_STRUCTURES_AND_WORLDGEN.md`.
+--- 6edfb34/docs/integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md
++++ working/docs/integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md
+@@ -1,17 +1,19 @@
+ # ARCANA WORLD — HỆ THỐNG CỐT LÕI, VÒNG LẶP GAMEPLAY, MANA & TIẾN TRÌNH TU LUYỆN (02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 — Implementation Ready Baseline (Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+ **Trạng thái Thiết kế (Design Status):** `LOCKED_WITH_TBD` (Đã khóa toàn bộ kiến trúc cốt lõi; giữ các mục `TBD-02-01`..`04` có Decision Gate rõ ràng)  
+-**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, Cửa sổ bão hòa `30.0s` & Chuỗi cứu mạng 4 bước) · `STARTING_VALUE` (cho chỉ số cân bằng khởi điểm) · `TBD` (cho `TBD-02-01`..`04`)  
++**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, Cửa sổ bão hòa `30.0s` & Chuỗi cứu mạng 3 nguồn) · `STARTING_VALUE` (cho chỉ số cân bằng khởi điểm) · `TBD` (cho `TBD-02-01`..`04`)
+ **Trạng thái Triển khai (Implementation Status):** `SPEC_READY (DOC_VALIDATED / STATIC_VALIDATED — PENDING RUNTIME IMPLEMENTATION)`
+ 
+ ---
+@@ -27,7 +29,7 @@
+ 
+ ### 2.1. Nguyên Lý "Vanilla-First Sandbox Survival" & Shared Power Budget — `LOCKED`
+ 1. **Bảo tồn linh hồn Minecraft:** Công cụ Vanilla vẫn hữu ích và không bị mod làm mất giá trị. Ma pháp không biến việc khai khoáng, xây dựng, nông nghiệp và khám phá thành thao tác tự động miễn phí.
+-2. **Ngân sách sức mạnh chia sẻ (Shared Power Budget):** Không một hệ thống đơn lẻ nào (Core Realm, Elemental Realm, Mastery, Passive, Active Skills, **28 Vũ khí (10 Archetypes)**, Giáp, **35 Phụ gia Magitech (7 nhóm)**, Nghề nghiệp, **Linh Thú (`Spirit Beast`)**, Đan dược, **19 Khối máy móc/chức năng**) được phép tự mình cung cấp sức mạnh áp đảo. Mọi nguồn bonus phải đi qua bộ kiểm tra giới hạn trần toàn cục (Global Caps).
++2. **Ngân sách sức mạnh chia sẻ (Shared Power Budget):** Không một hệ thống đơn lẻ nào (Core Realm, Elemental Realm, Mastery, Passive, Active Skills, **28 Vũ khí (10 Archetypes)**, Giáp, **38 Phụ gia Magitech (7 nhóm)**, Nghề nghiệp, **Linh Thú (`Spirit Beast`)**, Đan dược, **19 Khối máy móc/chức năng**) được phép tự mình cung cấp sức mạnh áp đảo. Mọi nguồn bonus phải đi qua bộ kiểm tra giới hạn trần toàn cục (Global Caps).
+ 3. **Không biến thành game MMO đứng sảnh bấm menu:** Mọi hoạt động tu luyện, rèn đúc, giao dịch ATM và đột phá đều gắn liền với các khối vật lý, cấu trúc và quần xã (Biome) trong thế giới 3D.
+ 
+ ### 2.2. Vòng Lặp Gameplay 4 Giai Đoạn (The Complete Core Loop) — `PRESERVED`
+@@ -138,7 +140,7 @@
+ 2. **Tốc Độ Đạt Đỉnh Sức Mạnh Nhanh Gấp Nhiều Lần (Progression Velocity Advantage):**
+    - Người chơi **1 hệ** có hệ số gánh nặng $M_{\text{Burden}} = 1.0\times$ và dồn `100%` số lần thi triển kỹ năng vào duy nhất 1 thanh Mastery (`Lv 1..1000`). Do đó, người chơi 1 hệ đạt **Elemental Realm Bậc 4** và **Mastery Lv 1000 (`+20%` Damage, `-20%` Mana Cost, đủ 3 mốc Perk)** nhanh gấp **`2.5× – 4.0×`** so với người chơi chia thời gian luyện 3–5 hệ và phải trả hàng chục ngàn ₳ tại `resonance_chamber`.
+ 3. **Điểm Mạnh Đánh Đổi (Trade-off Identity):**
+-   - **Chuyên sâu 1 hệ:** Đạt ngưỡng sát thương và hiệu suất Mana tối đa rất sớm, dư dả tiền ₳ để đầu tư tối đa vào **Vũ khí, 35 Phụ gia Magitech, Đan dược và Linh Thú (`Spirit Beast`)** để bù đắp góc khuyết của hệ.
++   - **Chuyên sâu 1 hệ:** Đạt ngưỡng sát thương và hiệu suất Mana tối đa rất sớm, dư dả tiền ₳ để đầu tư tối đa vào **Vũ khí, 38 Phụ gia Magitech, Đan dược và Linh Thú (`Spirit Beast`)** để bù đắp góc khuyết của hệ.
+    - **Đa hệ (2–5 hệ):** Linh hoạt tự tạo Phản ứng Nguyên tố (`Wet + Lightning`, `Wet + Ice`) và thích nghi kháng tính Boss, nhưng tốn kém tài chính, chịu `Multi-School Burden` và mất nhiều thời gian hơn để luyện từng hệ lên Lv 1000.
+ 
+ ---
+@@ -265,15 +267,14 @@
+ 1. **Bốn phương thức tu luyện:** (1) Môi trường (`Environmental`), (2) Thực chiến (`Combat`), (3) Thiền định (`Meditation` — suy giảm hiệu suất sau 5 phút ngồi liên tục), (4) Chuyên biệt (`Specialized`).
+ 2. **Server-Side Anti-AFK Engine:** Đứng yên quá `60 giây` không tương tác hợp lệ (không thay đổi góc nhìn/vị trí hoặc lặp lại cùng một gói tin theo chu kỳ cố định của macro) sẽ ngừng cộng EXP môi trường; đánh vào `spirit_training_dummy` không kích hoạt tích lũy Charge nội tại Type D và giới hạn tối đa `5%` thanh Mastery mỗi ngày trong game (`24,000 ticks`).
+ 
+-### 6.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước (`Atomic Lifesaving Priority`) — `FINAL`
+-Khi người chơi nhận một đòn sát thương chí tử ($\text{HP} \le 0$, trừ sát thương rơi xuống Void hoặc lệnh `/kill`), Server thực thi bộ kiểm tra nguyên tử theo **đúng thứ tự ưu tiên 4 bước cố định** dưới đây và chỉ kích hoạt **duy nhất 1 nguồn đầu tiên sẵn sàng**, đồng thời đặt khóa chống kích hoạt trùng (`lifesavingLockoutTicks = 200 ticks / 10.0s`) để các nguồn phía sau không bị tiêu hao oan:
++### 6.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn (`Atomic Lifesaving Priority`) — `FINAL`
++Khi người chơi nhận một đòn sát thương chí tử ($\text{HP} \le 0$, trừ sát thương rơi xuống Void hoặc lệnh `/kill`), Server thực thi bộ kiểm tra nguyên tử theo **đúng thứ tự ưu tiên 3 nguồn cố định** dưới đây và chỉ kích hoạt **duy nhất 1 nguồn đầu tiên sẵn sàng**, đồng thời đặt khóa chống kích hoạt trùng (`lifesavingLockoutTicks = 200 ticks / 10.0s`) để các nguồn phía sau không bị tiêu hao oan:
+ 1. **Bước 1 — Nội tại Hệ Quang (`arcanaworld:light_last_bastion`):** Kiểm tra nếu `activeSchool == light` và nội tại không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Giữ người chơi ở lại với **`10% Max HP`**, đặt ICD `900.0s` cho `light_last_bastion` và dừng chuỗi kiểm tra.
+-2. **Bước 2 — Phụ gia Giáp `Last Stand` (`arcanaworld:last_stand`):** Nếu Bước 1 không kích hoạt, kiểm tra mảnh giáp đang mặc có phụ gia `Last Stand` và không trong ICD (`180.0s` / `3 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt hiệu ứng `Last Stand`, đặt ICD `180.0s` và dừng chuỗi kiểm tra.
+-3. **Bước 3 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 175):** Nếu Bước 1 & 2 không kích hoạt, kiểm tra túi đồ chính hoặc hai tay (OAD-R2-01) xem có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao đúng 1 bùa khi Phoenix thực sự kích hoạt; không tiêu hao nếu nguồn trước đã cứu) và dừng chuỗi kiểm tra.
+-4. **Bước 4 — `Totem of Undying` (Vanilla Minecraft):** Nếu cả 3 bước của mod đều không khả dụng, chuyển giao sự kiện về logic `Totem of Undying` chuẩn của Vanilla (nếu người chơi đang cầm trên `MainHand` hoặc `Offhand`).
++2. **Bước 2 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 175):** Nếu Bước 1 không kích hoạt, kiểm tra túi đồ chính hoặc hai tay (OAD-R2-01) xem có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao đúng 1 bùa khi Phoenix thực sự kích hoạt; không tiêu hao nếu nguồn trước đã cứu) và dừng chuỗi kiểm tra.
++3. **Bước 3 — `Totem of Undying` (Vanilla Minecraft):** Nếu hai nguồn của mod đều không khả dụng, chuyển giao sự kiện về logic `Totem of Undying` chuẩn của Vanilla (nếu người chơi đang cầm trên `MainHand` hoặc `Offhand`).
+ 
+ ### 6.3. Quy Tắc Tử Trận, Hồi Sinh & Bảo Toàn Trạng Thái (`Death & Recovery Contract`) — `LOCKED`
+-Khi cả 4 bước cứu mạng đều không kích hoạt và người chơi thực sự tử trận (`onPlayerDeath` $\rightarrow$ `ServerPlayerEvents.COPY_FROM` khi `Respawn`):
++Khi cả 3 nguồn cứu mạng đều không kích hoạt và người chơi thực sự tử trận (`onPlayerDeath` $\rightarrow$ `ServerPlayerEvents.COPY_FROM` khi `Respawn`):
+ 
+ | Thành Phần Trạng Thái | Quy Tắc Xử Lý Khi Tử Trận & Hồi Sinh Trên Server |
+ | :--- | :--- |
+@@ -291,7 +292,7 @@
+ - **Tổng mục lục, Lộ trình 8 Phase & Quy chuẩn toàn dự án:** Tham chiếu `./00_MASTER_INDEX.md`.
+ - **Lore thế giới, 4 Đại Thế Lực, Faction Standing & Quest Framework:** Tham chiếu `./01_GAME_LORE_AND_WORLD_SETTING.md`.
+ - **17 Nội tại theo 4 Kiến trúc (A/B/C/D) & 68 Kỹ năng chủ động:** Tham chiếu `./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md`.
+-- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 35 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
++- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 38 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+ - **216 Vật phẩm (`001`–`216`) & Ma trận phụ thuộc 14 cột:** Tham chiếu `./05_MATERIALS_AND_ITEM_CATALOG.md`.
+ - **19 Khối máy móc/chức năng, 5 Mô-đun nâng cấp máy, Pylon & Trận đài:** Tham chiếu `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
+ - **Cấu trúc thế giới, Viện Thức Tỉnh & Đấu Trường Vết Nứt:** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md`.
+@@ -302,5 +303,5 @@
+ ---
+ 
+ ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
+-- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái ở phần đầu tài liệu (`LOCKED_WITH_TBD`, `FINAL`/`STARTING_VALUE`/`TBD`, `SPEC_READY`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí`, `216 Vật phẩm`, `19 Khối máy móc/chức năng`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec cho cả 3 trục; bổ sung Ma Trận Tương Quan 3 Trục & chứng minh cân bằng Chuyên sâu 1 Hệ vs. Đa Hệ; bổ sung Công thức Mana hoàn chỉnh, thứ tự cộng tuyến tính Cost Reduction trước khi cắt trần `40%` và làm tròn `Math.ceil`; chuẩn hóa Quy tắc Bão hòa `instant_mana_capsule` (Item 155, A-03: cửa sổ `30.0s`, bậc `100% -> 100% -> 50% -> 50% -> 25%` kèm bảng ví dụ 1–5 viên và quy tắc biên); bổ sung Máy trạng thái giao tranh (`COMBAT` vs `OUT_OF_COMBAT` `160 ticks`) và quy tắc `max()` không cộng dồn; bổ sung đặc tả chi tiết `Radial Wheel` & gói tin `SelectActiveSchoolC2SPayload`; bổ sung `Death & Recovery Contract` và Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước.
++- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái ở phần đầu tài liệu (`LOCKED_WITH_TBD`, `FINAL`/`STARTING_VALUE`/`TBD`, `SPEC_READY`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí`, `216 Vật phẩm`, `19 Khối máy móc/chức năng`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec cho cả 3 trục; bổ sung Ma Trận Tương Quan 3 Trục & chứng minh cân bằng Chuyên sâu 1 Hệ vs. Đa Hệ; bổ sung Công thức Mana hoàn chỉnh, thứ tự cộng tuyến tính Cost Reduction trước khi cắt trần `40%` và làm tròn `Math.ceil`; chuẩn hóa Quy tắc Bão hòa `instant_mana_capsule` (Item 155, A-03: cửa sổ `30.0s`, bậc `100% -> 100% -> 50% -> 50% -> 25%` kèm bảng ví dụ 1–5 viên và quy tắc biên); bổ sung Máy trạng thái giao tranh (`COMBAT` vs `OUT_OF_COMBAT` `160 ticks`) và quy tắc `max()` không cộng dồn; bổ sung đặc tả chi tiết `Radial Wheel` & gói tin `SelectActiveSchoolC2SPayload`; bổ sung `Death & Recovery Contract` và Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn.
+ - **v2.1.0:** Đồng bộ hóa toàn diện với `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`: bổ sung Global Mana Cost Reduction Cap (`40%`), Out-of-Combat Regen Cap (`+150%`), quy tắc bão hòa thuốc Mana, xóa perk Mastery giảm ICD nội tại và thiết lập thứ tự ưu tiên cứu mạng nguyên tử trên Server.
+--- 6edfb34/docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md
++++ working/docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — ĐẶC TẢ HỆ THỐNG KỸ NĂNG, 4 KIẾN TRÚC NỘI TẠI & DANH MỤC 17 HỆ MA PHÁP (03_MAGIC_SCHOOLS_AND_SKILL_CATALOG)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 — Implementation Ready Baseline (Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+@@ -37,7 +39,7 @@
+ 1. **Chỉ hoạt động khi là `activeSchool`:** Khi đổi hệ trên Vòng Chọn Hệ, trạng thái tích lũy (Type D) dừng lại/suy giảm, trạng thái Stance (Type B) đưa về mặc định, và `passiveCooldownEndTick` giữ nguyên trên Server. Không người chơi nào được hưởng đồng thời nhiều nội tại từ nhiều hệ.
+ 2. **Event-Driven Server Execution:** Không quét nặng mỗi tick; toàn bộ xử lý qua sự kiện (`SkillHitEvent`, `AllowDamageEvent`, `AfterDamageEvent`, `ToggleStanceC2SPayload`).
+ 3. **Chống khai thác (Anti-Exploit):** Đánh vào `spirit_training_dummy`, thực thể bất tử hoặc đồng đội không bao giờ cộng Charge (Type D) hay kích hoạt hút máu (`blood_sanguine_instinct`). Logout/Login hoặc chết không bao giờ xóa Internal Cooldown đang chạy.
+-4. **Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước (`FINAL`):** Khi nhận đòn chí tử ($\text{HP} \le 0$), Server kiểm tra tuần tự và chỉ kích hoạt duy nhất 1 nguồn đầu tiên sẵn sàng: `(1) light_last_bastion (ICD 900s) -> (2) Enchant Giáp Last Stand (ICD 180s) -> (3) phoenix_rebirth_feather_charm (ICD 900s) -> (4) Vanilla Totem of Undying`.
++4. **Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn (`FINAL`):** Khi nhận đòn chí tử ($\text{HP} \le 0$), Server kiểm tra tuần tự và chỉ kích hoạt duy nhất 1 nguồn đầu tiên sẵn sàng: `(1) light_last_bastion (ICD 900s) -> (2) phoenix_rebirth_feather_charm (ICD 900s) -> (3) Vanilla Totem of Undying -> Death`.
+ 
+ ### 2.2. Đặc Tả Đầy Đủ Cho `Type B Manual Stance` (`A-04` — `FINAL` / `LOCKED`)
+ Để đồng bộ tuyệt đối giữa File 03, File 11, Audit và Validation Report, toàn bộ 4 hệ thuộc kiến trúc **`Type B Manual Stance`** tuân thủ quy ước kỹ thuật sau:
+@@ -158,7 +160,7 @@
+ | **07** | **Băng**<br>(`ice`) | `ice_frost_reaction` | **Type C**<br>Conditional | Bị một mục tiêu cận chiến hợp lệ đánh trúng. | Kẻ tấn công nhận hiệu ứng **Chill: giảm `10%` tốc độ di chuyển trong `1.5s`**. | **ICD: `8.0s`**; không đóng băng cứng; không nổ băng diện rộng; tuân thủ Diminishing CC trên Boss. |
+ | **08** | **Kim**<br>(`metal`) | `metal_guard_assault` | **Type B**<br>Manual Stance | Bấm phím Chuyển Stance Nội Tại (loại trừ nhau). | • **Guard Stance:** Giảm `8%` sát thương vật lý nhận vào, giảm `5%` tốc độ di chuyển.<br>• **Piercing Stance:** Tăng `+5%` xuyên giáp cho đòn Kim/vũ khí phù hợp. | **Cooldown đổi Stance: `6.0s`** (Lv 750 Utility giảm `1.0s`); tuân thủ Armor Pen Cap `40%`; đổi hệ hoặc chết đưa về Guard Stance mặc định. |
+ | **09** | **Độc**<br>(`poison`) | `poison_toxic_affinity` | **Type A**<br>Always Active | Kỹ năng Độc trúng mục tiêu sinh học hợp lệ. | Áp dụng **Poison nhẹ: `0.5 Poison Dmg/s` trong `3.0s`**. | Đánh trúng lại chỉ refresh thời gian; không cộng tầng vô hạn; không áp dụng lên thực thể miễn nhiễm độc; nội tại không tự lan độc. |
+-| **10** | **Quang**<br>(`light`) | `light_last_bastion` | **Type C**<br>Conditional | Sắp nhận một đòn sát thương chiến đấu khiến $\text{HP} \le 0$. | Ngăn chặn đòn chí tử đó một lần, giữ người chơi ở lại với **`10% Max HP`**. | **ICD: `900.0s` (`15 phút`)**; không kích hoạt từ Void/`/kill`; **ưu tiên số 1 trong Chuỗi Cứu Mạng Nguyên Tử 4 Bước** (xử lý nguyên tử trên Server). |
++| **10** | **Quang**<br>(`light`) | `light_last_bastion` | **Type C**<br>Conditional | Sắp nhận một đòn sát thương chiến đấu khiến $\text{HP} \le 0$. | Ngăn chặn đòn chí tử đó một lần, giữ người chơi ở lại với **`10% Max HP`**. | **ICD: `900.0s` (`15 phút`)**; không kích hoạt từ Void/`/kill`; **ưu tiên số 1 trong Chuỗi Cứu Mạng Nguyên Tử 3 Nguồn** (xử lý nguyên tử trên Server). |
+ | **11** | **Ám**<br>(`shadow`) | `shadow_veil_assault` | **Type B**<br>Manual Stance | Bấm phím Chuyển Stance Nội Tại. | • **Veil Stance:** Giảm `20%` tầm phát hiện của quái khi chưa tấn công (không tàng hình hoàn toàn).<br>• **Ambush Stance:** Đòn đầu tiên từ trạng thái chưa bị phát hiện tăng `+12%` sát thương, sau đó về bình thường. | **Cooldown đổi Stance: `8.0s`** (Lv 750 Utility giảm `1.0s`); đánh trúng hoặc nhận sát thương kết thúc điều kiện chưa bị phát hiện; không cộng dồn sát thương sau lưng vô hạn. |
+ | **12** | **Âm Thanh**<br>(`sound`) | `sound_resonance_modes` | **Type B**<br>Manual Stance | Bấm phím Chuyển Stance Nội Tại. | • **Echo Stance:** Phát hiện nguồn cộng hưởng/kẻ địch chuyển động trong bán kính `12.0m`.<br>• **Disrupt Stance:** Tăng `+15%` hiệu quả làm chậm/gián đoạn nhẹ của kỹ năng Âm Thanh. | **Cooldown đổi Stance: `6.0s`** (Lv 750 Utility giảm `1.0s`); Echo không xuyên toàn bản đồ; Disrupt không tăng damage trực tiếp và tuân thủ Diminishing CC. |
+ | **13** | **Huyết**<br>(`blood`) | `blood_sanguine_instinct`| **Type C**<br>Conditional | Khi HP người chơi dưới `30% Max HP`, thực hiện đòn đánh/kỹ năng hợp lệ kế tiếp. | Hồi phục cố định **`2.0 HP` (`1 Tim`)**. | **ICD: `20.0s`**; không tăng sát thương; không kích hoạt trên dummy/đồng đội/thực thể bất tử; không cộng dồn tạo vòng hồi máu vô hạn. |
+@@ -465,7 +467,7 @@
+ | **07** | **Chết / Logout / Đổi Dimension giữa lúc Cast** | (a) Đang trong ICD `900s` của `light_last_bastion` rồi relog/tự sát.<br>(b) Đang niệm `fire_meteor_cataclysm` (`30 ticks`) thì bước qua cổng chiều không gian hoặc mất kết nối. | (a) ICD `900s` giữ nguyên theo `world.getTime()`; Charge xóa về `0`.<br>(b) Quá trình niệm bị hủy ngay lập tức, xóa thực thể thiên thạch/vùng `ZoneEntity` ở dimension cũ. |
+ | **08** | **Multiplayer Latency cao & Chống giả mạo gói tin** | Client có ping `250ms` gửi gói tin thi triển kỹ năng liên tục hoặc gửi tọa độ mục tiêu cách xa `50m` cho kỹ năng tầm `4.0m`. | Server kiểm tra lại khoảng cách thực tế (`<= Range + 1.5m` dung sai trễ mạng), kiểm tra Cooldown và Mana hoàn toàn trên Server; từ chối mọi tọa độ ngoài tầm hợp lệ. |
+ | **09** | **Boss Diminishing CC & Chuyển Phase** | Tổ đội liên tục tung `ice_absolute_zero`, `earth_continental_fracture`, `sound_cacophony_ruin` lên cùng 1 Đại Trùm trong cửa sổ ngắn. | Thời lượng CC giảm đúng bậc `100% -> 50% -> 25% -> Miễn nhiễm hoàn toàn trong 8.0s`; không làm kẹt máy trạng thái chuyển Phase của Boss. |
+-| **10** | **Nhiều người chơi cùng kích hoạt Reaction & Cứu mạng** | (a) 4 người chơi cùng bắn Thủy + Lôi + Băng vào 1 mục tiêu trong cùng 1 tick.<br>(b) Người chơi có đủ 4 nguồn cứu mạng nhận đòn chí tử. | (a) Mục tiêu chỉ kích hoạt **duy nhất 1 phản ứng đầu tiên** rồi vào ICD phản ứng `3.0s`.<br>(b) Chỉ kích hoạt đúng Bước 1 (`light_last_bastion`), bảo toàn nguyên vẹn 3 nguồn cứu mạng còn lại. |
++| **10** | **Nhiều người chơi cùng kích hoạt Reaction & Cứu mạng** | (a) 4 người chơi cùng bắn Thủy + Lôi + Băng vào 1 mục tiêu trong cùng 1 tick.<br>(b) Người chơi có đủ 3 nguồn cứu mạng và Last Stand shield nhận đòn chí tử. | (a) Mục tiêu chỉ kích hoạt **duy nhất 1 phản ứng đầu tiên** rồi vào ICD phản ứng `3.0s`.<br>(b) Chỉ kích hoạt đúng Bước 1 (`light_last_bastion`), bảo toàn nguyên vẹn 2 nguồn cứu mạng còn lại. |
+ 
+ ---
+ 
+@@ -474,7 +476,7 @@
+ - **Tổng mục lục, Lộ trình 8 Phase & Quy chuẩn toàn dự án:** Tham chiếu `./00_MASTER_INDEX.md`.
+ - **Lore 17 Hệ Ma Pháp, Cây Phả Hệ & 4 Đại Thế Lực:** Tham chiếu `./01_GAME_LORE_AND_WORLD_SETTING.md`.
+ - **Kinh tế Mana, Global Mana Cost Reduction Cap `40%`, Bão hòa `instant_mana_capsule` & Radial Wheel:** Tham chiếu `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`.
+-- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 35 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
++- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 38 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+ - **216 Vật phẩm (`001`–`216`) & Linh Hạch đột phá:** Tham chiếu `./05_MATERIALS_AND_ITEM_CATALOG.md`.
+ - **19 Khối máy móc/chức năng, 5 Mô-đun nâng cấp máy & Trận đài:** Tham chiếu `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
+ - **Kháng tính quái vật, Boss Diminishing CC & Hệ thống Linh Thú (`Spirit Beast`):** Tham chiếu `./08_ENTITIES_MOBS_AND_BEAST_TAMING.md`.
+@@ -483,5 +485,5 @@
+ ---
+ 
+ ## 11. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
+-- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái (`Design Status`, `Parameter Status`, `Implementation Status`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí (10 Archetypes)`, `17 Công cụ sinh tồn`, `35 Phụ gia Magitech (7 nhóm)`, `216 Vật phẩm (001–216)`, `19 Khối máy móc/chức năng`, `5 Mô-đun nâng cấp máy`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung `SkillDefinition Schema` chuẩn hóa và `Role Dictionary` 8 vai trò cùng bảng ngân sách Tier; bổ sung `Elemental Reaction Matrix` (6 phản ứng chuẩn + ICD `3.0s`/mục tiêu) và `Status Effect Registry` (11 hiệu ứng chuẩn); bổ sung `Cast Mechanism & Interrupt Contract` và `Server Effect & Entity Limits` (`Max 12 Projectiles`, `Max 16 AoE Targets`, `Max 24 TempBlocks/player`); chuẩn hóa quy tắc đầy đủ cho `Type B Manual Stance` (`6.0s–8.0s`, Lv 750 giảm `1.0s`, keybind `[TBD-02-04]`); bổ sung Bảng Cân bằng 17 Hệ và mở rộng Bảng Kiểm thử lên đủ 10 kịch bản biên.
++- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái (`Design Status`, `Parameter Status`, `Implementation Status`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí (10 Archetypes)`, `17 Công cụ sinh tồn`, `38 Phụ gia Magitech (7 nhóm)`, `216 Vật phẩm (001–216)`, `19 Khối máy móc/chức năng`, `5 Mô-đun nâng cấp máy`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung `SkillDefinition Schema` chuẩn hóa và `Role Dictionary` 8 vai trò cùng bảng ngân sách Tier; bổ sung `Elemental Reaction Matrix` (6 phản ứng chuẩn + ICD `3.0s`/mục tiêu) và `Status Effect Registry` (11 hiệu ứng chuẩn); bổ sung `Cast Mechanism & Interrupt Contract` và `Server Effect & Entity Limits` (`Max 12 Projectiles`, `Max 16 AoE Targets`, `Max 24 TempBlocks/player`); chuẩn hóa quy tắc đầy đủ cho `Type B Manual Stance` (`6.0s–8.0s`, Lv 750 giảm `1.0s`, keybind `[TBD-02-04]`); bổ sung Bảng Cân bằng 17 Hệ và mở rộng Bảng Kiểm thử lên đủ 10 kịch bản biên.
+ - **v2.1.0:** Tái thiết kế toàn bộ 17 Nội tại theo 4 Kiến trúc (`Type A Always Active`, `Type B Manual Stance`, `Type C Conditional Reaction`, `Type D Accumulation`) đúng từng chữ của Mục 2.3–2.4 File `11`; xóa bỏ perk Mastery giảm ICD nội tại (`IMP-005`); loại bỏ `Tier Multiplier` khỏi công thức sát thương mặc định và cân bằng lại toàn bộ 68 kỹ năng theo Role (`IMP-006`).
+--- 6edfb34/docs/integrated_rework/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md
++++ working/docs/integrated_rework/04_WEAPONS_TOOLS_FORGING_ENCHANTING.md
+@@ -1,15 +1,17 @@
+ # ARCANA WORLD — HỆ THỐNG 28 VŨ KHÍ (10 ARCHETYPES), 17 CÔNG CỤ, 10 BỘ GIÁP & HỆ THỐNG ENCHANT HYBRID (04_WEAPONS_TOOLS_FORGING_ENCHANTING)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+ **Trạng thái Thiết kế (Design Status):** `LOCKED` (`IMP-007` đến `IMP-012`)  
+-**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, tổng số 28 Vũ khí / 17 Công cụ / 10 Bộ giáp / 35 Enchant & IDs) · `STARTING_VALUE` (cho chỉ số cân bằng sát thương, tốc độ đánh, DPS mục tiêu & thời gian hồi chiêu khởi điểm)  
++**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, tổng số 28 Vũ khí / 17 Công cụ / 10 Bộ giáp / 38 Enchant & IDs) · `STARTING_VALUE` (cho chỉ số cân bằng sát thương, tốc độ đánh, DPS mục tiêu & thời gian hồi chiêu khởi điểm)
+ **Trạng thái Triển khai (Implementation Status):** `SPEC_READY (DOC_VALIDATED / STATIC_VALIDATED — PENDING RUNTIME IMPLEMENTATION)`
+ 
+ ---
+@@ -21,7 +23,7 @@
+   2. **Quy Tắc Phối Hợp Vũ Khí & 17 Hệ Ma Pháp (`Weapon-Magic Synergy & Separation Contract`)** cùng **Kinh Tế Độ Bền, Chi Phí Sửa Chữa & Material Sink Cuối Game**.
+   3. **17 Công Cụ Sinh Tồn** (9 công cụ gốc + 8 công cụ mở rộng theo Mục 5.2–5.3 của `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`) kèm **Bảng Quy Tắc An Toàn Kỹ Thuật (`Survival Tool Technical Safety Matrix`)**.
+   4. **10 Bộ Áo Giáp & Trang Bị Bảo Hộ Chuyên Dụng**.
+-  5. **Hệ Thống Enchant Hybrid (`IMP-010`..`IMP-012`):** Giữ nguyên Bàn Enchanting Vanilla + Bổ sung **35 Enchant Magitech Infusion thuộc 7 Nhóm**, Ma trận tương thích, Schema JSON máy đọc được, quy tắc tương thích/di trú trang bị Vanilla và đặc tả máy trạng thái nguyên tử của `magitech_anvil`.
++  5. **Hệ Thống Enchant Hybrid (`IMP-010`..`IMP-012`):** Giữ nguyên Bàn Enchanting Vanilla + Bổ sung **38 Enchant Magitech Infusion thuộc 7 Nhóm**, Ma trận tương thích, Schema JSON máy đọc được, quy tắc tương thích/di trú trang bị Vanilla và đặc tả máy trạng thái nguyên tử của `magitech_anvil`.
+ - **Phạm vi:** Liên kết trực tiếp với `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`, `./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md`, `./05_MATERIALS_AND_ITEM_CATALOG.md`, `./06_BLOCKS_AND_MAGITECH_MACHINES.md` và `./09_PROFESSIONS_AND_SKILL_TREES.md`.
+ 
+ ---
+@@ -171,7 +173,7 @@
+ 2. **Bảo Vệ Khỏi Vỡ Vĩnh Viễn Bằng Trạng Thái `Damaged (1 Durability)` & Material Sink:**
+    - Mọi vũ khí/giáp/công cụ từ Tier 3 trở lên hoặc có khảm `eternal_temper` khi giảm độ bền chạm mốc **`1 / MaxDurability`** sẽ **không bị nổ vỡ biến mất**, mà chuyển sang trạng thái **`Sứt Mẻ (BROKEN_STATE = true)`**:
+      - Sát thương vật lý và tốc độ khai thác bị phạt giảm **`-75%`**.
+-     - Toàn bộ Kỹ năng vũ khí, chỉ số Giáp cộng thêm và hiệu ứng của **35 Enchant Magitech Infusion bị tạm khóa (`Inactive`)**.
++     - Toàn bộ Kỹ năng vũ khí, chỉ số Giáp cộng thêm và hiệu ứng của **38 Enchant Magitech Infusion bị tạm khóa (`Inactive`)**.
+    - Để khôi phục trạng thái hoạt động, người chơi bắt buộc phải sửa chữa tại `magitech_anvil` (hoặc NPC Thợ Rèn) bằng đúng **Nguyên liệu sửa chữa theo Tier** ở Bảng 3.5.A. Cơ chế này vừa bảo vệ công sức săn đồ hiếm của người chơi, vừa tạo ra **Đầu Tiêu Thụ Khoáng Sản & Tiền Tệ (`Endgame Material & Credit Sink`)** liên tục cho toàn bộ nền kinh tế Server.
+ 
+ ---
+@@ -241,11 +243,11 @@
+ 
+ ---
+ 
+-## 5. HỆ THỐNG ENCHANT HYBRID: VANILLA + 35 MAGITECH INFUSIONS (`IMP-010`..`IMP-012`)
++## 5. HỆ THỐNG ENCHANT HYBRID: VANILLA + 38 MAGITECH INFUSIONS (`IMP-010`..`IMP-012`)
+ 
+ ### 5.1. Nguyên Tắc Hybrid Enchanting & Xử Lý `Unbreakable` (`LOCKED`)
+ 1. **Bảo toàn 100% Enchant Vanilla (`IMP-010`):** Bàn Enchanting Table, Sách Enchant và Đe Vanilla vẫn hoạt động bình thường cho các phù phép gốc của Minecraft.
+-2. **Magitech Infusion (`induction_smelter` + `magitech_anvil` + `alchemical_centrifuge`):** Cung cấp **35 Enchant độc quyền chia làm 7 Nhóm** lưu trong Data Component `arcanaworld:arcana_infusions` (Tối đa **1 khe** cho đồ T1–T2, **2 khe** cho đồ T3–T4, **3 khe** cho đồ T5–T6).
++2. **Magitech Infusion (`induction_smelter` + `magitech_anvil` + `alchemical_centrifuge`):** Cung cấp **38 Enchant độc quyền chia làm 7 Nhóm** lưu trong Data Component `arcanaworld:arcana_infusions` (Tối đa **1 khe** cho đồ T1–T2, **2 khe** cho đồ T3–T4, **3 khe** cho đồ T5–T6).
+ 3. **Không chồng hiệu ứng trùng lặp:** Nếu một vũ khí đã có `minecraft:sharpness` của Vanilla thì không thể khảm thêm `arcanaworld:arcane_sharpness` (Mutually Exclusive).
+ 4. **Thay thế `100% Unbreakable` bằng `Eternal Temper / Durability Preservation` (`IMP-012` — `LOCKED`):**
+    - Khảm `synthetic_dragon_leather` không làm trang bị bất tử độ bền 100%. Thay vào đó, nó cấp **`Eternal Temper`** giúp giảm **`60%` xác suất mất độ bền** (tổng kết hợp với `minecraft:unbreaking` bị cắt trần cứng ở **`75%`**). Khi độ bền về `1`, trang bị chuyển sang trạng thái *Sứt Mẻ (Damaged)* cần được sửa chữa thay vì biến mất vĩnh viễn!
+@@ -262,7 +264,7 @@
+ | **F. Ranged & Projectile (5)**| Không | Không | Không | Không | **Có** |
+ | **G. Specialized (5)** | Có giới hạn (`Rift Hunter`, `Mana Conduit`) | Có giới hạn (`Rift Hunter`, `Beast Tamer`) | **Có** (`Magitech Affinity`) | **Có** (`Mana Efficiency`, `Mana Conduit`) | Có giới hạn (`Rift Hunter`) |
+ 
+-### 5.3. Danh Mục 35 Enchant Magitech Infusion Theo 7 Nhóm (Section 6.3 of `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)
++### 5.3. Danh Mục 38 Enchant Magitech Infusion Theo 7 Nhóm (Section 6.3 of `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)
+ 
+ | Nhóm | Enchant ID (`arcanaworld:`) | Tên Enchant & Slot Cost | Phụ Gia Rèn (`Catalyst Item ID`) | Hiệu Ứng Chuẩn (`STARTING_VALUE`) | Mutually Exclusive & Giới Hạn Trần (`FINAL`) |
+ | :--- | :--- | :--- | :--- | :--- | :--- |
+@@ -283,7 +285,7 @@
+ | **C2** | `blast_dampener` | **Blast Dampener** (`1 Slot`) | `mutated_resin_polymer` (033) | Giảm `20%` sát thương từ các vụ nổ. | Loại trừ `minecraft:blast_protection`. |
+ | **C3** | `elemental_ward` | **Elemental Ward** (`1 Slot`) | `anti_magnetic_mesh` (040) | Giảm `20%` sát thương từ **1 nguyên tố đã chọn khi rèn**. | Loại trừ `minecraft:fire_protection`; không kháng tất cả nguyên tố cùng lúc. |
+ | **C4** | `impact_absorption` | **Impact Absorption** (`1 Slot`)| `hydraulic_piston_arm` (029) | Giảm `25%` sát thương từ 1 đòn đánh nặng `>= 15 Dmg` (`ICD: 12.0s`). | Có ICD `12.0s`, không chồng nhiều mảnh giáp. |
+-| **C5** | `last_stand` | **Last Stand** (`2 Slots`) | `stabilized_energy_core` (028) | Khi HP giảm xuống `< 20%`, tạo lá chắn bằng `15% Max HP` trong `4.0s` (`ICD: 180s`). | **Xử lý nguyên tử:** Không kích hoạt trùng tick với `light_last_bastion`, Totem hoặc Phoenix Charm. |
++| **C5** | `last_stand` | **Last Stand** (`2 Slots`) | `stabilized_energy_core` (028) | Sau sát thương: HP từ `>=20%` xuống `<20% Max HP` và vẫn sống → shield `15% Max HP`, `4.0s`, ICD `180s`. | **OAD-R2-02:** Không cứu chí tử/giữ1HP; typed component trên giáp; không stack/refresh trong ICD; ICD giữ qua unequip/dimension/reconnect/restart. |
+ | **D1** | `swiftslash` | **Swiftslash** (`1 Slot`) | `gale_copper_ingot` (024) | Tăng `+12%` tốc độ đánh trong `3.0s` sau khi lướt hoặc hạ 1 mục tiêu. | Tuân thủ `Attack Speed Cap +40%`. |
+ | **D2** | `windstep` | **Windstep** (`1 Slot` — Giày)| `rune_gale_swiftness` (188) | Tăng `+8%` tốc độ di chuyển cơ bản. | Tuân thủ `Move Speed Cap +35%`. |
+ | **D3** | `featherfall_arcana`| **Featherfall** (`1 Slot` — Giày)| `raw_gale_quartz` (011) | Giảm `25%` sát thương rơi ngã. | Loại trừ `minecraft:feather_falling`. |
+@@ -307,7 +309,7 @@
+ 
+ ---
+ 
+-### 5.4. Schema Máy Đọc Được Cho 35 Enchant Magitech & Quy Tắc Tương Thích Vanilla / Migration (`Machine-Readable Enchant Schema & Legacy Migration` — `LOCKED`)
++### 5.4. Schema Máy Đọc Được Cho 38 Enchant Magitech & Quy Tắc Tương Thích Vanilla / Migration (`Machine-Readable Enchant Schema & Legacy Migration` — `LOCKED`)
+ 
+ #### A. Cấu Trúc JSON `EnchantDefinition` (`src/main/resources/data/arcanaworld/arcana_infusions/<id>.json`)
+ Mọi Enchant Magitech đều được nạp qua Data-Driven Registry và kiểm tra tĩnh (`STATIC_VALIDATED`) theo Schema chuẩn sau:
+@@ -415,7 +417,7 @@
+ ---
+ 
+ ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
+-- **v2.1.0:** Sửa triệt để con số 16 vs 19 vũ khí và mở rộng thành **28 vũ khí thuộc 10 Archetypes** (`IMP-007`, `IMP-008`); mở rộng công cụ sinh tồn thành **17 công cụ** có giới hạn block/claim (`IMP-009`); chuyển sang **Hybrid Enchanting** với **35 Enchant thuộc 7 Nhóm**, Ma trận tương thích và thay thế `Unbreakable` bằng `Eternal Temper` (`IMP-010`..`IMP-012`).
++- **v2.1.0:** Sửa triệt để con số 16 vs 19 vũ khí và mở rộng thành **28 vũ khí thuộc 10 Archetypes** (`IMP-007`, `IMP-008`); mở rộng công cụ sinh tồn thành **17 công cụ** có giới hạn block/claim (`IMP-009`); chuyển sang **Hybrid Enchanting** với **38 Enchant thuộc 7 Nhóm**, Ma trận tương thích và thay thế `Unbreakable` bằng `Eternal Temper` (`IMP-010`..`IMP-012`).
+ - **v2.2.0 (`IMPLEMENTATION READY BASELINE`):**
+   - Tách bạch rõ 3 trạng thái tài liệu: `Design Status: LOCKED`, `Parameter Status: FINAL / STARTING_VALUE` và `Implementation Status: SPEC_READY`.
+   - Bổ sung **Bảng Hồ Sơ Chiến Đấu Chuẩn Cho 10 Archetypes (`Archetype Combat Profile Matrix`)** với đầy đủ thông số tốc độ đánh, Reach, DPS mục tiêu 10s, Knockback, Recovery/Endlag, chi phí tài nguyên và đánh giá Đơn mục tiêu vs. Nhóm quái.
+--- 6edfb34/docs/integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md
++++ working/docs/integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — DANH MỤC QUẶNG NGUYÊN TỐ, NGUYÊN LIỆU, 216 VẬT PHẨM QUY CHUẨN & MA TRẬN PHỤ THUỘC (05_MATERIALS_AND_ITEM_CATALOG)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Improvement Spec Synchronized (`IMP-012`, `IMP-015`, `IMP-016`, `IMP-018`, `IMP-019`)  
+@@ -511,7 +513,7 @@
+ 
+ - **Quần xã & Tầng địa chất sinh quặng (`ore_ember_deep` vs `ore_ember_barrens_exposed`):** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md` và `./10_BIOMES_CATALOG.md`.
+ - **Chu trình máy móc tinh luyện, Năng lượng & 5 Mô-đun nâng cấp:** Tham chiếu `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
+-- **Trang bị đầu ra (28 Vũ khí, 17 Công cụ, 10 Bộ giáp) & Bảng 35 Phụ gia Enchant (`eternal_temper`):** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
++- **Trang bị đầu ra (28 Vũ khí, 17 Công cụ, 10 Bộ giáp) & Bảng 38 Phụ gia Enchant (`eternal_temper`):** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+ - **Quái vật rơi nguyên liệu & Hệ thống Linh Thú (`healing_totem_collar` cap `15 HP/min`):** Tham chiếu `./08_ENTITIES_MOBS_AND_BEAST_TAMING.md`.
+ - **Perk nghề nghiệp tăng sản lượng khai thác/bào chế & Quy tắc Bão hòa Mana `30.0s`:** Tham chiếu `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md` và `./09_PROFESSIONS_AND_SKILL_TREES.md`.
+ 
+--- 6edfb34/docs/integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md
++++ working/docs/integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — ĐẶC TẢ KỸ THUẬT KHỐI CHỨC NĂNG, MÁY MÓC MAGITECH, MÔ-ĐUN NÂNG CẤP & HẠ TẦNG ĐÔ THỊ (06_BLOCKS_AND_MAGITECH_MACHINES)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Improvement Spec Synchronized (`IMP-013`, `IMP-014`, `IMP-015`)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+@@ -312,7 +314,7 @@
+ ## 7. LIÊN KẾT PHỤ THUỘC CHÉO (CROSS-DOCUMENT DEPENDENCIES)
+ 
+ - **Quy tắc Anti-AFK, Trần Giảm Chi Phí Mana `40%` & Trần OOC Regen `+150%`:** Tham chiếu `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`.
+-- **Quy trình Rèn Nhiệt Độ, Máy trạng thái `magitech_anvil` & 35 Phụ gia Enchant:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
++- **Quy trình Rèn Nhiệt Độ, Máy trạng thái `magitech_anvil` & 38 Phụ gia Enchant:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+ - **Danh mục 216 Vật phẩm, Bản vẽ chế tạo máy (`blueprint_*`), Linh kiện & 5 Mô-đun nâng cấp:** Tham chiếu `./05_MATERIALS_AND_ITEM_CATALOG.md`.
+ - **Công trình đặt máy móc tự nhiên (Hunter HQ, Awakening Institute, Research Station):** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md`.
+ 
+--- 6edfb34/docs/integrated_rework/07_STRUCTURES_AND_WORLDGEN.md
++++ working/docs/integrated_rework/07_STRUCTURES_AND_WORLDGEN.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — ĐẶC TẢ CẤU TRÚC THẾ GIỚI, HẦM NGỤC, VẾT NỨT & ĐẤU TRƯỜNG BOSS (07_STRUCTURES_AND_WORLDGEN)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-018`, Review P0–P2 Synchronized)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+--- 6edfb34/docs/integrated_rework/08_ENTITIES_MOBS_AND_BEAST_TAMING.md
++++ working/docs/integrated_rework/08_ENTITIES_MOBS_AND_BEAST_TAMING.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — ĐẶC TẢ QUÁI VẬT DỊ BIẾN, MINI-BOSS, WORLD BOSS 3-PHASE & LINH THÚ (08_ENTITIES_MOBS_AND_BEAST_TAMING)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-012`, `IMP-016`, `IMP-018`, Review P0–P2 Synchronized)  
+--- 6edfb34/docs/integrated_rework/09_PROFESSIONS_AND_SKILL_TREES.md
++++ working/docs/integrated_rework/09_PROFESSIONS_AND_SKILL_TREES.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — HỆ THỐNG 4 NGHỀ NGHIỆP, GIAO DIỆN NPC 3-TAB & KINH TẾ NGƯỜI CHƠI (09_PROFESSIONS_AND_SKILL_TREES)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-014`, `IMP-016`, `IMP-017`, Review P0–P2 Synchronized)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+--- 6edfb34/docs/integrated_rework/10_BIOMES_CATALOG.md
++++ working/docs/integrated_rework/10_BIOMES_CATALOG.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — DANH MỤC QUẦN XÃ, THUẬT TOÁN MULTI-NOISE <=12%, ĐỊA CHẤT QUẶNG & MÔI TRƯỜNG THẾ GIỚI (10_BIOMES_CATALOG)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-018`, Review P0–P2 Synchronized)  
+--- 6edfb34/docs/integrated_rework/11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md
++++ working/docs/integrated_rework/11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — ĐẶC TẢ CẢI TIẾN TỔNG THỂ & CHỈ THỊ TRIỂN KHAI (11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Tên file chính thức:** `11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`  
+@@ -35,9 +37,9 @@
+ |---|---|
+ | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) | Từ điển thuật ngữ chuẩn (`Glossary`), Quy ước ID, Chuẩn cân bằng toàn cục và Lộ trình 8 Phase |
+ | [01_GAME_LORE_AND_WORLD_SETTING.md](./01_GAME_LORE_AND_WORLD_SETTING.md) | Timeline 5 thời kỳ, quy luật Mạch Nguyên, Ma trận 4 Thế lực, Danh tiếng & Quest Framework |
+-| [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | 3 Trục tiến trình, Kinh tế Mana (`Cap -40%`, `OOC +150%`, Bão hòa `30.0s`), Combat/OOC & Cứu mạng 4 bước |
++| [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | 3 Trục tiến trình, Kinh tế Mana (`Cap -40%`, `OOC +150%`, Bão hòa `30.0s`), Combat/OOC & Cứu mạng 3 nguồn |
+ | [03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) | 17 Hệ ma pháp, 68 Kỹ năng chủ động, 17 Nội tại (`Type A/B/C/D`, Stance CD `6–8s`), Phản ứng nguyên tố |
+-| [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, 10 Bộ giáp, **35 Phụ gia Magitech** & `eternal_temper` |
++| [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **28 Vũ khí (10 Archetypes)**, **17 Công cụ sinh tồn**, 10 Bộ giáp, **38 Phụ gia Magitech** & `eternal_temper` |
+ | [05_MATERIALS_AND_ITEM_CATALOG.md](./05_MATERIALS_AND_ITEM_CATALOG.md) | 7 Quặng (`ore_ember_deep` & `ore_ember_barrens_exposed`), **216 Vật phẩm (`001`–`216`)** & Ma trận phụ thuộc 14 cột |
+ | [06_BLOCKS_AND_MAGITECH_MACHINES.md](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **19 Khối máy móc/chức năng**, Máy trạng thái 8 bước, **5 Mô-đun nâng cấp**, Pylon `24m/16m` & Sprinkler cục bộ |
+ | [07_STRUCTURES_AND_WORLDGEN.md](./07_STRUCTURES_AND_WORLDGEN.md) | 4 Cấu trúc Vanilla cải tạo, 10 Công trình Custom, Rift T1–T5 & An toàn phiên đấu `arcanaworld:rift_arena` |
+@@ -671,7 +673,7 @@
+ | Blast Dampener | Giảm damage nổ | Không miễn nhiễm nổ |
+ | Elemental Ward | Kháng một loại nguyên tố | Có lựa chọn nguyên tố, không kháng tất cả |
+ | Impact Absorption | Giảm damage từ đòn nặng | Có cooldown hoặc giới hạn theo hit |
+-| Last Stand | Tạo lá chắn khi HP thấp | Không stack với Light passive/Totem/Phoenix |
++| Last Stand | Shield sau HP crossing >=20% xuống <20%, vẫn sống | OAD-R2-02: 15%MaxHP/4s/ICD180s, không cứu chí tử, không refresh trong ICD |
+ 
+ ### D. Mobility
+ 
+@@ -1256,7 +1258,7 @@
+ ## Phase 5 — Enchant System
+ 
+ 1. Giữ Vanilla Enchanting.
+-2. Xây Magitech Infusion (**35 Phụ gia thuộc 7 nhóm**).
++2. Xây Magitech Infusion (**38 Phụ gia thuộc 7 nhóm**).
+ 3. Tạo registry enchant.
+ 4. Tạo compatibility matrix và mutually exclusive rules.
+ 5. Tạo slot cost (1–2 khe, trần cứng 3 khe) và tháo gỡ tại `alchemical_centrifuge`.
+@@ -1310,7 +1312,7 @@
+ | **`IMP-007`** | `LOCKED` | `FINAL` | Giữ nguyên 19 vũ khí gốc (đối chiếu registry ID trong File 04/05; bỏ tham chiếu dải số thứ tự đã sai), sửa lỗi đếm 16 vs 19 | `04`, `05` | `WPN-TEST-01` |
+ | **`IMP-008`** | `LOCKED` | `STARTING_VALUE` | Mở rộng thêm 9 vũ khí mới (Items `195`–`203`), tổng **28 Vũ khí thuộc 10 Archetypes** | `04`, `05` | `WPN-TEST-01..04` |
+ | **`IMP-009`** | `LOCKED` | `FINAL` | Mở rộng lên **17 Công cụ sinh tồn**; giới hạn block và kiểm tra quyền Claim | `04`, `05` | `WPN-TEST-04` |
+-| **`IMP-010`** | `LOCKED` | `FINAL` | Giữ Vanilla Enchanting + Bổ sung **35 Phụ gia Magitech thuộc 7 nhóm** | `04`, `06` | `WPN-TEST-05..08` |
++| **`IMP-010`** | `LOCKED` | `FINAL` | Giữ Vanilla Enchanting + Bổ sung **38 Phụ gia Magitech thuộc 7 nhóm** | `04`, `06` | `WPN-TEST-05..08` |
+ | **`IMP-011`** | `LOCKED` | `STARTING_VALUE` | Mọi Enchant có Compatibility Matrix, Mutually Exclusive, Slot Cost & Global Caps | `04` | `WPN-TEST-05`, `WPN-TEST-06` |
+ | **`IMP-012`** | `LOCKED` | `FINAL` | Thay `100% Unbreakable` bằng `eternal_temper` (`60%` giữ độ bền, trần `75%`) | `04`, `05`, `08` | `WPN-TEST-07` |
+ | **`IMP-013`** | `LOCKED` | `STARTING_VALUE` | Mana Cost Reduction Cap = `40%`; Bão hòa viên nén Mana cửa sổ `30.0s` | `02`, `05`, `06` | `MANA-TEST-01..04` |
+@@ -1395,6 +1397,6 @@
+ - Passive tạo bản sắc theo 4 kiến trúc, không trở thành nguồn spam.
+ - 28 Vũ khí thuộc 10 Archetypes tạo phong cách chiến đấu rõ rệt, không chỉ cộng chỉ số.
+ - 17 Công cụ sinh tồn mở rộng trải nghiệm mà không xóa bỏ giá trị Vanilla hay phá vùng Claim.
+-- 35 Phụ gia Magitech kết hợp hài hòa với Enchant Vanilla dưới sự kiểm soát của Compatibility Matrix và Global Caps.
++- 38 Phụ gia Magitech kết hợp hài hòa với Enchant Vanilla dưới sự kiểm soát của Compatibility Matrix và Global Caps.
+ - Mana, Mastery, Profession, Linh Thú (`Spirit Beast`) và Máy móc Magitech cùng tuân thủ Shared Power Budget và 100% Server Authority.
+ - Toàn bộ 16 tài liệu đã được chuẩn hóa ở phiên bản `v2.2.0` kèm bộ JSON Schema và công cụ kiểm chứng tự động `./scripts/validate_docs.py`.
+--- 6edfb34/docs/integrated_rework/DESIGN_DECISION_LOG.md
++++ working/docs/integrated_rework/DESIGN_DECISION_LOG.md
+@@ -1,4 +1,6 @@
+ # ARCANA WORLD — NHẬT KÝ QUYẾT ĐỊNH THIẾT KẾ, TRUY VẾT LỊCH SỬ & CỔNG QUYẾT ĐỊNH TBD (DESIGN_DECISION_LOG)
++
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+ 
+ **Design Status:** Owner Approved cho OAD-R1A-01..08; các TBD phụ được theo dõi riêng.
+ **Parameter Status:** FINAL / STARTING_VALUE / TBD theo từng quyết định.
+@@ -6,15 +8,49 @@
+ 
+ ## R1A — Owner Approved, 2026-12-15
+ 
++### OAD-R2-03 — Giữ toàn bộ 38 infusion ID (Owner Approved, 2026-12-15)
++
++Owner chọn giữ đầy đủ **A5+B8+C5+D5+E5+F5+G5 = 38 ID** đang được mô tả trong File04 §5.3.
++Supersedes tổng đếm35 trong các bản tổng hợp cũ, không loại bất kỳ ID nào.
++Mỗi ID cần effect/condition/formula/cap/interaction và test requirement riêng; metadata không đồng nghĩa execution hoàn tất.
++Khi danh mục khác lệch tổng, bảo toàn mọi nội dung đã thiết kế và lập conflict; không tự cắt ID để khớp headline.
++
++### OAD-R2-04 — Tên theo chức năng và domain (Owner Approved, 2026-12-15)
++
++Source/resource/tài liệu đặc tả lâu dài đặt tên theo trách nhiệm, không theo phase.
++Java PascalCase; method/field camelCase; constant UPPER_SNAKE_CASE; package lowercase;
++resource lowercase_snake_case theo Fabric. Không tự đổi registry/save/network identity hoặc asset được bảo vệ.
++R0–R9 chỉ dùng cho báo cáo lịch sử, tracker, evidence, branch/tag. Không xóa tài liệu gốc.
++Quy chuẩn hiện hành: `docs/remake/NAMING_AND_PROJECT_STRUCTURE_STANDARD.md` từ repository root.
++
++### OAD-R2-02 — Last Stand là shield phòng thủ, không phải cứu mạng (Owner Approved, 2026-12-15)
++
++Nguồn: quyết định trực tiếp của Owner trong chat R2 Completion Audit, ngày 2026-12-15.
++Supersedes phần Last Stand của OAD-R1A-06, File 02 §6.2, File 03 §2.1,
++File 04 §5.3 C5, Architecture §4.2, Technical Contract TC-06 và các mô tả trái tương ứng.
++
++- Chỉ kích hoạt sau sát thương khi HP đi từ **>=20% xuống <20% Max HP** và người chơi vẫn sống.
++- Shield = **15% Max HP**, tồn tại **80 ticks / 4 giây**, ICD riêng **3600 ticks / 180 giây**.
++- Không hồi sinh, giữ 1 HP, hủy sát thương chí tử, cộng dồn hoặc làm mới trong ICD.
++- Tháo giáp, đổi dimension, reconnect và restart không reset ICD. Dùng persisted logical ticks.
++- Chỉ nhận typed infusion component trên giáp đang mặc, không display name.
++- Shield đã có hấp thụ sát thương sau armor/effects, trước Vanilla absorption và HP;
++  lượng shield riêng không ghi đè absorption của potion/Totem. Đây là thứ tự kỹ thuật hiện thực hóa absorption, không thêm nguồn cứu mạng.
++- Fatal chain chính thức: **Light Passive → Phoenix → Vanilla Totem → Death**.
++  Light/Phoenix giữ ICD riêng900s; Totem theo Vanilla; rescue grace200ticks giữ nguyên và không phải bất tử.
++  Shield không tạo hoặc tiêu rescue grace, không phát sinh từ HP sau hồi sinh.
++
++Quyết định đóng REC-31 về thiết kế; không tự đóng runtime, multiplayer, persistence/crash hay performance gates.
++
+ ### OAD-R2-01 — Phoenix eligible slots (Owner Approved, 2026-12-15)
+ 
+ Owner chọn trong chat: **Trong túi đồ hoặc hai tay; không cần slot phụ kiện**. Eligible là main inventory (gồm ô main-hand đang chọn) và offhand; không suy armor/accessory là slot hợp lệ. `FINAL` cho eligibility; giữ OAD-R1A-01: hồi30%MaxHP,consume1charm khi thực sự kích hoạt,ICDriêng900s,không consume khi nguồn trước cứu. Supersedes TBD-PHX-SLOT; không thay các gate arena/recall. Runtime tìm exact registryID, không dùng tên hiển thị.
+ 
+-R1B technical design: `docs/remake/R1B_TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
++R1B technical design: `docs/remake/TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ ### Quyết định Owner và precedence
+ 
+@@ -27,7 +63,7 @@
+ | OAD-R1A-03 | Life Insurance | FINAL mechanics / STARTING_VALUE price | 500 Arcana Credits mỗi tử trận được bảo hiểm; atomic debit đúng một lần; không đủ tiền áp dụng penalty thường. Phạm vi ordinary death vs arena death xem TC-06; không trừ ở DOWNED. Giá có thể cân bằng lại theo gameplay evidence. |
+ | OAD-R1A-04 | Dual Spirit Beast | FINAL | Rift Stalker Lv100; hai vai trò khác nhau; shared budget1.35x, mỗi thú67.5% HP/Damage. Summon/recall không được tạo thêm HP hoặc hồi máu miễn phí. |
+ | OAD-R1A-05 | Arena co-op | FINAL approved behavior / TBD unresolved policy | ALIVE/DOWNED/DEAD/OBSERVER; xử lý rescue trước DOWNED. Một teammate revive thành công mỗi thành viên mỗi arena session; 3.5s,35%MaxMana người cứu, trở lại40%MaxHP. DOWNED không là actual death; DEAD cấm re-entry session; Solo giữ nguyên. Timeout/wipe/disconnect/penalty/reward cần contract rõ; các giá trị mới chưa duyệt để TBD. |
+-| OAD-R1A-06 | Atomic lifesaving | FINAL | Light Passive→Last Stand→Phoenix→Vanilla Totem; khóa chung200ticks/10s, ICDriêng từng nguồn (Light900s,LastStand180s,Phoenix900s; không áp ICD900s cho Totem). Khóa không phải bất tử. Bảo toàn cooldown qua respawn,reconnect,dimension,restart. Final damage/armor/absorption/shield/Vanilla Totem/Phoenix slot xem TC-06; không thay Vanilla ngoài phạm vi được duyệt. |
++| OAD-R1A-06 | Atomic lifesaving | PARTIALLY SUPERSEDED BY OAD-R2-02 | Current: Light Passive→Phoenix→Vanilla Totem→Death; grace200ticks không bất tử; Light/Phoenix ICD900s, Totem Vanilla. Last Stand là shield riêng ICD180s, không tham gia fatal rescue. Giữ persistence qua lifecycle. Lịch sử nguyên bản xem git6edfb34. |
+ | OAD-R1A-07 | Taming | FINAL timing / existing conditions retained | 2.5s mặc định,1.5s với perk; giữ điều kiện HP/giới hạn hiện hành. Command24/36 blocks khác recall128 blocks và teleport policy; không suy đồng nhất các range. |
+ | OAD-R1A-08 | Save scope | APPROVED SCOPE | Ưu tiên world mới; remake hiện tại không yêu cầu triển khai migration save cũ; không xóa world/baseline/asset nguồn/alias. Release chưa cam kết tương thích save cũ. Save schema và network protocol là hai contract độc lập. |
+ 
+@@ -73,8 +109,8 @@
+ | **`IMP-007`**<br>`LOCKED (FINAL)` | **Vấn đề:** Văn bản cũ ghi "16 vũ khí" nhưng bảng có 19 vũ khí.<br>**Phương án:** (A) Xóa 3 vũ khí về 16; (B) Giữ nguyên 19 vũ khí gốc và sửa số đếm. | **Chọn (B):** Bảo toàn toàn bộ **19 vũ khí gốc** (đối chiếu registry ID trong File 04/05; bỏ tham chiếu dải số thứ tự đã sai), không xóa hay đổi ID cũ. | Thay thế con số lỗi "16 vũ khí" ở bản `v2.0.0`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `05`, `11` | `WPN-TEST-01` |
+ | **`IMP-008`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Kho vũ khí thiếu các dòng Thương, Kích, Song Đao, Quyền Giáp, Nỏ, Súng Trường/Tán Xạ, Pháp Khí.<br>**Phương án:** Thêm 9 vũ khí mới phủ đủ 10 Archetypes. | **Chốt tổng số `28 Vũ khí` (`19 gốc + 9 mới`, Items `195`–`203`)** phủ kín **10 Mandatory Archetypes** (`Fast Combo`, `Heavy Impact`, `Reach & Zoning`, `Ranged Precision`, `Ranged Burst`, `Defensive Counter`, `Mobility`, `Crowd Control`, `Utility / Capture`, `Spell Catalyst`). *(Đã đồng bộ sửa lỗi ghi 27 thành 28 trên toàn bộ tài liệu theo `A-01`).* | Thay thế con số tạm "27 vũ khí" ở một số bảng tổng quan cũ (`A-01`). | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `00`, `02`, `03`, `05`, `ARCH` | `WPN-TEST-01`..`04` |
+ | **`IMP-009`**<br>`LOCKED (FINAL)` | **Vấn đề:** Thiếu công cụ xây dựng, thu hoạch, dò Vết Nứt; nguy cơ phá block diện rộng gây lag/phá Claim.<br>**Phương án:** Mở rộng lên 17 công cụ kèm giới hạn cứng. | **Chốt `17 Công cụ sinh tồn` (`9 gốc + 8 mới`, Items `204`–`211`)**. Mọi công cụ diện rộng giới hạn cứng `9–32 blocks/lần`, kiểm tra quyền Claim, bỏ qua `BlockEntity`, không tải chunk mới và tốn độ bền/Mana. | Thay thế danh mục 9 công cụ cũ chưa có giới hạn Claim. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `05`, `11` | `WPN-TEST-04` |
+-| **`IMP-010`**<br>`LOCKED (FINAL)` | **Vấn đề:** Xóa bàn Enchanting Vanilla làm mất giá trị kinh nghiệm và sách phù phép Minecraft.<br>**Phương án:** Mô hình Hybrid Enchanting. | **Giữ nguyên 100% Bàn Enchanting Vanilla** cho phù phép gốc + Bổ sung **35 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** khảm trên `magitech_anvil` (tối đa 1–3 khe tùy Tier). | Thay thế `v1.0-REPLACE-VANILLA-ENCHANTING`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`..`08` |
+-| **`IMP-011`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Phụ gia Enchant thiếu quy tắc xung khắc, dễ cộng dồn vượt trần.<br>**Phương án:** Thiết lập Compatibility & Exclusivity Matrix. | Mọi phụ gia trong 35 Enchant phải khai báo **Compatibility Matrix**, **Mutually Exclusive** (kể cả với Enchant Vanilla tương đương như `sharpness` vs `arcane_sharpness`), **Slot Cost (1–2 khe)** và chịu kiểm soát bởi **6 Global Combat Caps**. | Thay thế danh mục 13 phụ gia tự do cộng dồn cũ. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`, `WPN-TEST-06` |
++| **`IMP-010`**<br>`LOCKED (FINAL)` | **Vấn đề:** Xóa bàn Enchanting Vanilla làm mất giá trị kinh nghiệm và sách phù phép Minecraft.<br>**Phương án:** Mô hình Hybrid Enchanting. | **Giữ nguyên 100% Bàn Enchanting Vanilla** cho phù phép gốc + Bổ sung **38 Phụ Gia Magitech (`Magitech Infusions`) thuộc 7 Nhóm** khảm trên `magitech_anvil` (tối đa 1–3 khe tùy Tier). | Thay thế `v1.0-REPLACE-VANILLA-ENCHANTING`. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`..`08` |
++| **`IMP-011`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Phụ gia Enchant thiếu quy tắc xung khắc, dễ cộng dồn vượt trần.<br>**Phương án:** Thiết lập Compatibility & Exclusivity Matrix. | Mọi phụ gia trong 38 Enchant phải khai báo **Compatibility Matrix**, **Mutually Exclusive** (kể cả với Enchant Vanilla tương đương như `sharpness` vs `arcane_sharpness`), **Slot Cost (1–2 khe)** và chịu kiểm soát bởi **6 Global Combat Caps**. | Thay thế danh mục 13 phụ gia tự do cộng dồn cũ. | **SSOT:** [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md)<br>**Dep:** `06`, `ARCH`, `11` | `WPN-TEST-05`, `WPN-TEST-06` |
+ | **`IMP-012`**<br>`LOCKED (FINAL)` | **Vấn đề:** `synthetic_dragon_leather` cấp `100% Unbreakable` làm hỏng kinh tế sửa chữa/rèn ở cuối game.<br>**Phương án:** Thay bằng giảm hao mòn có trần. | **Bãi bỏ hoàn toàn `100% Unbreakable`.** Thay bằng phụ gia **`arcanaworld:eternal_temper`** (`2 Slots`): giảm **`60%` xác suất mất độ bền** (tổng kết hợp với `unbreaking` bị cắt trần cứng ở **`75%`**) và giữ trang bị ở trạng thái `Damaged (1 Durability)` khi hỏng để sửa chữa. | Thay thế `v2.0-UNBREAKABLE-DRAGON-LEATHER`. | **SSOT:** [04_WEAPONS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) & [05_MATERIALS...](./05_MATERIALS_AND_ITEM_CATALOG.md)<br>**Dep:** `08`, `11` | `WPN-TEST-07` |
+ | **`IMP-013`**<br>`LOCKED (STARTING_VALUE)` | **Vấn đề:** Cộng dồn giảm Mana từ nhiều nguồn gây spam kỹ năng `0 Mana`; spam thuốc hồi Mana liên tục.<br>**Phương án:** Khóa trần toàn cục & cửa sổ bão hòa thuốc. | 1. **Global Mana Cost Reduction Cap = `40%`** (cộng tuyến tính trước khi áp trần).<br>2. **Quy tắc Bão Hòa Viên Nén Mana (`instant_mana_capsule` — `A-03`):** Cooldown nhóm `6.0s`; trong **cửa sổ `30.0 giây` (`600 ticks`)** trên Server: Viên 1 & 2 hồi **`100%` (`60 Mana`)**, Viên 3 & 4 hồi **`50%` (`30 Mana`)**, Viên 5+ hồi **`25%` (`15 Mana`)**. | Thay thế cộng dồn giảm Mana không trần và đồng bộ mô tả lệch `15s` vs `30s` (`A-03`). | **SSOT:** [02_CORE_SYSTEMS...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md)<br>**Dep:** `05`, `06`, `09`, `ARCH` | `MANA-TEST-01`..`04` |
+ | **`IMP-014`**<br>`LOCKED (FINAL)` | **Vấn đề:** Đặt nhiều `mana_pylon_node`, `meditation_mat`, `incense`, `gathering_qi_beacon` cạnh nhau để nhân hồi Mana/giảm Mana trong chiến đấu.<br>**Phương án:** Cấm cộng dồn khối cùng loại & tách bán kính Pylon. | 1. **Out-of-Combat (OOC) Regen Bonus Cap = `+150%`**; các khối cùng loại **không cộng dồn** (chỉ lấy `max()`).<br>2. `mana_pylon_node` tách bạch **`24.0m` Cấp điện máy móc** (`30.0m` với Kỹ Sư) và **`16.0m` Hồi Mana OOC cho người chơi**; cấm tự động chunk-load.<br>3. `gathering_qi_beacon` (`-20%` Mana) **chỉ có hiệu lực khi Ngoài Giao Tranh (OOC) hoặc đánh `spirit_training_dummy`**. | Thay thế bán kính đơn của Pylon và hiệu ứng Beacon trong giao tranh. | **SSOT:** [02_CORE...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) & [06_BLOCKS...](./06_BLOCKS_AND_MAGITECH_MACHINES.md)<br>**Dep:** `09`, `ARCH` | `MC-TEST-04` |
+--- 6edfb34/docs/integrated_rework/DOCUMENT_AUDIT.md
++++ working/docs/integrated_rework/DOCUMENT_AUDIT.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — BÁO CÁO KIỂM TOÁN TÀI LIỆU, PHÂN LOẠI LỖI & THEO DÕI KHẮC PHỤC (DOCUMENT_AUDIT)
++
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+ 
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ **Phiên bản tài liệu:** 2.2.0 — Comprehensive Document & Static Audit Report (`IMP-001`..`IMP-020` + `A-01`..`A-10`)  
+ **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
+ **Namespace chính thức:** `arcanaworld`  
+@@ -45,7 +47,7 @@
+ | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
+ | **`AUD-P0-A01`**<br>*(A-01)* | `CONTRADICTION`<br>**HIGH** | `02` (Mục 7), `03` (Mục 7), `SYSTEM_ARCHITECTURE` (Mục 1, 2), `DESIGN_DECISION_LOG` (`IMP-008`) | File `04` và `00` ghi **28 vũ khí** (19 gốc + 9 mới), nhưng `SYSTEM_ARCHITECTURE`, `DESIGN_DECISION_LOG`, `02`, `03` vẫn còn dòng ghi "27 vũ khí (19 + 8)". | [04_WEAPONS_TOOLS...](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) (Mục 3.2 & 3.3: Items `109`–`127` + `195`–`203` = 28) | Đồng bộ chính xác con số **28 Vũ khí thuộc 10 Archetypes** (19 gốc + 9 mở rộng) trên toàn bộ 16 file. | **`VERIFIED`**<br>*(Static Check Pass)* |
+ | **`AUD-P0-A02`**<br>*(A-02)* | `CONTRADICTION`<br>**HIGH** | `SYSTEM_ARCHITECTURE` (Mục 2, dòng 74) | `SYSTEM_ARCHITECTURE` còn ghi tên feature cũ `exposed_ember_vein (Y = 50..90)`, không khớp với `ore_ember_barrens_exposed (Y = -16..+40)` ở File `05`, `07`, `10`. | [05_MATERIALS_AND_ITEM...](./05_MATERIALS_AND_ITEM_CATALOG.md) (Mục 2) & [10_BIOMES...](./10_BIOMES_CATALOG.md) | Sửa `SYSTEM_ARCHITECTURE.md` khớp 100% với File `05`: **`arcanaworld:ore_ember_deep` ($Y = -64 \rightarrow -16$)** và **`arcanaworld:ore_ember_barrens_exposed` ($Y = -16 \rightarrow +40$)**. | **`VERIFIED`**<br>*(Static Check Pass)* |
+-| **`AUD-P0-A03`**<br>*(A-03)* | `CONTRADICTION`<br>**HIGH** | `02` (Mục 4.3), `05` (Item 155), `DOCUMENT_VALIDATION_REPORT` (Phase 5) | File `02` ghi cửa sổ bão hòa `30.0s` (viên 1–2 `100%`, viên 3+ `50%`), trong khi File `05` và `VALIDATE` ghi "viên thứ 2 trong `15.0s` giảm `50%`". Ngoài ra `VALIDATE` dòng 25 còn sót tên cũ `water_lifesaving_tide`. | [02_CORE_SYSTEMS...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) (Mục 4.3 & Mục 6.3) | Chuẩn hóa duy nhất quy tắc cửa sổ **`30.0s` (`600 ticks`, `CD: 6.0s`)**: Viên 1–2 = `100%` (`60 Mana`), Viên 3–4 = `50%` (`30 Mana`), Viên 5+ = `25%` (`15 Mana`) kèm bảng ví dụ 1–5 viên; đồng bộ chuỗi cứu mạng 4 bước (`light_last_bastion` ưu tiên 1) trên mọi báo cáo. | **`VERIFIED`**<br>*(Static Check Pass)* |
++| **`AUD-P0-A03`**<br>*(A-03)* | `CONTRADICTION`<br>**HIGH** | `02` (Mục 4.3), `05` (Item 155), `DOCUMENT_VALIDATION_REPORT` (Phase 5) | File `02` ghi cửa sổ bão hòa `30.0s` (viên 1–2 `100%`, viên 3+ `50%`), trong khi File `05` và `VALIDATE` ghi "viên thứ 2 trong `15.0s` giảm `50%`". Ngoài ra `VALIDATE` dòng 25 còn sót tên cũ `water_lifesaving_tide`. | [02_CORE_SYSTEMS...](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) (Mục 4.3 & Mục 6.3) | Chuẩn hóa duy nhất quy tắc cửa sổ **`30.0s` (`600 ticks`, `CD: 6.0s`)**: Viên 1–2 = `100%` (`60 Mana`), Viên 3–4 = `50%` (`30 Mana`), Viên 5+ = `25%` (`15 Mana`) kèm bảng ví dụ 1–5 viên; đồng bộ chuỗi cứu mạng 3 nguồn (`light_last_bastion` ưu tiên 1) trên mọi báo cáo. | **`VERIFIED`**<br>*(Static Check Pass)* |
+ | **`AUD-P0-A04`**<br>*(A-04)* | `CONTRADICTION`<br>**MEDIUM** | `03` (Mục 4), `DOCUMENT_AUDIT` (`IMP-003`), `DOCUMENT_VALIDATION_REPORT` (Mục 1.02) | File `03` và `11` quy định Cooldown đổi Stance là **`6.0s–8.0s`** (`6s`, `8s`, `6s`, `7s`), nhưng `AUDIT` và `VALIDATE` lại tóm tắt nhầm là `CD: 4–6s`. | [03_MAGIC_SCHOOLS...](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) (Mục 4: STT 08, 11, 12, 14) | Sửa toàn bộ bảng tóm tắt tại `AUDIT`, `VALIDATE`, `00`, `ARCH`, `DECISION` thành **`CD: 6.0s–8.0s`** (`metal` `6s`, `sound` `6s`, `gravity` `7s`, `shadow` `8s`). | **`VERIFIED`**<br>*(Static Check Pass)* |
+ | **`AUD-P0-A05`**<br>*(A-05)* | `CONTRADICTION`<br>**LOW** | `08`, `09`, `11`, `SYSTEM_ARCHITECTURE`, `DESIGN_DECISION_LOG`, `VALIDATE` | Còn dùng lẫn thuật ngữ `Pet` / `Two-Pet Mode` trong tiêu đề và bảng kiểm thử bên cạnh `Linh Thú`. | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) (Mục 4 — Glossary chuẩn) | Chuẩn hóa toàn bộ văn bản và tiêu đề người dùng thành **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)**; chỉ bảo lưu tiền tố mã test `PET-TEST-*` để tương thích tham chiếu. | **`VERIFIED`**<br>*(Static Check Pass)* |
+ | **`AUD-P0-A06`**<br>*(A-06)* | `UNVERIFIED_CLAIM`<br>**HIGH** | `DOCUMENT_VALIDATION_REPORT`, `DOCUMENT_AUDIT`, `00_MASTER_INDEX` | Ghi `PASS` cho 16 tiêu chí và 8 Phase mà chưa tách biệt giữa kiểm tra tài liệu (`DOC_VALIDATED`) với kiểm thử thực thi trong game (`RUNTIME_VALIDATED`). | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) (Mục 1.3) & [DOCUMENT_VALIDATION_REPORT.md](./DOCUMENT_VALIDATION_REPORT.md) | Thiết lập **5 Tầng Kiểm Chứng Độc Lập**: `DOC_VALIDATED` (`PASS`), `STATIC_VALIDATED` (`PASS`), `BUILD_VALIDATED` (`PENDING`), `RUNTIME_VALIDATED` (`PENDING`), `MULTIPLAYER_VALIDATED` (`PENDING`). | **`VERIFIED`**<br>*(Governance Rule Applied)* |
+@@ -71,8 +73,8 @@
+ | **`AUD-IMP-007`** | `CONTRADICTION` | Tiêu đề ghi 16 vũ khí nhưng bảng có 19 vũ khí. | Bảo toàn đủ **19 vũ khí gốc** (Items `109`–`127`) và sửa toàn bộ số đếm. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`VERIFIED`** |
+ | **`AUD-IMP-008`** | `MISSING_SPEC` | Kho vũ khí thiếu đại diện tầm trung/xa và thông số Reach/Reload/Counterplay. | Mở rộng thêm 9 vũ khí mới (Items `195`–`203`), chốt tổng **28 Vũ khí thuộc 10 Archetypes** kèm bảng Combat Profile đầy đủ. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`VERIFIED`** |
+ | **`AUD-IMP-009`** | `IMPLEMENTATION_RISK`| Mới có 9 công cụ, thiếu giới hạn block và kiểm tra quyền Claim. | Mở rộng lên **17 Công cụ sinh tồn** (thêm Items `204`–`211`), khóa giới hạn `9–32 blocks/lần` và kiểm tra Claim/BlockEntity. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`VERIFIED`** |
+-| **`AUD-IMP-010`** | `CONTRADICTION` | Chưa làm rõ quan hệ giữa bàn Phù phép Vanilla và Đe Thủy Lực Magitech. | Chuẩn hóa **Hybrid Enchanting**: giữ nguyên Vanilla Enchanting Table và dùng `magitech_anvil` cho 35 Phụ gia Magitech. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **`VERIFIED`** |
+-| **`AUD-IMP-011`** | `BALANCE_RISK` | Mới có 13 phụ gia Enchant, thiếu ma trận tương thích và loại trừ. | Mở rộng lên **35 Phụ Gia Magitech thuộc 7 Nhóm** kèm **Compatibility & Mutually Exclusive Matrix**. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **`VERIFIED`** |
++| **`AUD-IMP-010`** | `CONTRADICTION` | Chưa làm rõ quan hệ giữa bàn Phù phép Vanilla và Đe Thủy Lực Magitech. | Chuẩn hóa **Hybrid Enchanting**: giữ nguyên Vanilla Enchanting Table và dùng `magitech_anvil` cho 38 Phụ gia Magitech. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **`VERIFIED`** |
++| **`AUD-IMP-011`** | `BALANCE_RISK` | Mới có 13 phụ gia Enchant, thiếu ma trận tương thích và loại trừ. | Mở rộng lên **38 Phụ Gia Magitech thuộc 7 Nhóm** kèm **Compatibility & Mutually Exclusive Matrix**. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | **`VERIFIED`** |
+ | **`AUD-IMP-012`** | `BALANCE_RISK` | `synthetic_dragon_leather` cấp `100% Unbreakable` làm vô hiệu hóa kinh tế sửa đồ. | Thay thế `100% Unbreakable` bằng **`eternal_temper` (`60%` giữ độ bền, trần tối đa `75%`, hỏng về `1 Durability`)**. | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`VERIFIED`** |
+ | **`AUD-IMP-013`** | `BALANCE_RISK` | Cộng dồn giảm chi phí Mana không có trần; spam viên nén Mana liên tục. | Khóa **Global Mana Cost Reduction Cap = `40%`**, **OOC Regen Cap = `+150%`** và quy tắc bão hòa `instant_mana_capsule` cửa sổ **`30.0s`**. | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`VERIFIED`** |
+ | **`AUD-IMP-014`** | `BALANCE_RISK` | Chưa tách bán kính Pylon; `gathering_qi_beacon` có thể lạm dụng trong giao tranh. | Tách `mana_pylon_node` (`24.0m` máy / `16.0m` OOC người chơi), cấm cộng dồn khối cùng loại, khóa `gathering_qi_beacon` chỉ hoạt động ở OOC. | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **`VERIFIED`** |
+@@ -103,5 +105,5 @@
+ Công cụ này tự động quét cả 16 file Markdown để xác minh:
+ 1. Không tồn tại bất kỳ đường dẫn tuyệt đối `file:///D:/` nào.
+ 2. Mọi liên kết Markdown nội bộ đều trỏ tới file tồn tại thực tế.
+-3. Đủ chính xác **17 Hệ Ma Pháp**, **17 Nội Tại**, **68 Kỹ Năng Chủ Động**, **28 Vũ Khí**, **17 Công Cụ**, **35 Phụ Gia Magitech**, **216 Vật Phẩm (`001`–`216`)**, **19 Khối Máy Móc**, **5 Mô-Đun Nâng Cấp**, **10 Công Trình Custom**, **9 Quần Xã**.
++3. Đủ chính xác **17 Hệ Ma Pháp**, **17 Nội Tại**, **68 Kỹ Năng Chủ Động**, **28 Vũ Khí**, **17 Công Cụ**, **38 Phụ Gia Magitech**, **216 Vật Phẩm (`001`–`216`)**, **19 Khối Máy Móc**, **5 Mô-Đun Nâng Cấp**, **10 Công Trình Custom**, **9 Quần Xã**.
+ 4. Mọi file đều đồng nhất các hằng số P0 (`28` vũ khí, `216` vật phẩm, `ore_ember_deep`, `ore_ember_barrens_exposed`, cửa sổ bão hòa `30.0s`, Stance CD `6.0s–8.0s`, thuật ngữ `Linh Thú`).
+--- 6edfb34/docs/integrated_rework/DOCUMENT_VALIDATION_REPORT.md
++++ working/docs/integrated_rework/DOCUMENT_VALIDATION_REPORT.md
+@@ -1,10 +1,12 @@
+ # ARCANA WORLD — BÁO CÁO KIỂM CHỨNG 5 TẦNG, MA TRẬN HỒI QUY & CỔNG PHÁT HÀNH (DOCUMENT_VALIDATION_REPORT)
++
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+ 
+ ## R1A — Owner Approved, 2026-12-15
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 — 5-Tier Validation & Implementation Readiness Report (`IMP-001`..`IMP-020` + `A-01`..`A-10`)  
+@@ -49,11 +51,11 @@
+ 
+ | STT | Hạng Mục Kiểm Chứng | Nguồn SSOT Đối Chiếu | `DOC` & `STATIC` | `RUNTIME` & `MP` | Chi Tiết Xác Minh Kỹ Thuật (`IMP-001`..`IMP-020` & `A-01`..`A-10`) |
+ | :-: | :--- | :--- | :---: | :---: | :--- |
+-| **01** | **Kiểm tra trùng lặp Registry ID & Tách biệt Dimension/Biome ID (`IMP-018`)** | [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md), [07](./07_STRUCTURES_AND_WORLDGEN.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md), [10](./10_BIOMES_CATALOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • **102 Magic IDs** (`17 Schools + 17 Passives + 68 Active Skills`) hoàn toàn duy nhất.<br>• **216 Item/Block IDs** (`001`–`216` đầy đủ không khuyết) + **35 Magitech Infusion IDs** + **12 Entity IDs** + **10 Custom Structure IDs** không trùng lặp.<br>• Tách biệt tuyệt đối Dimension ID **`arcanaworld:rift_arena`** và Biome ID **`arcanaworld:rift_arena_biome`**. |
++| **01** | **Kiểm tra trùng lặp Registry ID & Tách biệt Dimension/Biome ID (`IMP-018`)** | [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md), [07](./07_STRUCTURES_AND_WORLDGEN.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md), [10](./10_BIOMES_CATALOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • **102 Magic IDs** (`17 Schools + 17 Passives + 68 Active Skills`) hoàn toàn duy nhất.<br>• **216 Item/Block IDs** (`001`–`216` đầy đủ không khuyết) + **38 Magitech Infusion IDs** + **12 Entity IDs** + **10 Custom Structure IDs** không trùng lặp.<br>• Tách biệt tuyệt đối Dimension ID **`arcanaworld:rift_arena`** và Biome ID **`arcanaworld:rift_arena_biome`**. |
+ | **02** | **Kiểm chứng 4 Kiến trúc Nội tại & Cooldown Stance `6.0s–8.0s` (`IMP-001`..`005`, `A-04`)** | [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [ARCH](./SYSTEM_ARCHITECTURE.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • **Type A (`Always Active` — 4):** `fire`, `wind`, `poison`, `spatial`.<br>• **Type B (`Manual Stance` — 4):** `metal` (`6.0s`), `shadow` (`8.0s`), `sound` (`6.0s`), `gravity` (`7.0s`) — **Cooldown `6.0s–8.0s`**, `Mana: 0`, giữ nguyên 4 Active Skills.<br>• **Type C (`Conditional Reaction` — 6):** `water`, `earth`, `plant`, `ice`, `light`, `blood`.<br>• **Type D (`Accumulation` — 3):** `lightning`, `chrono`, `chaos`.<br>• Mastery tuyệt đối không giảm `ICD` của Nội tại. |
+ | **03** | **Kiểm chứng Công thức Sát thương Theo Vai Trò (`IMP-006`)** | [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [ARCH](./SYSTEM_ARCHITECTURE.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Đã xóa bỏ hoàn toàn hệ số nhân sát thương mặc định theo Tier (`1.0x..3.8x`).<br>• Áp dụng thống nhất `FinalDamage = BaseDamage * (1 + MasteryDamageBonus) * AllowedModifiers` theo Vai trò kỹ năng (`Role`). |
+ | **04** | **Kiểm chứng 28 Vũ khí thuộc 10 Archetypes & 17 Công cụ (`IMP-007`..`009`, `A-01`)** | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Đủ chính xác **28 Vũ khí** (19 gốc Items `109`–`127` + 9 mới Items `195`–`203`) phủ kín 10 Archetypes bắt buộc.<br>• Đủ **17 Công cụ sinh tồn** (9 gốc Items `128`–`136` + 8 mới Items `204`–`211`) có giới hạn block và kiểm tra quyền Claim. |
+-| **05** | **Kiểm chứng Hybrid Enchanting & Bãi bỏ Unbreakable (`IMP-010`..`012`)** | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Kết hợp bàn Phù phép Vanilla và **35 Phụ gia Magitech thuộc 7 nhóm** trên `magitech_anvil` (trần cứng 3 khe).<br>• Đã thay thế hoàn toàn `100% Unbreakable` bằng **`eternal_temper` (`60%` không tốn độ bền, trần tối đa `75%`, hỏng về `1 Durability`)**. |
++| **05** | **Kiểm chứng Hybrid Enchanting & Bãi bỏ Unbreakable (`IMP-010`..`012`)** | [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Kết hợp bàn Phù phép Vanilla và **38 Phụ gia Magitech thuộc 7 nhóm** trên `magitech_anvil` (trần cứng 3 khe).<br>• Đã thay thế hoàn toàn `100% Unbreakable` bằng **`eternal_temper` (`60%` không tốn độ bền, trần tối đa `75%`, hỏng về `1 Durability`)**. |
+ | **06** | **Kiểm chứng Trần Kinh tế Mana, Cửa sổ Bão hòa `30.0s` & Khối Căn cứ (`IMP-013`, `014`, `A-03`)** | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md), [ARCH](./SYSTEM_ARCHITECTURE.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • **Global Mana Cost Reduction Cap = `40%`**.<br>• **Out-of-Combat Regen Bonus Cap = `+150%`**.<br>• **Bão hòa `instant_mana_capsule` (Item 155):** `CD: 6.0s`, cửa sổ **`30.0s`** (Viên 1–2: `100%` = `60 Mana`, Viên 3–4: `50%` = `30 Mana`, Viên 5+: `25%` = `15 Mana`).<br>• `mana_pylon_node` tách bạch `24.0m` (Máy móc) và `16.0m` (Người chơi OOC), không cộng dồn, không tự động chunk-load.<br>• `gathering_qi_beacon` (`-20%` Mana) chỉ hoạt động Ngoài Giao Tranh tại căn cứ. |
+ | **07** | **Kiểm chứng `magitech_sprinkler` Cục bộ & 5 Mô-đun Máy (`IMP-015`)** | [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • `magitech_sprinkler` dùng lịch trình cục bộ (tối đa 16 cây chưa chín / chu kỳ `100 ticks`), tuyệt đối không chạm vào `randomTickSpeed` toàn cục.<br>• Đủ **5 Mô-đun Nâng cấp Máy** (`module_speed`, `module_efficiency`, `module_capacity`, `module_cooling`, `module_automation`) với giới hạn 2 khe/máy và đánh đổi rõ ràng. |
+ | **08** | **Kiểm chứng Tách 3 Trụ cột Linh Thú & Ngân sách Song Thú `1.35x` (`IMP-016`, `A-05`)** | [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md), [09](./09_PROFESSIONS_AND_SKILL_TREES.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Chuẩn hóa thuật ngữ **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)**.<br>• Tiến hóa Linh Thú chỉ cộng `+20% HP / +15% Dmg` + 1 Active Skill; Nghề `Rift Stalker` không cộng `% HP / % Dmg` cho Linh Thú.<br>• Chế độ Song Thú áp dụng **Ngân sách chung `1.35x` (`67.5%` HP & Dmg mỗi Linh Thú, bắt buộc 2 vai trò khác nhau)**.<br>• `healing_totem_collar` khóa ở **`15 HP/phút` (`1.0 HP / 4.0s`)**, không cộng dồn. |
+@@ -61,7 +63,7 @@
+ | **10** | **Kiểm chứng Địa chất `ember_ore` & Thuật toán Biome $\le 12\%$ (`IMP-018`, `A-02`)** | [05](./05_MATERIALS_AND_ITEM_CATALOG.md), [07](./07_STRUCTURES_AND_WORLDGEN.md), [10](./10_BIOMES_CATALOG.md), [ARCH](./SYSTEM_ARCHITECTURE.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Chuẩn hóa `arcanaworld:ore_ember_deep` ($Y = -64 \rightarrow -16$) và `arcanaworld:ore_ember_barrens_exposed` ($Y = -16 \rightarrow +40$ tại `ashen_ember_barrens`) trên toàn bộ tài liệu.<br>• Thuật toán `Region Hash Gate` + `6D Multi-Noise Hyperboxes` khóa diện tích Biome dị biến bề mặt ở mức `10.8%` ($\le 12.0\%$). |
+ | **11** | **Kiểm chứng An toàn Phiên đấu Boss Arena (`IMP-018`)** | [07](./07_STRUCTURES_AND_WORLDGEN.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Đầy đủ 4 quy tắc: Hồi hương an toàn về `ReturnAnchor` khi Crash/Logout/Restart, Chống nhân đôi Boss (`Single Active Boss Lock`), Chống nhận thưởng kép (`COMPLETED_LOOT_LOCKED`), và Tự động dọn dẹp đấu trường. |
+ | **12** | **Kiểm chứng Danh mục 216 Vật phẩm & Ma trận Phụ thuộc 14 Cột (`IMP-019`)** | [05](./05_MATERIALS_AND_ITEM_CATALOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Liệt kê tường minh đủ **216 Item IDs (`001`–`216`)** và đủ 14 cột phụ thuộc tại File `05`; 0 nguyên liệu mồ côi và 0 công thức vòng lặp. |
+-| **13** | **Kiểm chứng Thứ tự Ưu tiên Bảo toàn Sinh mệnh Nguyên tử 4 Bước** | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [ARCH](./SYSTEM_ARCHITECTURE.md), [DECISION](./DESIGN_DECISION_LOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Thống nhất tuyệt đối chuỗi kiểm tra nguyên tử 4 bước khi nhận sát thương chí tử: **`(1) light_last_bastion (ICD 900s)` $\rightarrow$ `(2) Enchant Giáp Last Stand (ICD 180s)` $\rightarrow$ `(3) phoenix_rebirth_feather_charm (ICD 900s)` $\rightarrow$ `(4) Vanilla Totem of Undying`** (khóa `LifesavingGraceLock` `10.0s`). |
++| **13** | **Kiểm chứng Thứ tự Ưu tiên Bảo toàn Sinh mệnh Nguyên tử 3 Nguồn** | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [ARCH](./SYSTEM_ARCHITECTURE.md), [DECISION](./DESIGN_DECISION_LOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Thống nhất tuyệt đối chuỗi kiểm tra nguyên tử 4 bước khi nhận sát thương chí tử: **Light Passive → Phoenix → Vanilla Totem → Death (OAD-R2-02); Last Stand chỉ là shield phòng thủ** (khóa `LifesavingGraceLock` `10.0s`). |
+ | **14** | **Kiểm chứng Ma trận Kiểm thử (`Test Matrices` — `IMP-020`)** | [03](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md), [04](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md), [06](./06_BLOCKS_AND_MAGITECH_MACHINES.md), [07](./07_STRUCTURES_AND_WORLDGEN.md), [08](./08_ENTITIES_MOBS_AND_BEAST_TAMING.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Đã tích hợp đầy đủ các bảng Test Matrix: `PAS-TEST-01..10`, `WPN-TEST-01..08`, `MC-TEST-01..08`, `PET-TEST-01..08`, `WG-TEST-01..08`. |
+ | **15** | **Kiểm chứng Cổng Quyết Định cho các mục `TBD` (`A-07`)** | [02](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [11](./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md), [DECISION](./DESIGN_DECISION_LOG.md) | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • Các mục `[TBD-02-01]` đến `[TBD-02-04]` có bảng Decision Gate rõ ràng (Options A/B, Config Default `STARTING_VALUE`, Owner, Phase bị chặn). |
+ | **16** | **Kiểm chứng Tuân thủ 22 Quy tắc "Never Do" & Đường dẫn Tương đối (`A-08`)** | Toàn bộ `00`–`11` | **`DOC_PASS`**<br>**`STATIC_PASS`** | `PENDING` | • 0 vi phạm 22 quy tắc cấm tại Mục XIV của File `11`; 0 đường dẫn `file:///D:/` còn sót. |
+@@ -77,11 +79,11 @@
+ | **Phase 1**<br>*(Architecture, Schemas & Audit)* | `00_MASTER_INDEX.md`<br>`SYSTEM_ARCHITECTURE.md`<br>`DESIGN_DECISION_LOG.md`<br>`DOCUMENT_AUDIT.md`<br>`schemas/*.json`<br>`scripts/validate_docs.py` | • Kiến trúc 8 tầng & 14 packages Fabric 1.21.1<br>• Hợp đồng Mạng (`CustomPayload`) & Lưu trữ (`schema_version: 220`)<br>• Chuỗi ưu tiên cứu mạng nguyên tử 4 bước<br>• Bộ JSON Schema & Trình kiểm tra tự động | Chuẩn hóa ánh xạ SSOT, 10 Packet IDs, 6 `ComponentType<T>` và bảng `LEGACY_ID_ALIASES` | Bãi bỏ gán cứng 1 khuôn mẫu Nội tại duy nhất; bãi bỏ đường dẫn tuyệt đối `file:///D:/` | Khóa trần hiệu năng Server `<= 3.50 ms/tick`; khóa các trần toàn cục vào `ManaEconomyManager` & `GlobalCombatCapValidator` | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: Pending Code)* | `TBD-02-01`..`04` có Decision Gate rõ ràng |
+ | **Phase 2**<br>*(Passives, Mastery & Skill Balance)* | `03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md` | • **4 Kiến trúc Nội tại (`Type A, B, C, D`)** cho 17 hệ<br>• Công thức sát thương theo **Vai trò (`Role`)**<br>• Schema 68 Active Skills, Ma trận Phản ứng Nguyên tố & Status Effect Registry | Chuẩn hóa 17 Passive IDs (`Type A`: 4, `Type B`: 4, `Type C`: 6, `Type D`: 3), 68 Skill IDs và 11 Status Effect IDs | • **Bãi bỏ Tier Multiplier (`1.0x..3.8x`) trong sát thương**<br>• **Bãi bỏ giảm `ICD` Nội tại từ Mastery** | • Cooldown `Type B Stance` khóa ở **`6.0s–8.0s`** (`A-04`)<br>• Đặt nhãn `STARTING_VALUE` cho các hệ số số học của 17 Nội tại & 68 Kỹ năng | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `PAS-TEST-01..10` Pending)* | Giữ nhãn `STARTING_VALUE` chờ playtest thực tế |
+ | **Phase 3**<br>*(Weapons & Survival Tools)* | `04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`<br>`05_MATERIALS_AND_ITEM_CATALOG.md` | • **28 Vũ khí thuộc 10 Archetypes** (`A-01`)<br>• **17 Công cụ sinh tồn & khai thác**<br>• Hồ sơ chiến đấu 10 Archetypes & Kinh tế độ bền | • **+9 Weapon IDs (`195`–`203`)**<br>• **+8 Tool IDs (`204`–`211`)** | Bãi bỏ các con số đếm vũ khí cũ bị lệch (`16 / 19 / 27`) để thống nhất chuẩn **28 Vũ khí** | Giới hạn cứng `9–32 blocks/lần`, kiểm tra quyền Claim và danh sách đen `BlockEntity` cho cả 17 công cụ | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `WPN-TEST-01..04` Pending)* | Không có |
+-| **Phase 4**<br>*(Hybrid Enchanting & Infusions)* | `04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`<br>`05_MATERIALS_AND_ITEM_CATALOG.md`<br>`06_BLOCKS_AND_MAGITECH_MACHINES.md` | • **Hybrid Enchanting** (Vanilla Table + Magitech Anvil)<br>• **35 Phụ gia Magitech thuộc 7 nhóm**<br>• Máy trạng thái QTE nguyên tử trên `magitech_anvil` | • Chuẩn hóa **35 Magitech Infusion IDs**<br>• Đổi hiệu ứng của `synthetic_dragon_leather` (037) sang `eternal_temper` | **Bãi bỏ hoàn toàn phụ gia `100% Unbreakable` vĩnh viễn** | • Thay bằng **`eternal_temper` (`60%` không tốn độ bền, trần `75%`, hỏng về `1 Durability`)**<br>• Trượt QTE trên đe không làm mất vũ khí gốc | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `WPN-TEST-05..08` Pending)* | Không có |
++| **Phase 4**<br>*(Hybrid Enchanting & Infusions)* | `04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`<br>`05_MATERIALS_AND_ITEM_CATALOG.md`<br>`06_BLOCKS_AND_MAGITECH_MACHINES.md` | • **Hybrid Enchanting** (Vanilla Table + Magitech Anvil)<br>• **38 Phụ gia Magitech thuộc 7 nhóm**<br>• Máy trạng thái QTE nguyên tử trên `magitech_anvil` | • Chuẩn hóa **38 Magitech Infusion IDs**<br>• Đổi hiệu ứng của `synthetic_dragon_leather` (037) sang `eternal_temper` | **Bãi bỏ hoàn toàn phụ gia `100% Unbreakable` vĩnh viễn** | • Thay bằng **`eternal_temper` (`60%` không tốn độ bền, trần `75%`, hỏng về `1 Durability`)**<br>• Trượt QTE trên đe không làm mất vũ khí gốc | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `WPN-TEST-05..08` Pending)* | Không có |
+ | **Phase 5**<br>*(Mana Economy & Progression Caps)* | `02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`<br>`01_GAME_LORE_AND_WORLD_SETTING.md` | • Công thức EXP & đường cong 3 Trục Tiến trình<br>• Máy trạng thái `In-Combat` (`8.0s`) vs `OOC`<br>• Quy tắc Bão hòa Viên nén Mana cửa sổ `30.0s` (`A-03`)<br>• Timeline Lore 5 thời kỳ, Ma trận 4 Phe & Quest Framework | Cập nhật quy tắc cho `instant_mana_capsule` (155), `mana_pylon_node` (045), `gathering_qi_beacon` (050) | Bãi bỏ cộng dồn tự do giảm chi phí Mana vượt quá `40%`; xóa bỏ mô tả lệch `15s` vs `30s` | • **Global Mana Cost Reduction Cap = `40%`**<br>• **OOC Regen Cap = `+150%`**<br>• **Cửa sổ bão hòa `30.0s`:** Viên 1–2 (`100%` = `60 Mana`), Viên 3–4 (`50%` = `30 Mana`), Viên 5+ (`25%` = `15 Mana`) | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `MANA-TEST-01..04` Pending)* | `[TBD-02-01]` đến `[TBD-02-04]` |
+ | **Phase 6**<br>*(Items, Machines, Spirit Beasts & Professions)* | `05_MATERIALS_AND_ITEM_CATALOG.md`<br>`06_BLOCKS_AND_MAGITECH_MACHINES.md`<br>`08_ENTITIES_MOBS_AND_BEAST_TAMING.md`<br>`09_PROFESSIONS_AND_SKILL_TREES.md` | • **Bảng đầy đủ 216 Items (`001`–`216`)** & Ma trận 14 cột<br>• Máy trạng thái 8 bước cho 19 Khối máy móc & **5 Mô-đun nâng cấp**<br>• Tách 3 trụ cột **Linh Thú (`Spirit Beast`)** & **Ngân sách Song Thú `1.35x`**<br>• Schema 36 Perks của 4 Nghề & Kinh tế NPC 3-Tab | • **+5 Machine Module IDs (`212`–`216`)** (Tổng **216 Item IDs**)<br>• 36 Profession Perk IDs | • **Bãi bỏ sửa `randomTickSpeed` toàn cục**<br>• **Bãi bỏ cộng `% HP / % Dmg` cho Linh Thú từ nghề `Rift Stalker`**<br>• Chuẩn hóa từ `Pet` sang `Linh Thú` (`A-05`) | • Tiến hóa Linh Thú: `+20% HP / +15% Dmg`<br>• **Chế Độ Song Thú: `67.5%` chỉ số mỗi con (`1.35x` tổng, khác vai trò)**<br>• `healing_totem_collar`: trần **`15 HP/phút`**<br>• Blacksmith `+1 slot` chỉ cho T2–T3 | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `MC-TEST-01..08` & `PET-TEST-01..08` Pending)* | Không có |
+ | **Phase 7**<br>*(Worldgen, Biomes & Boss Arena Safety)* | `07_STRUCTURES_AND_WORLDGEN.md`<br>`10_BIOMES_CATALOG.md` | • Bảng đăng ký `Structure`, `StructureSet`, `TemplatePool`<br>• 2 Placed Features cho `ember_ore` (`A-02`)<br>• Thuật toán Multi-Noise $\le 12\%$ & Benchmark 10 Seeds<br>• Vòng đời phiên đấu Boss Arena Solo/Co-op | • Dimension ID: `arcanaworld:rift_arena`<br>• Biome ID: `arcanaworld:rift_arena_biome`<br>• Placed Features: `ore_ember_deep` ($Y=-64..-16$) & `ore_ember_barrens_exposed` ($Y=-16..+40$) | Bãi bỏ việc dùng chung 1 ID cho cả Dimension và Biome của Đấu trường Vết Nứt | Khóa diện tích Biome dị biến bề mặt ở **`10.8%` ($\le 12.0\%$)**; bảo đảm hồi hương an toàn về `ReturnAnchor` | `DOC_PASS`<br>`STATIC_PASS`<br>*(Runtime: `WG-TEST-01..08` Pending)* | Không có |
+-| **Phase 8**<br>*(Master Index, Validator & Release Gate)* | `00_MASTER_INDEX.md`<br>`11_DESIGN_IMPROVEMENT_SPEC...md`<br>`DOCUMENT_VALIDATION_REPORT.md`<br>Đồng bộ `docs/integrated_rework/` $\leftrightarrow$ `docs/` | • Đồng bộ toàn bộ 16 tài liệu lên chuẩn `v2.2.0`<br>• Thiết lập Ma trận Kiểm thử Hồi quy & 10 Cổng Phát hành (`Release Gate`) | Xác thực tự động toàn bộ **216 Item IDs**, **102 Magic IDs**, **35 Infusion IDs**, **12 Entity IDs**, **10 Structure IDs**, **9 Biome IDs**, **1 Dimension ID** | Xóa bỏ mọi tham chiếu cũ trái với `IMP-001`..`IMP-020` và `A-01`..`A-10` | Hoàn tất khung chuẩn cân bằng toàn cục (`Global Build Balance Benchmark`) | **`16/16 DOC_PASS`**<br>**`100% STATIC_PASS`**<br>*(Runtime Suite: Ready to Implement)* | `[TBD-02-01]`..`[TBD-02-04]` |
++| **Phase 8**<br>*(Master Index, Validator & Release Gate)* | `00_MASTER_INDEX.md`<br>`11_DESIGN_IMPROVEMENT_SPEC...md`<br>`DOCUMENT_VALIDATION_REPORT.md`<br>Đồng bộ `docs/integrated_rework/` $\leftrightarrow$ `docs/` | • Đồng bộ toàn bộ 16 tài liệu lên chuẩn `v2.2.0`<br>• Thiết lập Ma trận Kiểm thử Hồi quy & 10 Cổng Phát hành (`Release Gate`) | Xác thực tự động toàn bộ **216 Item IDs**, **102 Magic IDs**, **38 Infusion IDs**, **12 Entity IDs**, **10 Structure IDs**, **9 Biome IDs**, **1 Dimension ID** | Xóa bỏ mọi tham chiếu cũ trái với `IMP-001`..`IMP-020` và `A-01`..`A-10` | Hoàn tất khung chuẩn cân bằng toàn cục (`Global Build Balance Benchmark`) | **`16/16 DOC_PASS`**<br>**`100% STATIC_PASS`**<br>*(Runtime Suite: Ready to Implement)* | `[TBD-02-01]`..`[TBD-02-04]` |
+ 
+ ---
+ 
+@@ -92,8 +94,8 @@
+ | Khi Sửa Đổi Hệ Thống Nào | Bắt Buộc Chạy Lại Các Bài Kiểm Thử Hồi Quy (Mandatory Regression Tests) |
+ | :--- | :--- |
+ | **1. Hệ thống Mana (`ManaEconomyManager`)** | • Kiểm tra trần giảm Mana `40%` khi bật đồng thời Mastery Lv 1000 (`-20%`), `mana_efficiency` (`-8%`), `spatial_stability` (`-5%`), `tranquil_water_pendant` (`-15%`) và `gathering_qi_beacon` (`-20%` OOC).<br>• Kiểm tra trần OOC Regen `+150%` khi đặt chồng nhiều `mana_pylon_node`, `cultivation_meditation_mat` và `qi_gathering_incense`.<br>• Kiểm tra dùng 5 viên `instant_mana_capsule` liên tiếp trong cửa sổ `30.0s` (`60 -> 60 -> 30 -> 30 -> 15 Mana`). |
+-| **2. Hệ thống Nội tại & Kỹ năng (`File 03`)** | • `PAS-TEST-01`..`10`: Đổi hệ qua Radial Wheel, spam phím đổi Stance (`CD 6.0s–8.0s`), chết/relog khi đang chạy ICD `900s` của `light_last_bastion`, đánh `spirit_training_dummy` không cộng Charge.<br>• Kiểm tra 4 bước cứu mạng nguyên tử không tiêu hao 2 vật phẩm/nội tại trong cùng 1 tick. |
+-| **3. Danh mục Vật phẩm, Vũ khí & Enchant (`File 04`, `05`)** | • Chạy `python docs/scripts/validate_docs.py` kiểm tra đủ 216 Items và Ma trận phụ thuộc 14 cột.<br>• `WPN-TEST-01`..`08`: Kiểm tra `eternal_temper` (`60%`, trần `75%`, dừng ở `1 Durability`), kiểm tra xung khắc giữa Enchant Vanilla và 35 Phụ gia Magitech, kiểm tra công cụ diện rộng tại ranh giới Claim/Chunk. |
++| **2. Hệ thống Nội tại & Kỹ năng (`File 03`)** | • `PAS-TEST-01`..`10`: Đổi hệ qua Radial Wheel, spam phím đổi Stance (`CD 6.0s–8.0s`), chết/relog khi đang chạy ICD `900s` của `light_last_bastion`, đánh `spirit_training_dummy` không cộng Charge.<br>• Kiểm tra 3 nguồn cứu mạng nguyên tử không tiêu hao 2 vật phẩm/nội tại trong cùng 1 tick. |
++| **3. Danh mục Vật phẩm, Vũ khí & Enchant (`File 04`, `05`)** | • Chạy `python docs/scripts/validate_docs.py` kiểm tra đủ 216 Items và Ma trận phụ thuộc 14 cột.<br>• `WPN-TEST-01`..`08`: Kiểm tra `eternal_temper` (`60%`, trần `75%`, dừng ở `1 Durability`), kiểm tra xung khắc giữa Enchant Vanilla và 38 Phụ gia Magitech, kiểm tra công cụ diện rộng tại ranh giới Claim/Chunk. |
+ | **4. Máy móc Magitech & Linh Thú (`File 06`, `08`)** | • `MC-TEST-01`..`08`: Mất điện giữa chu trình, đầy khay Output, quá nhiệt chu trình 21, `magitech_sprinkler` không đổi `randomTickSpeed`, unload/reload chunk không nhân đôi đồ.<br>• `PET-TEST-01`..`08`: Chế độ Song Thú áp dụng chính xác `0.675x` HP/Dmg cho 2 Linh Thú khác vai trò, khôi phục `1.0x` khi 1 con gục, và trần `healing_totem_collar` `15 HP/phút`. |
+ | **5. Worldgen, Quần xã & Boss Arena (`File 07`, `10`)** | • `WG-TEST-01`..`08`: Kiểm tra `arcanaworld:rift_arena` != `arcanaworld:rift_arena_biome`, kiểm tra 2 Placed Features của `ember_ore`, quét 10 Seeds xác nhận diện tích Biome dị biến bề mặt $\le 12.0\%$, và kiểm tra hồi hương `ReturnAnchor` khi crash/logout trong Arena. |
+ 
+--- 6edfb34/docs/integrated_rework/SYSTEM_ARCHITECTURE.md
++++ working/docs/integrated_rework/SYSTEM_ARCHITECTURE.md
+@@ -1,12 +1,14 @@
+ # ARCANA WORLD — KIẾN TRÚC TỔNG THỂ HỆ THỐNG & KỸ THUẬT FABRIC 1.21.1 (SYSTEM_ARCHITECTURE)
+ 
++> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
++
+ ## R1A — Owner Approved, 2026-12-15
+ 
+-R1B technical design: `docs/remake/R1B_TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
++R1B technical design: `docs/remake/TECHNICAL_CONTRACT.md` (đường dẫn từ repository root), TC-01..10. Báo cáo nghiệm thu và gate: `docs/remake/R1B_ACCEPTANCE_REPORT.md`. Contract mới áp dụng cho remake, chưa thay runtime implementation; khi có TBD phụ phải tuân scope gate, không suy từ các mô tả legacy. Giữ server authority và OAD-R1A-01..08 là nguồn quyết định gameplay.
+ 
+ Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
+ 
+-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
++Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
+ 
+ > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
+ **Phiên bản tài liệu:** 2.2.0 — Implementation-Ready Technical Architecture (`IMP-001`..`IMP-020` + Full Audit `A-01`..`A-10` Resolved)  
+@@ -45,7 +47,7 @@
+ │ • 1 Mini-Boss & 2 3-Phase World Bosses    │    │ • 17 Survival & Utility Tools         │
+ │ • 3 Spirit Beasts (Separated Budget:      │    │ • 10 Specialized Armor Suits & Curios │
+ │   Evolution vs Profession vs Equipment)   │    │ • Hybrid Enchanting: Vanilla Table +  │
+-│ • Dual Spirit Beast Mode Budget (1.35x)   │    │   35 Magitech Infusions (7 Groups)    │
++│ • Dual Spirit Beast Mode Budget (1.35x)   │    │   38 Magitech Infusions (7 Groups)    │
+ └───────────────────┬───────────────────────┘    └───────────────────┬───────────────────┘
+                     │ Chiến lợi phẩm, Linh Hạch                      │ Yêu cầu chuyên môn & Dịch vụ
+                     ▼                                                ▼
+@@ -76,9 +78,9 @@
+ | **Tổng mục lục, Thuật ngữ, Quy ước ID & 8 Phase** | [00_MASTER_INDEX.md](./00_MASTER_INDEX.md) | Phân tách trạng thái `Design / Parameter / Validation`, Glossary chuẩn (`Linh Thú`), Chuẩn cân bằng toàn cục. |
+ | **Quy tắc cải tiến & Tiêu chí nghiệm thu tổng thể** | [11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md](./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md) | Baseline ưu tiên số 1 (`IMP-001` đến `IMP-020`), Decision Gates cho `TBD-02-01`..`04`, 22 điều cấm vi phạm. |
+ | **Lore, Timeline, 4 Thế lực, Standing & Quest** | [01_GAME_LORE_AND_WORLD_SETTING.md](./01_GAME_LORE_AND_WORLD_SETTING.md) | Timeline 5 thời kỳ, Mạch Nguyên 3 lớp, Ma trận 4 phe, Standing `-1000..+3000`, Quest Framework. |
+-| **Core Realm, Mana Economy, Awakening & Anti-AFK** | [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | `IMP-013` (Mana Cost Cap `40%`, Bão hòa viên nén Mana cửa sổ `30.0s`), `IMP-014` (OOC Regen Cap `+150%`), Ưu tiên cứu mạng 4 bước. |
++| **Core Realm, Mana Economy, Awakening & Anti-AFK** | [02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md](./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md) | `IMP-013` (Mana Cost Cap `40%`, Bão hòa viên nén Mana cửa sổ `30.0s`), `IMP-014` (OOC Regen Cap `+150%`), Ưu tiên cứu mạng 3 nguồn. |
+ | **17 Hệ Ma Pháp, 4 Kiến trúc Nội tại & 68 Kỹ năng** | [03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md](./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md) | `IMP-001..006`: 17 Nội tại (`Type A: 4, Type B: 4, Type C: 6, Type D: 3`), Cooldown Stance `6.0s–8.0s`, bỏ giảm ICD nội tại, bỏ hệ số nhân Tier mặc định. |
+-| **28 Vũ khí (10 Archetypes), 17 Công cụ, 35 Enchants** | [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | `IMP-007..012`: **28 vũ khí** (19 vũ khí gốc + 9 vũ khí Archetype mới), **17 công cụ sinh tồn**, **10 bộ giáp**, Hybrid Enchanting (**35 Phụ gia Magitech** thuộc 7 nhóm), thay `Unbreakable` bằng `eternal_temper` (`60%`, trần `75%`). |
++| **28 Vũ khí (10 Archetypes), 17 Công cụ, 38 Enchants** | [04_WEAPONS_TOOLS_FORGING_ENCHANTING.md](./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md) | `IMP-007..012`: **28 vũ khí** (19 vũ khí gốc + 9 vũ khí Archetype mới), **17 công cụ sinh tồn**, **10 bộ giáp**, Hybrid Enchanting (**38 Phụ gia Magitech** thuộc 7 nhóm), thay `Unbreakable` bằng `eternal_temper` (`60%`, trần `75%`). |
+ | **7 Loại Quặng, 216 Vật phẩm & Dependency Matrix** | [05_MATERIALS_AND_ITEM_CATALOG.md](./05_MATERIALS_AND_ITEM_CATALOG.md) | `IMP-018`, `IMP-019`: Tách `arcanaworld:ore_ember_deep` ($Y = -64..-16$) và `arcanaworld:ore_ember_barrens_exposed` ($Y = -16..+40$); đủ **216 Vật phẩm (`001`–`216`)** & Ma trận phụ thuộc 14 cột. |
+ | **19 Khối Chức năng, 5 Module Nâng cấp & Sprinkler** | [06_BLOCKS_AND_MAGITECH_MACHINES.md](./06_BLOCKS_AND_MAGITECH_MACHINES.md) | `IMP-014`, `IMP-015`: Máy trạng thái 8 bước, tách bán kính `mana_pylon_node` (`24.0m` máy / `16.0m` OOC người chơi), `magitech_sprinkler` cục bộ (`16 cây/100 ticks`), **5 Mô-đun nâng cấp máy**. |
+ | **Structures, Dungeons, Rifts & Boss Arena Safety** | [07_STRUCTURES_AND_WORLDGEN.md](./07_STRUCTURES_AND_WORLDGEN.md) | `IMP-018`: 4 Cấu trúc Vanilla cải tạo, 10 Công trình Custom, 4 Điểm tụ linh, Rift T1–T5; tách biệt Dimension ID `arcanaworld:rift_arena` và Biome ID `arcanaworld:rift_arena_biome`. |
+@@ -144,12 +146,11 @@
+    - **`Type C (Conditional Reaction)` — 6 hệ (`water`, `earth`, `plant`, `ice`, `light`, `blood`):** Lắng nghe `ServerLivingEntityEvents.ALLOW_DAMAGE` / `AFTER_DAMAGE` và `SkillHitEvent` kèm kiểm tra `ICD`.
+    - **`Type D (Accumulation / Triggered)` — 3 hệ (`lightning`, `chrono`, `chaos`):** Chỉ cộng Charge khi kỹ năng trúng mục tiêu thù địch hợp lệ (`!(target instanceof SpiritTrainingDummyEntity)` và `!target.isInvulnerable()`). Tự động suy giảm (Decay) sau `5.0s` rời giao tranh.
+ 
+-### 4.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước (`LifesavingPriorityResolver` — `LOCKED`)
++### 4.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn (`LifesavingPriorityResolver` — `LOCKED`)
+ Khi người chơi nhận đòn sát thương chiến đấu chí tử khiến $\text{HP} \le 0$ (ngoại trừ sát thương Void, `/kill` hoặc `outOfWorld`), Server xử lý trong một khối nguyên tử (`Atomic Priority Resolution`) — chỉ kích hoạt **duy nhất 1 cơ chế đầu tiên thỏa mãn** trong cùng 1 tick và đặt cờ khóa `lifesavingGraceLockEndTick = currentTick + 200` (`10.0s`):
+ 1. **Ưu tiên 1 — Nội tại hệ Quang (`arcanaworld:light_last_bastion`):** Nếu `activeSchool == LIGHT` và không trong `ICD 900.0s` $\rightarrow$ Giữ người chơi ở `10% Max HP`, kích hoạt `ICD 900.0s`.
+-2. **Ưu tiên 2 — Phụ gia Giáp `arcanaworld:last_stand`:** Nếu mặc giáp có khảm `last_stand` và không trong `ICD 180.0s` $\rightarrow$ Tạo lá chắn `15% Max HP` trong `4.0s`, kích hoạt `ICD 180.0s`.
+-3. **Ưu tiên 3 — Phụ kiện `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu nằm ở túi đồ chính hoặc hai tay (OAD-R2-01; không cần slot phụ kiện) và không trong `ICD 900.0s` $\rightarrow$ Hồi `30% Max HP`, tiêu hao đúng 1 bùa chỉ khi nguồn này kích hoạt thành công, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
+-4. **Ưu tiên 4 — `minecraft:totem_of_undying` của Vanilla:** Tiêu hủy 1 Totem trên tay theo cơ chế gốc của Minecraft.
++2. **Ưu tiên 2 — Bùa `arcanaworld:phoenix_rebirth_feather_charm` (Item 175):** Nếu nằm ở túi đồ chính hoặc hai tay (OAD-R2-01; không cần slot phụ kiện) và không trong `ICD 900.0s` $\rightarrow$ Hồi `30% Max HP`, tiêu hao đúng 1 bùa chỉ khi nguồn này kích hoạt thành công, xóa debuff cháy/độc, kích hoạt `ICD 900.0s`.
++3. **Ưu tiên 3 — `minecraft:totem_of_undying` của Vanilla:** Tiêu hủy 1 Totem trên tay theo cơ chế gốc của Minecraft.
+ 
+ ### 4.3. Công Thức Sát Thương & Kinh Tế Mana Toàn Cục (`IMP-006`, `IMP-013`, `IMP-014`)
+ 1. **Công thức sát thương chuẩn (Đã xóa bỏ `Tier Multiplier` mặc định):**
+@@ -192,7 +193,7 @@
+ ## 6. HỢP ĐỒNG LƯU TRỮ DỮ LIỆU & CHUYỂN ĐỔI PHIÊN BẢN (PERSISTENCE & MIGRATION CONTRACT)
+ 
+ ### 6.1. Cấu Trúc Lưu Trữ Trên `ServerPlayerEntity` (`ArcanaPlayerComponent`)
+-Mọi dữ liệu người chơi bắt buộc đính kèm trường **`schema_version: 220` (`v2.2.0`)**:
++Mọi dữ liệu người chơi bắt buộc đính kèm trường **`schema_version: 221` (remake; 220 là legacy reference) (`v2.2.0`)**:
+ - `int schemaVersion = 220`: Dùng để kích hoạt bộ nâng cấp dữ liệu tự động khi đọc save từ bản cũ.
+ - `int coreRealm (1..6)`, `double coreRealmProgress (0.0..1.0)`, `int permanentBonusMana (0..50` từ `meridian_nourishing_broth`).
+ - `Set<Identifier> awakenedSchools` (tối đa 5 hệ), `Identifier activeSchool`.
+@@ -257,5 +258,5 @@
+ - Cung cấp lệnh quản trị `/arcanadebug profile` và `/arcanadebug dump_state <player>` (yêu cầu quyền OP Level 2) để kiểm tra trực tiếp các trần toàn cục và trạng thái Nội tại khi test trong game.
+ 
+ ### 8.2. Kiến Trúc Dữ Liệu Hướng Cấu Hình (Data-Driven Pipeline & JSON Schemas)
+-- Toàn bộ thông số của **68 Kỹ năng**, **216 Vật phẩm**, **35 Phụ gia Enchant**, **19 Máy móc**, **12 Thực thể** và **9 Quần xã** được định nghĩa qua file JSON trong `src/main/resources/data/arcanaworld/` và được kiểm tra tự động bằng bộ Schema tại [./schemas/](./schemas/) cùng công cụ [./scripts/validate_docs.py](./scripts/validate_docs.py).
++- Toàn bộ thông số của **68 Kỹ năng**, **216 Vật phẩm**, **38 Phụ gia Enchant**, **19 Máy móc**, **12 Thực thể** và **9 Quần xã** phải được định nghĩa qua file JSON trong `src/main/resources/data/arcanaworld/` và phải được kiểm tra tự động bằng bộ Schema tại [./schemas/](./schemas/) cùng công cụ [./scripts/validate_docs.py](./scripts/validate_docs.py).
+ - Hỗ trợ lệnh `/reload` của Minecraft cho các công thức máy móc, bảng rơi vật phẩm (Loot Tables) và thông số cân bằng kỹ năng (`STARTING_VALUE`) mà không cần khởi động lại toàn bộ game.

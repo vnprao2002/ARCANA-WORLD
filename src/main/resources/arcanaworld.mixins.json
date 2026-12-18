@@ -4,7 +4,14 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LivingEntityDamageMixin",
-    "PlayerInventoryMixin"
+    "PassiveKnockbackMixin",
+    "PlayerShieldDamageMixin",
+    "PlayerSaveFenceMixin",
+    "PlayerInventoryMixin",
+    "LoanSlotTransferMixin",
+    "LoanDurabilityMixin",
+    "LoanRecipeInputMixin",
+    "LoanDropMixin"
   ],
   "injectors": {
     "defaultRequire": 1

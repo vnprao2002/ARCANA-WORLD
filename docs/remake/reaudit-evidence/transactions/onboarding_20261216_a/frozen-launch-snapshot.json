@@ -1,0 +1,7 @@
+{
+  "Revision": "550eb0418ea8e0ceafea22e1c5bdd7af00184fa4",
+  "ClassResourceEntries": 891,
+  "ClassResourceManifestSHA256": "f57238ff0845dbfd460cb2ab9d74ae8f76a903f33b7bf28078c71a0ccf798ca7",
+  "ControllerSHA256": "8a945bc1cd9f2db2bb25c8219fe07f0a7e2defc01b4bf509159e096d96cde36d",
+  "Scope": "Development classpath artifacts; production JAR hashes are additional snapshots, not the recovery harness artifact. Verify unchanged bytecode/resource hashes at matrix completion."
+}

@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:ice_absolute_zero",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "SELF_SHATTER",
+  "damage": 18,
+  "max_targets": 16,
+  "radius": 12,
+  "secondary": 24,
+  "secondary_delay": 40,
+  "freeze_ticks": 40
+}

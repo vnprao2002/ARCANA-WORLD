@@ -1,0 +1,172 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "b7a5dc",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          29
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          29,
+          25
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          2
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          29,
+          7
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          7,
+          29
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          24
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          27
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          22
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          26,
+          7
+        ],
+        [
+          26,
+          25
+        ]
+      ],
+      "color": "main",
+      "width": 2
+    },
+    {
+      "kind": "ring",
+      "center": [
+        16,
+        16
+      ],
+      "radius": 10,
+      "color": "light"
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

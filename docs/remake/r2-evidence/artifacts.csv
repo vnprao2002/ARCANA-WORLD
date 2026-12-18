@@ -1,0 +1,4 @@
+"Source","Artifact","SHA256"
+"run-r2-gametest/logs/latest.log","gametest-latest.log","B36FA27850291A481C33422BA8CE2C1985009FB078A533E0CE6BA711C689BE6B"
+"run-r2-gametest/reports/r2-gametest-results.xml","r2-gametest-results.xml","35027766A4070C3BF7EEC6AAA5358C88A85676F622F34D4FDCB04C6B49D21149"
+"build/test-results/test/TEST-com.arcanaworld.remake.FoundationTest.xml","TEST-com.arcanaworld.remake.FoundationTest.xml","E072339E913DDC5FC197FFEC69062A4505E75807877FDDA47A8054DB7C548AE3"

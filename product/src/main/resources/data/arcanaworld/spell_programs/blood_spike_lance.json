@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:blood_spike_lance",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "PROJECTILE",
+  "damage": 8.5,
+  "max_targets": 2,
+  "width": 0.6,
+  "length": 2.5,
+  "bleed_dps": 1,
+  "bleed_ticks": 40
+}

@@ -1,0 +1,158 @@
+package com.arcanaworld.client;
+
+import java.util.Locale;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ingame.InventoryScreen;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.text.Text;
+
+/** Real player data stays in windows; Minecraft inventory remains the editable inventory. */
+final class ArcanaDashboard extends ArcanaFrame {
+    private enum Page { CHARACTER, CULTIVATION, JOURNAL, WORLD, SETTINGS }
+    private Page page=Page.CHARACTER;
+    ArcanaDashboard(){super(ui("title"),null);}
+    @Override protected void layout(){
+        int count=Page.values().length,span=w-20,gap=2,step=(span-(count-1)*gap)/count;
+        for(Page p:Page.values()){
+            String name=p.name().toLowerCase(Locale.ROOT);
+            tab(left+10+p.ordinal()*(step+gap),top+21,step,ui("tab."+name),()->{page=p;resetLayout();},page==p);
+        }
+        done();
+        int y=top+h-21,button=Math.min(128,w-98);
+        switch(page){
+            case CHARACTER->action(innerX(),y,button,ui("open_inventory"),()->{if(client.player!=null)client.setScreen(new InventoryScreen(client.player));});
+            case CULTIVATION->{
+                int split=Math.min(101,(w-88)/2);
+                action(innerX(),y,split,ui("open_skills"),()->client.setScreen(new SkillBookScreen(this)));
+                action(innerX()+split+3,y,split,ui("open_grimoire"),()->client.setScreen(new ArcanaGrimoire(this)));
+            }
+            case WORLD->action(innerX(),y,button,ui("open_services"),()->client.setScreen(new ArcanaServicesScreen(this,false)));
+            default->{}
+        }
+        if(page==Page.SETTINGS){
+            settingButtons.clear();
+            settingPage=Math.min(settingPage,(4-1)/settingRows());
+            // Settings controls are paged on small viewports, not drawn outside the frame.
+            int index=0;
+            for(var option:ArcanaUiSettings.Option.values()){
+                final int row=index++;
+                if(row/settingRows()!=settingPage)continue;
+                var label=settingLabel(option);
+                final var toggle=action(innerX(),bodyTop+(row%settingRows())*20,innerW(),label,()->ArcanaUiSettings.toggle(option));
+                settingButtons.put(option,toggle);
+                toggle.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(ui("option."+option.name().toLowerCase(Locale.ROOT)+".help")));
+            }
+            if(settingRows()<4)action(innerX(),y,button,ui("next_options"),()->{
+                settingPage=(settingPage+1)%((4+settingRows()-1)/settingRows());resetLayout();
+            });
+        }
+    }
+    private int settingPage;
+    private final java.util.EnumMap<ArcanaUiSettings.Option,ArcanaTheme.Button> settingButtons=new java.util.EnumMap<>(ArcanaUiSettings.Option.class);
+    private int settingRows(){return Math.clamp((bodyBottom-bodyTop)/20,1,4);}
+    private static Text settingLabel(ArcanaUiSettings.Option option){
+        return ui("option."+option.name().toLowerCase(Locale.ROOT),Text.translatable(ArcanaUiSettings.enabled(option)?"options.on":"options.off"));
+    }
+    @Override public void tick(){if(page==Page.SETTINGS)settingButtons.forEach((option,button)->button.setMessage(settingLabel(option)));}
+    @Override protected void content(DrawContext d,int mx,int my,float delta){
+        NbtCompound state=ArcanaPresentation.stateView();
+        switch(page){
+            case CHARACTER->character(d,mx,my,state);
+            case CULTIVATION->cultivation(d,state);
+            case JOURNAL->journal(d,state);
+            case WORLD->world(d);
+            case SETTINGS->{}
+        }
+    }
+    @Override protected void heading(DrawContext d){
+        super.heading(d);
+        ArcanaTheme.mark(d,ArcanaTheme.Mark.values()[page.ordinal()],left+10,top+4,13);
+    }
+    private void character(DrawContext d,int mx,int my,NbtCompound state){
+        if(client.player==null)return;
+        int y=flow,available=innerW(),portrait=available>=181?52:36;
+        d.fill(innerX(),y,innerX()+portrait,y+58,0xff13111b);
+        InventoryScreen.drawEntity(d,innerX()+1,y+2,innerX()+portrait-1,y+57,Math.min(25,portrait/2),.0625f,mx,my,client.player);
+        int x=innerX()+portrait+8,max=available-portrait-8;
+        line(d,client.player.getName(),ArcanaTheme.GOLD,x,max);
+        if(state.getBoolean("fixture"))line(d,ui("fixture"),ArcanaTheme.MUTED,x,max);
+        if(!ArcanaPresentation.hasSnapshot())line(d,ui("waiting"),ArcanaTheme.MUTED,x,max);
+        else{
+            line(d,ui("core",state.getInt("core_realm")),ArcanaTheme.LIGHT,x,max);
+            line(d,ui("mana_value",Math.round(state.getDouble("mana")),state.getInt("max_mana")),ArcanaTheme.BLUE,x,max);
+            String school=state.getString("active_school");
+            line(d,ui("equipped_school",school.isEmpty()?ui("no_school"):ArcanaPresentation.schoolName(school)),ArcanaTheme.MUTED,x,max);
+        }
+        flow=Math.max(flow,y+64);
+        section(d,ui("equipment"));
+        var equipped=java.util.List.of(client.player.getInventory().getArmorStack(3),client.player.getInventory().getArmorStack(2),
+            client.player.getInventory().getArmorStack(1),client.player.getInventory().getArmorStack(0),client.player.getMainHandStack(),client.player.getOffHandStack());
+        String[] names={"helmet","chest","legs","boots","mainhand","offhand"};
+        int columns=Math.clamp(innerW()/22,1,equipped.size());
+        for(int i=0;i<equipped.size();i++){
+            int px=innerX()+i%columns*22,py=flow+i/columns*22;
+            ArcanaTheme.sprite(d,"slot_idle",px,py,20,20);
+            var item=equipped.get(i);
+            if(!item.isEmpty()){d.drawItem(item,px+2,py+2);d.drawItemInSlot(textRenderer,item,px+2,py+2);}
+            if(mx>=px&&mx<px+20&&my>=Math.max(bodyTop,py)&&my<Math.min(bodyBottom,py+20)){
+                if(item.isEmpty())setTooltip(ui("equipment."+names[i]));
+                else setTooltip(getTooltipFromItem(client,item).stream().map(Text::asOrderedText).toList());
+            }
+        }
+        gap((equipped.size()+columns-1)/columns*22+3);line(d,ui("equipment_hint"),ArcanaTheme.MUTED);
+    }
+    private void cultivation(DrawContext d,NbtCompound state){
+        if(!ArcanaPresentation.hasSnapshot()){line(d,ui("waiting"),ArcanaTheme.MUTED);return;}
+        section(d,ui("cultivation.core"));
+        line(d,ui("core",state.getInt("core_realm")),ArcanaTheme.LIGHT);
+        line(d,ui("cultivation.core_hint"),ArcanaTheme.MUTED);
+        var schools=state.getList("schools",NbtElement.COMPOUND_TYPE);
+        if(schools.isEmpty())line(d,ui("no_school"),ArcanaTheme.MUTED);
+        for(int i=0;i<schools.size();i++){
+            var school=schools.getCompound(i);
+            section(d,ArcanaPresentation.schoolName(school.getString("id")));
+            int level=school.getInt("mastery_level");
+            line(d,ui("cultivation.elemental",school.getInt("elemental_realm"),xp(school.getLong("elemental_exp"))),ArcanaTheme.LIGHT);
+            line(d,ui("cultivation.mastery",level),ArcanaTheme.GOLD);
+            long value=school.getLong("mastery_exp"),threshold=school.getLong("mastery_threshold");
+            if(level>=1000){meter(d,1,ArcanaTheme.GOLD);line(d,ui("cultivation.mastery_max"),ArcanaTheme.MUTED);}
+            else if(threshold>0){
+                meter(d,value/(double)threshold,ArcanaTheme.BLUE);
+                line(d,ui("cultivation.xp",xp(value),xp(threshold)),ArcanaTheme.MUTED);
+            }
+        }
+        section(d,ui("cultivation.methods"));
+        line(d,ui("cultivation.method_list"),ArcanaTheme.LIGHT);
+        line(d,ui("cultivation.method_note"),ArcanaTheme.MUTED);
+    }
+    private void journal(DrawContext d,NbtCompound state){
+        section(d,ui("journal.training"));
+        if(!ArcanaPresentation.hasSnapshot()){line(d,ui("waiting"),ArcanaTheme.MUTED);return;}
+        if(!state.getBoolean("training_enabled")&&state.getString("training_state").equals("not_started"))line(d,ui("journal.no_active"),ArcanaTheme.MUTED);
+        else{
+            line(d,ui("training."+state.getString("training_state")),ArcanaTheme.LIGHT);
+            if(state.getString("training_state").equals("active"))line(d,ui("journal.objective"),ArcanaTheme.MUTED);
+            if(state.getString("training_state").equals("completed"))line(d,ui(state.getBoolean("training_reward")?"training.received":"training.pending"),ArcanaTheme.MUTED);
+        }
+        int pending=state.getInt("pending_nature");
+        if(pending>0)line(d,ui("journal.nature",pending),ArcanaTheme.BLUE);
+        section(d,ui("journal.contracts"));
+        line(d,ui("unconnected"),ArcanaTheme.MUTED);
+    }
+    private void world(DrawContext d){
+        section(d,ui("world.map"));
+        if(client.player!=null){
+            var pos=client.player.getBlockPos();
+            line(d,ui("world.coordinates",pos.getX(),pos.getY(),pos.getZ()),ArcanaTheme.LIGHT);
+            int scale=innerW()>=156?3:2;
+            ArcanaPresentation.MAP.render(d,client,innerX()+3,flow+4,scale);
+            gap(ArcanaMap.SIZE*scale+11);
+        }
+        line(d,ui("world.map_hint"),ArcanaTheme.MUTED);
+        section(d,ui("world.directory"));
+        line(d,ui("world.directory_hint"),ArcanaTheme.LIGHT);
+    }
+    boolean wantsMap(){return page==Page.WORLD;}
+    private static String xp(long milli){return java.math.BigDecimal.valueOf(milli,3).stripTrailingZeros().toPlainString();}
+}

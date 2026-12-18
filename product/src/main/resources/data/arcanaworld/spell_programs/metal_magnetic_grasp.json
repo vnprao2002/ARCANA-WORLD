@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:metal_magnetic_grasp",
+  "parameter_status": "STARTING_VALUE",
+  "range": 10,
+  "shape": "CONE",
+  "damage": 7,
+  "max_targets": 5,
+  "angle": 60,
+  "height": 3,
+  "pull": 0.08,
+  "root_ticks": 36,
+  "magnetic_ticks": 36
+}

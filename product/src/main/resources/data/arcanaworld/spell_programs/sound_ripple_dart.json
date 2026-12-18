@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:sound_ripple_dart",
+  "parameter_status": "STARTING_VALUE",
+  "range": 12,
+  "shape": "CONE",
+  "damage": 7.8,
+  "max_targets": 4,
+  "angle": 45,
+  "height": 3,
+  "interrupt": 1,
+  "stagger_ticks": 6
+}

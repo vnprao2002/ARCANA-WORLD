@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:fire_thermal_vortex",
+  "parameter_status": "STARTING_VALUE",
+  "range": 8,
+  "shape": "SPHERE",
+  "damage": 0,
+  "max_targets": 8,
+  "radius": 5,
+  "dps": 4,
+  "duration": 60,
+  "pull": 0.08
+}

@@ -1,0 +1,292 @@
+{
+  "Scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE",
+  "World": "playable_validation_1c3aa75e",
+  "Status": "INTEGRATED_CLIENT_NORMAL_ENTRYPOINTS_VALIDATED",
+  "UnitTests": 237,
+  "UnitFailures": 0,
+  "GameTests": 27,
+  "GameTestFailures": 0,
+  "ArtAcceptance": "ART_REVIEW_PENDING",
+  "MotionFrames": [
+    true,
+    false,
+    true
+  ],
+  "MotionLimit": "Rear early/late same instance only; middle not captured; avatar partly occludes flame. No full motion acceptance. Stale middle PNG deliberately excluded.",
+  "ParticlesUpperBound": 38,
+  "Artifacts": [
+    {
+      "Path": "build/libs/arcanaworld-0.1.0-protocol-probe-dev.jar",
+      "SHA256": "3534114c0322bede880fa6efe171691ad2639ff876dcd0815cc171729f8a1d85"
+    },
+    {
+      "Path": "build/libs/arcanaworld-0.1.0-protocol-probe.jar",
+      "SHA256": "84aefe4310099c035573986a0525d5243cb5b3a466cf74aaf250e55dcc07ab4e"
+    },
+    {
+      "Path": "build/libs/arcanaworld-0.1.0.jar",
+      "SHA256": "7e5886c3809669c8f923fe365c3a563d5c622453c31606e7802a5b5e5cf1d8e9"
+    }
+  ],
+  "Files": [
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/playable-validation.json",
+      "SHA256": "d3da689207c0a4cde051bb60bf5e79293a74141637e7d251ae94216011edac20"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/hybrid-slash-runtime.log",
+      "SHA256": "e31f67284eb328aa838c636769df5b621cb6b9be62e804cef42e3e0d4744da64"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/hybrid-slash-build.log",
+      "SHA256": "b0c02d6baedc14043ad2dc08b42595d5395ecf4e8010897441105857eae1bc27"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/runtime-gametest-results.xml",
+      "SHA256": "cb30c18d7bde6a67f05bf570dcdee2b820f0508e8478179d29513f40fdfbe9e7"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/completed_receipt.png",
+      "SHA256": "1c7e285a22b33edc79fd0b2150e5b96c5e7d745fe0b5fc532c6c97b297eb62ae"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/loot_delivered.png",
+      "SHA256": "358db667c03f24d333300f84bf78eedcfc88ffd78f5925aedd4e6036864f1bac"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/registration_new.png",
+      "SHA256": "02afe82bca196bb6bf0d3c8612279f74cd9617911996ac2a2ddefc8abe866c99"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/registration_ready.png",
+      "SHA256": "ba9d3453806446b683ae57c544304c8f5653b9258335f9f8d7631b19aa66638d"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/resumed_world.png",
+      "SHA256": "7067280759b93e54b8352cb945b75d41a5edf16c7a3e7cfeb45422a10eefd8a9"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/skill_library_connected.png",
+      "SHA256": "f7df482d0d32c8c0f54b5da963de6504b68c167fcf488ac3afb2b9430d878fc9"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/spark_slash_rear_early.png",
+      "SHA256": "1cd9d823795c1be1cbf2b9642822af02903085c97b972de434aea5144257a63a"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/spark_slash_rear_late.png",
+      "SHA256": "cb4a909c0465cec252bfb4117316b38e65d5885da7c9eb58bd78e8bde14e7a45"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/spark_slash_release.png",
+      "SHA256": "1cd9d823795c1be1cbf2b9642822af02903085c97b972de434aea5144257a63a"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/training_completed.png",
+      "SHA256": "82776367a0bcdda54c8f51a8a1d86904d6897b3479bcf3c6798a4e3149b740ff"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/training_started.png",
+      "SHA256": "af71cddfe97c01a0cea9892e3cfa95b404d438e206a069b82a21a71e108b013e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.combat.GlobalCombatCapValidatorTest.xml",
+      "SHA256": "4a53a36a93780ecbf0ed1528fc73aec2adecfe76746ee07ca9acd1b5ac7dc53c"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.combat.LifesavingPriorityResolverTest.xml",
+      "SHA256": "fc83067902d845e5357055db15ac29c7a8cd4167a1bee5914efe1883492f27d4"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.component.PlayerProgressionDataTest.xml",
+      "SHA256": "9ae47d41622c216970a9756542fa4f8490c6edefadf54da7db653c010cb2f428"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.component.PlayerProgressionRepositoryTest.xml",
+      "SHA256": "6daa9df66cb1c5b5a501eb19f790476ade63b41437231b9fa26e080d5b783a43"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.component.SchoolSwitchValidationTest.xml",
+      "SHA256": "1c84d87691a10534900c94e01a1c080fd1e80f0ac291b9835cd6dfbfa1f098e0"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.config.ArcanaDebugCommandTest.xml",
+      "SHA256": "8b833c401c7f180a64c582589e95c334b32867942fdd2a73518ac56edf76c8f6"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.config.ArcanaServerConfigTest.xml",
+      "SHA256": "d0236315c33a25dd7c575fe67b9503780e2bd16174adee64b9c0d208e0f1f9fa"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.config.DebugAndProfilingTest.xml",
+      "SHA256": "815b6d55b7f9e1f13a43e59ed999711490f14c87f7b141865016ba915baca8ab"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.data.ArcanaDataLoadersTest.xml",
+      "SHA256": "5856d5e2f05e5c81617029622ee3c05dc55ff5d7f6564d3abb4c614eaf5b103c"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.data.ArcanaDataMigrationTest.xml",
+      "SHA256": "2fae05e886a18e66b11f7b7608d221a9cda6e78d5fef80e620a11f9f52b1b60f"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.data.AtomicStoreFileTest.xml",
+      "SHA256": "83b03d97a9f1145efae2bdb4b7f19b3ef93aebc427a94236171e48740a8f061e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.data.InfusionCatalogTest.xml",
+      "SHA256": "e481a33447004e30524200dddc6d06c2a60109b54aac85d879ddd3d4668f85e6"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.data.PassiveParametersTest.xml",
+      "SHA256": "78a3328e3e96f3438a3556f55cce5d1a6ebe4c04c5bb7cdfdbbd7f0162c44504"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.FireSkillSystemTest.xml",
+      "SHA256": "93a6fae0d9058c9df3343cc6b08ff7524f11989665e5160caf71de52a5f21984"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.infusion.LastStandTest.xml",
+      "SHA256": "45583b0b79f61ebd29d5917989f938d1fe39579504afd1454a5f09a7c3457ef2"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.item.ArcanaIdCardItemTest.xml",
+      "SHA256": "3eda460d48deba435134d1130c9ef81439d1fff27127dea48778bb2e97b96ed3"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.AwakeningNarrativeRegistryTest.xml",
+      "SHA256": "99f6c5d8e4b9019ddfa835287cf442b4c3bda4ed5da0b46cb319b78296063f7b"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.CanonicalSkillsAndPassivesTest.xml",
+      "SHA256": "e738218af8f68e4b8e3aef8123a3e81222378c577f33aac147dd0624a27cd060"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.DirectionalHitVolumeTest.xml",
+      "SHA256": "4d5a8742192853e35b2edcf24ded8d66c82a0b41c1ba459f3682ca670d8adf66"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.ElementalReactionManagerTest.xml",
+      "SHA256": "740226c8314c6281a10757ce4973200f6454ac9f6f57e9c0ccb739b7305b1375"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.MagicSchoolRegistryTest.xml",
+      "SHA256": "f0ad05fffad5656641d7edd37c1261e05d6c0f5204f273edb48447d09198c537"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.magic.PassiveStatePolicyTest.xml",
+      "SHA256": "d2364e09e0a3dcac985139205ca81d18b72a4b50a3e644162f05d0f8fa1aab2e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.mana.CombatStateTrackerTest.xml",
+      "SHA256": "a2792c4c65376e144b4694c4a69224e52b5af7b6f5ca6eb1e5bc2d846a434c84"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.mana.ManaEconomyManagerTest.xml",
+      "SHA256": "aebc548b0f4e08352b88d0f3e42cb4d9c39f4affeb392721546aefe993c79bb6"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.mana.ManaSaturationWindowTest.xml",
+      "SHA256": "aa2b9961d174fcabca0433b789e98ea2066675d0d8fe35e23028031ddc845b24"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.HandshakeLeaseTest.xml",
+      "SHA256": "9e84ac04aaa49cc1a2e337a9697cf164b97bdee116131bfc1741ad996ab3787e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.HandshakeParametersTest.xml",
+      "SHA256": "8a9272af9d10f5b9474fb61d9bd601f72e3d496f224ea84ab2e1f54c43b6fcb1"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.NetworkContractTest.xml",
+      "SHA256": "93adc84d436227fbf4228d994bdf303166cd1611173c47032f0e3f99dd90e07c"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.PacketRateLimiterTest.xml",
+      "SHA256": "75337a2856de8b108cf8079403e142f37a75af49fb34df3ec513e94a674b24de"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.SelectActiveSchoolC2SPayloadTest.xml",
+      "SHA256": "1bd6119de6c6f00912d09cac8dbed072dde10dd81ac2cf1f873e595a3b17f366"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.SyncProgressionPrivacyTest.xml",
+      "SHA256": "260d3bb167408f11c9085c8b707ecfda86786409a3c4a27221765697030e9e4a"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.network.SyncProgressionS2CPayloadTest.xml",
+      "SHA256": "7f31e87a647f34e0c666731c9290bfd94f260f428aa946ec911adbdaef87a347"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.OptP3AndP4Test.xml",
+      "SHA256": "90069baa0e2c90fa71d7ce6364e98119316df192a71e55386ded8e581b3d3255"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.player.CausticSpiderRewardsTest.xml",
+      "SHA256": "7fad82031cf45e8edd8196663a430ceecad35b4828e8371bd0fe2d614049a8a7"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.player.OnboardingProgressTest.xml",
+      "SHA256": "ca4154f0560eb7c5a05e675943d5e811845a18dd3d749ca86bfc7975e5c4eab7"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.profession.PlayerProfessionDataTest.xml",
+      "SHA256": "8d5e96bdd78b208a86b71005c2ad7c217a4f7cc06007ce7691ad34c3a94b42b0"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.server.ArcanaPersistentDataCompatibilityTest.xml",
+      "SHA256": "98fa6ebb3fa8278ca37514c2cedfd7afeebfae037d976c5d3a0aa3a44a246e79"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.server.ArcanaPersistentDataSoulboundTest.xml",
+      "SHA256": "c52733958c214eb025b3c026f00a989e5a88e06e65fc0dd03671ab5ba969ab63"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.server.OnboardingPersistenceRegressionTest.xml",
+      "SHA256": "6197da39e9f3ace11b1b479533d591347f906e399d55918750c4851f5ee5dcca"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.skill.DualGateCastingPipelineTest.xml",
+      "SHA256": "9cd43e1bc052ee26a0a0ed4a33f67e4f9f66206095bde59f471008a0f6473296"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.SkillGeometryTest.xml",
+      "SHA256": "e77e036f00fe23b65894f39a7aa0760a4ce31162e4ec7e5f5b54eabe58cdb17e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.transaction.TransactionJournalTest.xml",
+      "SHA256": "3737d29ba684f83292ff199f1f7771a9460a176bd7bbc0982cd22e96d10f7514"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.util.RadialWheelGeometryTest.xml",
+      "SHA256": "4207c7f3ecc5fd7fc42c075265b01f912aa66e3b5611426070d7a451f9e59d58"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.util.ThrottledLoggerTest.xml",
+      "SHA256": "5ea4486e811a83ade49516a91229f7c445fd53b87f465cf8eb090001081c3060"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.validation.FoundationTest.xml",
+      "SHA256": "c22ea60bfd574fafe2c64015304f3b6044d0c697b6269522adc02c08d587dc0e"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.vfx.SlashSweepGeometryTest.xml",
+      "SHA256": "4a13eee42dfccb30527426063969138bbd066fcf96ef99263aa939a8b0229874"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.vfx.VfxBudgetPolicyTest.xml",
+      "SHA256": "6feb44c768bd717e07ec039e6b25a32e604c82048e4ea3989e61924d27befa73"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.vfx.VfxCanonicalCoverageIntegrationTest.xml",
+      "SHA256": "bfa27ede0c15f04cd3dfd91934138b69a90c25aab64a671f3c48f1a14a19db78"
+    },
+    {
+      "Path": "docs/remake/gui-evidence/slash_hybrid/TEST-com.arcanaworld.vfx.VfxCoverageValidatorTest.xml",
+      "SHA256": "41b4df8b70d92aeab6c9a6f81710a666380b9aa68f4f18a91b192f9c487f7ca1"
+    }
+  ],
+  "SourceInventorySHA256": "938ff7690c0d5512f4812dd33155c4e4656bce6e612f1261ae0115ac8262dbb6",
+  "FullR2Acceptance": "PENDING",
+  "FullR3Acceptance": "PENDING"
+}

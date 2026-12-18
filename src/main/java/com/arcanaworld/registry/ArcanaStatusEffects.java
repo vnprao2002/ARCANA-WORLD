@@ -38,7 +38,15 @@ public final class ArcanaStatusEffects {
     public static final RegistryEntry<StatusEffect> FREEZE = register("freeze", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0xAAEEFF));
     public static final RegistryEntry<StatusEffect> ROOTED = register("rooted", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0x448833));
     public static final RegistryEntry<StatusEffect> ELECTROCUTED = register("electrocuted", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0xFFDD00));
-    public static final RegistryEntry<StatusEffect> ACID_CORROSION = register("acid_corrosion", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0x66FF33));
+    public static final RegistryEntry<StatusEffect> ACID_CORROSION = register("acid_corrosion", corrosion());
+    private static StatusEffect corrosion(){
+        var effect=new SimpleArcanaEffect(StatusEffectCategory.HARMFUL,0x66FF33);
+        if(com.arcanaworld.runtime.ArcanaRuntime.enabled()){
+            effect.addAttributeModifier(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ARMOR,Identifier.of("arcanaworld","caustic_armor"),-.15,net.minecraft.entity.attribute.EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+            effect.addAttributeModifier(net.minecraft.entity.attribute.EntityAttributes.GENERIC_MOVEMENT_SPEED,Identifier.of("arcanaworld","caustic_slow"),-.4,net.minecraft.entity.attribute.EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        }
+        return effect;
+    }
     public static final RegistryEntry<StatusEffect> BLEEDING = register("bleeding", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0xAA0000));
     public static final RegistryEntry<StatusEffect> GROUNDED = register("grounded", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0x664422));
     public static final RegistryEntry<StatusEffect> TEMPORAL_SLOW = register("temporal_slow", new SimpleArcanaEffect(StatusEffectCategory.HARMFUL, 0x7755AA));

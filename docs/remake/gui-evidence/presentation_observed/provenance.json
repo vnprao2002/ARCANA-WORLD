@@ -1,0 +1,33 @@
+{
+  "scope": "ACTUAL_GEOMETRY_PRESENTATION_OBSERVED; FIRST_UNIFORM_BAND_SLASH_REJECTED_BY_INTERNAL_ART_REVIEW; NOT_ART_ACCEPTED",
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "b52f51d9bd8d4b4b538c23540b2a5587f72d56996bde80542717e93ae2d16957"
+    },
+    {
+      "source": "art-transport-presentation.log",
+      "sha256": "8b637a819c5b42a5025735a821f1f44a587144878d6bf4df379119ea515e0103"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_release.png",
+      "sha256": "ddd75ebe8829bdb41a5a5d5faa05e20d30db2399343637dfbdaee8369641297d"
+    },
+    {
+      "source": "run-playable-validation/screenshots/skill_library_connected.png",
+      "sha256": "d0d78524d7e63fd80843ae4e061993c5f413f82dd6be63ee32cebe774d1fe5e9"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_started.png",
+      "sha256": "4f1aa92de232b8fe3df645c2debac3cb852960d6099f98ef75cccad682870c51"
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_completed.png",
+      "sha256": "28a5f8d2e3653ff347806e4ae5910e581c9052f1910bb8b37482e51bd5c820e7"
+    },
+    {
+      "source": "run-playable-validation/screenshots/resumed_world.png",
+      "sha256": "d3e0fc3c7cbcdc2006f4b96a77e4611beaee7e679f029ffdeea2ad349ea3ae53"
+    }
+  ]
+}

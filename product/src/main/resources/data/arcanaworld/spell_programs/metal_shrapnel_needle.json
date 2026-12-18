@@ -1,0 +1,10 @@
+{
+  "skill_id": "arcanaworld:metal_shrapnel_needle",
+  "parameter_status": "STARTING_VALUE",
+  "range": 20,
+  "shape": "PROJECTILE",
+  "damage": 8.5,
+  "max_targets": 2,
+  "width": 0.5,
+  "armor_pen": 0.15
+}

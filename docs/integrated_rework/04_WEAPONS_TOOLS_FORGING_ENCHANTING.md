@@ -1,15 +1,17 @@
 # ARCANA WORLD — HỆ THỐNG 28 VŨ KHÍ (10 ARCHETYPES), 17 CÔNG CỤ, 10 BỘ GIÁP & HỆ THỐNG ENCHANT HYBRID (04_WEAPONS_TOOLS_FORGING_ENCHANTING)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority hiện hành: `docs/DEVELOPMENT_ROADMAP.md` và SSOT chuyên ngành; không khôi phục hợp đồng Remake đã xóa. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE`) — Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
 **Trạng thái Thiết kế (Design Status):** `LOCKED` (`IMP-007` đến `IMP-012`)  
-**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, tổng số 28 Vũ khí / 17 Công cụ / 10 Bộ giáp / 35 Enchant & IDs) · `STARTING_VALUE` (cho chỉ số cân bằng sát thương, tốc độ đánh, DPS mục tiêu & thời gian hồi chiêu khởi điểm)  
+**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, tổng số 28 Vũ khí / 17 Công cụ / 10 Bộ giáp / 38 Enchant & IDs) · `STARTING_VALUE` (cho chỉ số cân bằng sát thương, tốc độ đánh, DPS mục tiêu & thời gian hồi chiêu khởi điểm)
 **Trạng thái Triển khai (Implementation Status):** `SPEC_READY (DOC_VALIDATED / STATIC_VALIDATED — PENDING RUNTIME IMPLEMENTATION)`
 
 ---
@@ -21,7 +23,7 @@ Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500�
   2. **Quy Tắc Phối Hợp Vũ Khí & 17 Hệ Ma Pháp (`Weapon-Magic Synergy & Separation Contract`)** cùng **Kinh Tế Độ Bền, Chi Phí Sửa Chữa & Material Sink Cuối Game**.
   3. **17 Công Cụ Sinh Tồn** (9 công cụ gốc + 8 công cụ mở rộng theo Mục 5.2–5.3 của `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`) kèm **Bảng Quy Tắc An Toàn Kỹ Thuật (`Survival Tool Technical Safety Matrix`)**.
   4. **10 Bộ Áo Giáp & Trang Bị Bảo Hộ Chuyên Dụng**.
-  5. **Hệ Thống Enchant Hybrid (`IMP-010`..`IMP-012`):** Giữ nguyên Bàn Enchanting Vanilla + Bổ sung **35 Enchant Magitech Infusion thuộc 7 Nhóm**, Ma trận tương thích, Schema JSON máy đọc được, quy tắc tương thích/di trú trang bị Vanilla và đặc tả máy trạng thái nguyên tử của `magitech_anvil`.
+  5. **Hệ Thống Enchant Hybrid (`IMP-010`..`IMP-012`):** Giữ nguyên Bàn Enchanting Vanilla + Bổ sung **38 Enchant Magitech Infusion thuộc 7 Nhóm**, Ma trận tương thích, Schema JSON máy đọc được, quy tắc tương thích/di trú trang bị Vanilla và đặc tả máy trạng thái nguyên tử của `magitech_anvil`.
 - **Phạm vi:** Liên kết trực tiếp với `./02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md`, `./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md`, `./05_MATERIALS_AND_ITEM_CATALOG.md`, `./06_BLOCKS_AND_MAGITECH_MACHINES.md` và `./09_PROFESSIONS_AND_SKILL_TREES.md`.
 
 ---
@@ -171,7 +173,7 @@ Mọi bonus từ Vũ khí, Áo giáp, Enchant (cả Vanilla lẫn Magitech Infus
 2. **Bảo Vệ Khỏi Vỡ Vĩnh Viễn Bằng Trạng Thái `Damaged (1 Durability)` & Material Sink:**
    - Mọi vũ khí/giáp/công cụ từ Tier 3 trở lên hoặc có khảm `eternal_temper` khi giảm độ bền chạm mốc **`1 / MaxDurability`** sẽ **không bị nổ vỡ biến mất**, mà chuyển sang trạng thái **`Sứt Mẻ (BROKEN_STATE = true)`**:
      - Sát thương vật lý và tốc độ khai thác bị phạt giảm **`-75%`**.
-     - Toàn bộ Kỹ năng vũ khí, chỉ số Giáp cộng thêm và hiệu ứng của **35 Enchant Magitech Infusion bị tạm khóa (`Inactive`)**.
+     - Toàn bộ Kỹ năng vũ khí, chỉ số Giáp cộng thêm và hiệu ứng của **38 Enchant Magitech Infusion bị tạm khóa (`Inactive`)**.
    - Để khôi phục trạng thái hoạt động, người chơi bắt buộc phải sửa chữa tại `magitech_anvil` (hoặc NPC Thợ Rèn) bằng đúng **Nguyên liệu sửa chữa theo Tier** ở Bảng 3.5.A. Cơ chế này vừa bảo vệ công sức săn đồ hiếm của người chơi, vừa tạo ra **Đầu Tiêu Thụ Khoáng Sản & Tiền Tệ (`Endgame Material & Credit Sink`)** liên tục cho toàn bộ nền kinh tế Server.
 
 ---
@@ -241,11 +243,11 @@ Mọi thao tác phá/đặt/tách khối của 17 công cụ sinh tồn đều �
 
 ---
 
-## 5. HỆ THỐNG ENCHANT HYBRID: VANILLA + 35 MAGITECH INFUSIONS (`IMP-010`..`IMP-012`)
+## 5. HỆ THỐNG ENCHANT HYBRID: VANILLA + 38 MAGITECH INFUSIONS (`IMP-010`..`IMP-012`)
 
 ### 5.1. Nguyên Tắc Hybrid Enchanting & Xử Lý `Unbreakable` (`LOCKED`)
 1. **Bảo toàn 100% Enchant Vanilla (`IMP-010`):** Bàn Enchanting Table, Sách Enchant và Đe Vanilla vẫn hoạt động bình thường cho các phù phép gốc của Minecraft.
-2. **Magitech Infusion (`induction_smelter` + `magitech_anvil` + `alchemical_centrifuge`):** Cung cấp **35 Enchant độc quyền chia làm 7 Nhóm** lưu trong Data Component `arcanaworld:arcana_infusions` (Tối đa **1 khe** cho đồ T1–T2, **2 khe** cho đồ T3–T4, **3 khe** cho đồ T5–T6).
+2. **Magitech Infusion (`induction_smelter` + `magitech_anvil` + `alchemical_centrifuge`):** Cung cấp **38 Enchant độc quyền chia làm 7 Nhóm** lưu trong Data Component `arcanaworld:arcana_infusions` (Tối đa **1 khe** cho đồ T1–T2, **2 khe** cho đồ T3–T4, **3 khe** cho đồ T5–T6).
 3. **Không chồng hiệu ứng trùng lặp:** Nếu một vũ khí đã có `minecraft:sharpness` của Vanilla thì không thể khảm thêm `arcanaworld:arcane_sharpness` (Mutually Exclusive).
 4. **Thay thế `100% Unbreakable` bằng `Eternal Temper / Durability Preservation` (`IMP-012` — `LOCKED`):**
    - Khảm `synthetic_dragon_leather` không làm trang bị bất tử độ bền 100%. Thay vào đó, nó cấp **`Eternal Temper`** giúp giảm **`60%` xác suất mất độ bền** (tổng kết hợp với `minecraft:unbreaking` bị cắt trần cứng ở **`75%`**). Khi độ bền về `1`, trang bị chuyển sang trạng thái *Sứt Mẻ (Damaged)* cần được sửa chữa thay vì biến mất vĩnh viễn!
@@ -262,7 +264,7 @@ Mọi thao tác phá/đặt/tách khối của 17 công cụ sinh tồn đều �
 | **F. Ranged & Projectile (5)**| Không | Không | Không | Không | **Có** |
 | **G. Specialized (5)** | Có giới hạn (`Rift Hunter`, `Mana Conduit`) | Có giới hạn (`Rift Hunter`, `Beast Tamer`) | **Có** (`Magitech Affinity`) | **Có** (`Mana Efficiency`, `Mana Conduit`) | Có giới hạn (`Rift Hunter`) |
 
-### 5.3. Danh Mục 35 Enchant Magitech Infusion Theo 7 Nhóm (Section 6.3 of `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)
+### 5.3. Danh Mục 38 Enchant Magitech Infusion Theo 7 Nhóm (Section 6.3 of `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)
 
 | Nhóm | Enchant ID (`arcanaworld:`) | Tên Enchant & Slot Cost | Phụ Gia Rèn (`Catalyst Item ID`) | Hiệu Ứng Chuẩn (`STARTING_VALUE`) | Mutually Exclusive & Giới Hạn Trần (`FINAL`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -283,7 +285,7 @@ Mọi thao tác phá/đặt/tách khối của 17 công cụ sinh tồn đều �
 | **C2** | `blast_dampener` | **Blast Dampener** (`1 Slot`) | `mutated_resin_polymer` (033) | Giảm `20%` sát thương từ các vụ nổ. | Loại trừ `minecraft:blast_protection`. |
 | **C3** | `elemental_ward` | **Elemental Ward** (`1 Slot`) | `anti_magnetic_mesh` (040) | Giảm `20%` sát thương từ **1 nguyên tố đã chọn khi rèn**. | Loại trừ `minecraft:fire_protection`; không kháng tất cả nguyên tố cùng lúc. |
 | **C4** | `impact_absorption` | **Impact Absorption** (`1 Slot`)| `hydraulic_piston_arm` (029) | Giảm `25%` sát thương từ 1 đòn đánh nặng `>= 15 Dmg` (`ICD: 12.0s`). | Có ICD `12.0s`, không chồng nhiều mảnh giáp. |
-| **C5** | `last_stand` | **Last Stand** (`2 Slots`) | `stabilized_energy_core` (028) | Khi HP giảm xuống `< 20%`, tạo lá chắn bằng `15% Max HP` trong `4.0s` (`ICD: 180s`). | **Xử lý nguyên tử:** Không kích hoạt trùng tick với `light_last_bastion`, Totem hoặc Phoenix Charm. |
+| **C5** | `last_stand` | **Last Stand** (`2 Slots`) | `stabilized_energy_core` (028) | Sau sát thương: HP từ `>=20%` xuống `<20% Max HP` và vẫn sống → shield `15% Max HP`, `4.0s`, ICD `180s`. | **OAD-R2-02:** Không cứu chí tử/giữ1HP; typed component trên giáp; không stack/refresh trong ICD; ICD giữ qua unequip/dimension/reconnect/restart. |
 | **D1** | `swiftslash` | **Swiftslash** (`1 Slot`) | `gale_copper_ingot` (024) | Tăng `+12%` tốc độ đánh trong `3.0s` sau khi lướt hoặc hạ 1 mục tiêu. | Tuân thủ `Attack Speed Cap +40%`. |
 | **D2** | `windstep` | **Windstep** (`1 Slot` — Giày)| `rune_gale_swiftness` (188) | Tăng `+8%` tốc độ di chuyển cơ bản. | Tuân thủ `Move Speed Cap +35%`. |
 | **D3** | `featherfall_arcana`| **Featherfall** (`1 Slot` — Giày)| `raw_gale_quartz` (011) | Giảm `25%` sát thương rơi ngã. | Loại trừ `minecraft:feather_falling`. |
@@ -307,7 +309,7 @@ Mọi thao tác phá/đặt/tách khối của 17 công cụ sinh tồn đều �
 
 ---
 
-### 5.4. Schema Máy Đọc Được Cho 35 Enchant Magitech & Quy Tắc Tương Thích Vanilla / Migration (`Machine-Readable Enchant Schema & Legacy Migration` — `LOCKED`)
+### 5.4. Schema Máy Đọc Được Cho 38 Enchant Magitech & Quy Tắc Tương Thích Vanilla / Migration (`Machine-Readable Enchant Schema & Legacy Migration` — `LOCKED`)
 
 #### A. Cấu Trúc JSON `EnchantDefinition` (`src/main/resources/data/arcanaworld/arcana_infusions/<id>.json`)
 Mọi Enchant Magitech đều được nạp qua Data-Driven Registry và kiểm tra tĩnh (`STATIC_VALIDATED`) theo Schema chuẩn sau:
@@ -415,7 +417,7 @@ Bảng dưới đây định nghĩa bộ kịch bản kiểm thử nghiệm thu 
 ---
 
 ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
-- **v2.1.0:** Sửa triệt để con số 16 vs 19 vũ khí và mở rộng thành **28 vũ khí thuộc 10 Archetypes** (`IMP-007`, `IMP-008`); mở rộng công cụ sinh tồn thành **17 công cụ** có giới hạn block/claim (`IMP-009`); chuyển sang **Hybrid Enchanting** với **35 Enchant thuộc 7 Nhóm**, Ma trận tương thích và thay thế `Unbreakable` bằng `Eternal Temper` (`IMP-010`..`IMP-012`).
+- **v2.1.0:** Sửa triệt để con số 16 vs 19 vũ khí và mở rộng thành **28 vũ khí thuộc 10 Archetypes** (`IMP-007`, `IMP-008`); mở rộng công cụ sinh tồn thành **17 công cụ** có giới hạn block/claim (`IMP-009`); chuyển sang **Hybrid Enchanting** với **38 Enchant thuộc 7 Nhóm**, Ma trận tương thích và thay thế `Unbreakable` bằng `Eternal Temper` (`IMP-010`..`IMP-012`).
 - **v2.2.0 (`IMPLEMENTATION READY BASELINE`):**
   - Tách bạch rõ 3 trạng thái tài liệu: `Design Status: LOCKED`, `Parameter Status: FINAL / STARTING_VALUE` và `Implementation Status: SPEC_READY`.
   - Bổ sung **Bảng Hồ Sơ Chiến Đấu Chuẩn Cho 10 Archetypes (`Archetype Combat Profile Matrix`)** với đầy đủ thông số tốc độ đánh, Reach, DPS mục tiêu 10s, Knockback, Recovery/Endlag, chi phí tài nguyên và đánh giá Đơn mục tiêu vs. Nhóm quái.
@@ -423,3 +425,10 @@ Bảng dưới đây định nghĩa bộ kịch bản kiểm thử nghiệm thu 
   - Bổ sung **Kinh Tế Độ Bền, Chi Phí Sửa Chữa & Material Sink Cuối Game** cho Tier 1–Tier 6, công thức trần giữ độ bền `75%` và trạng thái `Sứt Mẻ (Damaged — 1 Durability)` cùng bảng tổng hợp **10 Bộ Áo Giáp & Trang Bị Bảo Hộ**.
   - Bổ sung **Bảng Quy Tắc An Toàn Kỹ Thuật Cho 17 Công Cụ Sinh Tồn** (tương tác `Fortune`/`Silk Touch`, danh sách đen Block cấm phá, cơ chế hủy trên ranh giới Chunk/Claim và công thức trừ độ bền thực tế).
   - Bổ sung **Schema JSON `EnchantDefinition` máy đọc được**, quy tắc di trú trang bị Vanilla/save cũ không làm mất Enchant của người chơi, **Máy trạng thái 5 bước & Giao dịch nguyên tử của `magitech_anvil`** (đảm bảo không bao giờ mất vũ khí gốc khi đập QTE thất bại hoặc rớt mạng) và **Ma Trận Kiểm Thử `WPN-TEST-01`..`08`**.
+## OAD-SPEAR-01 — Server-confirmed Anti-Charge (Owner approved, 2026-12-17)
+
+arcana_spear deals +25% damage only on a successful hit during an active server-confirmed
+CHARGE or POUNCE attack directed at the spear wielder. Running, ordinary jumping, knockback,
+fleeing and charges directed at another player do not qualify. Mobs, Bosses and Spirit Beasts
+share the server attack-intent capability. No stun, cancellation or extra effect is granted.
+

@@ -1,0 +1,55 @@
+ M docs/DESIGN_DECISION_LOG.md
+ M docs/integrated_rework/DESIGN_DECISION_LOG.md
+ M docs/remake/ASSET_QUALITY_REVIEW.md
+ M docs/remake/FIRST_PLAYABLE_CONTENT_MANIFEST.md
+ M docs/remake/R2_OPEN_GATES.md
+ M docs/remake/REMAKE_DOCUMENT_CONFLICT_REGISTER.md
+ M docs/remake/REMAKE_ROADMAP.md
+ M docs/remake/asset_quality_overrides.json
+ M docs/remake/scripts/audit_remake.py
+?? .vscode/
+?? __pycache__/
+?? assets/
+?? assets_archive/
+?? assets_staging/
+?? bin/
+?? check_needs.py
+?? correction-final-runtime.log
+?? crescent-composite-first.log
+?? cultivation_spec_snippet.txt
+?? docs/remake/gui-evidence/crescent_world_first/
+?? docs/remake/reaudit-evidence/transactions/onboarding_20261216_a/
+?? fire_headers.txt
+?? hybrid-slash-build.log
+?? hybrid-slash-runtime.log
+?? logs/
+?? matches.txt
+?? missing_items_list.txt
+?? onboarding-issue-crash.log
+?? onboarding-onboarding_cancel__committed.log
+?? onboarding-onboarding_cancel__inventory_saved.log
+?? onboarding-onboarding_cancel__mod_saved.log
+?? onboarding-onboarding_cancel__prepared.log
+?? onboarding-onboarding_claim__committed.log
+?? onboarding-onboarding_claim__corrupt_journal.log
+?? onboarding-onboarding_claim__inventory_saved.log
+?? onboarding-onboarding_claim__mod_saved.log
+?? onboarding-onboarding_claim__prepared.log
+?? onboarding-onboarding_claim__recovery_after_target_0.log
+?? onboarding-onboarding_claim__save_failure.log
+?? onboarding-onboarding_complete__committed.log
+?? onboarding-onboarding_complete__inventory_saved.log
+?? onboarding-onboarding_complete__mod_saved.log
+?? onboarding-onboarding_complete__prepared.log
+?? onboarding-onboarding_issue__committed.log
+?? onboarding-onboarding_issue__mod_saved.log
+?? onboarding-onboarding_issue__prepared.log
+?? onboarding-recovery-build.log
+?? realms_table.txt
+?? sample_skill_01.txt
+?? schools_list.txt
+?? slash-f5-baseline.log
+?? slash-f5-front.log
+?? slash-f5-rear.log
+?? slash-motion-front-verified.log
+?? slash-motion-front.log

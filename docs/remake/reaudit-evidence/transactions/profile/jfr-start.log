@@ -1,0 +1,4 @@
+26740:
+Started recording 1. No limit specified, using maxsize=250MB as default.
+
+Use jcmd 26740 JFR.dump name=arcana_transaction_profile to copy recording data to file.

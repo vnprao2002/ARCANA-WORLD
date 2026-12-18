@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanaworld_r2_tests",
+  "version": "1.0.0",
+  "name": "Arcana runtime development GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.arcanaworld.validation.ValidationConnections"
+    ],
+    "fabric-gametest": [
+      "com.arcanaworld.validation.RuntimeGameTest",
+      "com.arcanaworld.validation.PassiveLifecycleGameTest",
+      "com.arcanaworld.validation.TransactionIntegrationGameTest",
+      "com.arcanaworld.validation.FirstPlayableGameTest"
+    ]
+  },
+  "depends": {
+    "arcanaworld": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

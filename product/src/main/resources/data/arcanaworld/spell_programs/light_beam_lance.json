@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:light_beam_lance",
+  "parameter_status": "STARTING_VALUE",
+  "range": 24,
+  "shape": "RAY",
+  "damage": 8,
+  "max_targets": 4,
+  "width": 0.5,
+  "length": 24,
+  "undead_multiplier": 1.25,
+  "glowing_ticks": 60
+}

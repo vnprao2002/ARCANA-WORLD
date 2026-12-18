@@ -1,5 +1,7 @@
 # R1A — Owner approval và completion checkpoint
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Ngày2026-12-15. Owner duyệt trực tiếp tám đề xuất và yêu cầu tiếp tục R1B qua attachment092403b8-3cb3-4faa-af70-91a898577ed9. Decision IDs OAD-R1A-01..08 được ghi trong canonical và mirror Decision Log. Cả16cặp SSOT được thêm precedence notice thống nhất; các active clauses Phoenix,collar,insurance,dual-beast,taming,arena đã được sửa theo quyết định.
 
 R1A đối soát hoàn tất, không có quyền tự biến policy phụ thành gameplay constants. REC05/06/07/08/10/22/28/29 chuyển OWNER_APPROVED; REC11/30 vẫn EVIDENCE_PENDING. REC14/16/17/18/26 chuyển sang thiết kế R1B. GatePhoenixSlot/DownedTimeout/arena insurance và recall còn được ghi trong contract, không bị đóng bởi quyết định cha.

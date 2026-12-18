@@ -1,10 +1,12 @@
 # ARCANA WORLD — ĐẶC TẢ QUÁI VẬT DỊ BIẾN, MINI-BOSS, WORLD BOSS 3-PHASE & LINH THÚ (08_ENTITIES_MOBS_AND_BEAST_TAMING)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-012`, `IMP-016`, `IMP-018`, Review P0–P2 Synchronized)  
@@ -265,3 +267,8 @@ Khi Đại Sư nghề `Rift Stalker` (Lv 100) kích hoạt Perk *Song Thú Đồ
   - Chuẩn hóa 100% thuật ngữ hiển thị từ `Pet` sang **`Linh Thú` (`Spirit Beast`)** và **`Chế Độ Song Thú` (`Dual Spirit Beast Mode`)** (`A-05`).
   - Bổ sung **Bảng Schema Thuộc tính & Lưu trữ 12 Thực thể (`Entity Attribute & Persistence Schema`)** và **Máy Trạng thái AI 9 Bước (`Entity AI State Machine`)**.
   - Bổ sung **Quy tắc Chuyển Phase Boss & Giới hạn vùng đấu (`Boss Phase Transition & Arena Leash Contract`)**, **Cơ chế Thuần hóa chi tiết (`< 25% HP`, bảo hiểm lần 3, khóa chống phá trong Multiplayer)**, **7 Lệnh điều khiển Linh Thú (`Spirit Beast Command Contract`)**, và quy tắc khôi phục chỉ số khi 1 trong 2 Linh Thú tử trận (`PET-TEST-07`, `PET-TEST-08`).
+
+
+## Caustic Spider loot clarification — OAD-ONBOARDING-01
+
+Owner-approved quantities and routing supersede unspecified quantities in the summary table: independent rolls of 1 raw_verdant (50%) and 1 caustic_mushroom_extract (35%); 1 minecraft:string (100%); total25 poison/plant EXP. One awakened eligible school receives25; with both the player chooses one; with neither a unique persistent receipt waits indefinitely. Never credit Fire or auto-awaken. Tutorial encounter first-victory-only and durable receipt rules are defined in the Decision Log; natural spiders retain their normal loot policy.

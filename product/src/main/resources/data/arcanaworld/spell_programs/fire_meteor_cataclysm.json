@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:fire_meteor_cataclysm",
+  "parameter_status": "STARTING_VALUE",
+  "range": 30,
+  "shape": "SKYFALL",
+  "damage": 38,
+  "max_targets": 16,
+  "radius": 10,
+  "dps": 3.5,
+  "duration": 100,
+  "push": 3,
+  "terrain": 1,
+  "fall_height": 10
+}

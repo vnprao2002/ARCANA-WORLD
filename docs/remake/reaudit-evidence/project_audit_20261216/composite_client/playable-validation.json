@@ -1,0 +1,225 @@
+{
+  "status": "INTEGRATED_CLIENT_NORMAL_ENTRYPOINTS_VALIDATED",
+  "world": "playable_validation_268177a1",
+  "acceptedCasts": 8,
+  "confirmedReleases": 8,
+  "normalKeybindingPulses": 4,
+  "screenshotsRequested": 11,
+  "screenshotsSavedAtReport": 11,
+  "evidence": [
+    {
+      "tick": 127,
+      "kind": "stage",
+      "value": "JOIN"
+    },
+    {
+      "tick": 152,
+      "kind": "protocol",
+      "value": "hello"
+    },
+    {
+      "tick": 152,
+      "kind": "protocol",
+      "value": "state"
+    },
+    {
+      "tick": 153,
+      "kind": "actualPlayer",
+      "value": "net.minecraft.client.network.ClientPlayerEntity"
+    },
+    {
+      "tick": 153,
+      "kind": "stage",
+      "value": "OFFICIAL"
+    },
+    {
+      "tick": 216,
+      "kind": "stage",
+      "value": "NEW_DIALOG"
+    },
+    {
+      "tick": 236,
+      "kind": "stage",
+      "value": "REGISTERED"
+    },
+    {
+      "tick": 239,
+      "kind": "stage",
+      "value": "READY_DIALOG"
+    },
+    {
+      "tick": 239,
+      "kind": "screenshot",
+      "value": "registration_new.png"
+    },
+    {
+      "tick": 242,
+      "kind": "screenshot",
+      "value": "registration_ready.png"
+    },
+    {
+      "tick": 259,
+      "kind": "stage",
+      "value": "LIBRARY"
+    },
+    {
+      "tick": 279,
+      "kind": "stage",
+      "value": "START_CONFIRM"
+    },
+    {
+      "tick": 283,
+      "kind": "screenshot",
+      "value": "skill_library_connected.png"
+    },
+    {
+      "tick": 299,
+      "kind": "stage",
+      "value": "STARTED"
+    },
+    {
+      "tick": 300,
+      "kind": "stage",
+      "value": "FIGHT"
+    },
+    {
+      "tick": 302,
+      "kind": "screenshot",
+      "value": "training_started.png"
+    },
+    {
+      "tick": 303,
+      "kind": "perspective",
+      "value": "FIRST_PERSON"
+    },
+    {
+      "tick": 329,
+      "kind": "visualScope",
+      "value": "Capture at HUD tail after fresh actual world geometry, including hands and HUD; no extra duplicate release screenshot"
+    },
+    {
+      "tick": 329,
+      "kind": "motionFrame",
+      "value": "instance\u003d1, camera\u003dFIRST_PERSON, age\u003d0.26000404"
+    },
+    {
+      "tick": 330,
+      "kind": "motionFrame",
+      "value": "instance\u003d1, camera\u003dFIRST_PERSON, age\u003d1.660004"
+    },
+    {
+      "tick": 332,
+      "kind": "motionFrame",
+      "value": "instance\u003d1, camera\u003dFIRST_PERSON, age\u003d3.060004"
+    },
+    {
+      "tick": 332,
+      "kind": "screenshot",
+      "value": "spark_slash_first_early.png"
+    },
+    {
+      "tick": 333,
+      "kind": "screenshot",
+      "value": "spark_slash_first_middle.png"
+    },
+    {
+      "tick": 334,
+      "kind": "screenshot",
+      "value": "spark_slash_first_late.png"
+    },
+    {
+      "tick": 379,
+      "kind": "confirmedVisualHits",
+      "value": "[{\"x\":12.734812251874345,\"y\":-58.96731726941439,\"z\":3.147480695093723}]"
+    },
+    {
+      "tick": 430,
+      "kind": "confirmedVisualHits",
+      "value": "[{\"x\":16.102142126747324,\"y\":-59.55000001192093,\"z\":8.322398265357766}]"
+    },
+    {
+      "tick": 431,
+      "kind": "stage",
+      "value": "RETURN"
+    },
+    {
+      "tick": 432,
+      "kind": "screenshot",
+      "value": "training_completed.png"
+    },
+    {
+      "tick": 503,
+      "kind": "stage",
+      "value": "LOOT_DIALOG"
+    },
+    {
+      "tick": 523,
+      "kind": "stage",
+      "value": "COLLECTED"
+    },
+    {
+      "tick": 525,
+      "kind": "screenshot",
+      "value": "completed_receipt.png"
+    },
+    {
+      "tick": 563,
+      "kind": "canonicalLoot",
+      "value": "raw\u003d0, extract\u003d0, string\u003d1; pendingNatureEXP\u003d25"
+    },
+    {
+      "tick": 563,
+      "kind": "stage",
+      "value": "LEAVE"
+    },
+    {
+      "tick": 563,
+      "kind": "screenshot",
+      "value": "loot_delivered.png"
+    },
+    {
+      "tick": 564,
+      "kind": "stage",
+      "value": "REJOIN"
+    },
+    {
+      "tick": 587,
+      "kind": "protocol",
+      "value": "hello"
+    },
+    {
+      "tick": 595,
+      "kind": "protocol",
+      "value": "state"
+    },
+    {
+      "tick": 596,
+      "kind": "stage",
+      "value": "CHECK"
+    },
+    {
+      "tick": 736,
+      "kind": "persistence",
+      "value": "Completed stage, same loot, no loan, one same-UUID NPC after integrated-server restart"
+    },
+    {
+      "tick": 736,
+      "kind": "screenshot",
+      "value": "resumed_world.png"
+    }
+  ],
+  "visualPresentationCounters": [
+    8,
+    8,
+    189
+  ],
+  "slashFrameCaptured": true,
+  "requestedPerspective": "first",
+  "f5NativeKeyPulses": 0,
+  "motionFramesCaptured": [
+    true,
+    true,
+    true
+  ],
+  "scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE"
+}

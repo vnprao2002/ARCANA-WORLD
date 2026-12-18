@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:earth_bulwark_wall",
+  "parameter_status": "STARTING_VALUE",
+  "range": 3,
+  "shape": "WALL",
+  "damage": 0,
+  "max_targets": 1,
+  "width": 5,
+  "height": 3,
+  "length": 1,
+  "duration": 100,
+  "wall_material": 0
+}

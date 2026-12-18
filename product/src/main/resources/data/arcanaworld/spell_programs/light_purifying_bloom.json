@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:light_purifying_bloom",
+  "parameter_status": "STARTING_VALUE",
+  "range": 6,
+  "shape": "SELF_HEAL",
+  "damage": 0,
+  "max_targets": 6,
+  "radius": 6,
+  "ally_heal": 6,
+  "cleanse_one": 1
+}

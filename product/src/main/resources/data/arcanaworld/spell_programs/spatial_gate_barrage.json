@@ -1,0 +1,13 @@
+{
+  "skill_id": "arcanaworld:spatial_gate_barrage",
+  "parameter_status": "STARTING_VALUE",
+  "range": 20,
+  "shape": "PORTAL_BARRAGE",
+  "damage": 2.8,
+  "max_targets": 8,
+  "radius": 5,
+  "shots": 8,
+  "spacing": 2,
+  "slow": 0.25,
+  "slow_ticks": 40
+}

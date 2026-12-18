@@ -1,4 +1,5 @@
 package com.arcanaworld.client;
+import com.arcanaworld.runtime.ArcanaRuntime;
 
 import com.arcanaworld.ArcanaWorld;
 import com.arcanaworld.client.gui.ArcanaHubScreen;
@@ -46,6 +47,15 @@ public final class ArcanaWorldClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) {
+            RuntimeProtocolClient.initialize();
+            com.arcanaworld.client.gui.InterfaceClient.initialize();
+            com.arcanaworld.client.vfx.SpellVisualClient.initialize();
+            com.arcanaworld.client.render.CombatItemModels.initialize();
+            com.arcanaworld.client.render.CreatureRenderers.initialize();
+            com.arcanaworld.client.gui.CombatControls.initialize();
+            return;
+        }
         VfxPerformanceConfig.load(MinecraftClient.getInstance());
         OPEN_PROGRESSION = registerKey("key.arcanaworld.open_progression", GLFW.GLFW_KEY_H);
         // Defaults per 09_IMPLEMENTATION_TASK_TRACKER.md TASK-P11-01 / TBD-02-04:

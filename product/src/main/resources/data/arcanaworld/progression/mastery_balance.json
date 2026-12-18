@@ -1,0 +1,7 @@
+{
+  "baselineManaShare": 0.10,
+  "specializationManaShare": 0.10,
+  "hostileHitMilli": 5000,
+  "reactionMilli": 2000,
+  "dummyMilli": 1000
+}

@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:chrono_deceleration_zone",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "TIME_FIELD",
+  "damage": 6,
+  "max_targets": 10,
+  "radius": 6,
+  "duration": 60,
+  "slow": 0.5,
+  "temporal": 1
+}

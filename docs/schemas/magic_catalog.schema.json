@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcanaworld.mod/schemas/magic_catalog.schema.json",
+  "title": "Full school and skill catalog; execution readiness is separate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "source", "source_sha256", "schools"],
+  "properties": {
+    "format_version": {"const": 1},
+    "source": {"const": "docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md"},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "schools": {"type": "array", "minItems": 17, "maxItems": 17, "items": {"$ref": "#/$defs/school"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^arcanaworld:[a-z_]+$"},
+    "text": {"type": "string", "minLength": 1},
+    "skill": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name_vi", "slot", "cast_ticks", "mana_cost", "cooldown_ticks", "archetypes", "role_spec", "geometry_spec", "damage_spec", "behavior_spec"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "name_vi": {"$ref": "#/$defs/text"},
+        "slot": {"type": "integer", "minimum": 1, "maximum": 4},
+        "cast_ticks": {"type": "integer", "minimum": 0},
+        "mana_cost": {"type": "integer", "minimum": 0},
+        "cooldown_ticks": {"type": "integer", "minimum": 1},
+        "archetypes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 15}},
+        "role_spec": {"$ref": "#/$defs/text"}, "geometry_spec": {"$ref": "#/$defs/text"},
+        "damage_spec": {"$ref": "#/$defs/text"}, "behavior_spec": {"$ref": "#/$defs/text"}
+      }
+    },
+    "school": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "tier", "passive_id", "passive_architecture", "skills"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "tier": {"type": "integer", "minimum": 1, "maximum": 4},
+        "passive_id": {"$ref": "#/$defs/id"},
+        "passive_architecture": {"enum": ["ALWAYS", "STANCE", "CONDITIONAL", "ACCUMULATION"]},
+        "skills": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/skill"}}
+      }
+    }
+  }
+}

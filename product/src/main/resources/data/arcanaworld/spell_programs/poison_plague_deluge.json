@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:poison_plague_deluge",
+  "parameter_status": "STARTING_VALUE",
+  "range": 24,
+  "shape": "RAIN",
+  "damage": 20,
+  "max_targets": 16,
+  "radius": 10,
+  "height": 6,
+  "dps": 4.5,
+  "duration": 100,
+  "armor_reduction": 0.15,
+  "armor_ticks": 20
+}

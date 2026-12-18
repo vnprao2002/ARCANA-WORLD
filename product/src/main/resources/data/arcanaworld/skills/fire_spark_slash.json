@@ -1,0 +1,45 @@
+{
+  "skill_id": "arcanaworld:fire_spark_slash",
+  "tier": 1,
+  "slot_index": 1,
+  "primary_role": "SINGLE_TARGET_CADENCE",
+  "secondary_role": "UTILITY",
+  "cast_type": "INSTANT_SLASH",
+  "target_type": "ORIENTED_BOX",
+  "range_meters": 4.0,
+  "hitbox_dimensions": {
+    "width": 1.5,
+    "height": 1.5,
+    "length": 4.0
+  },
+  "mana_cost": 14,
+  "cooldown_ticks": 24,
+  "base_damage": 8.0,
+  "damage_type": "arcanaworld:fire_magic",
+  "max_targets": 3,
+  "status_effects": [
+    {
+      "effect_id": "arcanaworld:burn",
+      "duration_ticks": 40,
+      "dps": 1.0,
+      "stacking_rule": "REFRESH_DURATION_KEEP_HIGHEST_POTENCY"
+    }
+  ],
+  "interrupt_rule": "CANCEL_ON_HARD_CC_OR_DEATH_BEFORE_IMPACT_TICK",
+  "pve_pvp_modifier": {
+    "pve_multiplier": 1.0,
+    "pvp_multiplier": 0.75
+  },
+  "scaling": {
+    "mastery_damage_max_bonus": 0.2,
+    "mastery_mana_max_reduction": 0.2,
+    "global_mana_reduction_hard_cap": 0.4
+  },
+  "vfx_sfx": {
+    "client_vfx_id": "arcanaworld:vfx_fire_spark_arc",
+    "sound_event": "arcanaworld:skill.fire.spark_slash"
+  },
+  "school_id": "arcanaworld:fire",
+  "cast_ticks": 4,
+  "parameter_status": "STARTING_VALUE"
+}

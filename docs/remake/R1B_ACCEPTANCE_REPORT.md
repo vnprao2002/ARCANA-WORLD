@@ -1,5 +1,7 @@
 # R1B — Báo cáo nghiệm thu thiết kế hợp đồng
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Ngày2026-12-15. R1A checkpoint: `c743cca`. R1B status **CONTRACT_REVIEW_READY_WITH_GATES**; chưa triển khai R2. Không có build/runtime/multiplayer/performance mới; không nhận100% feature completion.
 
 Validation cuối: R1A23/23,OwnerDecisions16/16,existingdocsvalidator exit0,`git diff --check` exit0. Hash các file code/resource/assets/tools/build được so với R0 và không đổi. Các kiểm tra này kiểm chứng documentation assertions và bảo toàn file, không phải nghiệm thu gameplay. 16mirrorpairs đồng bộ text; phần kỹ thuật được review theo10yêu cầu owner, còn gate như bên dưới.
@@ -48,7 +50,7 @@ R1B: `R1B_TECHNICAL_CONTRACT.md` vớiTC01..10; Architecture/Decision Log thêm 
 
 ## Gate còn mở và phạm vi chặn
 
-- **TBD-PHX-SLOT:** inventory hay accessory eligibility; chặn Phoenix production integration, không chặn generic rescue core/test adapter.
+- **TBD-PHX-SLOT:** đã đóng ngày2026-12-15 bởi OAD-R2-01: main inventory/hai tay, không cần accessory. Báo cáo R2 ghi runtime evidence cho integration này.
 - **TBD-INS-ARENA:** insurance có áp actual arena death EXP loss hay chỉ ordinary death; chặn arena transaction policy.
 - **TBD-ARENA-TIMEOUT/WIPE:** bleedout timeout và định nghĩa wipe khi còn DOWNED; chặn encounter implementation.
 - **TBD-ARENA-REWARD:** quyền thưởng khi hết reconnect window/AFK; giữ existing observer rewards khi team thắng, không tự sửa.

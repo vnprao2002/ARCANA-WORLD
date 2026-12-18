@@ -1,0 +1,89 @@
+{
+  "Boots": [
+    {
+      "Boot": "one",
+      "Tests": 22,
+      "Failures": 0,
+      "Witness": "SEEDED",
+      "Clock": 1238,
+      "SpikesAbove20ms": []
+    },
+    {
+      "Boot": "two",
+      "Tests": 22,
+      "Failures": 0,
+      "Witness": "RESTORED",
+      "Clock": 1272,
+      "SpikesAbove20ms": []
+    }
+  ],
+  "JfrEventCounts": {
+    "jdk.NativeMethodSample": 276,
+    "jdk.GCPhasePause": 46,
+    "jdk.GarbageCollection": 39,
+    "jdk.ExecutionSample": 434,
+    "jdk.FileRead": 8,
+    "jdk.FileWrite": 9
+  },
+  "GcPauseCount": 46,
+  "GcPauseMaxMs": 51.337275,
+  "GcPauseSumMs": 637.264957,
+  "ServerForceStackSamples": 4,
+  "ServerTopSampleFrames": [
+    [
+      "sun.nio.fs.WindowsNativeDispatcher.CreateFile0",
+      16
+    ],
+    [
+      "net.minecraft.server.world.ServerChunkLoadingManager.save",
+      16
+    ],
+    [
+      "java.io.WinNTFileSystem.getBooleanAttributes0",
+      10
+    ],
+    [
+      "java.lang.Thread.yield0",
+      8
+    ],
+    [
+      "java.util.concurrent.CompletableFuture.getNow",
+      7
+    ],
+    [
+      "com.google.common.collect.Iterators$5.computeNext",
+      6
+    ],
+    [
+      "java.util.concurrent.ConcurrentHashMap.get",
+      5
+    ],
+    [
+      "sun.nio.ch.FileDispatcherImpl.write0",
+      5
+    ],
+    [
+      "net.fabricmc.loader.impl.lib.mappingio.tree.MappingTreeView.getClass",
+      4
+    ],
+    [
+      "java.util.Arrays.fill",
+      4
+    ],
+    [
+      "sun.nio.ch.FileDispatcherImpl.force0",
+      4
+    ],
+    [
+      "net.minecraft.util.shape.SimplePairList.<init>",
+      4
+    ]
+  ],
+  "Historical164msSpikeCause": "UNDETERMINED: no JFR existed for that earlier run",
+  "Scope": "Accelerated Minecraft GameTests, embedded actors; ENDtick excludes transaction callbacks",
+  "Comparison": "Not a controlled baseline/refined A/B scene; rare synchronous journal IO stalls remain measured",
+  "OfficialBudgetAccepted": false,
+  "FullWorkload": "DEFERRED_R7_R8",
+  "ClientRendering": "NOT_RUN",
+  "RealNetwork": "OWNER_DEFERRED_EULA"
+}

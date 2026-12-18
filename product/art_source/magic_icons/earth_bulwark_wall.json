@@ -1,0 +1,117 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "bd9568",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          29
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          29,
+          25
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "polygon",
+      "points": [
+        [
+          6,
+          10
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          6,
+          25
+        ]
+      ],
+      "color": "main"
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          6,
+          17
+        ],
+        [
+          25,
+          17
+        ]
+      ],
+      "color": "dark",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          17
+        ]
+      ],
+      "color": "dark",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          19,
+          18
+        ],
+        [
+          19,
+          25
+        ]
+      ],
+      "color": "dark",
+      "width": 2
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.component.PlayerProgressionDataTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:36" hostname="DESKTOP-KFVSADD" time="0.232">
+  <properties/>
+  <testcase name="testUnknownNbtFieldsPreserved()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.083"/>
+  <testcase name="testMasteryLevelBoundariesAndClamping()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.012"/>
+  <testcase name="testSpecializationEligibilityAtMilestones()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.021"/>
+  <testcase name="testIdempotentSerialization()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.001"/>
+  <testcase name="testSpecializationRespecPreservesMasteryLevel()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.011"/>
+  <testcase name="testDataIsolationBetweenPlayers()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.005"/>
+  <testcase name="testClampingAndFallbackValues()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.001"/>
+  <testcase name="testPerSchoolProgressionIndependence()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.006"/>
+  <testcase name="testDataRoundTripPreservation()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.009"/>
+  <testcase name="testBoundedMasteryScalingFormulas()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.001"/>
+  <testcase name="testBackwardCompatibilityFromLegacyRecord()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.016"/>
+  <testcase name="testNonCanonicalSchoolRejected()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.002"/>
+  <testcase name="testMaxAwakenedSchoolsConstraint()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.001"/>
+  <testcase name="testDualGateValidationStrictAndFlexible()" classname="com.arcanaworld.component.PlayerProgressionDataTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

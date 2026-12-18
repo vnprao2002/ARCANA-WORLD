@@ -1,0 +1,76 @@
+{
+  "Revision": "5d7999c",
+  "World": "playable_validation_97226d28",
+  "Scope": "ONE_REAL_DEVELOPMENT_CLIENT_AND_INTEGRATED_SERVER; AUTOMATED_NATIVE_UI/INPUT_ENTRYPOINTS; NO_PHYSICAL_KEYBOARD, DEDICATED_TCP, TWO_CLIENT, OFFICIAL_AUTH_OR_CRASH_ACCEPTANCE",
+  "FrameScope": "World-render END pass with FIRST_PERSON camera; before hands/HUD. Not weapon attachment acceptance.",
+  "MotionFrames": [
+    true,
+    true,
+    true
+  ],
+  "ArtAcceptance": "ART_REVIEW_PENDING",
+  "UnitTests": 238,
+  "GameTests": 32,
+  "Files": [
+    {
+      "File": "playable-validation.json",
+      "SHA256": "5c21d4e28474c7244c685e26d811afc384fbd63fb5a4a3b96a51f593d4797fbc"
+    },
+    {
+      "File": "correction-final-runtime.log",
+      "SHA256": "9da45c4daf379e9e06ffda07528ceebff19f3a74c275e4b873157ca6f2903d57"
+    },
+    {
+      "File": "runtime-gametest-results.xml",
+      "SHA256": "61ea0756c28da9807741ca9c6d9c28606318c34ce2cc185ca37a388e16e6a201"
+    },
+    {
+      "File": "registration_new.png",
+      "SHA256": "9bbc45cc98eaaf21f8e0b1f64f28385cc953ba97b62ac070301989a2166ff33c"
+    },
+    {
+      "File": "registration_ready.png",
+      "SHA256": "125c9317aae09960b9dfdaa9d06495890d1936bf974c6f79288ee29545636834"
+    },
+    {
+      "File": "skill_library_connected.png",
+      "SHA256": "aa2977d84aebb64d83f960e43a0ed4f04292e4417d3dd2501e5c6d43091ea6b8"
+    },
+    {
+      "File": "training_started.png",
+      "SHA256": "cb99ced6dd29b2cb9d355ee5c389c3bf1a4f100e96273b95e507d01e950cdfd3"
+    },
+    {
+      "File": "spark_slash_release.png",
+      "SHA256": "a023882909cd85c0ba792e86788feb11fd8a271949d5030b7454d878f7f16aec"
+    },
+    {
+      "File": "spark_slash_first_early.png",
+      "SHA256": "a023882909cd85c0ba792e86788feb11fd8a271949d5030b7454d878f7f16aec"
+    },
+    {
+      "File": "spark_slash_first_middle.png",
+      "SHA256": "b25de5c2891c1e2906e790347f85227e52771fbedbf5c778762330e9cd1d5801"
+    },
+    {
+      "File": "spark_slash_first_late.png",
+      "SHA256": "0fc26bf5699f6c946f0a2fd281e463e2ea60945b40ac1f513413548450c725fe"
+    },
+    {
+      "File": "training_completed.png",
+      "SHA256": "4ed0ca3803d0223b49132368201c087b643efdee7e01533e81dcd4741af7dd04"
+    },
+    {
+      "File": "completed_receipt.png",
+      "SHA256": "4d3649f29154993c6442b2a0a25259fb6dfd2d6361dc7b06341077450fc24174"
+    },
+    {
+      "File": "loot_delivered.png",
+      "SHA256": "a87ebf5bb2b03c70c814579766a6a48041aa5ad82a67c27b7d5861b9d93936b2"
+    },
+    {
+      "File": "resumed_world.png",
+      "SHA256": "df0f6b79c8cb15fff71ccb837268bacd63b233d815b658964ccfd19a7f43f5e3"
+    }
+  ]
+}

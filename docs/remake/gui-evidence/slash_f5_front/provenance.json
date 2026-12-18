@@ -1,0 +1,22 @@
+{
+  "scope": "ACTUAL_NATIVE_F5_FRONT; ONLY FRAMES RECORDED IN REPORT RETAINED; ART_REVIEW_PENDING",
+  "motionFramesCaptured": [
+    false,
+    false,
+    true
+  ],
+  "files": [
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "ef6ccdb0f449fab131b8e899d41eddd49100842be8b0b00cdb34d3529cfaf7af"
+    },
+    {
+      "source": "slash-f5-front.log",
+      "sha256": "7cb1bcbcd3d5b3e1bb7cf8f345ac1ce1468f4534da51c35fab2fd64b12234795"
+    },
+    {
+      "source": "run-playable-validation/screenshots/spark_slash_front_late.png",
+      "sha256": "f76812f939f7a7c13d94bf9ab60497edcf8f7365bba056c30a3de9588f7697b1"
+    }
+  ]
+}

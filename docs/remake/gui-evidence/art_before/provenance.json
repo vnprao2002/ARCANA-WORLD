@@ -1,0 +1,81 @@
+{
+  "scope": "BEFORE_ART_REWORK; REAL_FRAMEBUFFERS; NOT_ART_ACCEPTED",
+  "gameplay": "Latest run FAIL_COMBAT, not implied PASS by Gradle exit code",
+  "files": [
+    {
+      "source": "run-interface-validation/screenshots/interface_case_0.png",
+      "sha256": "4514cc3caf93dc4d1bd43ab2a6de96e135466916364d09ae928ab5371665c7d0",
+      "sourceModifiedNs": 1797354191887427500
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_1.png",
+      "sha256": "4fe7bcbc123da346aded43fd9b4b0489e90eaf5c574a5ff04afd3a2e5dc9a347",
+      "sourceModifiedNs": 1797354194859783300
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_2.png",
+      "sha256": "00bf3f98b50a55e3646814cee17a68f51105a2bf3b548b47acf5b50926b2d0ba",
+      "sourceModifiedNs": 1797354198068293300
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_3.png",
+      "sha256": "8be273db6e4ee958ff0fe2d62e0e60dab43e84eab1c21e84df5cec26bc1e23e4",
+      "sourceModifiedNs": 1797354200821850500
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_4.png",
+      "sha256": "891a6cffc30fda57f155765af84821bcc48e70533dd8965860eeba6979870ccc",
+      "sourceModifiedNs": 1797354203823863800
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_5.png",
+      "sha256": "3bc6a18dfe89d3db0b452a25c629510fb4e324639d265406220f65ddd3b69b0a",
+      "sourceModifiedNs": 1797354206567815200
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_6.png",
+      "sha256": "c2ba890c4596ea6ad72a1eabdb16ec8d14f2ce40c8ee75f7d579bd2ee553c28f",
+      "sourceModifiedNs": 1797354210036703500
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_7.png",
+      "sha256": "da2747f183a1e0d9d895bfef9dbba5e104288c3830b93465269dd312cd830503",
+      "sourceModifiedNs": 1797354212926238400
+    },
+    {
+      "source": "run-interface-validation/screenshots/interface_case_8.png",
+      "sha256": "cc2700ec89da616dfbe485016d284d3f8955fe2038079b8c650f1ac18c75bed5",
+      "sourceModifiedNs": 1797354215854919500
+    },
+    {
+      "source": "run-interface-validation/interface-validation.json",
+      "sha256": "0babed5c85bda34775a5fd0a1bbd0974fbab3114956fc74a54ac215ff489cf98",
+      "sourceModifiedNs": 1797354215893668900
+    },
+    {
+      "source": "run-playable-validation/playable-validation.json",
+      "sha256": "14c35d08194bac330a19f58c5fb89e28f68ddf5edc0c3884b4862cab4669d95b",
+      "sourceModifiedNs": 1797355673271682500
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_new.png",
+      "sha256": "990b5f8f5c283a79f3d240a7611c2c550958e9edc18f3ad52f10dcba1f0dfdd9",
+      "sourceModifiedNs": 1797355508350251200
+    },
+    {
+      "source": "run-playable-validation/screenshots/registration_ready.png",
+      "sha256": "76cd0ae8ecf25b55858d0a124cdfeaf65dd07e71f44c78c1ffd706def0d3a86d",
+      "sourceModifiedNs": 1797355508440997900
+    },
+    {
+      "source": "run-playable-validation/screenshots/training_started.png",
+      "sha256": "bc49fce2b6c32419bdf1f1817f8b905e6d14c3f3897890200ce060543435e3fd",
+      "sourceModifiedNs": 1797355509863520500
+    },
+    {
+      "source": "src/main/resources/assets/arcanaworld/textures/gui/interface_widgets.png",
+      "sha256": "07a7819334fd2b8863783ed517287ac3b5f8894fed6aa555525ec271828f39fb",
+      "sourceModifiedNs": 1797349439057305800
+    }
+  ]
+}

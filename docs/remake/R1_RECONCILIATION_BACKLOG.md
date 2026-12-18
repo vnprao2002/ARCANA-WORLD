@@ -1,5 +1,7 @@
 # R0 bàn giao — R1A reconciliation backlog
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 > Đã triage R1A ngày 2026-12-15. Xem [sổ đối soát và trạng thái hiện hành](R1A_RECONCILIATION.md); bảng R0 bên dưới giữ nguyên làm lịch sử đầu vào. Không tiếp tục coi mọi mục là OPEN sau triage.
 
 Tất cả OPEN trừ khi cột hành động dẫn tới quyết định đã tồn tại cần đồng bộ. Các phát hiện từ review tài liệu trước được giữ để đối chiếu từng đoạn, không tự chọn giá trị mới.

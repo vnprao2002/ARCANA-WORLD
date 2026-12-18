@@ -1,0 +1,14 @@
+{
+  "skill_id": "arcanaworld:shadow_eclipse_annihilation",
+  "parameter_status": "STARTING_VALUE",
+  "range": 14,
+  "shape": "ECLIPSE",
+  "damage": 7.333333333333333,
+  "max_targets": 16,
+  "radius": 14,
+  "shots": 6,
+  "spacing": 10,
+  "duration": 60,
+  "vision_reduction": 0.5,
+  "vision_ticks": 70
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.config.DebugAndProfilingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:44" hostname="DESKTOP-KFVSADD" time="0.34">
+  <properties/>
+  <testcase name="testTickBudgetCheckDoesNotThrow()" classname="com.arcanaworld.config.DebugAndProfilingTest" time="0.276"/>
+  <testcase name="testProfilingDisabledIgnoresRecord()" classname="com.arcanaworld.config.DebugAndProfilingTest" time="0.001"/>
+  <testcase name="testRecordMetricsAndAverages()" classname="com.arcanaworld.config.DebugAndProfilingTest" time="0.021"/>
+  <testcase name="testResetMetrics()" classname="com.arcanaworld.config.DebugAndProfilingTest" time="0.001"/>
+  <system-out><![CDATA[[19:55:44] [Test worker/WARN]: [ARC-ERR-PERF-001] Subsystem tick average (10.00 ms) exceeded target benchmark (3.50 ms)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

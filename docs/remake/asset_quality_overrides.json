@@ -1,0 +1,182 @@
+{
+  "arcanaworld:arcana_spear": {
+    "Category": "item",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Normalized 0..16 Minecraft UV and head socket/pivot corrected after actual first-person defect. All transforms and final silhouette still need art review.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/models/item/arcana_spear.json",
+      "src/main/resources/assets/arcanaworld/textures/item/equipment/arcana_spear.png",
+      "art_source/models/arcana_spear.bbmodel"
+    ],
+    "ContentStatus": {
+      "Registry": "ACTIVE_REMAKE",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "32x32 weapon material PNG",
+    "Format": "PNG + Minecraft item JSON + editable BBMODEL",
+    "GeometryUVPivot": "Item bounds y=-12..32; normalized 0..16 item UV; shoulder pivot [8,20,8]; first/third-person, GUI, ground and fixed transforms in item JSON; no reach/collision change"
+  },
+  "arcanaworld:caustic_spider": {
+    "Category": "entity",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Eight articulated legs and venom sacs authored; organic silhouette, foot planting, hurt/death and combat animation are not accepted.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/geometry/caustic_spider.json",
+      "src/main/resources/assets/arcanaworld/textures/entity/authored/caustic_spider.png"
+    ],
+    "ContentStatus": {
+      "Registry": "ACTIVE_REMAKE",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "128x128 authored PNG",
+    "Format": "PNG + schema1 authored geometry/clips JSON + editable BBMODEL",
+    "RigAnimation": "idle/walk/attack/hurt/death/leap/acid_spit, head/jaws/abdomen and eight upper/distal leg chains"
+  },
+  "arcanaworld:arcana_npc": {
+    "Category": "npc_entity",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Own uniform, badge, coat tails and reader authored; cloth/face UV and interaction animation need review.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/geometry/registration_official.json",
+      "src/main/resources/assets/arcanaworld/textures/entity/authored/registration_official.png"
+    ],
+    "ContentStatus": {
+      "Registry": "ACTIVE_REMAKE",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "128x128 authored PNG",
+    "Format": "PNG + schema1 authored geometry/clips JSON + editable BBMODEL",
+    "RigAnimation": "idle/walk/interact; body/head/arms/hip legs; coat tails follow legs"
+  },
+  "arcanaworld:raw_verdant": {
+    "Category": "item",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Original 16px facets exist; mineral material readability and palette review remain open.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/models/item/materials/raw_verdant.json",
+      "src/main/resources/assets/arcanaworld/textures/item/materials/raw_verdant.png"
+    ],
+    "ContentStatus": {
+      "Registry": "ACTIVE_REMAKE",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "16x16 pixel sprite PNG",
+    "Format": "PNG + item-model JSON"
+  },
+  "arcanaworld:caustic_mushroom_extract": {
+    "Category": "item",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Original 16px ampoule exists; glass/liquid separation and label need review.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/models/item/caustic_mushroom_extract.json",
+      "src/main/resources/assets/arcanaworld/models/item/materials/caustic_mushroom_extract.json",
+      "src/main/resources/assets/arcanaworld/textures/item/materials/caustic_mushroom_extract.png"
+    ],
+    "ContentStatus": {
+      "Registry": "ACTIVE_REMAKE",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "16x16 pixel sprite PNG",
+    "Format": "PNG + item-model JSON"
+  },
+  "arcanaworld:fire_spark_slash": {
+    "Category": "active_skill",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "OWNER_REJECTED_MAIN_SILHOUETTE: short trail window does not read as a coherent flame crescent; rear avatar occlusion; lacks full motion sequence. Hybrid method is technically witnessed, composition is not art accepted. Particle count is not the remedy.",
+    "ArtSource": "art_source/concepts/first_playable_design_brief.md; scripts/assets/build_first_playable_assets.py; art_source/concepts/first_playable_silhouettes.svg",
+    "ArtEvidence": "docs/remake/gui-evidence/art_before/provenance.json; runtime captures do not certify final art quality",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/textures/gui/skills/fire_spark_slash.png",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon.png",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_0.png",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_1.png",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_2.png",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_impact_3.png",
+      "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg"
+    ],
+    "ContentStatus": {
+      "Registry": "MAPPED_EXECUTION_HANDLER",
+      "Data": "CANONICAL_CATALOG_WITH_APPROVED_ONBOARDING_SCOPE",
+      "Gameplay": "FIRST_PLAYABLE_CANDIDATE_NOT_FULL_DOMAIN_ACCEPTANCE",
+      "Integration": "NORMAL_CLIENT_ENTRYPOINTS_OBSERVED",
+      "Test": "237_UNIT_GLOBAL_REGRESSION; 27_MINECRAFT_GAMETESTS_GLOBAL; per-ID runtime and art evidence separately scoped",
+      "Acceptance": "PENDING_FULL_ACCEPTANCE"
+    },
+    "TextureTarget": "16x16 skill icon; 32x16 flame ribbon; four 16x16 impact frames",
+    "Format": "PNG + original WAV + Ogg Vorbis; native custom particle"
+  },
+  "arcanaworld:caustic_acid_bubble": {
+    "Category": "projectile",
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Technical child of canonical Caustic Spider acid attack, not a13th combat mob. Billboard asset exists; trajectory/collision/status, lifecycle and visual acceptance are not complete.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "Real combat witness includes corrosion; no isolated projectile motion/impact acceptance.",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/textures/entity/authored/acid_bubble.png"
+    ],
+    "TextureTarget": "16x16 RGBA",
+    "Format": "PNG + native projectile renderer"
+  },
+  "arcanaworld:skill.spark_slash": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/sounds/skill/spark_slash.ogg"
+    ],
+    "TextureTarget": "N/A — audio",
+    "Format": "Editable WAV + Ogg Vorbis",
+    "GeometryUVPivot": "N/A — audio",
+    "RigAnimation": "N/A — audio; release/impact event timing review required"
+  },
+  "arcanaworld:spark_slash": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/particles/spark_slash.json",
+      "src/main/resources/assets/arcanaworld/textures/particle/fire_ribbon.png"
+    ]
+  },
+  "arcanaworld:spark_slash_hit": {
+    "ArtStatus": "ART_REVIEW_PENDING",
+    "ArtIssues": "Dependent presentation child; not an extra completed skill. Parent flame composition rejected by Owner; sound invocation/file presence is not audio quality acceptance.",
+    "ArtSource": "scripts/assets/build_first_playable_assets.py",
+    "ArtEvidence": "docs/remake/gui-evidence/slash_hybrid/provenance.json",
+    "AssetFiles": [
+      "src/main/resources/assets/arcanaworld/particles/spark_slash_hit.json"
+    ]
+  }
+}

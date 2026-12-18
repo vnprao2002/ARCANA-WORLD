@@ -1,17 +1,19 @@
 # ARCANA WORLD — HỆ THỐNG CỐT LÕI, VÒNG LẶP GAMEPLAY, MANA & TIẾN TRÌNH TU LUYỆN (02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 
 > **R1A — 2026-12-15:** Baseline đang đối soát; nhãn LOCKED/DOC_PASS/STATIC_PASS lịch sử chưa chứng minh đã hết mâu thuẫn. Sổ đối soát hiện hành nằm tại đường dẫn từ repository root: `docs/remake/R1A_RECONCILIATION.md`. Các mục WAIT_OWNER chưa được phép trở thành hằng số hoặc hành vi triển khai.
 **Phiên bản tài liệu:** 2.2.0 — Implementation Ready Baseline (Synchronized with `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
 **Trạng thái Thiết kế (Design Status):** `LOCKED_WITH_TBD` (Đã khóa toàn bộ kiến trúc cốt lõi; giữ các mục `TBD-02-01`..`04` có Decision Gate rõ ràng)  
-**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, Cửa sổ bão hòa `30.0s` & Chuỗi cứu mạng 4 bước) · `STARTING_VALUE` (cho chỉ số cân bằng khởi điểm) · `TBD` (cho `TBD-02-01`..`04`)  
+**Trạng thái Thông số (Parameter Status):** `FINAL` (cho các trần cứng Global Caps, Cửa sổ bão hòa `30.0s` & Chuỗi cứu mạng 3 nguồn) · `STARTING_VALUE` (cho chỉ số cân bằng khởi điểm) · `TBD` (cho `TBD-02-01`..`04`)
 **Trạng thái Triển khai (Implementation Status):** `SPEC_READY (DOC_VALIDATED / STATIC_VALIDATED — PENDING RUNTIME IMPLEMENTATION)`
 
 ---
@@ -27,7 +29,7 @@ Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500�
 
 ### 2.1. Nguyên Lý "Vanilla-First Sandbox Survival" & Shared Power Budget — `LOCKED`
 1. **Bảo tồn linh hồn Minecraft:** Công cụ Vanilla vẫn hữu ích và không bị mod làm mất giá trị. Ma pháp không biến việc khai khoáng, xây dựng, nông nghiệp và khám phá thành thao tác tự động miễn phí.
-2. **Ngân sách sức mạnh chia sẻ (Shared Power Budget):** Không một hệ thống đơn lẻ nào (Core Realm, Elemental Realm, Mastery, Passive, Active Skills, **28 Vũ khí (10 Archetypes)**, Giáp, **35 Phụ gia Magitech (7 nhóm)**, Nghề nghiệp, **Linh Thú (`Spirit Beast`)**, Đan dược, **19 Khối máy móc/chức năng**) được phép tự mình cung cấp sức mạnh áp đảo. Mọi nguồn bonus phải đi qua bộ kiểm tra giới hạn trần toàn cục (Global Caps).
+2. **Ngân sách sức mạnh chia sẻ (Shared Power Budget):** Không một hệ thống đơn lẻ nào (Core Realm, Elemental Realm, Mastery, Passive, Active Skills, **28 Vũ khí (10 Archetypes)**, Giáp, **38 Phụ gia Magitech (7 nhóm)**, Nghề nghiệp, **Linh Thú (`Spirit Beast`)**, Đan dược, **19 Khối máy móc/chức năng**) được phép tự mình cung cấp sức mạnh áp đảo. Mọi nguồn bonus phải đi qua bộ kiểm tra giới hạn trần toàn cục (Global Caps).
 3. **Không biến thành game MMO đứng sảnh bấm menu:** Mọi hoạt động tu luyện, rèn đúc, giao dịch ATM và đột phá đều gắn liền với các khối vật lý, cấu trúc và quần xã (Biome) trong thế giới 3D.
 
 ### 2.2. Vòng Lặp Gameplay 4 Giai Đoạn (The Complete Core Loop) — `PRESERVED`
@@ -138,7 +140,7 @@ Mỗi hệ ma pháp mà người chơi đã thức tỉnh có một bậc Cảnh
 2. **Tốc Độ Đạt Đỉnh Sức Mạnh Nhanh Gấp Nhiều Lần (Progression Velocity Advantage):**
    - Người chơi **1 hệ** có hệ số gánh nặng $M_{\text{Burden}} = 1.0\times$ và dồn `100%` số lần thi triển kỹ năng vào duy nhất 1 thanh Mastery (`Lv 1..1000`). Do đó, người chơi 1 hệ đạt **Elemental Realm Bậc 4** và **Mastery Lv 1000 (`+20%` Damage, `-20%` Mana Cost, đủ 3 mốc Perk)** nhanh gấp **`2.5× – 4.0×`** so với người chơi chia thời gian luyện 3–5 hệ và phải trả hàng chục ngàn ₳ tại `resonance_chamber`.
 3. **Điểm Mạnh Đánh Đổi (Trade-off Identity):**
-   - **Chuyên sâu 1 hệ:** Đạt ngưỡng sát thương và hiệu suất Mana tối đa rất sớm, dư dả tiền ₳ để đầu tư tối đa vào **Vũ khí, 35 Phụ gia Magitech, Đan dược và Linh Thú (`Spirit Beast`)** để bù đắp góc khuyết của hệ.
+   - **Chuyên sâu 1 hệ:** Đạt ngưỡng sát thương và hiệu suất Mana tối đa rất sớm, dư dả tiền ₳ để đầu tư tối đa vào **Vũ khí, 38 Phụ gia Magitech, Đan dược và Linh Thú (`Spirit Beast`)** để bù đắp góc khuyết của hệ.
    - **Đa hệ (2–5 hệ):** Linh hoạt tự tạo Phản ứng Nguyên tố (`Wet + Lightning`, `Wet + Ice`) và thích nghi kháng tính Boss, nhưng tốn kém tài chính, chịu `Multi-School Burden` và mất nhiều thời gian hơn để luyện từng hệ lên Lv 1000.
 
 ---
@@ -265,15 +267,14 @@ Mỗi `ServerPlayerEntity` duy trì biến `lastCombatActionTick` trên `ArcanaP
 1. **Bốn phương thức tu luyện:** (1) Môi trường (`Environmental`), (2) Thực chiến (`Combat`), (3) Thiền định (`Meditation` — suy giảm hiệu suất sau 5 phút ngồi liên tục), (4) Chuyên biệt (`Specialized`).
 2. **Server-Side Anti-AFK Engine:** Đứng yên quá `60 giây` không tương tác hợp lệ (không thay đổi góc nhìn/vị trí hoặc lặp lại cùng một gói tin theo chu kỳ cố định của macro) sẽ ngừng cộng EXP môi trường; đánh vào `spirit_training_dummy` không kích hoạt tích lũy Charge nội tại Type D và giới hạn tối đa `5%` thanh Mastery mỗi ngày trong game (`24,000 ticks`).
 
-### 6.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước (`Atomic Lifesaving Priority`) — `FINAL`
-Khi người chơi nhận một đòn sát thương chí tử ($\text{HP} \le 0$, trừ sát thương rơi xuống Void hoặc lệnh `/kill`), Server thực thi bộ kiểm tra nguyên tử theo **đúng thứ tự ưu tiên 4 bước cố định** dưới đây và chỉ kích hoạt **duy nhất 1 nguồn đầu tiên sẵn sàng**, đồng thời đặt khóa chống kích hoạt trùng (`lifesavingLockoutTicks = 200 ticks / 10.0s`) để các nguồn phía sau không bị tiêu hao oan:
+### 6.2. Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn (`Atomic Lifesaving Priority`) — `FINAL`
+Khi người chơi nhận một đòn sát thương chí tử ($\text{HP} \le 0$, trừ sát thương rơi xuống Void hoặc lệnh `/kill`), Server thực thi bộ kiểm tra nguyên tử theo **đúng thứ tự ưu tiên 3 nguồn cố định** dưới đây và chỉ kích hoạt **duy nhất 1 nguồn đầu tiên sẵn sàng**, đồng thời đặt khóa chống kích hoạt trùng (`lifesavingLockoutTicks = 200 ticks / 10.0s`) để các nguồn phía sau không bị tiêu hao oan:
 1. **Bước 1 — Nội tại Hệ Quang (`arcanaworld:light_last_bastion`):** Kiểm tra nếu `activeSchool == light` và nội tại không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Giữ người chơi ở lại với **`10% Max HP`**, đặt ICD `900.0s` cho `light_last_bastion` và dừng chuỗi kiểm tra.
-2. **Bước 2 — Phụ gia Giáp `Last Stand` (`arcanaworld:last_stand`):** Nếu Bước 1 không kích hoạt, kiểm tra mảnh giáp đang mặc có phụ gia `Last Stand` và không trong ICD (`180.0s` / `3 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt hiệu ứng `Last Stand`, đặt ICD `180.0s` và dừng chuỗi kiểm tra.
-3. **Bước 3 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 175):** Nếu Bước 1 & 2 không kích hoạt, kiểm tra vị trí hợp lệ (TBD-PHX-SLOT: túi đồ hay ô phụ kiện chưa chốt) xem có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao đúng 1 bùa khi Phoenix thực sự kích hoạt; không tiêu hao nếu nguồn trước đã cứu) và dừng chuỗi kiểm tra.
-4. **Bước 4 — `Totem of Undying` (Vanilla Minecraft):** Nếu cả 3 bước của mod đều không khả dụng, chuyển giao sự kiện về logic `Totem of Undying` chuẩn của Vanilla (nếu người chơi đang cầm trên `MainHand` hoặc `Offhand`).
+2. **Bước 2 — Bùa Phượng Hoàng (`arcanaworld:phoenix_rebirth_feather_charm` — Item 175):** Nếu Bước 1 không kích hoạt, kiểm tra túi đồ chính hoặc hai tay (OAD-R2-01) xem có `phoenix_rebirth_feather_charm` và không trong ICD (`900.0s` / `15 phút`). Nếu thỏa mãn $\rightarrow$ Kích hoạt tái sinh Phượng Hoàng, đặt ICD `900.0s` (tiêu hao đúng 1 bùa khi Phoenix thực sự kích hoạt; không tiêu hao nếu nguồn trước đã cứu) và dừng chuỗi kiểm tra.
+3. **Bước 3 — `Totem of Undying` (Vanilla Minecraft):** Nếu hai nguồn của mod đều không khả dụng, chuyển giao sự kiện về logic `Totem of Undying` chuẩn của Vanilla (nếu người chơi đang cầm trên `MainHand` hoặc `Offhand`).
 
 ### 6.3. Quy Tắc Tử Trận, Hồi Sinh & Bảo Toàn Trạng Thái (`Death & Recovery Contract`) — `LOCKED`
-Khi cả 4 bước cứu mạng đều không kích hoạt và người chơi thực sự tử trận (`onPlayerDeath` $\rightarrow$ `ServerPlayerEvents.COPY_FROM` khi `Respawn`):
+Khi cả 3 nguồn cứu mạng đều không kích hoạt và người chơi thực sự tử trận (`onPlayerDeath` $\rightarrow$ `ServerPlayerEvents.COPY_FROM` khi `Respawn`):
 
 | Thành Phần Trạng Thái | Quy Tắc Xử Lý Khi Tử Trận & Hồi Sinh Trên Server |
 | :--- | :--- |
@@ -291,7 +292,7 @@ Khi cả 4 bước cứu mạng đều không kích hoạt và người chơi th
 - **Tổng mục lục, Lộ trình 8 Phase & Quy chuẩn toàn dự án:** Tham chiếu `./00_MASTER_INDEX.md`.
 - **Lore thế giới, 4 Đại Thế Lực, Faction Standing & Quest Framework:** Tham chiếu `./01_GAME_LORE_AND_WORLD_SETTING.md`.
 - **17 Nội tại theo 4 Kiến trúc (A/B/C/D) & 68 Kỹ năng chủ động:** Tham chiếu `./03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md`.
-- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 35 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
+- **28 Vũ khí (10 Archetypes), 17 Công cụ sinh tồn, 38 Phụ gia Magitech (7 nhóm) & Global Combat Caps:** Tham chiếu `./04_WEAPONS_TOOLS_FORGING_ENCHANTING.md`.
 - **216 Vật phẩm (`001`–`216`) & Ma trận phụ thuộc 14 cột:** Tham chiếu `./05_MATERIALS_AND_ITEM_CATALOG.md`.
 - **19 Khối máy móc/chức năng, 5 Mô-đun nâng cấp máy, Pylon & Trận đài:** Tham chiếu `./06_BLOCKS_AND_MAGITECH_MACHINES.md`.
 - **Cấu trúc thế giới, Viện Thức Tỉnh & Đấu Trường Vết Nứt:** Tham chiếu `./07_STRUCTURES_AND_WORLDGEN.md`.
@@ -302,5 +303,5 @@ Khi cả 4 bước cứu mạng đều không kích hoạt và người chơi th
 ---
 
 ## 8. NHẬT KÝ THAY ĐỔI (CHANGE LOG)
-- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái ở phần đầu tài liệu (`LOCKED_WITH_TBD`, `FINAL`/`STARTING_VALUE`/`TBD`, `SPEC_READY`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí`, `216 Vật phẩm`, `19 Khối máy móc/chức năng`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec cho cả 3 trục; bổ sung Ma Trận Tương Quan 3 Trục & chứng minh cân bằng Chuyên sâu 1 Hệ vs. Đa Hệ; bổ sung Công thức Mana hoàn chỉnh, thứ tự cộng tuyến tính Cost Reduction trước khi cắt trần `40%` và làm tròn `Math.ceil`; chuẩn hóa Quy tắc Bão hòa `instant_mana_capsule` (Item 155, A-03: cửa sổ `30.0s`, bậc `100% -> 100% -> 50% -> 50% -> 25%` kèm bảng ví dụ 1–5 viên và quy tắc biên); bổ sung Máy trạng thái giao tranh (`COMBAT` vs `OUT_OF_COMBAT` `160 ticks`) và quy tắc `max()` không cộng dồn; bổ sung đặc tả chi tiết `Radial Wheel` & gói tin `SelectActiveSchoolC2SPayload`; bổ sung `Death & Recovery Contract` và Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 4 Bước.
+- **v2.2.0 (`IMPLEMENTATION READY BASELINE`):** Tách bạch 3 trạng thái ở phần đầu tài liệu (`LOCKED_WITH_TBD`, `FINAL`/`STARTING_VALUE`/`TBD`, `SPEC_READY`); đồng bộ số lượng chuẩn toàn cục (`28 Vũ khí`, `216 Vật phẩm`, `19 Khối máy móc/chức năng`, `Linh Thú (Spirit Beast)`) và đường dẫn tương đối; bổ sung Bảng Tiến Trình, Công Thức EXP & Quy Tắc Chết/Respec cho cả 3 trục; bổ sung Ma Trận Tương Quan 3 Trục & chứng minh cân bằng Chuyên sâu 1 Hệ vs. Đa Hệ; bổ sung Công thức Mana hoàn chỉnh, thứ tự cộng tuyến tính Cost Reduction trước khi cắt trần `40%` và làm tròn `Math.ceil`; chuẩn hóa Quy tắc Bão hòa `instant_mana_capsule` (Item 155, A-03: cửa sổ `30.0s`, bậc `100% -> 100% -> 50% -> 50% -> 25%` kèm bảng ví dụ 1–5 viên và quy tắc biên); bổ sung Máy trạng thái giao tranh (`COMBAT` vs `OUT_OF_COMBAT` `160 ticks`) và quy tắc `max()` không cộng dồn; bổ sung đặc tả chi tiết `Radial Wheel` & gói tin `SelectActiveSchoolC2SPayload`; bổ sung `Death & Recovery Contract` và Chuỗi Ưu Tiên Cứu Mạng Nguyên Tử 3 Nguồn.
 - **v2.1.0:** Đồng bộ hóa toàn diện với `./11_DESIGN_IMPROVEMENT_SPEC_AND_IMPLEMENTATION_RULES.md`: bổ sung Global Mana Cost Reduction Cap (`40%`), Out-of-Combat Regen Cap (`+150%`), quy tắc bão hòa thuốc Mana, xóa perk Mastery giảm ICD nội tại và thiết lập thứ tự ưu tiên cứu mạng nguyên tử trên Server.

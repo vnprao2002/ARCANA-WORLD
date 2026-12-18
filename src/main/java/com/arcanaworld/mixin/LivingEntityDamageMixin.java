@@ -1,4 +1,5 @@
 package com.arcanaworld.mixin;
+import com.arcanaworld.runtime.ArcanaRuntime;
 
 import com.arcanaworld.combat.LifesavingPriorityResolver;
 import com.arcanaworld.mana.CombatStateTracker;
@@ -14,9 +15,38 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityDamageMixin {
+    @org.spongepowered.asm.mixin.Unique private boolean arcanaworld$runtimeCustomRescue;
+
+    @Inject(method = "tryUseTotem", at = @At("HEAD"), cancellable = true)
+    private void arcanaworld$runtimeFatalStage(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        arcanaworld$runtimeCustomRescue = false;
+        if (!com.arcanaworld.runtime.ArcanaRuntime.enabled() || !((Object)this instanceof ServerPlayerEntity player)) return;
+        int decision = com.arcanaworld.runtime.ArcanaRuntime.fatalRescue(player, source);
+        if (decision >= 0) {
+            arcanaworld$runtimeCustomRescue = decision == 1;
+            cir.setReturnValue(decision == 1);
+        }
+    }
+
+    @Inject(method = "tryUseTotem", at = @At("RETURN"))
+    private void arcanaworld$runtimeTotemResult(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled() && !arcanaworld$runtimeCustomRescue
+                && cir.getReturnValueZ() && (Object)this instanceof ServerPlayerEntity player) {
+            com.arcanaworld.runtime.ArcanaRuntime.vanillaTotemSucceeded(player);
+        }
+    }
+
+    @Inject(method = "damage", at = @At("RETURN"))
+    private void arcanaworld$runtimeCombatTag(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled() && (Object)this instanceof ServerPlayerEntity player)
+            com.arcanaworld.runtime.ArcanaRuntime.passiveAfterDamage(player,source,cir.getReturnValueZ());
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled() && cir.getReturnValueZ())
+            com.arcanaworld.runtime.ArcanaRuntime.combatDamage((LivingEntity)(Object)this, source);
+    }
 
     @ModifyVariable(method = "damage", at = @At("HEAD"), argsOnly = true)
     private float arcanaworld$modifyDamage(float amount, DamageSource source) {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return com.arcanaworld.combat.SpearCombat.modify((LivingEntity)(Object)this,source,amount);
         LivingEntity self = (LivingEntity) (Object) this;
 
         // Combat State Tagging (IMP-014):
@@ -39,6 +69,7 @@ public abstract class LivingEntityDamageMixin {
 
     @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
     private void arcanaworld$checkFatalDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        if (com.arcanaworld.runtime.ArcanaRuntime.enabled()) return;
         LivingEntity self = (LivingEntity) (Object) this;
         if (self instanceof ServerPlayerEntity player && amount > 0 && player.getHealth() <= amount) {
             LifesavingPriorityResolver.LifesavingOutcome outcome =

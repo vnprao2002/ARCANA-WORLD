@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "style=0": {
+      "model": "arcanaworld:block/temporary_construct_earth"
+    },
+    "style=1": {
+      "model": "arcanaworld:block/temporary_construct_ice"
+    },
+    "style=2": {
+      "model": "arcanaworld:block/temporary_construct_fire"
+    },
+    "style=3": {
+      "model": "arcanaworld:block/temporary_construct_chaos"
+    }
+  }
+}

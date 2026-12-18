@@ -1,5 +1,7 @@
 # R0 — Quyết định ứng viên theo subsystem
 
+> **Historical checkpoint:** Nội dung gốc ghi trạng thái tại revision của báo cáo; OAD-R2-02 thay thế Last Stand trong chuỗi cứu mạng. Trạng thái hiện hành và gate xem `REMAKE_MASTER_INDEX.md`, `R0_R2_REAUDIT_REPORT.md`; không dùng báo cáo cũ làm lệnh triển khai.
+
 Mọi quyết định dưới đây là đề xuất chuyển đổi, không phải phê duyệt xóa. Không thành phần nào được giữ chỉ vì compile hoặc dài.
 
 | Nhóm | Quyết định ứng viên | Lý do / điều kiện trước chuyển |

@@ -1,0 +1,16 @@
+{
+  "skill_id": "arcanaworld:metal_colossus_aegis",
+  "parameter_status": "STARTING_VALUE",
+  "range": 10,
+  "shape": "SELF_CONE",
+  "damage": 40,
+  "max_targets": 16,
+  "width": 8,
+  "height": 3,
+  "length": 10,
+  "angle": 43.6028189727,
+  "shield_fraction": 0.15,
+  "shield_ticks": 80,
+  "push": 3.5,
+  "stun_ticks": 24
+}

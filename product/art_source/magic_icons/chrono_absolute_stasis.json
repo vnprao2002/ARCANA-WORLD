@@ -1,0 +1,146 @@
+{
+  "size": 32,
+  "palette": {
+    "main": "dfc38d",
+    "light": "f1e4c9",
+    "dark": "26313c",
+    "frame": "a77349"
+  },
+  "operations": [
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          29
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          29,
+          25
+        ]
+      ],
+      "color": "frame",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          25,
+          2
+        ],
+        [
+          29,
+          2
+        ],
+        [
+          29,
+          7
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          7,
+          29
+        ]
+      ],
+      "color": "light",
+      "width": 1
+    },
+    {
+      "kind": "ring",
+      "center": [
+        16,
+        16
+      ],
+      "radius": 11,
+      "color": "main"
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          21,
+          19
+        ]
+      ],
+      "color": "light",
+      "width": 2
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          22
+        ]
+      ],
+      "color": "main",
+      "width": 3
+    },
+    {
+      "kind": "line",
+      "points": [
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          22
+        ]
+      ],
+      "color": "main",
+      "width": 3
+    }
+  ],
+  "status": "CANDIDATE_NOT_ART_ACCEPTED"
+}

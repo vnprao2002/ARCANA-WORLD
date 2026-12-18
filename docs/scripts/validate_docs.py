@@ -2,17 +2,17 @@
 """
 Arcana World — Automated Documentation & SSOT Validator (A-10)
 Checks all 16 specification documents in `docs/integrated_rework/` and `docs/` for:
-  1. Existence of all 16 core Markdown files and 6 JSON Schemas.
+  1. Existence of all 16 core Markdown files and 7 JSON Schemas.
   2. Zero hardcoded `file:///D:/` absolute paths (A-08).
   3. Valid relative Markdown links (A-10).
   4. Multi-layer Status Governance headers (`Design Status`, `Parameter/Validation Status`) (A-07).
   5. Canonical P0 consistency (A-01..A-06, A-09):
-     - 28 Weapons (10 Archetypes), 17 Survival Tools, 35 Magitech Infusions
+     - 28 Weapons (10 Archetypes), 17 Survival Tools, 38 Magitech Infusions
      - 216 Catalog Items (`001`..`216`)
      - `ore_ember_deep` (-64..-16) & `ore_ember_barrens_exposed` (-16..+40)
      - Manual Stance Cooldown `6.0s–8.0s` (no active `CD: 4–6s`)
      - Mana Capsule Saturation `30.0s` window
-     - Atomic Lifesaving Priority (`light_last_bastion` -> `last_stand` -> `phoenix_rebirth_feather_charm` -> `Totem`)
+     - Atomic Lifesaving Priority (`light_last_bastion` -> `phoenix_rebirth_feather_charm` -> `Totem`)
      - Dimension `arcanaworld:rift_arena` != Biome `arcanaworld:rift_arena_biome`
   6. 1:1 Synchronization between `docs/integrated_rework/` and `docs/`.
 """
@@ -45,6 +45,7 @@ EXPECTED_MD_FILES = [
 ]
 
 EXPECTED_SCHEMAS = [
+    "infusion_catalog.schema.json",
     "skill.schema.json",
     "item.schema.json",
     "machine.schema.json",
@@ -62,7 +63,7 @@ def check_schemas(schemas_dir: Path, errors: list[str]) -> None:
             continue
         try:
             data = json.loads(schema_path.read_text(encoding="utf-8"))
-            if "$schema" not in data or "properties" not in data:
+            if "$schema" not in data or ("properties" not in data and "items" not in data):
                 errors.append(f"[SCHEMA] Invalid JSON Schema structure in: {schema_name}")
         except Exception as exc:
             errors.append(f"[SCHEMA] Failed to parse JSON in {schema_name}: {exc}")
@@ -122,7 +123,15 @@ def check_ssot_catalogs(rework_dir: Path, errors: list[str]) -> None:
         if f"#### {i}. " not in f03:
             errors.append(f"[SSOT-03] Missing Magic School section header '#### {i}. ' in File 03")
 
-    # Check File 04: 28 weapons, 17 tools, 35 infusions
+    # OAD-R2-03 exact infusion identity check
+    infusion_text=(rework_dir / "04_WEAPONS_TOOLS_FORGING_ENCHANTING.md").read_text(encoding="utf-8")
+    infusion_ids=re.findall(r"^\| \*\*[A-G]\d\*\* \| `([a-z0-9_]+)`",infusion_text,re.M)
+    if len(infusion_ids)!=38 or len(set(infusion_ids))!=38:
+        errors.append("[INFUSIONS] Expected 38 unique approved infusion IDs")
+    if "OAD-R2-02" not in infusion_text:
+        errors.append("[LIFESAVING] Missing Last Stand owner decision")
+
+    # Check File 04: 28 weapons, 17 tools, 38 infusions
     f04 = (rework_dir / "04_WEAPONS_TOOLS_FORGING_ENCHANTING.md").read_text(encoding="utf-8")
     for prefix in ("A", "C", "D", "E", "F", "G"):
         for n in range(1, 6):
@@ -200,12 +209,12 @@ def main() -> int:
         return 1
 
     print("======================================================================")
-    print("ARCANA WORLD DOCUMENTATION & STATIC VALIDATOR — 100% STATIC_PASS")
+    print("ARCANA WORLD DOCUMENTATION & STATIC VALIDATOR — SCOPED STATIC CHECKS PASSED")
     print("  • 16/16 Specification Markdown files verified (v2.2.0)")
-    print("  • 6/6 Machine-readable JSON Schemas verified")
-    print("  • 216/216 Item Catalog IDs (001..216) verified")
-    print("  • 17 Schools, 17 Passives, 68 Active Skills, 28 Weapons, 17 Tools, 35 Infusions verified")
-    print("  • 0 broken relative links, 0 hardcoded file:///D:/ paths, 0 P0 contradictions")
+    print("  • 7 schema files checked by implemented assertions; not validation of all runtime data against schemas")
+    print("  • Item ordinal coverage 001..216 found; not unique registry-ID or recipe validation")
+    print("  • 17 school section headers and 38 unique infusion IDs checked; passive/skill/weapon/tool identity counts are not asserted here")
+    print("  • 0 broken relative links, 0 hardcoded file:///D:/ paths, no failures in implemented assertions (not exhaustive semantic proof)")
     print("  • docs/integrated_rework/ <-> docs/ 1:1 synchronized")
     print("======================================================================")
     return 0

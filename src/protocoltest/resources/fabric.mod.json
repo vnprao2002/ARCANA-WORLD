@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanaworld_protocol_probe",
+  "version": "1.0.0",
+  "name": "Arcana owner-local protocol diagnostics",
+  "environment": "client",
+  "entrypoints": {"client": ["com.arcanaworld.validation.ProtocolProbeClient"]},
+  "depends": {"arcanaworld": "*", "fabricloader": ">=0.16.5", "fabric-api": "*"}
+}

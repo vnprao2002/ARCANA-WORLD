@@ -1,0 +1,11 @@
+{
+  "skill_id": "arcanaworld:fire_spark_slash",
+  "parameter_status": "STARTING_VALUE",
+  "range": 4,
+  "shape": "BOX",
+  "damage": 8,
+  "max_targets": 3,
+  "width": 1.5,
+  "height": 1.5,
+  "length": 4
+}

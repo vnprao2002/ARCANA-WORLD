@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.network.HandshakeLeaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-15T12:55:49" hostname="DESKTOP-KFVSADD" time="0.067">
+  <properties/>
+  <testcase name="revisionDimensionAndGenerationMustMatchBeforeReady()" classname="com.arcanaworld.network.HandshakeLeaseTest" time="0.067"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

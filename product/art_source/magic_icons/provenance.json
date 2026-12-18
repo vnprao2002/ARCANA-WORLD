@@ -1,0 +1,7 @@
+{
+  "authoring": "Original hand-authored pixel-vector compositions in product/tools/author_magic_icons.py",
+  "inputs": "Current on-disk File03 identities and descriptions; no copied images/Vanilla/legacy textures",
+  "outputs": "68 active icons +17 passive compositions +11 status compositions, editable32px JSON sources and PNG exports",
+  "status": "CANDIDATE_NOT_ART_ACCEPTED",
+  "limitations": "Icons only; not in-game appearance, model/animation/VFX/audio or Owner art acceptance"
+}

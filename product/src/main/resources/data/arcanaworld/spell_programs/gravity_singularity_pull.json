@@ -1,0 +1,12 @@
+{
+  "skill_id": "arcanaworld:gravity_singularity_pull",
+  "parameter_status": "STARTING_VALUE",
+  "range": 18,
+  "shape": "SINGULARITY",
+  "damage": 20,
+  "max_targets": 12,
+  "radius": 6,
+  "duration": 30,
+  "pull": 0.08,
+  "projectile_attraction": 1
+}

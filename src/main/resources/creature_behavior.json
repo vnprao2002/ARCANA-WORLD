@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "parameter_status": "STARTING_VALUE_WITHIN_FILE_08_RANGES",
+  "caustic_spider": {"melee_cooldown_ticks":24,"telegraph_ticks":16,"special_cooldown_ticks":240}
+}

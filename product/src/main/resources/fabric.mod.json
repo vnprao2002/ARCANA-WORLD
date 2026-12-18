@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "arcanaworld",
+  "version": "0.1.0",
+  "name": "ARCANA WORLD",
+  "environment": "*",
+  "mixins": ["arcanaworld.mixins.json", {"config": "arcanaworld.client.mixins.json", "environment": "client"}],
+  "entrypoints": {
+    "main": [
+      "com.arcanaworld.ArcanaWorld"
+    ],
+    "client": [
+      "com.arcanaworld.client.ArcanaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,10 +1,12 @@
 # ARCANA WORLD — HỆ THỐNG 4 NGHỀ NGHIỆP, GIAO DIỆN NPC 3-TAB & KINH TẾ NGƯỜI CHƠI (09_PROFESSIONS_AND_SKILL_TREES)
 
+> **OAD-R2-02 / Remake precedence — 2026-12-15:** Last Stand chỉ là shield sau nonfatal threshold crossing. Fatal chain: **Light → Phoenix → Vanilla Totem → Death**. Mô tả cũ có Last Stand trong chuỗi chí tử đã bị thay thế. Với remake, dùng TC-05 schema221/world mới và TC-04 protocol1; schema220/alias migration cũ chỉ là reference. Authority và evidence: `docs/remake/REMAKE_MASTER_INDEX.md` từ repository root. Không coi báo cáo DOC/STATIC lịch sử là runtime acceptance.
+
 ## R1A — Owner Approved, 2026-12-15
 
 Owner đã duyệt `OAD-R1A-01`..`08` trong `DESIGN_DECISION_LOG.md`; các quyết định này supersede những đoạn cũ trái nội dung tương ứng, kể cả đoạn đang mang nhãn LOCKED. Tham chiếu catalog bằng registry ID; số thứ tự chỉ phục vụ tra cứu. Đây là phê duyệt thiết kế/phạm vi, chưa phải runtime validation.
 
-Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving4nguồn/200ticks grace/ICDriêng; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/R1B_TECHNICAL_CONTRACT.md` từ repository root.
+Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500₳ (STARTING_VALUE), atomic once; dual-beastLv100/khác vai trò/1.35x; arenaALIVE/DOWNED/DEAD/OBSERVER với1revive3.5s/35%mana/40%HP; lifesaving3nguồn/200ticks grace/ICDriêng; LastStand shield riêng theo OAD-R2-02; taming2.5s/1.5s; phát triển world mới, giữ saves/aliases. Các policy phụ chưa duyệt vẫn TBD và không được mã hóa thành mặc định ẩn. Chi tiết và phạm vi chặn xem `docs/remake/TECHNICAL_CONTRACT.md` từ repository root.
 **Phiên bản tài liệu:** 2.2.0 (`IMPLEMENTATION READY BASELINE` — `IMP-014`, `IMP-016`, `IMP-017`, Review P0–P2 Synchronized)  
 **Phiên bản mục tiêu:** Minecraft Java Edition 1.21.1 · Fabric · Java 21  
 **Namespace chính thức:** `arcanaworld`  
@@ -43,9 +45,9 @@ Phoenix30%/1bùa/ICDriêng900s; collar5blocks/15HPphút/nonstack; insurance500�
    - Lượng EXP cần thiết để thăng từ cấp $L$ lên $L + 1$ ($1 \le L < 100$) được tính theo hàm bậc hai phân đoạn:
      $$\text{EXP}_{\text{next}}(L) = \left\lfloor 50 + 15 \times L + 1.2 \times L^2 \right\rfloor$$
    - **Bảng Mốc EXP Tham Chiếu:**
-     - **Bậc 1 — Tập Sự (`Lv 1 -> 30`):** Cấp 1 cần `66 EXP`; Cấp 30 cần `1.580 EXP` (Tổng tích lũy Bậc 1 $\approx 19.500\text{ EXP}$, tương đương ~2–3 giờ chơi tự nhiên).
-     - **Bậc 2 — Lành Nghề (`Lv 31 -> 70`):** Cấp 50 cần `3.800 EXP`; Cấp 70 cần `6.980 EXP` (Tổng tích lũy đến hết Bậc 2 $\approx 195.000\text{ EXP}$).
-     - **Bậc 3 — Đại Sư (`Lv 71 -> 100`):** Cấp 99 lên 100 cần `13.298 EXP` (Tổng tích lũy toàn trình `Lv 1 -> 100` $\approx 498.000\text{ EXP}$).
+     - **Bậc 1 — Tập Sự (`Lv 1 -> 30`):** Cấp 1 cần `66 EXP`; Cấp 30 cần `1.580 EXP` (Tổng từ Lv 1 đến Lv 30 $=18.229\text{ EXP}$, cộng các bước $L=1..29$; ước lượng ~2–3 giờ chơi tự nhiên chưa có đo runtime).
+     - **Bậc 2 — Lành Nghề (`Lv 31 -> 70`):** Cấp 50 cần `3.800 EXP`; Cấp 70 cần `6.980 EXP` (Tổng từ Lv 1 đến Lv 70 $=173.921\text{ EXP}$, cộng các bước $L=1..69$).
+     - **Bậc 3 — Đại Sư (`Lv 71 -> 100`):** Cấp 99 lên 100 cần `13.296 EXP` (Tổng tích lũy toàn trình `Lv 1 -> 100` $473.180\text{ EXP}$ (tổng $\sum_{L=1}^{99}\text{EXP}_{\text{next}}(L)$ theo công thức trên)).
 3. **Quy Tắc Suy Giảm EXP Theo Bậc Công Thức & Chống AFK Macro (`Anti-AFK & Trivial Recipe Decay` — `FINAL`):**
    - **Suy giảm khi lặp lại công thức cấp thấp (`Tier Gap Decay`):** Nếu cấp nghề hiện tại của người chơi vượt quá cấp khuyến nghị của công thức chế tạo trên `25 cấp`, lượng EXP nghề nhận được giảm `50%`; vượt quá `40 cấp` thì giảm về **`0 EXP`** (ngăn việc đứng đập hàng nghìn thỏi đồng cấp 1 để lên Đại Sư Lv 100).
    - **Suy giảm khi spam cùng 1 công thức liên tiếp (`Same-Recipe Repetition Decay`):** Trong cửa sổ `10 phút`, từ lần chế tạo thứ `21` trở đi của cùng một `recipe_id`, EXP nhận được giảm xuống `25%`.

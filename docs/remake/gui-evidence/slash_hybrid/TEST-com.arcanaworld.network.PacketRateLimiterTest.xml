@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.arcanaworld.network.PacketRateLimiterTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-16T05:28:35" hostname="DESKTOP-KFVSADD" time="0.17">
+  <properties/>
+  <testcase name="testTokenRefillOverTime()" classname="com.arcanaworld.network.PacketRateLimiterTest" time="0.15"/>
+  <testcase name="testBurstAllowanceAndRejectionInIsolatedMode()" classname="com.arcanaworld.network.PacketRateLimiterTest" time="0.001"/>
+  <testcase name="testDisconnectCleanup()" classname="com.arcanaworld.network.PacketRateLimiterTest" time="0.001"/>
+  <testcase name="testDefaultInactiveInProduction()" classname="com.arcanaworld.network.PacketRateLimiterTest" time="0.0"/>
+  <testcase name="testPerPlayerIsolation()" classname="com.arcanaworld.network.PacketRateLimiterTest" time="0.012"/>
+  <system-out><![CDATA[[12:28:35] [Test worker/WARN]: [ARC-ERR-NET-002] Player ded79d4a-5c33-4c04-a84a-adf813e7f7ee exceeded packet rate limit for packet type 'TestPacket'
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
