@@ -1,27 +1,63 @@
-# ARCANA WORLD product
+# ARCANA WORLD: chạy và phát triển bản product
 
-**Paused checkpoint — 2026-12-18.** Owner requested a GitHub checkpoint. Latest full-catalog
-execution work is uncompiled and not runtime-verified. Resume only after Owner instructs it.
-See the paused checkpoint in docs/DEVELOPMENT_ROADMAP.md for exact integration gaps.
+Đây là project Fabric dùng để thử bộ phép, HUD và giao diện mới. Project ở gốc repository là runtime cũ. Dùng các lệnh với `-p product` hoặc chạy từ chính thư mục này.
 
-New Java21 / Minecraft1.21.1 Fabric project. Source and assets here are newly authored;
-the former root project is not part of this build. Use this directory or explicit `-p`.
+## Yêu cầu
+
+| Thành phần | Phiên bản build hiện tại |
+| --- | --- |
+| Minecraft Java Edition | 1.21.1 |
+| Java | JDK 21 |
+| Fabric Loader | 0.16.5 khi build; metadata mod yêu cầu từ 0.16.5 |
+| Fabric API | 0.116.17+1.21.1 khi build |
+| Gradle | 8.10.2 qua wrapper của project |
+
+Lần chạy đầu cần tải các phụ thuộc của Minecraft, Fabric và Gradle.
+
+## Chạy client
+
+Từ thư mục gốc của repository, trên Windows:
 
 ```powershell
-$env:GRADLE_USER_HOME='D:\rpg-mod\product\.gradle-user'
-.\gradlew.bat test build
-.\tools\run_client.ps1
-.\gradlew.bat runServer
+.\product\tools\run_client.ps1 -AudioBackend default
 ```
 
-Current scope is the full product, with the complete magic/combat group in progress.
-Numeric programs exist for68 skills and a new runtime dispatches their distinct mechanics;
-this is unfinished implementation, not proof of68 working skills. The new visual snapshot
-packet still needs its client renderer. UI icons are not world VFX. Do not run a per-skill
-acceptance loop; complete the group before the full validation campaign. Development runs
-must mute Minecraft without changing system audio; the launcher defaults to the null backend.
-Fire is explicit fixture data; no automatic school grant exists.
+Launcher kiểm soát âm thanh riêng của phiên Minecraft và khôi phục biến môi trường khi thoát. Dùng `-AudioBackend default` để nghe âm thanh hoặc `-AudioBackend null` để tắt tiếng (mặc định). Tuỳ chọn `-Probe` chạy phép kiểm tích hợp dành cho Hỏa, ép tắt tiếng và kiểm kết quả ở `product/build/runtime/client-integration.json`. Nó không thay cho test cả 17 hệ hoặc nghiệm thu hình ảnh.
 
-See [approved roadmap](../docs/DEVELOPMENT_ROADMAP.md) for scope and independent acceptance.
-Build/unit success is separate from in-world combat, multiplayer, art and performance.
-Dedicated server stops at the current EULA gate; no acceptance has been performed on the Owner's behalf.
+### Nếu đường dẫn JDK không khớp
+
+[`gradle.properties`](gradle.properties) đang trỏ tới một đường dẫn JDK trên Windows. Nếu máy bạn cài JDK ở chỗ khác, tạo hoặc chỉnh **`product/.gradle-user/gradle.properties`** và thêm dòng sau, thay giá trị bằng thư mục JDK 21 thật. Dùng dấu `/` cho đường dẫn Windows, không thêm dấu ngoặc kép trong tệp:
+
+```properties
+org.gradle.java.home=C:/duong-dan-den/jdk-21
+```
+
+Launcher dùng `product/.gradle-user/` làm thư mục Gradle cục bộ; tệp này được Git bỏ qua. Đặt `JAVA_HOME` về JDK 21 để wrapper khởi động đúng Java. Khi gọi wrapper trực tiếp, truyền đường dẫn JDK bằng `-Dorg.gradle.java.home` như dưới đây để ghi đè đường dẫn đã lưu trong repo.
+
+## Build, unit test và server
+
+Từ thư mục gốc trên Windows, với `JAVA_HOME` đã trỏ tới JDK 21:
+
+```powershell
+.\product\gradlew.bat "-Dorg.gradle.java.home=$env:JAVA_HOME" -p product test build
+.\product\gradlew.bat "-Dorg.gradle.java.home=$env:JAVA_HOME" -p product runServer
+```
+
+Trên Linux/macOS, từ thư mục gốc:
+
+```sh
+sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product test build
+sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product runClient
+```
+
+- JAR mod build ra ở `product/build/libs/` (`arcanaworld-0.1.0.jar` ở cấu hình hiện tại). Dùng bản không có hậu tố `-sources` cho thư mục `mods` của profile Minecraft 1.21.1 dùng Fabric, cùng Fabric API tương thích.
+- Client Gradle dùng `product/run-client/`, server dùng `product/run-server/`. Dedicated server có bước EULA riêng của Minecraft; unit test không chứng minh là đã test server với hai client.
+
+## Thử nhanh một hệ
+
+1. Mở một world phát triển mới, dùng cheats hoặc quyền quản trị. Lệnh fixture chỉ có trong cấu hình phát triển, không tự cấp hệ cho người chơi bình thường.
+2. Dùng `/arcana_fixture school fire` để mở bốn ô Hỏa, hoặc thay `fire` bằng ID hệ **không có** tiền tố `arcanaworld:`. Minecraft gợi ý các ID khi nhấn Tab.
+3. Nhấn **J → Tu luyện → Sổ kỹ năng** để xem bộ chiêu. Gán các ô chưa có phím trong **Controls**; **R** mặc định là ô 2, **V** là phím nội tại/đổi thế.
+4. Thử trúng, hụt, bị vật cản và ngắt niệm; quan sát Mana, hồi chiêu, hiệu ứng và âm thanh. Fixture tạo hồ sơ thử một hệ mới. Để kiểm tra giữ hồi chiêu/nấc nội tại khi đổi hệ hoặc relog, dùng cùng hồ sơ đã mở hai hệ và đổi bằng **G**, không chạy lại lệnh fixture.
+
+**Tài liệu:** [Tổng quan repository](../README.md) · [Ma trận 68 chiêu](../docs/magic/ACTIVE_SKILL_PLAYTEST.md) · [Checklist 17 nội tại](../docs/magic/INNATE_PLAYTEST.md) · [GUI/HUD](../docs/ui/PRODUCT_INTERFACE.md).

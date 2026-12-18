@@ -1,33 +1,50 @@
-# Arcana World
+# ARCANA WORLD
 
-## Remake R2 foundation
+**Mod RPG phép thuật cho Minecraft Java Edition 1.21.1**, chạy trên Fabric và Java 21. Chọn hệ đã thức tỉnh, tu luyện và sử dụng bộ bốn chiêu của hệ đó. Bản để chơi thử nằm trong [`product/`](product/README.md), trên nhánh `main`.
 
-R0/R1 đã có baseline và hợp đồng; nhánh `remake/r2-foundation` bổ sung runtime foundation tách biệt. Xem [báo cáo R2](docs/remake/R2_IMPLEMENTATION_REPORT.md) và [hợp đồng R1B](docs/remake/TECHNICAL_CONTRACT.md).
+## Có gì trong bản thử
 
-```text
-gradlew.bat build
-gradlew.bat runClient -Parcanaworld_runtime=remake
-gradlew.bat runServer -Parcanaworld_runtime=remake
-gradlew.bat runRuntimeGameTest -Parcanaworld_gametest=true --no-daemon
+- **17 hệ phép, 68 chiêu chủ động và 17 nội tại.** Mỗi hệ có ba chiêu thường và một Ultimate. Nội tại có thể tự hoạt động, phản ứng theo điều kiện, tích điểm hoặc dùng phím riêng, tùy hệ.
+- **Chiến đấu do máy chủ xử lý.** Có Mana, hồi chiêu, thời gian niệm và ngắt chiêu, tiến trình tu luyện, Mastery và tương tác nguyên tố. Các chiêu có VFX và âm thanh được thiết kế riêng theo kỹ năng.
+- **Giao diện giữ bố cục Minecraft.** Tim, thanh đói, XP và hotbar 9 ô giữ nguyên. Mod thêm cụm bốn chiêu, Mana và thanh niệm chỉ hiện khi thi triển. Minimap và la bàn có thể bật/tắt.
+- **Bảng nhân vật, tu luyện, sổ kỹ năng và đối thoại NPC.** Một số màn hình như mua bán, nghề, tổ đội và máy móc mới để xem trước. Chúng không tự thực hiện giao dịch hoặc mở tính năng chưa nối với máy chủ.
+
+## Chạy nhanh trên Windows
+
+Cài **JDK 21** và mở PowerShell ở thư mục gốc của repository. Trong bản sao đã clone:
+
+```powershell
+git switch main
+git pull --ff-only
+.\product\tools\run_client.ps1 -AudioBackend default
 ```
 
-Profile mặc định `legacy` giữ runtime cũ. Profile `remake` dùng thư mục run mới, schema221, protocol1 và không khởi tạo legacy gameplay/render callbacks. Skill identity đã validate17/68/17 nhưng execution chưa được migrate; cast chưa có handler bị từ chối, không fallback GenericAoE. Onboarding/UI/gameplay loop thuộcR3 và năm handler thuộcR4.
+- `-AudioBackend default` bật âm thanh bình thường để nghe tiếng thi triển và va chạm. Bỏ tham số nếu muốn mở game không tiếng; launcher mặc định dùng `null`.
+- Nếu Gradle báo `org.gradle.java.home` không hợp lệ, [đặt lại đường dẫn JDK cục bộ](product/README.md#nếu-đường-dẫn-jdk-không-khớp).
+- **Đừng chạy `gradlew.bat runClient` ở thư mục gốc** để thử bản mới. Lệnh đó mở project cũ, không phải bản `product/`. Dùng world thử mới; không mở world legacy để kiểm thử.
 
-Test mod nằm trong source set `gametest`, chỉ lên development classpath khi bật property; không vào JAR phát hành. GameTest dùng embedded test players, không thay cho kiểm thử hai client thật.
+### Điều khiển trong game
 
-Tài liệu thiết kế và triển khai cho mod RPG phép thuật Minecraft Java Edition 1.21.1, Fabric và Java 21.
+| Phím | Hành động |
+| --- | --- |
+| **J** | Mở bảng nhân vật, Tu luyện, Sổ tay, Thế giới và Cài đặt. Mở sổ kỹ năng từ thẻ Tu luyện. |
+| **Giữ G** | Mở vòng chọn hệ. Chọn một hệ đã thức tỉnh rồi thả phím hoặc bấm chuột. |
+| **R** | Dùng chiêu ở ô 2 theo cài đặt mặc định. |
+| **V** | Đổi thế với Kim, Ám và Trọng Lực; dùng Dội Âm với Âm Thanh. Các hệ khác không cần phím nội tại. |
+| **E** | Mở túi đồ vanilla. |
 
-## Tài liệu
+Ô chiêu 1, 3, 4 và phím mở sổ riêng chưa có phím mặc định. Vào **Options → Controls → Key Binds → Arcana World skills** (Kỹ năng Arcana World) để gán hoặc sửa phím nếu bị trùng.
 
-- [00 — Tổng quan kiến trúc và mục lục](docs/00-architecture-and-index.md)
-- [01 — Game Design Document](docs/01-game-design-document.md)
-- [02 — Skill Loadout và Vật phẩm Ma pháp](docs/02-skill-loadout-and-magic-items.md)
-- [03 — Modern Magic Lore và Art Direction](docs/03-modern-magic-lore-and-art-direction.md)
+## Build, test và tài liệu
 
-Các tài liệu sẽ được bổ sung theo thứ tự trong mục lục. Phần mô tả thiết kế là định hướng; phần foundation bên dưới là mã đã triển khai trong project.
+- [Hướng dẫn `product/`](product/README.md): build JAR, cấu hình Gradle, chạy server và dùng lệnh thử trong world riêng.
+- [Ma trận 68 chiêu chủ động](docs/magic/ACTIVE_SKILL_PLAYTEST.md) và [checklist 17 nội tại](docs/magic/INNATE_PLAYTEST.md): dùng để đối chiếu cơ chế và VFX trong game.
+- [Bố cục và mức triển khai GUI/HUD](docs/ui/PRODUCT_INTERFACE.md): phân biệt màn hình chạy thật với bản xem trước.
+- [Danh mục thiết kế File 03](docs/integrated_rework/03_MAGIC_SCHOOLS_AND_SKILL_CATALOG.md): tra ID, slot và thông số chiêu gốc. Dùng checklist nội tại để xem hành vi mới nhất trên `main`, vì một số mô tả nội tại cũ trong File 03 đã được thay.
+- [Kiến trúc và lộ trình](docs/DEVELOPMENT_ROADMAP.md) · [Hồ sơ Remake R2](docs/remake/REMAKE_MASTER_INDEX.md): tài liệu thiết kế và mốc lịch sử, không phải hướng dẫn chạy bản product hiện tại.
 
-## Foundation implementation
+### Trạng thái kiểm thử
 
-Project Fabric 1.21.1 hiện có foundation gồm mana HUD, thanh 5 slot kỹ năng, keybind Q/R/F, màn hình gán skill bằng K, mana cost, hồi mana, cooldown và catalog 24 kỹ năng Hỏa với payload cast lên server, handler projectile/AoE/dash/defense/Heat/Burn. Animation nhân vật vẫn để sau. Xem source trong `src/` và chạy `gradlew.bat build` với Java 21.
+Bản cập nhật phép thuật tại [`3517027`](https://github.com/vnprao2002/ARCANA-WORLD/commit/35170272ade85fe7c80d2daece3b794095ae57cd) đã qua **78 unit test** trước khi merge. Điều đó không thay cho test chiến đấu, động tác và VFX ở góc nhìn thứ nhất/thứ ba, hoặc kiểm bằng hai client. Luồng **Phoenix** chưa nối vào bản product. **Âm/Dương** vẫn là concept riêng, không nằm trong 17 hệ trên.
 
-Current governance and independent acceptance gates: [Remake master index](docs/remake/REMAKE_MASTER_INDEX.md).
+Khi báo lỗi, ghi commit đang chạy, ID hoặc tên hệ/chiêu, ô chiêu, chế độ chơi và các bước tái hiện. Nếu có thể, đính kèm đoạn log liên quan trong `product/run-client/logs/latest.log`.
