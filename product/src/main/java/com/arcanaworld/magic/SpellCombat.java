@@ -30,6 +30,7 @@ public final class SpellCombat {
     }
     private static List<LivingEntity> hitMany(SpellCast c,List<LivingEntity> targets,double base,int phase,boolean projectile,boolean applyHitEffects){
         var applied=new ArrayList<LivingEntity>();var facts=new ArrayList<PassiveRules.Target>();
+        boolean direct=phase<100&&!ArcanaServer.isProcessingPeriodicDamage()&&!c.program.shape().equals("TETHER");
         for(var target:targets){
             if(!valid(c,target)||!c.claim(phase,target))continue;
             var ledger=EntityCombatStatuses.ledger(target);long now=c.world.getServer().getOverworld().getTime();
@@ -39,22 +40,32 @@ public final class SpellCombat {
             if(c.program.has("undead_multiplier")&&target.getType().isIn(net.minecraft.registry.tag.EntityTypeTags.UNDEAD))multiplier*=c.program.value("undead_multiplier");
             boolean ownerPresent=c.ownerPresent();
             var state=ownerPresent?ArcanaServer.stateOf(c.owner):null;double pen=c.parameter("armor_pen",0);
-            if(state!=null&&c.spec.school()==MagicSchool.METAL&&state.activeSchool().equals(MagicSchool.METAL.id()))pen+=PassiveRules.modifiers(MagicSchool.METAL,state.magic().passive(MagicSchool.METAL)).armorPenetration();
-            if(state!=null&&c.spec.school()==MagicSchool.SHADOW&&state.activeSchool().equals(MagicSchool.SHADOW.id())
-                    &&!c.ambushSpent&&now-state.lastCombatTick()>=160&&SpellProgress.hostile(target))
-                multiplier*=PassiveRules.ambushMultiplier(MagicSchool.SHADOW,state.magic().passive(MagicSchool.SHADOW),
-                    target instanceof MobEntity mob?mob.getTarget()!=c.owner:!target.canSee(c.owner));
+            if(state!=null&&direct&&c.spec.school()==MagicSchool.METAL&&c.innateEligible(state))
+                pen+=PassiveRules.modifiers(MagicSchool.METAL,state.magic().passive(MagicSchool.METAL)).armorPenetration();
+            double damage=base*c.damageScale*multiplier, bonus=0;
+            if(state!=null&&direct&&c.spec.school()==MagicSchool.SHADOW&&c.innateEligible(state)
+                    &&!c.ambushSpent&&now-state.lastCombatTick()>=160&&SpellProgress.hostile(target)
+                    &&target instanceof MobEntity mob&&mob.getTarget()!=c.owner&&c.spec.slot()==1)
+                bonus=PassiveRules.ambushBonus(state.magic().passive(MagicSchool.SHADOW),now,true,damage);
             var attacker=ownerPresent?c.owner:null;
             var source=new SpellDamage(c.world,c.id,c.spec.school(),c.owner.getUuid(),attacker,attacker,pen,projectile);
             boolean shieldBefore=target.getAbsorptionAmount()>0||CombatConditions.has(target,CombatConditions.Kind.SHIELD);
             if(c.spec.school()==MagicSchool.SOUND&&shieldBefore&&now>=ledger.snapshot().reactionReadyAt())source.amplifyShield(1.5);
-            boolean success=base>0&&target.damage(source,(float)(base*c.damageScale*multiplier));
+            float before=target.getHealth();
+            boolean success=base>0&&target.damage(source,(float)(damage+bonus));
             if(!success)continue;
-            if(c.spec.school()==MagicSchool.SHADOW&&SpellProgress.hostile(target))c.ambushSpent=true;
+            boolean hpLost=target.getHealth()<before;
+            if(bonus>0&&hpLost){
+                c.ambushSpent=true;
+                ArcanaServer.update(c.owner,s->s.withMagic(s.magic().with(MagicSchool.SHADOW,PassiveRules.confirmAmbush(s.magic().passive(MagicSchool.SHADOW),now))));
+                c.world.spawnParticles(net.minecraft.particle.ParticleTypes.CRIT,target.getX(),target.getBodyY(.55),target.getZ(),4,.17,.21,.17,.02);
+            }
             applied.add(target);c.hitVictims.add(target.getUuid());SpellVisuals.impact(c,target);
             SpellProgress.confirm(c.world.getServer(),c.owner.getUuid(),c.id,c.spec.id(),target,false);
-            confirmChronoCast(c,target);
-            facts.add(new PassiveRules.Target(target.getUuid(),true,SpellProgress.hostile(target),false,SpellProgress.dummy(target),target.isInvulnerable(),wet,bio,!bio));
+            if(direct&&hpLost){
+                confirmChronoCast(c,target);
+                facts.add(new PassiveRules.Target(target.getUuid(),true,SpellProgress.hostile(target),false,SpellProgress.dummy(target),target.isInvulnerable(),wet,bio,!bio));
+            }
             var reaction=ElementalReactions.onHit(ledger,new ElementalReactions.Incoming(c.spec.school(),base*c.damageScale,
                 shieldBefore,c.spec.school()==MagicSchool.FIRE&&SpellFields.inBramble(c,target),
                 CombatConditions.has(target,CombatConditions.Kind.MAGNETIC),target instanceof BossControlTarget),now);
@@ -74,11 +85,21 @@ public final class SpellCombat {
             }
             if(applyHitEffects)effects(c,target);
         }
-        if(!facts.isEmpty()&&c.ownerPresent()&&ArcanaServer.stateOf(c.owner).activeSchool().equals(c.spec.school().id())){
-            var state=ArcanaServer.stateOf(c.owner);boolean first=c.spec.school().passiveType()!=MagicSchool.PassiveType.ACCUMULATION||!c.passiveProc;
-            var outcome=PassiveRules.onConfirmedHit(c.spec.school(),state.magic().passive(c.spec.school()),c.spec,facts,c.world.getServer().getOverworld().getTime(),c.owner.getHealth(),c.owner.getMaxHealth(),first);
-            if(ArcanaServer.update(c.owner,s->s.withMagic(s.magic().with(c.spec.school(),outcome.state()))))applyPassive(c,outcome.effects(),applied);
-            if(facts.stream().anyMatch(PassiveRules.Target::combatEligible))c.passiveProc=true;
+        if(!c.passiveProc&&!facts.isEmpty()&&c.ownerPresent()&&c.innateEligible(ArcanaServer.stateOf(c.owner))){
+            var state=ArcanaServer.stateOf(c.owner);
+            var chosen=facts.stream().filter(PassiveRules.Target::combatEligible)
+                .filter(t->c.spec.school()!=MagicSchool.POISON||(t.biological()&&!t.poisonImmune())).findFirst();
+            if(chosen.isPresent()){
+                c.passiveProc=true;
+                long now=c.world.getServer().getOverworld().getTime();
+                if(c.spec.school()==MagicSchool.POISON){
+                    applied.stream().filter(e->e.getUuid().equals(chosen.get().id())&&e.isAlive()).findFirst()
+                        .ifPresent(entity->SpellPassives.poisonHit(c,entity,now));
+                }
+                var outcome=PassiveRules.onConfirmedHit(c.spec.school(),state.magic().passive(c.spec.school()),c.spec,List.of(chosen.get()),now,c.owner.getHealth(),c.owner.getMaxHealth(),true);
+                if(ArcanaServer.update(c.owner,s->s.withMagic(s.magic().with(c.spec.school(),outcome.state()))))
+                    applyPassive(c,outcome.effects(),applied);
+            }
         }
         return applied;
     }
@@ -86,8 +107,8 @@ public final class SpellCombat {
         if(c.spec.school()!=MagicSchool.CHRONO||c.chronoSettled||!c.ownerPresent()||target.isInvulnerable()||target.getWorld()!=c.world||!SpellProgress.hostile(target))return;
         long now=c.world.getServer().getOverworld().getTime();
         var state=ArcanaServer.stateOf(c.owner);
-        if(!state.activeSchool().equals(MagicSchool.CHRONO.id()))return;
-        var outcome=PassiveRules.chronoCast(state.magic().passive(MagicSchool.CHRONO),c.spec,true,c.spec.cooldownTicks());
+        if(!c.innateEligible(state))return;
+        var outcome=PassiveRules.chronoCast(state.magic().passive(MagicSchool.CHRONO),c.spec,true,now,c.spec.cooldownTicks());
         var cds=new HashMap<>(state.cooldowns());
         for(var effect:outcome.effects())if(effect instanceof PassiveRules.CooldownRefund refund){
             // Do not shorten a newer cast of the same skill when an older effect lands.
@@ -112,16 +133,28 @@ public final class SpellCombat {
         }
         if(p.has("wet_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.WET,p.ticks("wet_ticks"),0,owner,c.spec.id(),c.id,false);
         if(p.has("burn_dps"))burn(c,target,p.value("burn_dps"),p.ticks("burn_ticks"));
-        if(p.has("bleed_dps"))EntityCombatStatuses.applySpell(target,StatusKey.BLEEDING,p.ticks("bleed_ticks"),p.value("bleed_dps")*c.damageScale*(target instanceof ServerPlayerEntity?.75:1),owner,c.spec.id(),c.id,!bio);
+        if(p.has("bleed_dps")){
+            int applied=EntityCombatStatuses.applySpell(target,StatusKey.BLEEDING,p.ticks("bleed_ticks"),p.value("bleed_dps")*c.damageScale*(target instanceof ServerPlayerEntity?.75:1),owner,c.spec.id(),c.id,!bio);
+            if(applied>0&&c.spec.school()==MagicSchool.BLOOD&&c.spec.slot()==1)AdvancedSpellPresentation.status(c,target,StatusKey.BLEEDING,-1);
+        }
         if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(p.shape())&&!p.id().equals("arcanaworld:plant_bramble_patch")){
             CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale*disrupt),(int)p.optional("slow_ticks",20));
+            if(c.spec.school()==MagicSchool.BLOOD&&c.spec.slot()==3)
+                AdvancedSpellPresentation.condition(c,target,CombatConditions.Kind.SLOW,-1);
             if(c.spec.school()==MagicSchool.WIND&&c.spec.slot()==2)
                 c.world.spawnParticles(net.minecraft.particle.ParticleTypes.CLOUD,target.getX(),target.getY()+.13,target.getZ(),3,.15,.10,.15,.007);
         }
-        if(p.has("armor_reduction")&&bio)EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),Math.min(.15,p.value("armor_reduction")*c.effectScale),owner,c.spec.id(),c.id,false);
+        if(p.has("armor_reduction")&&bio){
+            int applied=EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),Math.min(.15,p.value("armor_reduction")*c.effectScale),owner,c.spec.id(),c.id,false);
+            if(applied>0&&c.spec.school()==MagicSchool.SOUND)AdvancedSpellPresentation.status(c,target,StatusKey.ACID_CORROSION,-1);
+        }
         if(p.has("root_ticks")){
             int ticks=EntityCombatStatuses.applySpell(target,StatusKey.ROOTED,p.ticks("root_ticks"),0,owner,c.spec.id(),c.id,false);
             if(ticks>0&&c.spec.school()==MagicSchool.PLANT)TerrainSpells.rootBinding(c,target);
+            if(ticks>0&&c.spec.school()==MagicSchool.METAL)AdvancedSpellPresentation.status(c,target,StatusKey.ROOTED,0);
+            if(ticks>0&&c.spec.school()==MagicSchool.SHADOW){
+                AdvancedSpellPresentation.echo(c,target.getPos(),Vec3d.ZERO,new Vec3d(target.getWidth(),-4,0),Math.min(ticks,12));
+            }
         }
         if(p.has("freeze_ticks")){
             int ticks=EntityCombatStatuses.applySpell(target,StatusKey.FREEZE,p.ticks("freeze_ticks"),0,owner,c.spec.id(),c.id,false);
@@ -133,7 +166,9 @@ public final class SpellCombat {
         if(p.has("magnetic_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.MAGNETIC,0,p.ticks("magnetic_ticks"));
         if(p.has("entropy_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.ENTROPY_MARK,p.ticks("entropy_ticks"),.1,owner,c.spec.id(),c.id,false);
         if(p.has("glowing_ticks"))target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING,p.ticks("glowing_ticks"),0,false,false));
-        if(p.has("blind_ticks")&&target instanceof MobEntity)target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,p.ticks("blind_ticks"),0,false,false));
+        if(p.has("blind_ticks")&&target instanceof MobEntity&&target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,p.ticks("blind_ticks"),0,false,false))
+                &&c.spec.school()==MagicSchool.LIGHT)
+            AdvancedSpellPresentation.echo(c,target.getBoundingBox().getCenter(),Vec3d.ZERO,new Vec3d(target.getWidth(),-2,0),8);
         if(p.has("accuracy_reduction")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.ACCURACY,Math.min(1,p.value("accuracy_reduction")*c.effectScale),p.ticks("accuracy_ticks"));
         if(p.has("vision_reduction")&&!p.shape().equals("ECLIPSE")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,Math.min(1,p.value("vision_reduction")*c.effectScale),(int)p.optional("vision_ticks",20));
         if(p.has("push")){var away=c.spec.school()==MagicSchool.WATER&&p.shape().equals("WAVE")||c.spec.school()==MagicSchool.WIND&&c.spec.slot()==1
@@ -144,11 +179,16 @@ public final class SpellCombat {
             else CombatConditions.apply(target,c.id,CombatConditions.Kind.SUSPEND,0,p.ticks("suspend_ticks"));
             if(c.spec.school()==MagicSchool.WATER)SpellShapes.waterPrisonVisual(c,target);
         }
-        if(p.has("interrupt"))SpellRuntime.interrupt(target,CastLifecycle.Cause.SOUND_INTERRUPT);
+        if(p.has("interrupt")&&SpellRuntime.interrupt(target,CastLifecycle.Cause.SOUND_INTERRUPT)&&c.spec.school()==MagicSchool.SOUND)
+            AdvancedSpellPresentation.echo(c,target.getBoundingBox().getCenter(),Vec3d.ZERO,new Vec3d(target.getWidth(),-1,0),8);
         if(p.has("heal_on_hit")&&c.ownerPresent()&&!c.healed&&SpellProgress.hostile(target)&&!SpellProgress.dummy(target)){
             float hp=c.owner.getHealth();c.owner.heal((float)p.value("heal_on_hit"));c.healed=true;
             if(c.spec.school()==MagicSchool.PLANT&&c.owner.getHealth()>hp)
                 TerrainSpells.healingLeaf(c,target.getBoundingBox().getCenter(),c.owner.getBoundingBox().getCenter());
+            if(c.spec.school()==MagicSchool.BLOOD&&c.spec.slot()==4&&c.owner.getHealth()>hp){
+                var from=target.getBoundingBox().getCenter();var delta=c.owner.getBoundingBox().getCenter().subtract(from);
+                AdvancedSpellPresentation.echo(c,from,delta.normalize(),new Vec3d(.32,-1,delta.length()),11);
+            }
         }
     }
     public static void burn(SpellCast c,LivingEntity target,double dps,int ticks){
@@ -182,24 +222,50 @@ public final class SpellCombat {
                 float hp=ally.getHealth();ally.heal((float)heal);
                 if(c.spec.school()==MagicSchool.PLANT&&ally.getHealth()>hp)
                     TerrainSpells.healingLeaf(c,ally.getPos(),ally.getBoundingBox().getCenter().add(0,.8,0));
+                if(c.spec.school()==MagicSchool.LIGHT&&ally.getHealth()>hp)
+                    AdvancedSpellPresentation.echo(c,ally.getPos(),Vec3d.ZERO,new Vec3d(ally.getWidth(),0,0),10);
             }
             if(c.program.has("cleanse_burn"))cleanseTidalWave(ally);
             if(c.program.has("cleanse_one")){
                 var effect=ally.getStatusEffects().stream().filter(s->!s.getEffectType().value().isBeneficial())
                     .sorted(Comparator.comparing(s->s.getEffectType().getIdAsString())).findFirst();
                 if(effect.isPresent()){
-                    var type=effect.get().getEffectType();ally.removeStatusEffect(type);
+                    var type=effect.get().getEffectType();
+                    if(ally.removeStatusEffect(type)&&c.spec.school()==MagicSchool.LIGHT)
+                        AdvancedSpellPresentation.echo(c,ally.getPos(),Vec3d.ZERO,new Vec3d(ally.getWidth(),-1,0),9);
                     for(var key:StatusKey.values())if(ControlEffects.entry(key).equals(type))EntityCombatStatuses.ledger(ally).remove(key);
                 }else SpellLinks.cleanseEpidemic(ally);
             }
-            if(c.program.has("resistance"))CombatConditions.apply(ally,c.id,CombatConditions.Kind.RESISTANCE,c.program.value("resistance"),c.program.ticks("resistance_ticks"));
+            if(c.program.has("resistance")){
+                CombatConditions.apply(ally,c.id,CombatConditions.Kind.RESISTANCE,c.program.value("resistance"),c.program.ticks("resistance_ticks"));
+                if(c.spec.school()==MagicSchool.LIGHT)AdvancedSpellPresentation.echo(c,ally.getPos(),Vec3d.ZERO,new Vec3d(ally.getWidth(),-3,0),11);
+            }
         }
     }
     private static void applyPassive(SpellCast c,List<PassiveRules.Effect> effects,List<LivingEntity> victims){
         for(var effect:effects){
-            if(effect instanceof PassiveRules.Heal heal)c.owner.heal((float)heal.hp());
-            else if(effect instanceof PassiveRules.Shield shield)CombatConditions.apply(c.owner,c.id,CombatConditions.Kind.SHIELD,shield.hp(),shield.ticks());
-            else if(effect instanceof PassiveRules.DamageArc arc)for(var target:SkillTargets.sphere(c.world,c.owner.getPos(),arc.radius(),arc.maxTargets(),e->valid(c,e)&&SpellProgress.hostile(e)))raw(c,target,c.spec.school(),arc.damage());
+            if(effect instanceof PassiveRules.Heal heal){
+                float before=c.owner.getHealth();c.owner.heal((float)heal.hp());float after=c.owner.getHealth();
+                if(after>before&&c.spec.school()==MagicSchool.BLOOD){
+                    long now=c.world.getServer().getOverworld().getTime();
+                    ArcanaServer.update(c.owner,s->s.withMagic(s.magic().with(MagicSchool.BLOOD,
+                        PassiveRules.confirmBloodHeal(s.magic().passive(MagicSchool.BLOOD),now,before,after))));
+                    c.world.spawnParticles(net.minecraft.particle.ParticleTypes.CRIMSON_SPORE,c.owner.getX(),c.owner.getBodyY(.70),c.owner.getZ(),6,.19,.20,.19,.03);
+                }
+            }else if(effect instanceof PassiveRules.Shield shield)
+                CombatConditions.apply(c.owner,SpellPassives.innateKey(c.owner,c.spec.school()),CombatConditions.Kind.SHIELD,shield.hp(),shield.ticks());
+            else if(effect instanceof PassiveRules.DamageArc arc){
+                var main=victims.stream().filter(v->v.getUuid().equals(arc.primary())).findFirst();
+                if(main.isPresent()){
+                    var at=main.get().getBoundingBox().getCenter();
+                    for(var target:SkillTargets.sphere(c.world,at,arc.radius(),arc.maxTargets(),e->valid(c,e)&&SpellProgress.hostile(e)
+                            &&e!=main.get()&&SpellShapes.unobstructed(c,at,e))){
+                        raw(c,target,c.spec.school(),arc.damage());
+                        if(c.spec.school()==MagicSchool.LIGHTNING)c.world.spawnParticles(net.minecraft.particle.ParticleTypes.ELECTRIC_SPARK,
+                            target.getX(),target.getBodyY(.62),target.getZ(),5,.20,.19,.20,.021);
+                    }
+                }
+            }
             else for(var target:victims){
                 if(effect instanceof PassiveRules.Burn burn&&burn.target().equals(target.getUuid()))EntityCombatStatuses.applySpell(target,StatusKey.BURN,burn.ticks(),burn.dps(),c.owner.getUuid(),c.spec.id(),c.id,false);
                 if(effect instanceof PassiveRules.Poison poison&&poison.target().equals(target.getUuid()))SpellAilments.poison(c,target,poison.dps(),poison.ticks());

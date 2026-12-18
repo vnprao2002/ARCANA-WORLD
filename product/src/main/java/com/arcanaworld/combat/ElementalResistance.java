@@ -11,16 +11,17 @@ import net.minecraft.util.Identifier;
 public interface ElementalResistance {
     double incomingMultiplier(String school);
     static float scale(LivingEntity target,DamageSource source,float damage) {
-        if(!(target instanceof ElementalResistance resistance))return damage;
-        if(source.isIn(DamageTypeTags.IS_FIRE))return (float)(damage*resistance.incomingMultiplier("fire"));
+        var resistance=target instanceof ElementalResistance adapter?adapter:null;
         var key=source.getTypeRegistryEntry().getKey();
         if(key.isPresent()){
             var id=key.get().getValue();String path=id.getPath();
             if(id.getNamespace().equals("arcanaworld")&&path.endsWith("_magic")){
                 String school=path.substring(0,path.length()-6);
-                return (float)(damage*resistance.incomingMultiplier(school));
+                double factor=resistance==null?1:resistance.incomingMultiplier(school);
+                if(!target.getWorld().isClient&&EntityCombatStatuses.has(target,StatusKey.ENTROPY_MARK))factor+=.10;
+                return (float)(damage*factor);
             }
         }
-        return damage;
+        return resistance!=null&&source.isIn(DamageTypeTags.IS_FIRE)?(float)(damage*resistance.incomingMultiplier("fire")):damage;
     }
 }

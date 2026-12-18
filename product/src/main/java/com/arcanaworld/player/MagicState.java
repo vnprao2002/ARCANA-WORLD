@@ -18,9 +18,9 @@ public record MagicState(long schoolSwitchReadyAt,Map<MagicSchool,PassiveState> 
     public MagicState withRescue(long deadline){return new MagicState(schoolSwitchReadyAt,passives,deadline);}
     public MagicState switchSchool(MagicSchool previous,long now){
         if(now<schoolSwitchReadyAt)throw new IllegalStateException("School switch cooldown");
-        var old=passive(previous).resetStance();
-        if(previous.passiveType()==MagicSchool.PassiveType.ACCUMULATION&&old.outOfCombatSince()<0)
-            old=new PassiveState(old.cooldownEnd(),old.stanceCooldownEnd(),old.alternate(),old.charge(),now,old.lastDecay(),old.entropyCycle());
+        var old=passive(previous).death(); // Reset stance/stacks without changing persisted cooldown or entropy face.
+        if(previous==MagicSchool.CHRONO)
+            old=new PassiveState(old.cooldownEnd(),0,false,0,-1,0,old.entropyCycle());
         var next=with(previous,old);return new MagicState(Math.addExact(now,10),next.passives,rescueUntil);
     }
     public MagicState death(){var next=new EnumMap<MagicSchool,PassiveState>(MagicSchool.class);passives.forEach((school,state)->next.put(school,state.death()));return new MagicState(schoolSwitchReadyAt,next,rescueUntil);}

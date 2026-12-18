@@ -93,6 +93,13 @@ public final class TemporaryConstructs {
                         Vec3d.ofBottomCenter(pos),c.direction,new Vec3d(1,1,1),12);
             }
         }
+        if(!wall&&c.spec.school()==MagicSchool.CHAOS){
+            for(var entry:prepared){
+                var pos=BlockPos.fromLong(entry.position);
+                if(c.world.getBlockEntity(pos) instanceof TemporaryConstructEntity)
+                    AdvancedSpellPresentation.echo(c,Vec3d.ofBottomCenter(pos),Vec3d.ZERO,new Vec3d(1,1,1),14);
+            }
+        }
         wallContact(c,contacts);
         return true;
     }

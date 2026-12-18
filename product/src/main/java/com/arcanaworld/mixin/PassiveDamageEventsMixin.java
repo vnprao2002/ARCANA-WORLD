@@ -21,8 +21,15 @@ abstract class PassiveDamageEventsMixin {
     }
     @Inject(method="damage",at=@At("HEAD"))
     private void arcanaworld$before(DamageSource source,float amount,CallbackInfoReturnable<Boolean> ci,@Share("arcanaHealthBefore") LocalFloatRef health){health.set(((LivingEntity)(Object)this).getHealth());}
+    @com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method="damage",
+        at=@At(value="INVOKE",target="Lnet/minecraft/entity/LivingEntity;takeKnockback(DDD)V"))
+    private void arcanaworld$nativeHitKnockback(LivingEntity target,double strength,double x,double z,
+            com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> vanilla,DamageSource source,float amount){
+        vanilla.call(target,SpellPassives.enemyKnockback(target,source,strength),x,z);
+    }
     @Inject(method="damage",at=@At("RETURN"))
     private void arcanaworld$after(DamageSource source,float amount,CallbackInfoReturnable<Boolean> ci,@Share("arcanaHealthBefore") LocalFloatRef health){
+        SpellPassives.finishDamage((LivingEntity)(Object)this,source);
         if(ci.getReturnValue()&&(Object)this instanceof ServerPlayerEntity p)SpellPassives.afterEnemyDamage(p,source,health.get(),p.getHealth());
     }
     @Inject(method="getAttackDistanceScalingFactor",at=@At("RETURN"),cancellable=true)

@@ -16,7 +16,7 @@ public final class SpellCast {
     public final SpellProgram program;
     public final double damageScale,projectileSpeed,effectScale,utilityScale;
     public final int paidMana;
-    public final long start;
+    public final long start,schoolEpoch;
     public final CastLifecycle lifecycle;
     public Vec3d origin,direction,point;
     public final Set<UUID> impactVisuals=new HashSet<>();
@@ -25,7 +25,9 @@ public final class SpellCast {
     public boolean masteryHit,passiveProc,chronoSettled,ambushSpent,healed,ended;
     public SpellCast(ServerPlayerEntity owner,SpellSpec spec,SpellProgram program,Vec3d aim,Vec3d target,int paid,int cooldown,long now){
         this.owner=owner;world=owner.getServerWorld();this.spec=spec;this.program=program;paidMana=paid;start=now;
-        var mastery=com.arcanaworld.player.ArcanaServer.stateOf(owner).schools().get(spec.school().id()).mastery().mastery();
+        var state=com.arcanaworld.player.ArcanaServer.stateOf(owner);
+        schoolEpoch=state.magic().schoolSwitchReadyAt();
+        var mastery=state.schools().get(spec.school().id()).mastery().mastery();
         damageScale=1+mastery.damageBonus();
         projectileSpeed=1+.12*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.CONTROL).count();
         effectScale=1+.08*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.OFFENSIVE).count();
@@ -43,5 +45,8 @@ public final class SpellCast {
     }
     public boolean claim(int phase,LivingEntity target){return pulses.computeIfAbsent(phase,k->new CastHitLedger(id,program.targets())).claim(0,target.getUuid());}
     public boolean ownerPresent(){return owner.isAlive()&&!owner.isRemoved()&&owner.getWorld()==world&&world.getServer().getPlayerManager().getPlayer(owner.getUuid())==owner;}
+    public boolean innateEligible(com.arcanaworld.player.PlayerArcana state){
+        return state.activeSchool().equals(spec.school().id())&&state.magic().schoolSwitchReadyAt()==schoolEpoch;
+    }
     public double parameter(String key,double absent){return program.optional(key,absent);}
 }

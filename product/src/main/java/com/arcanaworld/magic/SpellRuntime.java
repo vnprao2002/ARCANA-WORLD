@@ -40,7 +40,7 @@ public final class SpellRuntime {
         if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.castFeedback(player,intent.slot()+1,"GROUNDED");return;}
         if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.castFeedback(player,intent.slot()+1,"ROOTED");return;}
         if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.castFeedback(player,intent.slot()+1,"COOLDOWN");return;}
-        int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),program.shape().equals("SWAP")));
+        int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),teleportsCaster(program)));
         if(state.mana()<cost){ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_FAILED_INSUFFICIENT_MANA");return;}
         Vec3d point;
         if(intent.target().isPresent()){
@@ -86,7 +86,15 @@ public final class SpellRuntime {
         }
         if(spec.castTicks()>0&&TerrainSpells.usesTerrainArt(spec.school()))
             SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,TerrainSpells.windupPoint(cast),spec.castTicks());
+        if(spec.castTicks()>0&&AdvancedSpellPresentation.owns(cast)&&cast.lifecycle.mode()!=CastLifecycle.Mode.SKYFALL)
+            AdvancedSpellPresentation.frame(cast,SpellVisualPayload.TELEGRAPH,AdvancedSpellPresentation.origin(cast,true),spec.castTicks());
         if(spec.castTicks()==0)release(cast,now);
+    }
+    public static void soundBarrierMitigated(LivingEntity target,net.minecraft.entity.damage.DamageSource source){
+        AdvancedSpellPresentation.domeMitigated(target,source);
+    }
+    public static boolean teleportsCaster(SpellProgram program){
+        return program.shape().equals("SWAP")||program.shape().equals("BLINK");
     }
     private static void release(SpellCast c,long now){
         if(!c.lifecycle.release(now))return;
@@ -100,14 +108,15 @@ public final class SpellRuntime {
         SpellShapes.execute(c);if(c.lifecycle.mode()!=CastLifecycle.Mode.SEQUENTIAL)c.lifecycle.finishEmission();
         ArcanaServer.castFeedback(c.owner,c.spec.slot(),"CAST_RELEASED");
     }
-    public static void interrupt(LivingEntity actor,CastLifecycle.Cause cause){
-        if(!(actor instanceof ServerPlayerEntity player))return;var c=PENDING.get(player.getUuid());if(c==null)return;
+    public static boolean interrupt(LivingEntity actor,CastLifecycle.Cause cause){
+        if(!(actor instanceof ServerPlayerEntity player))return false;var c=PENDING.get(player.getUuid());if(c==null)return false;
         var outcome=c.lifecycle.interrupt(cause,now(player));
         if(outcome.cancelled()){
             ArcanaServer.update(player,s->{var cds=new HashMap<>(s.cooldowns());cds.put(c.spec.id(),outcome.cooldownEnd());
                 return s.with(Math.min(PlayerArcana.maximumMana(s.coreRealm()),s.mana()+outcome.manaRefund()),cds,s.schools(),s.lastCombatTick(),s.regenBlockedUntil());});
             SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);PENDING.remove(player.getUuid());ArcanaServer.castFeedback(player,c.spec.slot(),"INTERRUPTED");
         }
+        return outcome.cancelled();
     }
     public static Vec3d targetPoint(ServerPlayerEntity player,double range){
         var world=player.getServerWorld();var start=player.getEyePos();var direction=player.getRotationVec(1);double loaded=0;
@@ -128,13 +137,13 @@ public final class SpellRuntime {
                 if(c.lifecycle.phase()==CastLifecycle.Phase.STARTUP&&time>=c.lifecycle.releaseAt())release(c,time);
                 if(c.lifecycle.phase()==CastLifecycle.Phase.COMPLETE||c.lifecycle.phase()==CastLifecycle.Phase.CANCELLED)PENDING.remove(c.owner.getUuid());
             }
-            SpellTasks.tick();SpellAilments.tick();SpellLinks.tick();
+            SpellTasks.tick();SpellFields.nativeProjectiles();SpellAilments.tick();SpellLinks.tick();
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((entity,source)->{interrupt(entity,CastLifecycle.Cause.DEATH);if(entity instanceof ServerPlayerEntity p)SpellTasks.cleanup(p.getUuid());});
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->{interrupt(handler.player,CastLifecycle.Cause.DISCONNECT);SpellTasks.cleanup(handler.player.getUuid());INTENTS.remove(handler.player.getUuid());TemporaryConstructs.restoreOwner(handler.player.getUuid());});
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player,origin,destination)->{interrupt(player,CastLifecycle.Cause.DIMENSION);SpellTasks.cleanup(player.getUuid());TemporaryConstructs.restoreOwner(player.getUuid());});
         ServerLifecycleEvents.SERVER_STOPPING.register(server->{SpellTasks.stop();TemporaryConstructs.restoreLoaded();});
-        ServerLifecycleEvents.SERVER_STOPPED.register(server->{PENDING.clear();INTENTS.clear();SpellFields.clear();SpellLinks.clear();SpellAilments.clear();});
+        ServerLifecycleEvents.SERVER_STOPPED.register(server->{PENDING.clear();INTENTS.clear();SpellFields.clear();SpellLinks.clear();SpellAilments.clear();AdvancedSpellPresentation.clear();});
         TemporaryConstructs.register();
         SpellLinks.register();
     }

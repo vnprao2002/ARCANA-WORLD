@@ -10,6 +10,8 @@ public final class SpellFields {
     private record Field(SpellCast cast,Vec3d center,double radius,long end,boolean temporal){}
     private record Bramble(SpellCast cast,OrientedBox volume,long end){}
     private static final List<Field> FIELDS=new ArrayList<>();
+    private static final Set<net.minecraft.entity.projectile.PersistentProjectileEntity> SLOWED=
+        Collections.newSetFromMap(new WeakHashMap<>());
     private static final List<Bramble> BRAMBLES=new ArrayList<>();
     private SpellFields(){}
     public static void add(SpellCast c,Vec3d center,double radius,int duration,boolean temporal){FIELDS.add(new Field(c,center,radius,c.world.getServer().getOverworld().getTime()+duration,temporal));}
@@ -36,6 +38,39 @@ public final class SpellFields {
         prune();
         return FIELDS.stream().filter(f->!f.temporal&&expected.equals(f.cast.id)&&f.cast.world==c.world&&allied(c,f.cast)&&point.squaredDistanceTo(f.center)<=f.radius*f.radius).map(f->f.cast.id).findFirst().orElse(null);
     }
+    /** Native arrows/tridents keep their normal aerodynamic drag. Scale once upon entry/exit. */
+    static void nativeProjectiles(){
+        prune();
+        var current=Collections.newSetFromMap(new IdentityHashMap<net.minecraft.entity.projectile.PersistentProjectileEntity,Boolean>());
+        var pulled=Collections.newSetFromMap(new IdentityHashMap<net.minecraft.entity.projectile.PersistentProjectileEntity,Boolean>());
+        for(var f:FIELDS){
+            boolean attraction=f.cast.program.optional("projectile_attraction",0)>0;
+            if(!f.temporal&&!attraction)continue;
+            var test=new net.minecraft.util.math.Box(f.center,f.center).expand(f.radius);
+            var local=f.cast.world.getEntitiesByClass(net.minecraft.entity.projectile.PersistentProjectileEntity.class,test,p->
+                !p.isRemoved()&&!((com.arcanaworld.mixin.ProjectileGroundAccessor)p).arcanaworld$inGround()
+                &&p.squaredDistanceTo(f.center)<=f.radius*f.radius);
+            for(var p:local.stream().sorted(Comparator.comparingDouble(e->e.squaredDistanceTo(f.center))).limit(24).toList()){
+                if(f.temporal&&p.getOwner()!=f.cast.owner&&(!(p.getOwner() instanceof LivingEntity owner)||!owner.isTeammate(f.cast.owner)))current.add(p);
+                if(attraction&&pulled.add(p)){
+                    var prev=p.getVelocity();double speed=prev.length();
+                    if(speed>.05){
+                        var steer=prev.normalize().lerp(f.center.subtract(p.getPos()).normalize(),.075).normalize();
+                        p.setVelocity(steer.multiply(speed));p.velocityModified=true;
+                    }
+                }
+            }
+        }
+        for(var p:new ArrayList<>(SLOWED))if(!current.contains(p)){
+            SLOWED.remove(p);
+            if(!p.isRemoved()&&!((com.arcanaworld.mixin.ProjectileGroundAccessor)p).arcanaworld$inGround()){
+                p.setVelocity(p.getVelocity().multiply(2));p.velocityModified=true;
+            }
+        }
+        for(var p:current)if(SLOWED.add(p)){
+            p.setVelocity(p.getVelocity().multiply(.5));p.velocityModified=true;
+        }
+    }
     private static boolean allied(SpellCast a,SpellCast b){return a.owner.getUuid().equals(b.owner.getUuid())||a.owner.isTeammate(b.owner);}
-    public static void clear(){FIELDS.clear();BRAMBLES.clear();}
+    public static void clear(){FIELDS.clear();BRAMBLES.clear();nativeProjectiles();SLOWED.clear();}
 }

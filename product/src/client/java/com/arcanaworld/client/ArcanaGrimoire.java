@@ -43,6 +43,27 @@ final class ArcanaGrimoire extends ArcanaFrame {
         section(d,Text.translatable(passive));
         if(net.minecraft.client.resource.language.I18n.hasTranslation(passive+".details"))
             line(d,Text.translatable(passive+".details"),ArcanaTheme.LIGHT);
+        if(school.school().passiveType()==MagicSchool.PassiveType.STANCE)
+            line(d,Text.translatable("ui.arcanaworld.grimoire.innate_key",ArcanaPresentation.innateKey()),ArcanaTheme.GOLD);
+        var snapshot=ArcanaPresentation.stateSnapshot();
+        if(school.school().id().equals(ArcanaPresentation.activeSchool())){
+            for(var nbt:snapshot.getList("schools",net.minecraft.nbt.NbtElement.COMPOUND_TYPE)){
+                var row=(net.minecraft.nbt.NbtCompound)nbt;
+                if(!row.getString("id").equals(school.school().id()))continue;
+                long cool=row.getLong("passive_cooldown");
+                if(school.school().passiveType()==MagicSchool.PassiveType.STANCE&&school.school()!=MagicSchool.SOUND){
+                    String stance=passive+(row.getBoolean("stance_alternate")?".alternate":".default");
+                    line(d,Text.translatable(stance),ArcanaTheme.LIGHT);
+                    cool=Math.max(cool,row.getLong("stance_cooldown"));
+                }
+                if(school.school().passiveType()==MagicSchool.PassiveType.ACCUMULATION){
+                    int cap=school.school()==MagicSchool.LIGHTNING?4:school.school()==MagicSchool.CHRONO?2:3;
+                    line(d,Text.translatable("ui.arcanaworld.grimoire.innate_charge",row.getInt("passive_charge"),cap),ArcanaTheme.GOLD);
+                }
+                if(cool>0)line(d,Text.translatable("ui.arcanaworld.grimoire.innate_cooldown",seconds((int)Math.min(cool,Integer.MAX_VALUE))),ArcanaTheme.MUTED);
+                break;
+            }
+        }
         gap(2);
         for(var spec:school.skills()){
             String path=Identifier.of(spec.id()).getPath();

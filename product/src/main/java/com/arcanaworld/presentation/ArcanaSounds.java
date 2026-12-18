@@ -19,6 +19,7 @@ public final class ArcanaSounds {
         return Registry.register(Registries.SOUND_EVENT,id,SoundEvent.of(id));
     }
     public static void register() {
+        AdvancedSpellSounds.register();
         SPARK_RELEASE=register("skill.fire.spark_slash");
         SPARK_IMPACT=register("skill.fire.spark_slash.impact");
         VORTEX_RELEASE=register("skill.fire.vortex_release");

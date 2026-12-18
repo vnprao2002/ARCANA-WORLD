@@ -228,6 +228,18 @@ public final class ArcanaServer {
         var s=session(player);long now=clock(player.getServer());
         if(!admit(s.stanceIntents,now,2)||s.locked||s.state.activeSchool().isEmpty())return;
         var school=MagicSchool.byId(s.state.activeSchool());var mastery=s.state.schools().get(school.id()).mastery().mastery();
+        if(school==MagicSchool.SOUND){
+            var passive=s.state.magic().passive(school);
+            if(!player.isAlive()||player.isSpectator()||isCasting(player)||EntityCombatStatuses.hardControlled(player)
+                    ||now<passive.cooldownEnd()||s.state.mana()<12)return;
+            var updated=s.state.with(s.state.mana()-12,s.state.cooldowns(),s.state.schools(),s.state.lastCombatTick(),s.state.regenBlockedUntil())
+                .withMagic(s.state.magic().with(school,passive.cooldown(now+320).resetStance()));
+            if(s.commit(updated)){
+                SpellPassives.echoPulse(player);
+                s.result="SOUND_ECHO_PULSE";s.lastSync=-20;sync(player,now);
+            }
+            return;
+        }
         var result=PassiveRules.toggle(school,s.state.magic().passive(school),mastery,now,player.isAlive()&&!player.isSpectator(),isCasting(player),
             EntityCombatStatuses.hardControlled(player));
         if(result.isPresent()&&s.commit(s.state.withMagic(s.state.magic().with(school,result.get())))){
@@ -373,7 +385,7 @@ public final class ArcanaServer {
             row.putLong("mastery_exp",progress.mastery().mastery().experienceMilli());
             row.putLong("mastery_threshold",com.arcanaworld.progression.SchoolMastery.thresholdMilli(progress.mastery().mastery().level()));
             row.putLong("elemental_exp",progress.elementalExperienceMilli());row.putBoolean("stance_alternate",passive.alternate());
-            row.putInt("passive_charge",passive.charge());row.putLong("passive_cooldown",Math.max(0,passive.cooldownEnd()-now));
+            row.putInt("passive_charge",school==MagicSchool.LIGHTNING?passive.charge()/25:passive.charge());row.putLong("passive_cooldown",Math.max(0,passive.cooldownEnd()-now));
             row.putLong("stance_cooldown",Math.max(0,passive.stanceCooldownEnd()-now));
             var skillRows=new net.minecraft.nbt.NbtList();
             for(var spec:SkillResources.fullCatalog().schools().get(school).skills()){
@@ -381,7 +393,7 @@ public final class ArcanaServer {
                 skillRow.putBoolean("unlocked",spec.available(s.state.coreRealm(),progress.elementalRealm()));
                 skillRow.putInt("windup",spec.castTicks());
                 skillRow.putInt("mana_cost",com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()
-                    +PassiveRules.spatialManaReduction(school,spec.id().equals("arcanaworld:spatial_swap_matrix"))));
+                    +PassiveRules.spatialManaReduction(school,SpellRuntime.teleportsCaster(SkillResources.program(spec.id())))));
                 skillRow.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault(spec.id(),0L)-now));skillRows.add(skillRow);
             }
             row.put("skills",skillRows);schoolRows.add(row);

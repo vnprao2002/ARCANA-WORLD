@@ -12,6 +12,8 @@ import net.minecraft.world.RaycastContext;
 /** Terrain-aligned attacks and presentation tied to confirmed geometry/outcomes. */
 final class TerrainSpells {
     private static final double DASH_STEP=.50;
+    private static final Map<UUID,UUID> DASHING=new HashMap<>();
+    static boolean isDashing(UUID player){return DASHING.containsKey(player);}
     private TerrainSpells(){}
     static boolean usesTerrainArt(MagicSchool school){
         return school==MagicSchool.EARTH||school==MagicSchool.WIND||school==MagicSchool.PLANT;
@@ -69,8 +71,9 @@ final class TerrainSpells {
         var direction=SpellShapes.flat(c);double range=c.program.value("range");
         double width=c.program.value("width"),height=c.program.value("height");
         var live=new Vec3d[]{c.owner.getPos()};var id=UUID.randomUUID();var left=new double[]{range};var started=new boolean[]{false};
+        DASHING.put(c.owner.getUuid(),id);
         SpellTasks.add(c,SpellTasks.Kind.GENERAL,age->{
-            if(age>Math.ceil(range/DASH_STEP)||!c.ownerPresent()||!ArcanaServer.storageAvailable(c.owner)
+            if(!id.equals(DASHING.get(c.owner.getUuid()))||age>Math.ceil(range/DASH_STEP)||!c.ownerPresent()||!ArcanaServer.storageAvailable(c.owner)
                     ||EntityCombatStatuses.hardControlled(c.owner)||EntityCombatStatuses.has(c.owner,StatusKey.ROOTED)
                     ||EntityCombatStatuses.has(c.owner,StatusKey.GROUNDED))return false;
             // A knockback/teleport during the dash cannot turn the intervening gap into hit area.
@@ -94,7 +97,10 @@ final class TerrainSpells {
             SpellCombat.hitMany(c,SkillTargets.oriented(c.world,swept,c.program.targets(),e->SpellCombat.valid(c,e)
                 &&SpellShapes.unobstructed(c,from.add(0,height*.55,0),e)),c.program.value("damage"),0,false);
             return result.continueAfterContact();
-        },natural->{if(started[0])SpellVisuals.send(c,id,SpellVisualPayload.END,live[0],direction,Vec3d.ZERO,0);});
+        },natural->{
+            DASHING.remove(c.owner.getUuid(),id);
+            if(started[0])SpellVisuals.send(c,id,SpellVisualPayload.END,live[0],direction,Vec3d.ZERO,0);
+        });
     }
     static void splitTyphoon(SpellCast c,Vec3d center){
         var p=c.program;int count=p.ticks("children"),duration=p.ticks("duration");

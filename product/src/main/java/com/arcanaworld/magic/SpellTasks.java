@@ -67,7 +67,10 @@ public final class SpellTasks {
                 }
             }
             if(contacts.size()>=maximumContacts)return false;position[0]=b;
-            if(age%2==0)SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,direction,dimensions,100-age);
+            if(age%2==0){
+                var heading=b.subtract(a).normalize();
+                SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,heading.lengthSquared()==0?direction:heading,dimensions,100-age);
+            }
             return !stopped&&!frame.get().finalSegment();
         },natural->{SpellVisuals.send(c,instance,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0);if(natural&&!discarded[0])finish.accept(position[0]);});
     }
@@ -95,13 +98,16 @@ public final class SpellTasks {
             return true;
         },natural->SpellVisuals.send(c,visualId,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0));
     }
-    public static void force(SpellCast c,LivingEntity target,Vec3d displacement){
-        final Vec3d[] remaining={displacement};add(c,Kind.GENERAL,age->{
+    public static void force(SpellCast c,LivingEntity target,Vec3d displacement){force(c,target,displacement,travel->{});}
+    public static void force(SpellCast c,LivingEntity target,Vec3d displacement,Consumer<Vec3d> actual){
+        final Vec3d[] remaining={displacement};final Vec3d[] travelled={Vec3d.ZERO};
+        add(c,Kind.GENERAL,age->{
             if(!target.isAlive()||target.getWorld()!=c.world||age>=20||remaining[0].lengthSquared()<1e-6)return false;
             var step=remaining[0].multiply(Math.min(1,.5/remaining[0].length()));var before=target.getPos();
             target.move(net.minecraft.entity.MovementType.SELF,step);target.velocityModified=true;
-            remaining[0]=remaining[0].subtract(target.getPos().subtract(before));return target.getPos().squaredDistanceTo(before)>1e-8;
-        },natural->{});
+            var stepDone=target.getPos().subtract(before);travelled[0]=travelled[0].add(stepDone);
+            remaining[0]=remaining[0].subtract(stepDone);return stepDone.lengthSquared()>1e-8;
+        },natural->{if(natural&&target.isAlive()&&target.getWorld()==c.world)actual.accept(travelled[0]);});
     }
     public static void tick(){for(var task:new ArrayList<>(ACTIVE)){
         if(task.ended)continue;

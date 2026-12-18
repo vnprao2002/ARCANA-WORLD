@@ -42,6 +42,7 @@ public final class ArcanaPresentation {
         if(slot<1||slot>4||SKILL_KEYS[slot-1].isUnbound())return "–";
         return SKILL_KEYS[slot-1].getBoundKeyLocalizedText().getString();
     }
+    static String innateKey(){return stance==null||stance.isUnbound()?"–":stance.getBoundKeyLocalizedText().getString();}
     public static void confirmedSpellHit(){SPELL_HUD.hit(ticks);}
     private static long ticks, flashUntil, failureTick=Long.MIN_VALUE;
     private static Identifier dimension;
@@ -67,7 +68,7 @@ public final class ArcanaPresentation {
             i==0?GLFW.GLFW_KEY_R:GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         SKILL_KEYS[0]=cast;System.arraycopy(otherCasts,0,SKILL_KEYS,1,otherCasts.length);
         skillBook=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.skill_interface",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
-        stance=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.toggle_passive_stance",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
+        stance=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.toggle_passive_stance",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_V,"category.arcanaworld.skills"));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSyncPayload.ID,(payload,context)->context.client().execute(()->{
             state.copyFrom(payload.delta());SPELL_HUD.update(state,ticks); long failure=state.getLong("failure_tick");
             var local=context.client().player;

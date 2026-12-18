@@ -95,19 +95,26 @@ class MagicMechanicsTest {
         assertEquals(10.5,total,1e-9);
         assertEquals(0,TimedDamage.pulseTicks(101,100));
     }
-    @Test void chronoRefundWaitsForCombatAndNeverShortensAnUltimate(){
-        var spec=catalog().skill("arcanaworld:chrono_velocity_arrow");
+    @Test void chronoRefundUsesDifferentOrdinarySlotsAndIgnoresUltimateAndMiss() {
+        var one=catalog().skill("arcanaworld:chrono_velocity_arrow");
+        var two=catalog().skill("arcanaworld:chrono_deceleration_zone");
+        var three=catalog().skill("arcanaworld:chrono_paradox_reversal");
         var ultimate=catalog().skill("arcanaworld:chrono_absolute_stasis");
         var state=PassiveState.fresh();
-        assertEquals(0,PassiveRules.chronoCast(state,spec,false,20).state().charge());
-        for(int i=0;i<3;i++)state=PassiveRules.chronoCast(state,spec,true,20).state();
-        assertEquals(3,state.charge());
-        var ult=PassiveRules.chronoCast(state,ultimate,true,1500);
-        assertEquals(3,ult.state().charge());
+        assertEquals(0,PassiveRules.chronoCast(state,one,false,10,20).state().charge());
+        state=PassiveRules.chronoCast(state,one,true,20,20).state();
+        assertEquals(1,state.charge());
+        assertEquals(state,PassiveRules.chronoCast(state,one,true,30,20).state());
+        state=PassiveRules.chronoCast(state,two,true,40,200).state();
+        assertEquals(2,state.charge());
+        var ult=PassiveRules.chronoCast(state,ultimate,true,60,1500);
+        assertEquals(state,ult.state());
         assertTrue(ult.effects().isEmpty());
-        var refund=PassiveRules.chronoCast(ult.state(),spec,true,20);
+        var refund=PassiveRules.chronoCast(state,three,true,70,three.cooldownTicks());
         assertEquals(0,refund.state().charge());
-        assertEquals(List.of(new PassiveRules.CooldownRefund(2)),refund.effects());
+        assertEquals(370,refund.state().cooldownEnd());
+        assertEquals(List.of(new PassiveRules.CooldownRefund(Math.min(40,three.cooldownTicks()/10))),refund.effects());
+        assertEquals(refund.state(),PassiveRules.chronoCast(refund.state(),one,true,369,20).state());
     }
     @Test void epidemicUsesPostApplicationHealthAndCannotDetonateAfterExpiry(){
         var mark=new EpidemicMark(35,7.5,40);
