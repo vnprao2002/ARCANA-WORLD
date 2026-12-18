@@ -75,7 +75,7 @@
       "id": "arcanaworld:water",
       "tier": 1,
       "passive_id": "arcanaworld:water_tidal_response",
-      "passive_architecture": "CONDITIONAL",
+      "passive_architecture": "ALWAYS",
       "skills": [
         {
           "id": "arcanaworld:water_jet_needle",

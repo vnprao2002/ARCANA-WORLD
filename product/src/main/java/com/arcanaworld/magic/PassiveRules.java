@@ -36,6 +36,7 @@ public final class PassiveRules {
             school==MagicSchool.SOUND&&state.alternate()?1.15:1,
             school==MagicSchool.SOUND&&!state.alternate()?12:0);
     }
+    public static boolean blocksBurn(MagicSchool school){return school==MagicSchool.WATER;}
     public static double spatialManaReduction(MagicSchool activeSchool,boolean spellTeleports){return activeSchool==MagicSchool.SPATIAL&&spellTeleports?.05:0;}
     public static double ambushMultiplier(MagicSchool activeSchool,PassiveState state,boolean undetectedFirstAttack){
         return activeSchool==MagicSchool.SHADOW&&state.alternate()&&undetectedFirstAttack?1.12:1;
@@ -56,10 +57,6 @@ public final class PassiveRules {
         if(school==MagicSchool.POISON)for(var target:valid)if(target.biological&&!target.poisonImmune)effects.add(new Poison(target.id,.5,60));
         boolean eligible=targets.stream().anyMatch(Target::combatEligible);
         if(!eligible||!firstQualifiedHitForCast)return new Outcome(state,effects);
-        if(school==MagicSchool.WATER&&now>=state.cooldownEnd()){
-            var wet=targets.stream().filter(Target::combatEligible).filter(Target::wet).limit(4).toList();
-            if(!wet.isEmpty()){for(var target:wet){effects.add(new Push(target.id,1.5));effects.add(new Slow(target.id,.20,30));}state=state.cooldown(now+160);}
-        }
         if(school==MagicSchool.BLOOD&&health<maxHealth*.30&&now>=state.cooldownEnd()){
             effects.add(new Heal(2));state=state.cooldown(now+400);
         }
@@ -86,9 +83,9 @@ public final class PassiveRules {
         var effects=new ArrayList<Effect>();if(now<state.cooldownEnd())return new Outcome(state,effects);
         if(school==MagicSchool.EARTH&&groundedForTicks>=30&&!defendingSkillActive){
             effects.add(new Reduction(.12,50));effects.add(new KnockbackReduction(.30,50));state=state.cooldown(now+280);
-        }else if(school==MagicSchool.ICE&&melee&&attacker!=null){effects.add(new Slow(attacker,.10,30));state=state.cooldown(now+160);}
-        else if(school==MagicSchool.PLANT&&after>0&&before>=maxHealth*.35&&after<maxHealth*.35){
-            effects.add(new Shield(maxHealth*.05,80));state=state.cooldown(now+900);
+        }else if(school==MagicSchool.ICE&&melee&&attacker!=null){effects.add(new Slow(attacker,.15,30));state=state.cooldown(now+180);}
+        else if(school==MagicSchool.PLANT&&after>0&&before>maxHealth*.35&&after<=maxHealth*.35){
+            effects.add(new Shield(maxHealth*.06,80));state=state.cooldown(now+800);
         }
         return new Outcome(state,effects);
     }

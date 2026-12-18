@@ -39,7 +39,10 @@ final class ArcanaGrimoire extends ArcanaFrame {
         var school=catalog.schools().get(school());
         line(d,ui("grimoire.page",index+1,MagicSchool.values().length,school.school().tier()),ArcanaTheme.GOLD);
         line(d,ui("grimoire.read_only"),ArcanaTheme.MUTED);
-        section(d,Text.translatable("passive."+school.passiveId().replace(':','.')));
+        String passive="passive."+school.passiveId().replace(':','.');
+        section(d,Text.translatable(passive));
+        if(net.minecraft.client.resource.language.I18n.hasTranslation(passive+".details"))
+            line(d,Text.translatable(passive+".details"),ArcanaTheme.LIGHT);
         gap(2);
         for(var spec:school.skills()){
             String path=Identifier.of(spec.id()).getPath();

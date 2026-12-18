@@ -13,6 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 abstract class PassiveDamageEventsMixin {
+    @Inject(method="damage",at=@At("HEAD"),cancellable=true)
+    private void arcanaworld$blockPeriodicFire(DamageSource source,float amount,CallbackInfoReturnable<Boolean> ci){
+        // ON_FIRE is vanilla burning over time; IN_FIRE and LAVA remain dangerous.
+        if(source.isOf(net.minecraft.entity.damage.DamageTypes.ON_FIRE)&&SpellPassives.blocksBurn((LivingEntity)(Object)this))
+            ci.setReturnValue(false);
+    }
     @Inject(method="damage",at=@At("HEAD"))
     private void arcanaworld$before(DamageSource source,float amount,CallbackInfoReturnable<Boolean> ci,@Share("arcanaHealthBefore") LocalFloatRef health){health.set(((LivingEntity)(Object)this).getHealth());}
     @Inject(method="damage",at=@At("RETURN"))

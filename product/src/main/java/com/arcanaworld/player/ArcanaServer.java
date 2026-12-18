@@ -66,6 +66,14 @@ public final class ArcanaServer {
         if(!player.getServer().isOnThread())throw new IllegalStateException("Server thread required");
         return session(player).state;
     }
+    /** Status hooks must not load progress while reading player NBT or from a network thread. */
+    public static boolean hasLoadedSchool(ServerPlayerEntity player,MagicSchool school){
+        var server=player.getServer();
+        if(server==null||!server.isOnThread())return false;
+        var session=PLAYERS.get(player.getUuid());
+        return session!=null&&session.state.activeSchool().equals(school.id());
+    }
+    public static boolean isProcessingPeriodicDamage(){return processingDot;}
     public static boolean isCasting(ServerPlayerEntity player) { return session(player).pending!=null||SpellRuntime.isCasting(player); }
     public static void markCombat(ServerPlayerEntity player){combat(player);}
     public static void feedback(ServerPlayerEntity player,String result){
@@ -122,7 +130,7 @@ public final class ArcanaServer {
         ServerPlayNetworking.registerGlobalReceiver(CastIntentPayload.ID, (payload, context) -> context.server().execute(() -> cast(context.player(),payload)));
         ServerPlayNetworking.registerGlobalReceiver(SelectSchoolPayload.ID,(payload,context)->context.server().execute(()->selectSchool(context.player(),payload)));
         ServerPlayNetworking.registerGlobalReceiver(ToggleStancePayload.ID,(payload,context)->context.server().execute(()->toggleStance(context.player(),payload)));
-        ServerPlayConnectionEvents.JOIN.register((handler,sender,server) -> { session(handler.player); sync(handler.player,clock(server)); });
+        ServerPlayConnectionEvents.JOIN.register((handler,sender,server) -> { session(handler.player); SpellPassives.clearExistingBurn(handler.player); sync(handler.player,clock(server)); });
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> {
             var s=PLAYERS.remove(handler.player.getUuid()); if(s!=null) { s.pending=null; if(!s.locked)s.commit(s.state); }
         });
@@ -209,7 +217,12 @@ public final class ArcanaServer {
             reject(s,"INVALID_SCHOOL_SELECTION",now);return;}
         if(id.equals(s.state.activeSchool()))return;
         // Current Instant pending bridge is cancelled before the active-school state changes.
-        SpellRuntime.interrupt(player,CastLifecycle.Cause.SCHOOL_SWITCH);s.pending=null;if(s.commit(s.state.selectSchool(id,now))){s.result="SCHOOL_SELECTED";s.lastSync=-20;sync(player,now);}
+        String previous=s.state.activeSchool();
+        SpellRuntime.interrupt(player,CastLifecycle.Cause.SCHOOL_SWITCH);s.pending=null;
+        if(s.commit(s.state.selectSchool(id,now))){
+            SpellPassives.onSchoolChanged(player,previous);
+            s.result="SCHOOL_SELECTED";s.lastSync=-20;sync(player,now);
+        }
     }
     private static void toggleStance(ServerPlayerEntity player,ToggleStancePayload payload){
         var s=session(player);long now=clock(player.getServer());

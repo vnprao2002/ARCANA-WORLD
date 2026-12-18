@@ -17,6 +17,7 @@ import net.minecraft.util.math.BlockPos;
 public final class SpellPassives {
     private static final Identifier MOVE=Identifier.of("arcanaworld","passive_move"),KNOCKBACK=Identifier.of("arcanaworld","passive_knockback");
     private static final Map<UUID,Long> GROUND_SINCE=new HashMap<>();
+    private static final Map<ServerPlayerEntity,Long> LAST_STEAM=new WeakHashMap<>();
     private static final Map<UUID,String> CLIENT_SCHOOL=new HashMap<>();
     private static final Map<UUID,Boolean> CLIENT_ALTERNATE=new HashMap<>();
     private static final Map<UUID,int[]> ECHO_TARGETS=new HashMap<>();
@@ -28,6 +29,32 @@ public final class SpellPassives {
     private static boolean alternate(LivingEntity entity){return entity instanceof ServerPlayerEntity p?ArcanaServer.stateOf(p).magic().passive(MagicSchool.byId(active(p))).alternate():CLIENT_ALTERNATE.getOrDefault(entity.getUuid(),false);}
     private static UUID key(ServerPlayerEntity player,MagicSchool school){return UUID.nameUUIDFromBytes((player.getUuid()+":passive:"+school.id()).getBytes(StandardCharsets.UTF_8));}
     private static long now(ServerPlayerEntity p){return p.getServer().getOverworld().getTime();}
+    public static boolean blocksBurn(LivingEntity entity){
+        return entity instanceof ServerPlayerEntity p&&ArcanaServer.hasLoadedSchool(p,MagicSchool.WATER)
+            &&PassiveRules.blocksBurn(MagicSchool.WATER);
+    }
+    public static void waterSteam(ServerPlayerEntity player){
+        if(player.isRemoved()||!player.isAlive())return;
+        long tick=now(player);
+        if(tick<LAST_STEAM.getOrDefault(player,Long.MIN_VALUE))return;
+        LAST_STEAM.put(player,tick+40);
+        var world=player.getServerWorld();
+        world.spawnParticles(net.minecraft.particle.ParticleTypes.SPLASH,player.getX(),player.getBodyY(.40),player.getZ(),
+            6,.24,.23,.24,.01);
+        world.playSound(null,player.getX(),player.getY(),player.getZ(),net.minecraft.sound.SoundEvents.BLOCK_FIRE_EXTINGUISH,
+            net.minecraft.sound.SoundCategory.PLAYERS,.16f,1.35f);
+    }
+    public static void clearExistingBurn(ServerPlayerEntity player){
+        if(!blocksBurn(player))return;
+        boolean removed=EntityCombatStatuses.clearBurn(player);
+        if(player.getFireTicks()>0){player.extinguish();removed=true;}
+        if(removed)waterSteam(player);
+    }
+    public static void onSchoolChanged(ServerPlayerEntity player,String previous){
+        if(previous.equals(MagicSchool.PLANT.id()))
+            CombatConditions.removeFromCast(player,key(player,MagicSchool.PLANT),CombatConditions.Kind.SHIELD);
+        clearExistingBurn(player);
+    }
     public static float fallDamage(LivingEntity target,DamageSource source,float amount){
         if(!source.isOf(DamageTypes.FALL)||!(target instanceof ServerPlayerEntity p))return amount;
         var s=ArcanaServer.stateOf(p);return (float)(amount*(1-Math.min(.75,(s.coreRealm()>=4?.15:0)+(active(p).equals(MagicSchool.WIND.id())?.15:0))));
@@ -77,14 +104,22 @@ public final class SpellPassives {
         return FatalInterception.PASS;
     }
     public static void afterEnemyDamage(ServerPlayerEntity p,DamageSource source,float before,float after){
-        if(after>=before||!enemy(p,source)||active(p).isEmpty())return;var school=MagicSchool.byId(active(p));if(school==MagicSchool.EARTH)return;
+        if(after>=before||ArcanaServer.isProcessingPeriodicDamage()||!enemy(p,source)||active(p).isEmpty())return;var school=MagicSchool.byId(active(p));if(school==MagicSchool.EARTH)return;
         var state=ArcanaServer.stateOf(p);if(school==MagicSchool.PLANT&&state.magic().rescueUntil()-200==now(p))return;
         boolean melee=source.isOf(DamageTypes.PLAYER_ATTACK)||source.isOf(DamageTypes.MOB_ATTACK)||source.isOf(DamageTypes.MOB_ATTACK_NO_AGGRO);
-        var attacker=source.getAttacker();var result=PassiveRules.onEnemyDamage(school,state.magic().passive(school),now(p),before,after,p.getMaxHealth(),0,false,melee,attacker==null?null:attacker.getUuid());
-        if(!ArcanaServer.update(p,s->s.withMagic(s.magic().with(school,result.state()))))return;
+        var attacker=(LivingEntity)source.getAttacker();
+        melee=melee&&attacker.isAlive()&&p.squaredDistanceTo(attacker)<=9
+            &&attacker.canHaveStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(ControlEffects.entry(StatusKey.CHILL),30));
+        var result=PassiveRules.onEnemyDamage(school,state.magic().passive(school),now(p),before,after,p.getMaxHealth(),0,false,melee,attacker.getUuid());
+        if(result.effects().isEmpty()||!ArcanaServer.update(p,s->s.withMagic(s.magic().with(school,result.state()))))return;
         for(var effect:result.effects()){
-            if(effect instanceof PassiveRules.Shield shield)CombatConditions.apply(p,key(p,school),CombatConditions.Kind.SHIELD,shield.hp(),shield.ticks());
-            if(effect instanceof PassiveRules.Slow slow&&attacker instanceof LivingEntity living)CombatConditions.apply(living,key(p,school),CombatConditions.Kind.SLOW,slow.fraction(),slow.ticks());
+            if(effect instanceof PassiveRules.Shield shield){
+                CombatConditions.apply(p,key(p,school),CombatConditions.Kind.SHIELD,shield.hp(),shield.ticks());
+                p.getServerWorld().spawnParticles(new net.minecraft.particle.BlockStateParticleEffect(net.minecraft.particle.ParticleTypes.BLOCK,net.minecraft.block.Blocks.OAK_LOG.getDefaultState()),
+                    p.getX(),p.getBodyY(.48),p.getZ(),6,.22,.25,.22,.01);
+            }
+            if(effect instanceof PassiveRules.Slow slow&&EntityCombatStatuses.apply(attacker,StatusKey.CHILL,slow.ticks(),slow.fraction(),p.getUuid(),"arcanaworld:ice_frost_reaction",false)>0)
+                p.getServerWorld().spawnParticles(net.minecraft.particle.ParticleTypes.SNOWFLAKE,attacker.getX(),attacker.getY()+.17,attacker.getZ(),6,.27,.04,.27,.01);
         }
     }
     private static boolean enemy(ServerPlayerEntity p,DamageSource source){
@@ -105,7 +140,7 @@ public final class SpellPassives {
     public static void register(){
         ServerTickEvents.END_SERVER_TICK.register(server->{long now=server.getOverworld().getTime();for(var player:server.getPlayerManager().getPlayerList()){
             if(player.isOnGround()&&player.getWorld().getBlockState(BlockPos.ofFloored(player.getPos()).down()).isSolidBlock(player.getWorld(),BlockPos.ofFloored(player.getPos()).down()))GROUND_SINCE.putIfAbsent(player.getUuid(),now);
-            else GROUND_SINCE.remove(player.getUuid());refresh(player);var state=ArcanaServer.stateOf(player);
+            else GROUND_SINCE.remove(player.getUuid());clearExistingBurn(player);refresh(player);var state=ArcanaServer.stateOf(player);
             if(now%20==0)for(var entry:state.magic().passives().entrySet())if(entry.getKey().passiveType()==MagicSchool.PassiveType.ACCUMULATION){
                 boolean combat=state.activeSchool().equals(entry.getKey().id())&&now-state.lastCombatTick()<160;
                 long since=Math.max(0,Math.min(now,state.lastCombatTick()+160));var decayed=PassiveRules.decay(entry.getKey(),entry.getValue(),now,combat,since);
@@ -121,6 +156,6 @@ public final class SpellPassives {
             var state=ArcanaServer.stateOf(p);var passive=state.magic().passive(MagicSchool.BLOOD);
             if(p.getHealth()<p.getMaxHealth()*.30&&now(p)>=passive.cooldownEnd()&&ArcanaServer.update(p,s->s.withMagic(s.magic().with(MagicSchool.BLOOD,passive.cooldown(now(p)+400)))))p.heal(2);
         });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server->{GROUND_SINCE.clear();LAST_MODIFIERS.clear();ECHO_TARGETS.clear();});
+        ServerLifecycleEvents.SERVER_STOPPED.register(server->{GROUND_SINCE.clear();LAST_MODIFIERS.clear();ECHO_TARGETS.clear();LAST_STEAM.clear();});
     }
 }

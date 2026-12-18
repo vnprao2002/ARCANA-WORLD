@@ -5,7 +5,7 @@ import java.util.Locale;
 
 /** File03 school identity is independent of progression stage and Mastery level. */
 public enum MagicSchool {
-    FIRE(1,PassiveType.ALWAYS), WATER(1,PassiveType.CONDITIONAL), EARTH(1,PassiveType.CONDITIONAL),
+    FIRE(1,PassiveType.ALWAYS), WATER(1,PassiveType.ALWAYS), EARTH(1,PassiveType.CONDITIONAL),
     WIND(1,PassiveType.ALWAYS), PLANT(1,PassiveType.CONDITIONAL),
     LIGHTNING(2,PassiveType.ACCUMULATION), ICE(2,PassiveType.CONDITIONAL), METAL(2,PassiveType.STANCE),
     POISON(2,PassiveType.ALWAYS), LIGHT(2,PassiveType.CONDITIONAL),

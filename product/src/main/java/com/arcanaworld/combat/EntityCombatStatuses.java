@@ -51,11 +51,21 @@ public final class EntityCombatStatuses {
             entity.removeStatusEffect(ControlEffects.entry(key));
         }
     }
+    public static boolean clearBurn(LivingEntity entity){
+        var ledger=ACTIVE.get(entity);
+        boolean present=ledger!=null&&ledger.snapshot().effects().containsKey(StatusKey.BURN);
+        if(present)ledger.remove(StatusKey.BURN);
+        return entity.removeStatusEffect(ControlEffects.entry(StatusKey.BURN))||present;
+    }
     public static int apply(LivingEntity entity,StatusKey key,int ticks,double potency,UUID owner,String skill,boolean bloodImmune){
         return applySpell(entity,key,ticks,potency,owner,skill,null,bloodImmune);
     }
     public static int applySpell(LivingEntity entity,StatusKey key,int ticks,double potency,UUID owner,String skill,UUID cast,boolean bloodImmune){
         if(!(entity.getWorld() instanceof ServerWorld)||!entity.isAlive())return 0;
+        if(key==StatusKey.BURN&&com.arcanaworld.magic.SpellPassives.blocksBurn(entity)){
+            com.arcanaworld.magic.SpellPassives.waterSteam((net.minecraft.server.network.ServerPlayerEntity)entity);
+            return 0;
+        }
         var rank=entity instanceof BossControlTarget boss?boss.controlRank():BossControl.Rank.ORDINARY;
         boolean phase=entity instanceof BossControlTarget boss&&boss.controlPhaseTransition();
         var statuses=ledger(entity);int actual=statuses.applySpell(key,clock(entity),ticks,potency,owner,skill,cast,rank,phase,bloodImmune);
@@ -97,6 +107,7 @@ public final class EntityCombatStatuses {
                 var entity=entry.getKey();var statuses=entry.getValue();
                 if(entity.isRemoved()||!entity.isAlive()){ACTIVE.remove(entity);HEALING.remove(entity);GRAVITY_ZONES.remove(entity);continue;}
                 long now=clock(entity);
+                if(com.arcanaworld.magic.SpellPassives.blocksBurn(entity))clearBurn(entity);
                 var managed=Set.copyOf(statuses.snapshot().effects().keySet());
                 for(var key:StatusKey.values()){
                     var effect=statuses.get(key,now);
