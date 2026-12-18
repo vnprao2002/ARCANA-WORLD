@@ -19,6 +19,20 @@ Hoặc từ `product/`: `.\gradlew.bat runClient -ParcanaProgressionTest`. Khi t
 5. Với hệ đang chọn đã đủ EXP Bậc 1, mở **J → Tu luyện → Đột phá → Nguyên tố**, dùng **1 mảnh thạch anh tím** trong túi chính để lên Bậc 2. Chuẩn một hệ là 800 EXP; bảng gánh nặng tạm dùng 1 / 1,5 / 2 / 2,5 / 3 cho 1–5 hệ. Đây là bảng test đề xuất trong quyết định, không chốt cân bằng phát hành.
 6. Sau khi đạt **cả C2 lẫn Bậc 2**, ô 2 mới mở. Hãy thử hai thứ tự nâng khác nhau, thoát/vào lại và so sánh Mana, EXP, Mastery và lựa chọn hệ. Không dùng debug fixture để xác nhận ổn định save.
 
+## Test NPC độc lập với worldgen
+
+Không cần đợi biome, thành phố hay structure để thử chức năng NPC. Dùng một world test riêng có cheat hoặc tài khoản OP, đứng ở nơi muốn thử rồi chạy:
+
+```mcfunction
+/summon arcanaworld:arcana_npc ~ ~ ~
+```
+
+Đây là **NPC đăng ký** có thật trong nhánh này. Mở game với `-ProgressionTest`, ở Survival rồi chuột phải để thử Thức tỉnh và Đột phá C2. Lệnh chỉ đặt NPC, không cấp EXP, không bỏ qua điều kiện đột phá và không tạo bồ đoàn. Lộ trình survival không cheat ở trên vẫn dùng NPC cạnh spawn và là một bài kiểm tra riêng.
+
+Khi triển khai nhóm NPC nhận/trả nhiệm vụ và nhóm NPC mua/bán hoặc cung cấp dịch vụ, mỗi vai trò có chức năng thật phải có lệnh triệu hồi dành cho OP để thử độc lập. Tài liệu bàn giao phải ghi đúng cú pháp đã có trong game. Lệnh test gọi cùng logic phía server như NPC đặt trong thế giới, không phát thưởng hoặc bỏ qua giá, tồn kho hay điều kiện nhiệm vụ. Hiện chưa có lệnh triệu hồi riêng cho vai trò quest hoặc buôn bán trong `product/`; triệu hồi NPC đăng ký không mở các chức năng đó.
+
+Việc gắn vai trò vào từng vị trí, phe phái và cấp dịch vụ để đến lúc làm worldgen. Xem [File 01: khung nhiệm vụ](../integrated_rework/01_GAME_LORE_AND_WORLD_SETTING.md), [File 09: Trade / Quest / Service](../integrated_rework/09_PROFESSIONS_AND_SKILL_TREES.md) và [File 07: structure](../integrated_rework/07_STRUCTURES_AND_WORLDGEN.md).
+
 ## Luật đã chốt và phần chưa chạy
 
 - Bốc số hệ 1–5 theo 96,4% / 2% / 1% / 0,5% / 0,1%. Bốc tier T1–T4 theo 70% / 20% / 8% / 2%; chia đều trong tier rồi lấy mẫu theo trọng số còn lại, không lặp ID. Lần cấp hệ thực thi và lưu trên server.
