@@ -22,7 +22,7 @@ public final class SpellCast {
     public final Set<UUID> impactVisuals=new HashSet<>();
     public final Set<UUID> hitVictims=new HashSet<>();
     private final Map<Integer,CastHitLedger> pulses=new HashMap<>();
-    public boolean masteryHit,passiveProc,chronoSettled,ambushSpent,healed,ended;
+    public boolean masteryHit,cultivationSettled,passiveProc,chronoSettled,ambushSpent,healed,ended;
     public SpellCast(ServerPlayerEntity owner,SpellSpec spec,SpellProgram program,Vec3d aim,Vec3d target,int paid,int cooldown,long now){
         this.owner=owner;world=owner.getServerWorld();this.spec=spec;this.program=program;paidMana=paid;start=now;
         var state=com.arcanaworld.player.ArcanaServer.stateOf(owner);

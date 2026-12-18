@@ -47,13 +47,20 @@ public final class OfficialInteraction {
     }
     public static void open(ServerPlayerEntity player,ArcanaNpcEntity official){
         if(!player.isAlive()||player.isSpectator())return;
+        com.arcanaworld.progression.CultivationRuntime.officialOpened(player,official);
+        if(com.arcanaworld.progression.CultivationRuntime.ready(player.getServer()))
+            ArcanaServer.syncProgression(player);
         boolean training=enabled();
         if(training)DIALOGS.put(player.getUuid(),new Dialog(official.getUuid(),official.getWorld().getRegistryKey()));
         var payload=new com.arcanaworld.network.OpenOfficialPayload(official.getId());
         boolean screen=net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player,payload.getId());
         if(screen)net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,payload);
         if(!training){
-            if(!screen)player.sendMessage(Text.translatable("ui.arcanaworld.npc.training_off"),false);
+            if(!screen){
+                player.sendMessage(Text.translatable("ui.arcanaworld.npc.training_off"),false);
+                if(com.arcanaworld.progression.CultivationRuntime.ready(player.getServer()))
+                    player.sendMessage(button("ui.arcanaworld.npc.awakening_action","/arcana_progress awaken"),false);
+            }
             return;
         }
         var state=ArcanaServer.stateOf(player);

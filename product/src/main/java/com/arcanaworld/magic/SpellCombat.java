@@ -61,7 +61,10 @@ public final class SpellCombat {
                 c.world.spawnParticles(net.minecraft.particle.ParticleTypes.CRIT,target.getX(),target.getBodyY(.55),target.getZ(),4,.17,.21,.17,.02);
             }
             applied.add(target);c.hitVictims.add(target.getUuid());SpellVisuals.impact(c,target);
-            SpellProgress.confirm(c.world.getServer(),c.owner.getUuid(),c.id,c.spec.id(),target,false);
+            boolean elementary=direct&&hpLost&&!c.cultivationSettled&&c.ownerPresent()
+                &&com.arcanaworld.progression.CultivationRuntime.isElementTarget(c.owner,target);
+            if(elementary)c.cultivationSettled=true;
+            SpellProgress.confirm(c.world.getServer(),c.owner.getUuid(),c.id,c.spec.id(),target,false,elementary);
             if(direct&&hpLost){
                 confirmChronoCast(c,target);
                 facts.add(new PassiveRules.Target(target.getUuid(),true,SpellProgress.hostile(target),false,SpellProgress.dummy(target),target.isInvulnerable(),wet,bio,!bio));
