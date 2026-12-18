@@ -57,6 +57,7 @@ public final class SpellWorldVfx {
         if(client.world==null||!client.world.getRegistryKey().getValue().equals(p.dimension()))return;
         if(!Objects.equals(dimension,p.dimension())){clear();dimension=p.dimension();}
         SpellPerformance.accept(p,tick);
+        com.arcanaworld.client.HybridVfxEngine.onVisualPacket(p);
         WaterSpellArt.accept(client,p,tick);FrostSpellArt.accept(client,p,tick);LightningSpellArt.accept(client,p,tick);TerrainSpellArt.accept(client,p,tick);AdvancedSkillArt.accept(client,p,tick);
         var art=Art.of(p.skill());
         if(p.phase()==SpellVisualPayload.IMPACT&&!p.instance().equals(p.cast())){

@@ -1,152 +1,226 @@
 package com.arcanaworld.client;
 
 import com.arcanaworld.network.SelectSchoolPayload;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import com.arcanaworld.network.ToggleStancePayload;
+import java.util.*;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.nbt.NbtElement;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-/** Reads live server slots; paging schools never changes the equipped school by itself. */
+/** Deep Magitech Grimoire: School emblems, 5-ability cards (3 Active + Passive + Ultimate), Mastery & UX/VFX config. */
 final class SkillBookScreen extends Screen {
-    private static final int ROW_TOP=49, FOOTER=24;
-    private final List<ArcanaTheme.Button> tabs=new ArrayList<>();
-    private List<String> schoolIds=List.of();
-    private ArcanaTheme.Button previous,next;
-    private int left,top,panelWidth,panelHeight,rowHeight,visibleRows,firstRow,page;
-    private String renderedSchool="";
+    private int panelX, panelY, panelW, panelH;
+
+    private String shown="";
     private final Screen back;
     SkillBookScreen(){this(null);}
-    SkillBookScreen(Screen back){super(Text.translatable("screen.arcanaworld.skills"));this.back=back;}
-    @Override public void close(){if(client!=null)client.setScreen(back);}
-    @Override public boolean shouldPause(){return false;}
-    // Screen.render in 1.21.1 draws background (including blur) before its widgets.
-    // The book paints its own background before any content instead.
-    @Override public void renderBackground(DrawContext draw,int mouseX,int mouseY,float delta){}
-    @Override protected void init(){
-        panelWidth=Math.min(392,width-12);panelHeight=Math.min(250,height-12);
-        left=(width-panelWidth)/2;top=(height-panelHeight)/2;
-        int usableHeight=Math.max(20,panelHeight-ROW_TOP-FOOTER);
-        visibleRows=Math.clamp(usableHeight/20,1,4);
-        rowHeight=Math.clamp(usableHeight/visibleRows,20,40);
-        firstRow=Math.clamp(firstRow,0,4-visibleRows);
-        tabs.clear();
-        int tabCount=Math.clamp((panelWidth-58)/72,1,4);
-        int tabWidth=(panelWidth-58-3*(tabCount-1))/tabCount;
-        previous=addDrawableChild(new ArcanaTheme.Button(left+9,top+17,18,17,Text.literal("<"),b->{page--;refreshTabs();},false,()->false));
-        previous.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(Text.translatable("screen.arcanaworld.previous_schools")));
-        for(int i=0;i<tabCount;i++){
-            final int slot=i;
-            tabs.add(addDrawableChild(new ArcanaTheme.Button(left+29+i*(tabWidth+3),top+17,tabWidth,17,Text.empty(),
-                b->equip(idAt(slot)),true,()->idAt(slot).equals(ArcanaPresentation.activeSchool()))));
-        }
-        next=addDrawableChild(new ArcanaTheme.Button(left+panelWidth-27,top+17,18,17,Text.literal(">"),b->{page++;refreshTabs();},false,()->false));
-        next.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(Text.translatable("screen.arcanaworld.next_schools")));
-        addDrawableChild(new ArcanaTheme.Button(width/2-34,top+panelHeight-20,68,16,
-            Text.translatable("gui.done"),button->close(),false,()->false));
-        refreshSchools(true);
+    SkillBookScreen(Screen back) {
+        super(Text.translatable("screen.arcanaworld.skills"));this.back=back;
     }
-    @Override public void tick(){refreshSchools(false);}
-    private void refreshSchools(boolean focusActive){
-        var schools=ArcanaPresentation.stateSnapshot().getList("schools",NbtElement.COMPOUND_TYPE);
-        List<String> ids=new ArrayList<>();
-        for(int i=0;i<schools.size();i++)ids.add(schools.getCompound(i).getString("id"));
-        boolean changed=!ids.equals(schoolIds);
-        if(!focusActive&&!changed)return;
-        schoolIds=List.copyOf(ids);
-        int active=schoolIds.indexOf(ArcanaPresentation.activeSchool());
-        if(active>=0)page=active/tabs.size();
-        refreshTabs();
-    }
-    private void refreshTabs(){
-        int pages=Math.max(1,(schoolIds.size()+tabs.size()-1)/tabs.size());
-        page=Math.clamp(page,0,pages-1);
-        previous.visible=next.visible=pages>1;
-        previous.active=page>0;next.active=page+1<pages;
-        for(int i=0;i<tabs.size();i++){
-            var button=tabs.get(i);String id=idAt(i);
-            button.active=button.visible=!id.isEmpty();
-            if(button.visible){
-                var name=Text.translatable("school."+id.replace(':','.'));
-                button.setMessage(name);
-                button.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(name));
-            }
-        }
-    }
-    private String idAt(int slot){
-        int index=page*tabs.size()+slot;
-        return index<schoolIds.size()?schoolIds.get(index):"";
-    }
-    private static void equip(String id){
-        if(!id.isEmpty()&&ClientPlayNetworking.canSend(SelectSchoolPayload.ID))
-            ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
-    }
-    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontal,double vertical){
-        if(visibleRows<4&&vertical!=0&&mouseX>=left&&mouseX<left+panelWidth&&mouseY>=top+ROW_TOP&&mouseY<top+panelHeight-FOOTER){
-            firstRow=Math.clamp(firstRow+(vertical>0?-1:1),0,4-visibleRows);
-            return true;
-        }
-        return super.mouseScrolled(mouseX,mouseY,horizontal,vertical);
-    }
-    @Override public void render(DrawContext draw,int mouseX,int mouseY,float delta){
-        ArcanaTheme.backdrop(draw,width,height);
-        String tip=null,body=null;
-        ArcanaTheme.sprite(draw,"panel",left,top,panelWidth,panelHeight);
-        ArcanaTheme.sprite(draw,"crest",width/2-20,top-5,40,12);
-        draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,top+5,0xffffdaa2);
-        var state=ArcanaPresentation.stateSnapshot();String active=state.getString("active_school");
-        if(!active.equals(renderedSchool)){renderedSchool=active;firstRow=0;}
-        var schools=state.getList("schools",NbtElement.COMPOUND_TYPE);
-        for(int i=0;i<schools.size();i++){
-            var school=schools.getCompound(i);
-            if(!school.getString("id").equals(active))continue;
-            var mastery=Text.translatable("screen.arcanaworld.book_mastery",school.getInt("mastery_level")).getString();
-            String name=Text.translatable("school."+active.replace(':','.')).getString();
-            draw.drawText(textRenderer,textRenderer.trimToWidth(name+"  /  "+mastery,panelWidth-20),left+10,top+37,0xffd2a6ef,false);
-            var skills=school.getList("skills",NbtElement.COMPOUND_TYPE);
-            draw.enableScissor(left+6,top+ROW_TOP,left+panelWidth-6,top+panelHeight-FOOTER);
-            try{
-                for(int j=firstRow;j<skills.size()&&j<firstRow+visibleRows;j++){
-                    var skill=skills.getCompound(j);String id=skill.getString("id");if(id.isEmpty())continue;
-                    int row=top+ROW_TOP+(j-firstRow)*rowHeight,pad=Math.min(rowHeight-4,24);
-                    boolean unlocked=skill.getBoolean("unlocked");
-                    boolean hover=mouseX>=left+10&&mouseX<left+panelWidth-10&&mouseY>=row&&mouseY<row+rowHeight-2;
-                    ArcanaTheme.card(draw,left+10,row,panelWidth-20,rowHeight-3,unlocked?ArcanaTheme.schoolColor(active):0xff514360,hover);
-                    ArcanaTheme.sprite(draw,unlocked?"slot_idle":"slot_locked",left+13,row+1,pad+2,pad+2);
-                    draw.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+Identifier.of(id).getPath()+".png"),
-                        left+14,row+2,pad,pad,0,0,32,32,32,32);
-                    int tx=left+pad+21,bodyWidth=Math.max(0,panelWidth-pad-31);
-                    int slot=skill.getInt("slot");
-                    String heading="["+ArcanaPresentation.boundKey(slot)+"] "+Text.translatable("skill."+id.replace(':','.')).getString();
-                    draw.drawText(textRenderer,textRenderer.trimToWidth(heading,bodyWidth),tx,row+2,unlocked?0xfff2e4d2:0xff99a7b5,false);
-                    long cd=skill.getLong("cooldown");
-                    String details=unlocked
-                        ?Text.translatable("screen.arcanaworld.book_skill_cost",skill.getInt("mana_cost"),cd>0
-                            ?Text.translatable("screen.arcanaworld.book_cooldown",String.format(Locale.ROOT,"%.1f",cd/20.0))
-                            :Text.translatable("screen.arcanaworld.book_ready")).getString()
-                        :Text.translatable("screen.arcanaworld.skill_locked").getString();
-                    draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+(rowHeight>=28?15:10),cd>0?0xffeec587:0xffa8c4c7,false);
-                    if(rowHeight>=35)ArcanaTheme.meter(draw,tx,row+rowHeight-9,bodyWidth-4,3,
-                        unlocked?(cd>0?0:1):0,cd>0?ArcanaTheme.GOLD:ArcanaTheme.schoolColor(active));
-                    if(hover){tip=heading;body=details;}
+
+    @Override public void renderBackground(DrawContext draw,int x,int y,float delta){}
+    @Override public void close(){client.setScreen(back);}
+    @Override public boolean shouldPause() { return false; }
+
+    @Override
+    protected void init() {
+        if(width<410||height<238){client.setScreen(new CompactSkillBook(back));return;}
+        panelW = Math.min(416, width - 16);
+        panelH = Math.min(266, height - 16);
+        panelX = (width - panelW) / 2;
+        panelY = (height - panelH) / 2;
+
+        var state = ArcanaPresentation.state();
+        shown=state.activeSchool();
+        var schools = state.schools();
+
+        // School selector buttons (below header)
+        int tabX = panelX + 12;
+        int tabY = panelY + 42;
+        int tabW = Math.min(74, Math.max(54, (panelW - 24) / Math.max(1, schools.size()) - 2));
+        for (int i = 0; i < schools.size(); i++) {
+            String id = schools.get(i).id();
+            addDrawableChild(new ArcanaTheme.Button(tabX + i * (tabW + 2), tabY, tabW, 18,Text.translatable("school." + id.replace(':', '.')), b -> {
+                if (ClientPlayNetworking.canSend(SelectSchoolPayload.ID)) {
+                    ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
                 }
-            }finally{draw.disableScissor();}
-            if(visibleRows<4)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/4",left+11,top+panelHeight-16,0xffa8c4c7,false);
-            super.render(draw,mouseX,mouseY,delta);
-            if(tip!=null){
-                int tw=Math.min(width-8,14+Math.max(textRenderer.getWidth(tip),textRenderer.getWidth(body)));
-                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=mouseY>38?mouseY-35:mouseY+9;
-                ArcanaTheme.sprite(draw,"inscription",tx,ty,tw,30);
-                draw.drawText(textRenderer,textRenderer.trimToWidth(tip,tw-12),tx+6,ty+5,ArcanaTheme.GOLD,false);
-                draw.drawText(textRenderer,textRenderer.trimToWidth(body,tw-12),tx+6,ty+16,ArcanaTheme.BLUE,false);
-            }
+            },true,()->id.equals(shown)));
+        }
+
+        // Bottom control bar: UX/VFX settings & Passive Stance toggle (when applicable) + Done
+        int footerY = panelY + panelH - 26;
+        addDrawableChild(new ArcanaTheme.Button(panelX + 12, footerY, 96, 18,flashLabel(), b -> {
+            ClientPreferences.toggleReducedFlash();
+            b.setMessage(flashLabel());
+        },false,()->false));
+
+        addDrawableChild(new ArcanaTheme.Button(panelX + 112, footerY, 76, 18,qualityLabel(), b -> {
+            ClientPreferences.cycleVfxQuality();
+            b.setMessage(qualityLabel());
+        },false,()->false));
+
+        addDrawableChild(new ArcanaTheme.Button(panelX + 192, footerY, 68, 18,shakeLabel(), b -> {
+            ClientPreferences.toggleCameraShake();
+            b.setMessage(shakeLabel());
+        },false,()->false));
+
+        var active = state.activeSchoolView();
+        if (active != null && active.passiveType().equals("STANCE") && panelW>=394) {
+            addDrawableChild(new ArcanaTheme.Button(panelX + panelW - 122, footerY, 54, 18,Text.literal(ArcanaPresentation.innateKey()), b -> {
+                if (ClientPlayNetworking.canSend(ToggleStancePayload.ID)) {
+                    ClientPlayNetworking.send(new ToggleStancePayload((byte) 1));
+                }
+            },false,()->false));
+        }
+
+        addDrawableChild(new ArcanaTheme.Button(panelX + panelW - 64, footerY, 52, 18,Text.translatable("gui.done"), b -> close(),false,()->false));
+    }
+
+    private static String label(String key,Object... args){
+        return Text.translatable("ui.arcanaworld.magitech."+key,args).getString();
+    }
+    private Text flashLabel() {
+        return Text.literal(label("flash",label(ClientPreferences.reducedFlash()?"off":"on")));
+    }
+
+    private Text qualityLabel() {
+        return Text.literal("VFX: " + ClientPreferences.vfxQuality().name());
+    }
+
+    private Text shakeLabel() {
+        return Text.literal(label("shake",label(ClientPreferences.cameraShake()?"on":"off")));
+    }
+
+    @Override
+    public void render(DrawContext draw, int mouseX, int mouseY, float delta) {
+        if(!shown.equals(ArcanaPresentation.activeSchool())){clearChildren();init();}
+        ArcanaTheme.backdrop(draw,width,height);
+        MagitechGui.drawPanel(draw, panelX, panelY, panelW, panelH);
+
+        // Header ARCANA WORLD Logo banner
+        draw.drawTexture(MagitechGui.LOGO, panelX + (panelW - 208) / 2, panelY + 2, 0, 0, 208, 40, 208, 40);
+
+        var state = ArcanaPresentation.state();
+        var active = state.activeSchoolView();
+        if (active == null) {
+            draw.drawText(textRenderer, Text.translatable("screen.arcanaworld.no_school"), panelX + 18, panelY + 72, 0xffc4d0d4, false);
+            super.render(draw, mouseX, mouseY, delta);
             return;
         }
-        draw.drawText(textRenderer,Text.translatable("screen.arcanaworld.no_school"),left+12,top+ROW_TOP+3,0xffc4d0d4,false);
-        super.render(draw,mouseX,mouseY,delta);
+
+        var theme = SchoolTheme.of(active.id());
+        // Inset sub-panel for active school summary + 5 abilities
+        int bodyX = panelX + 12;
+        int bodyY = panelY + 64;
+        int bodyW = panelW - 24;
+        int bodyH = panelH - 96;
+        MagitechGui.drawInsetPanel(draw, bodyX, bodyY, bodyW, bodyH);
+
+        // School Emblem + Mastery header
+        MagitechGui.drawSchoolPedestal(draw, bodyX + 6, bodyY + 5);
+        draw.drawTexture(theme.emblemTexture(), bodyX + 8, bodyY + 7, 0, 0, 24, 24, 24, 24);
+        String schoolName = Text.translatable("school." + active.id().replace(':', '.')).getString();
+        draw.drawText(textRenderer, schoolName + "  ·  Core C" + state.coreRealm() + " / Elem E" + active.elementalRealm(),
+            bodyX + 38, bodyY + 8, theme.highlightArgb(255), true);
+        draw.drawText(textRenderer, Text.translatable("screen.arcanaworld.mastery", active.masteryLevel(), active.masteryExp() / 1000L),
+            bodyX + 38, bodyY + 19, 0xff99cbd0, false);
+
+        List<Text> hoverTooltip = null;
+
+        // Render 3 regular active skills + Passive Slot + Ultimate Showcase
+        int rowY = bodyY + 34;
+        int col1W = (bodyW - 18) / 2;
+        int col2X = bodyX + col1W + 12;
+
+        for (int i = 0; i < 3 && i < active.skills().size(); i++) {
+            var skill = active.skills().get(i);
+            int sy = rowY + i * 30;
+            MagitechGui.drawNormalSocket(draw, bodyX + 8, sy, false);
+            draw.drawTexture(skill.iconTexture(), bodyX + 11, sy + 3, 0, 0, 18, 18, 18, 18);
+            draw.drawText(textRenderer, textRenderer.trimToWidth("["+ArcanaPresentation.boundKey(i+1)+"] "+Text.translatable("skill." + skill.id().replace(':', '.')).getString(),col1W-36),
+                bodyX + 36, sy + 2, skill.unlocked() ? 0xffe4edf2 : 0xff707c86, true);
+            String meta = skill.unlocked()
+                ? label("stats",String.format(Locale.ROOT,"%.1f",skill.damage()),skill.manaCost())+" · "+ArcanaHudOverlay.formatCooldown(skill.cooldownTicks())
+                : Text.translatable("screen.arcanaworld.skill_locked").getString();
+            draw.drawText(textRenderer, textRenderer.trimToWidth(meta,col1W-36), bodyX + 36, sy + 13, 0xff97aab5, false);
+            if (mouseX >= bodyX + 8 && mouseX <= bodyX + col1W && mouseY >= sy && mouseY <= sy + 26) {
+                hoverTooltip = buildSkillTooltip(skill, state.mana());
+            }
+        }
+
+        // Right column top: PASSIVE Card
+        int py = rowY;
+        MagitechGui.drawPassiveSocket(draw, col2X, py);
+        draw.drawTexture(active.passiveIconTexture(), col2X + 5, py + 5, 0, 0, 18, 18, 18, 18);
+        draw.drawText(textRenderer, Text.translatable("passive." + active.passiveId().replace(':', '.')),
+            col2X + 32, py + 2, 0xff8df0e8, true);
+        String passiveStatus = describePassiveStatus(active, theme);
+        draw.drawText(textRenderer, textRenderer.trimToWidth(passiveStatus,col1W-34), col2X + 32, py + 13, 0xffa6bcc4, false);
+        if (mouseX >= col2X && mouseX <= bodyX + bodyW - 8 && mouseY >= py && mouseY <= py + 30) {
+            hoverTooltip = List.of(
+                Text.translatable("passive." + active.passiveId().replace(':', '.')),
+                Text.translatable("passive."+active.passiveId().replace(':','.')+".details"),
+                Text.literal(passiveStatus)
+            );
+        }
+
+        // Right column bottom: ULTIMATE Showcase Card
+        if (active.skills().size() >= 4) {
+            var ult = active.skills().get(3);
+            int uy = rowY + 34;
+            MagitechGui.drawInsetPanel(draw, col2X - 2, uy - 2, col1W + 2, 54);
+            MagitechGui.drawUltimateSocket(draw, col2X + 4, uy + 6);
+            draw.drawTexture(ult.iconTexture(), col2X + 9, uy + 11, 0, 0, 22, 22, 22, 22);
+            draw.drawText(textRenderer, textRenderer.trimToWidth("["+ArcanaPresentation.boundKey(4)+"] "+Text.translatable("skill." + ult.id().replace(':', '.')).getString(),col1W-42),
+                col2X + 40, uy + 6, ult.unlocked() ? 0xffffdf7a : 0xff7b858b, true);
+            draw.drawText(textRenderer,
+                label("stats",String.format(Locale.ROOT,"%.1f",ult.damage()),ult.manaCost()),
+                col2X + 40, uy + 18, 0xffc8d4dc, false);
+            draw.drawText(textRenderer,
+                textRenderer.trimToWidth(label("timing",String.format(Locale.ROOT,"%.2f",ult.castTicks()/20.),ArcanaHudOverlay.formatCooldown(ult.cooldownTicks())),col1W-42),
+                col2X + 40, uy + 29, 0xffa6b8c4, false);
+            if (mouseX >= col2X && mouseX <= bodyX + bodyW - 8 && mouseY >= uy && mouseY <= uy + 52) {
+                hoverTooltip = buildSkillTooltip(ult, state.mana());
+            }
+        }
+
+        super.render(draw, mouseX, mouseY, delta);
+        if (hoverTooltip != null) {
+            var lines=new ArrayList<net.minecraft.text.OrderedText>();
+            for(var line:hoverTooltip)lines.addAll(textRenderer.wrapLines(line,Math.min(230,width-28)));
+            draw.drawOrderedTooltip(textRenderer,lines,mouseX,mouseY);
+        }
+    }
+
+    private String describePassiveStatus(ClientArcanaState.SchoolView active, SchoolTheme.Theme theme) {
+        return switch (active.passiveType()) {
+            case "STANCE" -> {
+                if(active.id().endsWith(":sound"))yield ArcanaPresentation.innateKey()+" / "+ArcanaHudOverlay.formatCooldown(active.passiveCooldown());
+                String mode = Text.translatable("passive."+active.passiveId().replace(':','.')+(active.stanceAlternate()?".alternate":".default")).getString();
+                yield active.stanceCooldown() > 0 ? mode + " (CD " + ArcanaHudOverlay.formatCooldown(active.stanceCooldown()) + ")" : mode;
+            }
+            case "CONDITIONAL" -> active.passiveCooldown() > 0 ? "ICD: " + ArcanaHudOverlay.formatCooldown(active.passiveCooldown()) : label("ready");
+            case "ACCUMULATION" -> {
+                int cap = active.id().equals("arcanaworld:lightning") ? 4 : active.id().endsWith(":chrono")?2:3;
+                String extra = active.id().equals("arcanaworld:chaos") ? " [" + SchoolTheme.entropyLabel(active.entropyCycle()) + "]" : "";
+                yield "Charge " + active.passiveCharge() + "/" + cap + extra
+                    + (active.passiveCooldown() > 0 ? " · ICD " + ArcanaHudOverlay.formatCooldown(active.passiveCooldown()) : "");
+            }
+            default -> label("always");
+        };
+    }
+
+    private List<Text> buildSkillTooltip(ClientArcanaState.SkillView skill, double currentMana) {
+        List<Text> lines = new ArrayList<>();
+        lines.add(Text.translatable("skill." + skill.id().replace(':', '.')));
+        lines.add(Text.literal(String.format(Locale.ROOT, "Shape: %s · Range: %.1fm · Max Targets: %d", skill.shape(), skill.range(), skill.maxTargets())));
+        lines.add(Text.literal(String.format(Locale.ROOT, "Damage: %.2f (Base %.1f) · Cast: %.2fs", skill.damage(), skill.baseDamage(), skill.castTicks() / 20.0)));
+        lines.add(Text.literal(String.format(Locale.ROOT, "Mana: %d (You: %.0f) · Cooldown: %.1fs", skill.manaCost(), currentMana, skill.cooldownTicks() / 20.0)));
+        if (skill.cooldown() > 0) {
+            lines.add(Text.literal("Remaining CD: " + ArcanaHudOverlay.formatCooldown(skill.cooldown())));
+        }
+        return lines;
     }
 }

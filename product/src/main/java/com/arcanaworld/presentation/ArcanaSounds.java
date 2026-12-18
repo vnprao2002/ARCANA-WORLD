@@ -14,6 +14,7 @@ public final class ArcanaSounds {
     public static SoundEvent PEBBLE_EARTH, WALL_EARTH, SPIKES_EARTH, FRACTURE_EARTH;
     public static SoundEvent RAZOR_WIND, DASH_WIND, TYPHOON_WIND, TEMPEST_WIND;
     public static SoundEvent DART_PLANT, ROOT_PLANT, BRAMBLE_PLANT, GROVE_PLANT, LIFE_PLANT;
+    public static SoundEvent CAST_GENERIC, SKILL_IMPACT, ULTIMATE_CHARGE, ULTIMATE_RELEASE, STANCE_TOGGLE;
     private static SoundEvent register(String name) {
         Identifier id=Identifier.of("arcanaworld",name);
         return Registry.register(Registries.SOUND_EVENT,id,SoundEvent.of(id));
@@ -55,6 +56,11 @@ public final class ArcanaSounds {
         BRAMBLE_PLANT=register("skill.plant.bramble");
         GROVE_PLANT=register("skill.plant.grove");
         LIFE_PLANT=register("skill.plant.life");
+        CAST_GENERIC=register("skill.common.cast");
+        SKILL_IMPACT=register("skill.common.impact");
+        ULTIMATE_CHARGE=register("skill.ultimate.charge");
+        ULTIMATE_RELEASE=register("skill.ultimate.release");
+        STANCE_TOGGLE=register("passive.stance.toggle");
         MANA_DEPLETED=register("ui.mana_depleted");
         SPIDER_ATTACK=register("entity.caustic_spider.attack");
     }

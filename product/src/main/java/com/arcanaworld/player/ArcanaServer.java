@@ -407,10 +407,27 @@ public final class ArcanaServer {
             row.putLong("elemental_exp",progress.elementalExperienceMilli());row.putBoolean("stance_alternate",passive.alternate());
             row.putInt("passive_charge",school==MagicSchool.LIGHTNING?passive.charge()/25:passive.charge());row.putLong("passive_cooldown",Math.max(0,passive.cooldownEnd()-now));
             row.putLong("stance_cooldown",Math.max(0,passive.stanceCooldownEnd()-now));
+            row.putString("passive_id",SkillResources.fullCatalog().schools().get(school).passiveId());
+            row.putString("passive_type",school.passiveType().name());
+            row.putInt("entropy_cycle",passive.entropyCycle());
             var skillRows=new net.minecraft.nbt.NbtList();
             for(var spec:SkillResources.fullCatalog().schools().get(school).skills()){
                 var skillRow=new NbtCompound();skillRow.putString("id",spec.id());skillRow.putInt("slot",spec.slot());
                 skillRow.putBoolean("unlocked",spec.available(s.state.coreRealm(),progress.elementalRealm()));
+                var prog=SkillResources.program(spec.id());
+                skillRow.putBoolean("ultimate",spec.ultimate());
+                skillRow.putString("shape",prog.shape());
+                skillRow.putDouble("range",prog.value("range"));
+                skillRow.putDouble("damage",prog.value("damage")*(1+progress.mastery().mastery().damageBonus()));
+                skillRow.putDouble("base_damage",prog.value("damage"));
+                skillRow.putDouble("width",prog.optional("width",0));
+                skillRow.putDouble("height",prog.optional("height",0));
+                skillRow.putDouble("length",prog.optional("length",0));
+                skillRow.putDouble("radius",prog.optional("radius",0));
+                skillRow.putDouble("angle",prog.optional("angle",0));
+                skillRow.putInt("max_targets",prog.targets());
+                skillRow.putInt("duration",(int)prog.optional("duration",0));
+                skillRow.putDouble("dps",prog.optional("dps",0));
                 skillRow.putInt("windup",spec.castTicks());
                 skillRow.putLong("cooldown_total",spec.cooldownTicks());
                 skillRow.putInt("mana_cost",com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()

@@ -114,5 +114,10 @@
   "skill.authored.chaos_entropy_bolt": {"sounds":[{"name":"arcanaworld:magic/authored/chaos_entropy_bolt","stream":false}]},
   "skill.authored.chaos_rift_trap": {"sounds":[{"name":"arcanaworld:magic/authored/chaos_rift_trap","stream":false}]},
   "skill.authored.chaos_entropy_nova": {"sounds":[{"name":"arcanaworld:magic/authored/chaos_entropy_nova","stream":false}]},
-  "skill.authored.chaos_genesis_collapse": {"sounds":[{"name":"arcanaworld:magic/finale/chaos_genesis_collapse","stream":false}]}
+  "skill.authored.chaos_genesis_collapse": {"sounds":[{"name":"arcanaworld:magic/finale/chaos_genesis_collapse","stream":false}]},
+  "skill.common.cast": {"sounds": ["arcanaworld:magic/common/cast_generic"]},
+  "skill.common.impact": {"sounds": ["arcanaworld:magic/common/skill_impact"]},
+  "skill.ultimate.charge": {"sounds": ["arcanaworld:magic/common/ultimate_charge"]},
+  "skill.ultimate.release": {"sounds": ["arcanaworld:magic/common/ultimate_release"]},
+  "passive.stance.toggle": {"sounds": ["arcanaworld:magic/common/stance_toggle"]}
 }

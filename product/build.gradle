@@ -10,6 +10,10 @@ loom {
    client {
      runDir 'run-client'; vmArg '-Darcanaworld.developmentFixtures=true'
      if(project.hasProperty('arcanaProbe')) vmArg '-Darcanaworld.integrationProbe=true'
+     if(project.hasProperty('arcanaInterfaceStudy')) {
+         vmArg '-Darcanaworld.interfaceStudy=true'
+         vmArg '-Darcanaworld.presentationCapture=true'
+     }
      if(project.hasProperty('arcanaMotionStudy')) {
          vmArg '-Darcanaworld.motionStudy=true'
          vmArg '-Darcanaworld.presentationCapture=true'

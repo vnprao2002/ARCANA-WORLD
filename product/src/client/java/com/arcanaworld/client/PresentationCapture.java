@@ -23,7 +23,8 @@ import net.minecraft.world.level.LevelInfo;
  * No local visual injection, EULA override, production player or game acceptance assertion.
  */
 final class PresentationCapture {
-    private static final boolean MOTION=Boolean.getBoolean("arcanaworld.motionStudy");
+    private static final boolean UI_ONLY=Boolean.getBoolean("arcanaworld.interfaceStudy");
+    private static final boolean MOTION=UI_ONLY||Boolean.getBoolean("arcanaworld.motionStudy");
     private static final String WORLD="Arcana-Presentation-"+System.currentTimeMillis();
     private static boolean started,prepared,finished;
     private static int elapsed,scene,age,exitAt;
@@ -102,6 +103,7 @@ final class PresentationCapture {
             SpellTargetingPreview.inspect(client,spec.id());
             if(age==10)capture(client,"aim");
         }
+        if(UI_ONLY&&age>=11){finish(client);return;}
         if(MOTION&&slot==3){
             String prefix=school.name().toLowerCase(Locale.ROOT)+"-4-";
             if(age==12+spec.castTicks()/2)capture(client,prefix+"chant");
@@ -114,7 +116,7 @@ final class PresentationCapture {
         if(age>=(MOTION?50:90)+spec.castTicks()){age=0;scene++;}
     }
     private static void capture(MinecraftClient client,String name){
-        ScreenshotRecorder.saveScreenshot(client.runDirectory,(MOTION?"motion-":"presentation-")+name+".png",client.getFramebuffer(),
+        ScreenshotRecorder.saveScreenshot(client.runDirectory,(UI_ONLY?"interface-":MOTION?"magitech-":"presentation-")+name+".png",client.getFramebuffer(),
             text->ArcanaWorld.LOGGER.info("Presentation framebuffer {}: {}",name,text.getString()));
     }
     private static void finish(MinecraftClient client){

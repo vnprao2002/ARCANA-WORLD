@@ -370,5 +370,13 @@
   "key.arcanaworld.cancel_aim": "Cancel spell aim",
   "hud.arcanaworld.aim": "Aim",
   "hud.arcanaworld.blocked": "Obstructed",
-  "hud.arcanaworld.range": "Beyond range"
+  "hud.arcanaworld.range": "Beyond range",
+  "ui.arcanaworld.magitech.flash": "Flash %s",
+  "ui.arcanaworld.magitech.shake": "Shake %s",
+  "ui.arcanaworld.magitech.on": "ON",
+  "ui.arcanaworld.magitech.off": "OFF",
+  "ui.arcanaworld.magitech.stats": "Dmg %s · Mana %s",
+  "ui.arcanaworld.magitech.timing": "Cast %ss · CD %s",
+  "ui.arcanaworld.magitech.ready": "Reaction ready",
+  "ui.arcanaworld.magitech.always": "Always active"
 }

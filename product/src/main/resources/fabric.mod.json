@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "name": "ARCANA WORLD",
   "environment": "*",
+  "icon": "assets/arcanaworld/icon.png",
   "mixins": ["arcanaworld.mixins.json", {"config": "arcanaworld.client.mixins.json", "environment": "client"}],
   "entrypoints": {
     "main": [

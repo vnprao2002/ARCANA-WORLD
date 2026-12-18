@@ -370,5 +370,13 @@
   "key.arcanaworld.cancel_aim": "Hủy ngắm phép",
   "hud.arcanaworld.aim": "Đang ngắm",
   "hud.arcanaworld.blocked": "Bị chắn",
-  "hud.arcanaworld.range": "Ngoài tầm"
+  "hud.arcanaworld.range": "Ngoài tầm",
+  "ui.arcanaworld.magitech.flash": "Chớp %s",
+  "ui.arcanaworld.magitech.shake": "Rung %s",
+  "ui.arcanaworld.magitech.on": "Bật",
+  "ui.arcanaworld.magitech.off": "Tắt",
+  "ui.arcanaworld.magitech.stats": "ST %s · Mana %s",
+  "ui.arcanaworld.magitech.timing": "Niệm %ss · Hồi %s",
+  "ui.arcanaworld.magitech.ready": "Phản ứng sẵn sàng",
+  "ui.arcanaworld.magitech.always": "Luôn hoạt động"
 }

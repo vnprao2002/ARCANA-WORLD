@@ -32,6 +32,7 @@ final class SpellTargetingPreview {
     private static final Map<String,SpellProgram> programs=new HashMap<>();
     private static KeyBinding cancelKey;
     private static SpellProgram aiming,windup;
+    static int activeSlot(){return aiming==null?-1:slot;}
     static boolean targeting(){return aiming!=null;}
     static void inspect(MinecraftClient mc,String id){
         start(read(id),-1,mc.player.getUuid());updateAim(mc);
@@ -61,7 +62,10 @@ final class SpellTargetingPreview {
             var mc=MinecraftClient.getInstance();
             if(aiming==null||!ArcanaPresentation.hudVisible(mc))return;
             String label=Text.translatable("hud.arcanaworld."+status).getString()+"  ["+cancelKey.getBoundKeyLocalizedText().getString()+"] "+Text.translatable("key.arcanaworld.cancel_aim").getString();
-            d.drawCenteredTextWithShadow(mc.textRenderer,label,d.getScaledWindowWidth()/2,d.getScaledWindowHeight()/2+13,0xff000000|color());
+            int width=d.getScaledWindowWidth(),height=d.getScaledWindowHeight();
+            int start=ArcanaHudOverlay.fits(width,height)?188:0;
+            label=mc.textRenderer.trimToWidth(label,width-start-12);
+            d.drawCenteredTextWithShadow(mc.textRenderer,label,(width+start)/2,height/2+13,0xff000000|color());
         });
     }
     static SpellProgram read(String id){

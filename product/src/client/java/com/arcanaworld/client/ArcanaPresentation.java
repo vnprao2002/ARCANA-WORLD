@@ -19,6 +19,8 @@ import org.lwjgl.glfw.GLFW;
 /** Presentation consumes only confirmed server state; no local Mana/CD/damage prediction. */
 public final class ArcanaPresentation {
     private static NbtCompound state = new NbtCompound();
+    private static final ClientArcanaState VIEW=new ClientArcanaState();
+    static ClientArcanaState state(){return VIEW;}
     static NbtCompound stateView(){return state;}
     static boolean hasSnapshot(){return state.contains("core_realm");}
     static net.minecraft.text.Text schoolName(String id){return net.minecraft.text.Text.translatable("school."+id.replace(':','.'));}
@@ -54,6 +56,7 @@ public final class ArcanaPresentation {
     public static void register() {
         com.arcanaworld.client.vfx.SpellWorldVfx.register();
         ArcanaUiSettings.load();
+        WorldRenderEvents.LAST.register(HybridVfxEngine::renderWorld);
         SpellTargetingPreview.register();
         dashboard=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.dashboard",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_J,"category.arcanaworld.skills"));
         wheel=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.radial_wheel",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_G,"category.arcanaworld.skills"));
@@ -71,9 +74,14 @@ public final class ArcanaPresentation {
         skillBook=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.skill_interface",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"category.arcanaworld.skills"));
         stance=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.toggle_passive_stance",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_V,"category.arcanaworld.skills"));
         ClientPlayNetworking.registerGlobalReceiver(PlayerSyncPayload.ID,(payload,context)->context.client().execute(()->{
-            state.copyFrom(payload.delta());SPELL_HUD.update(state,ticks); long failure=state.getLong("failure_tick");
+            var previous=VIEW.activeSchoolView();
+            state.copyFrom(payload.delta());VIEW.applyDelta(payload.delta());SPELL_HUD.update(state,ticks); long failure=state.getLong("failure_tick");
             var local=context.client().player;
             if(local!=null){
+                var active=VIEW.activeSchoolView();
+                if(previous!=null&&active!=null&&previous.id().equals(active.id())&&previous.stanceAlternate()!=active.stanceAlternate()
+                        &&"STANCE_CHANGED".equals(state.getString("result")))
+                    local.playSound(com.arcanaworld.presentation.ArcanaSounds.STANCE_TOGGLE,.4f,1);
                 String school=state.getString("active_school");
                 boolean alternate=false;
                 var schools=state.getList("schools",net.minecraft.nbt.NbtElement.COMPOUND_TYPE);
@@ -109,7 +117,7 @@ public final class ArcanaPresentation {
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->clear());
         ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->clear());
         ClientTickEvents.END_CLIENT_TICK.register(client->{
-            ticks++;
+            ticks++;HybridVfxEngine.tick(client);
             Identifier current=client.world==null?null:client.world.getRegistryKey().getValue();
             if(!Objects.equals(current,dimension)){VISUALS.clear();SpellTargetingPreview.cancel();dimension=current;}
             VISUALS.values().removeIf(visual->ticks-visual.start>6);
@@ -124,7 +132,8 @@ public final class ArcanaPresentation {
         });
         HudRenderCallback.EVENT.register((draw,counter)->{
             var client=MinecraftClient.getInstance();
-            SPELL_HUD.render(draw,client,state,ticks);
+            if(hudVisible(client))HybridVfxEngine.renderScreenFlash(draw);
+            SPELL_HUD.render(draw,client,state,ticks,SKILL_KEYS,stance,flashUntil);
             ArcanaWorldHud.render(draw,client,state);
         });
         WorldRenderEvents.LAST.register(context->{
@@ -173,5 +182,5 @@ public final class ArcanaPresentation {
             RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
         });
     }
-    private static void clear(){SpellTargetingPreview.cancel();MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){VIEW.clear();HybridVfxEngine.clear();SpellTargetingPreview.cancel();MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }

@@ -73,9 +73,10 @@ final class SchoolWheelScreen extends Screen {
                 draw.fill(px,py,px+1,py+1,0x66568b9f);
             }
             int iconY=sector.getY()-17;
-            if(iconY>=0)ArcanaTheme.schoolCrest(draw,id,sx-8,iconY,16);
+            if(iconY>=0)draw.drawTexture(SchoolTheme.of(id).emblemTexture(),sx-8,iconY,16,16,0,0,24,24,24,24);
         }
-        ArcanaTheme.sprite(draw,"crest",width/2-23,height/2-13,46,16);
+        MagitechGui.drawSchoolPedestal(draw,width/2-14,height/2-24);
+        draw.drawTexture(net.minecraft.util.Identifier.of("arcanaworld","icon.png"),cx-10,cy-20,20,20,0,0,128,128,128,128);
         Text hint=ids.isEmpty()?ArcanaFrame.ui("no_school"):getTitle();
         draw.drawCenteredTextWithShadow(textRenderer,hint,width/2,height/2+6,ArcanaTheme.GOLD);
         super.render(draw,x,y,delta);

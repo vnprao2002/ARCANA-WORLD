@@ -24,7 +24,7 @@ final class SpellHud {
         if(next==0)return;
         resultUntil=now+36;
     }
-    void render(DrawContext d,MinecraftClient client,NbtCompound state,long now){
+    void render(DrawContext d,MinecraftClient client,NbtCompound state,long now,net.minecraft.client.option.KeyBinding[] keys,net.minecraft.client.option.KeyBinding stance,long flashUntil){
         if(!ArcanaPresentation.hudVisible(client))return;
         var school=ArcanaPresentation.activeRow(state);
         if(school==null)return;
@@ -40,8 +40,11 @@ final class SpellHud {
         boolean active=SpellTargetingPreview.targeting()||state.getBoolean("in_combat")||casting>0||now<resultUntil||mana<maxMana-.001;
         if(!active&&!ArcanaUiSettings.enabled(ArcanaUiSettings.Option.SPELLS_ALWAYS))return;
         var layout=HudLayout.fit(sw,sh,client.player.getMainArm()==Arm.RIGHT&&!client.player.getOffHandStack().isEmpty());
+        boolean expanded=ArcanaHudOverlay.fits(sw,sh);
+        if(expanded)ArcanaHudOverlay.render(d,ArcanaPresentation.state(),now,flashUntil,keys,stance);
         String castingName="";
         int castTicks=0;
+        if(!expanded){
         for(int i=0;i<skills.size();i++){
             var skill=skills.getCompound(i);int slot=skill.getInt("slot");if(slot<1||slot>4)continue;
             String id=skill.getString("id");
@@ -69,12 +72,13 @@ final class SpellHud {
         passive(d,client,school,layout);
         boolean low=denied&&result.equals("CAST_FAILED_INSUFFICIENT_MANA");
         ArcanaTheme.meter(d,layout.x(),layout.manaY(),layout.width(),4,maxMana>0?mana/maxMana:0,low?BAD:MANA);
+        }
         if(denied){
             String labelKey="hud.arcanaworld.feedback."+result.toLowerCase(Locale.ROOT);
             Text label=Text.translatable(labelKey);
             if(net.minecraft.client.resource.language.I18n.hasTranslation(labelKey))
                 d.drawText(font,font.trimToWidth(label.getString(),Math.max(layout.width(),Math.min(sw/2-12,146))),
-                    layout.x(),layout.y()-10,BAD,true);
+                    expanded?10:layout.x(),expanded?sh-190:layout.y()-10,BAD,true);
         }
         if(casting>0&&remaining>0&&castTicks>0&&!castingName.isEmpty()){
             int x=sw/2-36,y=layout.castY();
