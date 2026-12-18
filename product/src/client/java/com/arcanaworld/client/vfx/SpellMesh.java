@@ -14,8 +14,7 @@ public final class SpellMesh {
         var axis=z.subtract(a).normalize();var across=axis.crossProduct(new Vec3d(0,1,0)).normalize();
         if(across.lengthSquared()==0)across=new Vec3d(1,0,0);
         var up=axis.crossProduct(across);
-        // Dim edge, saturated body and a narrow pale ridge give volume without an opaque wash.
-        if(detail)band(b,m,a,z,across.multiply(width*1.45),color,alpha*.11);
+        // A colored body and a narrow pale ridge keep the beam readable without an outer halo.
         band(b,m,a,z,across.multiply(width),shade(color,.72),alpha*.84);
         band(b,m,a,z,up.multiply(width*.72),color,alpha*.70);
         if(detail)band(b,m,a.lerp(z,.06),a.lerp(z,.93),across.multiply(width*.23),tint(color,.60),alpha*.88);

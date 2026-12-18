@@ -9,11 +9,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.client.render.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Vec3d;
-import com.mojang.blaze3d.systems.RenderSystem;
 import org.lwjgl.glfw.GLFW;
 
 /** Presentation consumes only confirmed server state; no local Mana/CD/damage prediction. */
@@ -48,8 +45,6 @@ public final class ArcanaPresentation {
     public static void confirmedSpellHit(){SPELL_HUD.hit(ticks);}
     private static long ticks, flashUntil, failureTick=Long.MIN_VALUE;
     private static Identifier dimension;
-    private record Visual(CastReleasePayload release, long start) {}
-    private static final LinkedHashMap<UUID,Visual> VISUALS=new LinkedHashMap<>();
     private static KeyBinding cast;
     private static final KeyBinding[] otherCasts=new KeyBinding[3];
     private static KeyBinding skillBook,stance,dashboard,wheel;
@@ -99,28 +94,15 @@ public final class ArcanaPresentation {
         }));
         ClientPlayNetworking.registerGlobalReceiver(CastReleasePayload.ID,(payload,context)->context.client().execute(()->{
             if(context.client().world==null || !context.client().world.getRegistryKey().getValue().equals(payload.dimension()))return;
-            if(VISUALS.putIfAbsent(payload.cast(),new Visual(payload,ticks))!=null)return;
-            var b=payload.box();
-            context.client().world.playSound(b.rearX(),b.rearY(),b.rearZ(),com.arcanaworld.presentation.ArcanaSounds.SPARK_RELEASE,net.minecraft.sound.SoundCategory.PLAYERS,.6f,1,false);
-            for(var hit:payload.appliedHits())context.client().world.playSound(hit.x,hit.y,hit.z,com.arcanaworld.presentation.ArcanaSounds.SPARK_IMPACT,net.minecraft.sound.SoundCategory.PLAYERS,.2f,1,false);
-            var random=new Random(payload.cast().getLeastSignificantBits());
-            int embers=context.client().getCurrentFps()<45?4:8;
-            for(int i=0;i<embers;i++) {
-                double along=(.2+random.nextDouble()*.5)*b.length(),side=(random.nextDouble()-.5)*b.width()*.7;
-                context.client().world.addParticle(net.minecraft.particle.ParticleTypes.FLAME,
-                    b.rearX()+b.forwardX()*along+b.forwardZ()*side,b.rearY()+random.nextDouble()*.15,b.rearZ()+b.forwardZ()*along-b.forwardX()*side,
-                    b.forwardX()*.03,.01,b.forwardZ()*.03);
-            }
+            // Legacy compatibility only; the product renders its authoritative SpellVisualPayload.
             if(Boolean.getBoolean("arcanaworld.integrationProbe"))com.arcanaworld.verification.ClientIntegrationProbe.released();
-            while(VISUALS.size()>64)VISUALS.remove(VISUALS.keySet().iterator().next());
         }));
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->clear());
         ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->clear());
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             ticks++;HybridVfxEngine.tick(client);
             Identifier current=client.world==null?null:client.world.getRegistryKey().getValue();
-            if(!Objects.equals(current,dimension)){VISUALS.clear();SpellTargetingPreview.cancel();dimension=current;}
-            VISUALS.values().removeIf(visual->ticks-visual.start>6);
+            if(!Objects.equals(current,dimension)){SpellTargetingPreview.cancel();dimension=current;}
             MAP.tick(client,ticks,(client.currentScreen instanceof ArcanaDashboard screen&&screen.wantsMap())
                 ||(ArcanaUiSettings.enabled(ArcanaUiSettings.Option.MINIMAP)&&hudVisible(client)));
             while(dashboard.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new ArcanaDashboard());
@@ -132,55 +114,12 @@ public final class ArcanaPresentation {
         });
         HudRenderCallback.EVENT.register((draw,counter)->{
             var client=MinecraftClient.getInstance();
-            if(hudVisible(client))HybridVfxEngine.renderScreenFlash(draw);
-            SPELL_HUD.render(draw,client,state,ticks,SKILL_KEYS,stance,flashUntil);
-            ArcanaWorldHud.render(draw,client,state);
-        });
-        WorldRenderEvents.LAST.register(context->{
-            if(VISUALS.isEmpty() || context.matrixStack()==null)return;
-            var client=MinecraftClient.getInstance(); if(client.world==null)return;
-            var matrix=context.matrixStack().peek().getPositionMatrix();var camera=context.camera().getPos();
-            RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
-            RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-            RenderSystem.setShaderTexture(0,Identifier.of("arcanaworld","textures/vfx/fire/spark_ribbon.png"));
-            var buffer=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
-            for(var visual:VISUALS.values()) {
-                if(!client.world.getRegistryKey().getValue().equals(visual.release.dimension()))continue;
-                var box=visual.release.box();double progress=Math.clamp((ticks-visual.start+context.tickCounter().getTickDelta(false))/6.0,0,1);
-                int alpha=(int)(255*(1-progress));
-                for(int i=0;i<12;i++) {
-                    double a=-1+i/6.0,b=-1+(i+1)/6.0;
-                    for(int vertex=0;vertex<4;vertex++) {
-                        double across=(vertex==0||vertex==3)?a:b;
-                        double halfThickness=.025+.32*(1-Math.pow(Math.abs(across),1.5));
-                        double edge=vertex<2?-halfThickness:halfThickness;
-                        double along=Math.clamp(box.length()*progress-box.length()*.18*across*across+edge,0,box.length());
-                        double right=across*box.width()*.5;
-                        double wx=box.rearX()+box.forwardX()*along+box.forwardZ()*right-camera.x;
-                        double wz=box.rearZ()+box.forwardZ()*along-box.forwardX()*right-camera.z;
-                        buffer.vertex(matrix,(float)wx,(float)(box.rearY()-camera.y),(float)wz).texture((float)((across+1)*.5),vertex<2?0:1).color(255,255,255,alpha);
-                    }
-                }
-            }
-            var ribbonMesh=buffer.endNullable();if(ribbonMesh!=null)BufferRenderer.drawWithGlobalProgram(ribbonMesh);
-            RenderSystem.setShaderTexture(0,Identifier.of("arcanaworld","textures/vfx/fire/spark_impact.png"));
-            var impacts=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
-            boolean hasImpacts=false;
-            for(var visual:VISUALS.values()) {
-                var box=visual.release.box();int frame=(int)Math.min(3,(ticks-visual.start)*4/6);
-                for(var hit:visual.release.appliedHits()) {
-                    hasImpacts=true;
-                    for(int vertex=0;vertex<4;vertex++) {
-                        double horizontal=(vertex==0||vertex==3)?-.2:.2;
-                        double vertical=vertex<2?-.2:.2;
-                        impacts.vertex(matrix,(float)(hit.x+box.forwardZ()*horizontal-camera.x),(float)(hit.y+vertical-camera.y),(float)(hit.z-box.forwardX()*horizontal-camera.z))
-                            .texture((vertex==0||vertex==3)?0:1,(frame+(vertex<2?1:0))/4f).color(255,255,255,220);
-                    }
-                }
-            }
-            var impactMesh=impacts.endNullable();if(impactMesh!=null)BufferRenderer.drawWithGlobalProgram(impactMesh);
-            RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
+            if(!hudVisible(client))return;
+            HybridVfxEngine.renderScreenFlash(draw);
+            var clearance=HudClearance.sample(client);
+            var occupied=SPELL_HUD.render(draw,client,state,ticks,clearance);
+            ArcanaWorldHud.render(draw,client,state,clearance,occupied);
         });
     }
-    private static void clear(){VIEW.clear();HybridVfxEngine.clear();SpellTargetingPreview.cancel();MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){VIEW.clear();HybridVfxEngine.clear();SpellTargetingPreview.cancel();MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }

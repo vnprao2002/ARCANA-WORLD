@@ -26,7 +26,7 @@ public final class SpellPerformance {
     private static final Map<UUID,Long> bursts=new HashMap<>();
     private static int allowance;
     private static void burst(SpellVisualPayload p,SpellSpec spec,long now){
-        if(allowance==0||bursts.size()>=128||bursts.containsKey(p.cast()))return;
+        if(spec.school()==MagicSchool.FIRE||allowance==0||bursts.size()>=128||bursts.containsKey(p.cast()))return;
         boolean strike=p.phase()==IMPACT;
         if(!strike&&!(spec.ultimate()&&p.phase()==RELEASE&&p.cast().equals(p.instance())
                 &&spec.school()!=MagicSchool.FIRE&&spec.school()!=MagicSchool.LIGHTNING))return;

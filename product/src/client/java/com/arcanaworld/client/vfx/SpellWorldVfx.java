@@ -50,7 +50,7 @@ public final class SpellWorldVfx {
             ACTIVE.values().removeIf(e->e.expiry<=tick);
             ENDED.values().removeIf(end->end<=tick);WaterSpellArt.tick(tick);FrostSpellArt.tick(tick);LightningSpellArt.tick(tick);TerrainSpellArt.tick(tick);AdvancedSkillArt.tick(tick);
         });
-        WorldRenderEvents.LAST.register(ctx->{render(ctx);SpellPerformance.render(ctx,tick);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);TerrainSpellArt.render(ctx,tick);AdvancedSkillArt.render(ctx,tick);});
+        WorldRenderEvents.LAST.register(ctx->{render(ctx);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);TerrainSpellArt.render(ctx,tick);AdvancedSkillArt.render(ctx,tick);});
     }
     private static void clear(){SpellPerformance.clear();ACTIVE.clear();ENDED.clear();WaterSpellArt.clear();FrostSpellArt.clear();LightningSpellArt.clear();TerrainSpellArt.clear();AdvancedSkillArt.clear();dimension=null;}
     private static void accept(MinecraftClient client,SpellVisualPayload p){
@@ -63,8 +63,6 @@ public final class SpellWorldVfx {
         if(p.phase()==SpellVisualPayload.IMPACT&&!p.instance().equals(p.cast())){
             if(client.player!=null&&client.player.getUuid().equals(p.owner()))com.arcanaworld.client.ArcanaPresentation.confirmedSpellHit();
             if(art!=null)accents(client,art,p);
-            if(art!=null&&art.fire()&&ACTIVE.size()<LIMIT&&!ENDED.containsKey(p.instance()))
-                ACTIVE.putIfAbsent(p.instance(),new Effect(Art.FIRE_HIT,p,p.origin(),tick,tick,tick+7));
             if(art==Art.SPARK&&particleBudget>0){
                 particleBudget--;
                 sound(client,p,ArcanaSounds.SPARK_IMPACT,.30f);
@@ -95,6 +93,9 @@ public final class SpellWorldVfx {
         var prev=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.payload.origin():p.origin();
         ACTIVE.put(p.instance(),new Effect(art,p,prev,start,tick,tick+Math.max(1,ttl)));
         if(p.phase()==SpellVisualPayload.RELEASE||p.phase()==SpellVisualPayload.IMPACT)accents(client,art,p);
+        if(art==Art.SPARK&&p.phase()==SpellVisualPayload.RELEASE&&client.player!=null
+                &&client.player.getUuid().equals(p.owner())&&Boolean.getBoolean("arcanaworld.integrationProbe"))
+            com.arcanaworld.verification.ClientIntegrationProbe.released();
         if(art.fire())fireSound(client,art,p);
     }
     private static void fireSound(MinecraftClient client,Art art,SpellVisualPayload p){
@@ -179,14 +180,7 @@ public final class SpellWorldVfx {
                     plane(mesh,m,at,across.multiply(size),new Vec3d(0,size,0),alpha);
                 }
             }
-            case METEOR->{
-                if(p.phase()!=SpellVisualPayload.RELEASE&&p.phase()!=SpellVisualPayload.UPDATE)return;
-                for(int i=0;i<(low?2:3);i++){
-                    double spin=age*.15+i*Math.PI/3;
-                    var across=new Vec3d(Math.cos(spin),0,Math.sin(spin));
-                    plane(mesh,m,at,across.multiply(1.38),new Vec3d(0,1.56,0),227);
-                }
-            }
+            case METEOR->{ /* Its falling stone is an opaque, pixel-textured volume in HybridVfxEngine. */ }
             case WALL->{
                 double width=Math.max(.25,p.dimensions().x*.5),height=Math.max(.25,p.dimensions().y);
                 int facets=low?3:5;
@@ -362,40 +356,34 @@ public final class SpellWorldVfx {
         colored(b,m,a,color,(int)(alpha*.66));colored(b,m,c,SpellMesh.tint(color,.24),alpha);colored(b,m,d,color,alpha);colored(b,m,z,color,(int)(alpha*.78));
     }
     private static void sweep(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d flat,Vec3d side,Vec3d dims,double t,boolean low){
-        // Transverse slash smears across the confirmed box rather than pushing a flat crescent toward the eye.
-        int segments=low?10:18;
-        double reach=Math.clamp(.22+2*t,0,1), fade=Math.max(0,1-t);
-        for(int layer=0;layer<(low?1:2);layer++){
-            double end=reach*(layer==0?1:.84);
-            Vec3d last=null;
-            for(int i=0;i<=segments;i++){
-                double u=i/(double)segments*end,edge=u*2-1;
-                double arch=Math.max(0,1-edge*edge);
-                var point=at.add(side.multiply(edge*dims.x*.50))
-                    .add(flat.multiply(dims.z*(.21+.56*arch+Math.min(.20,t*.39)-layer*.075)))
-                    .add(0,dims.y*(edge*.39+.10*arch-layer*.085),0);
-                if(last!=null)paired(b,m,last,point,(layer==0?.13:.08)*(.4+.6*arch),
-                    layer==0?FLAME:EMBER,(int)((layer==0?234:122)*fade));
-                last=point;
-            }
+        if(t>.8)return;
+        int count=low?4:7;double reach=Math.min(1,t*3.1+.25),fade=1-t/.8;
+        for(int i=0;i<count;i++){
+            double u=(i+.5)/count;if(u>reach)break;
+            double arch=1-Math.abs(2*u-1);
+            var from=at.add(side.multiply(dims.x*(u-.5))).add(flat.multiply(dims.z*(.23+.34*arch+.24*reach)))
+                .add(0,dims.y*(u*.55-.27),0);
+            var tip=from.add(side.multiply(dims.x/count*.83)).add(0,dims.y/count*.40,0);
+            int a=(int)(222*fade*(.70+.30*arch));
+            SpellMesh.kite(b,m,from,tip,tip.add(flat.multiply(.36)).add(0,-.1,0),
+                from.add(flat.multiply(.18)).add(0,-.1,0),i%2==0?FLAME:EMBER,a);
+            filament(b,m,from,tip,.024,CORE,a);
         }
     }
     private static void vortex(BufferBuilder b,Matrix4f m,Vec3d at,double radius,double age,double t,boolean startup,boolean low){
-        int arms=low?3:5,steps=low?8:15;
-        double spin=age*(startup?.095:.21);
-        for(int i=0;i<arms;i++){
-            double rotation=spin+i*Math.TAU/arms;
-            Vec3d last=null;
-            for(int j=0;j<=steps;j++){
-                double u=j/(double)steps;
-                double r=radius*(startup?.17+(.30+.49*t)*u:.16+.80*u);
-                double theta=rotation+u*(startup?1.7:2.65);
-                double wobble=.18*Math.sin(theta*2+age*.38);
-                double height=startup?.04+.22*(1-u):.10+1.72*(1-u)*(1-u)+wobble;
-                var point=radial(at,theta,r,height);
-                if(last!=null)paired(b,m,last,point,(startup?.058:.112)*(1-u*.62),startup?EMBER:FLAME,
-                    (int)((startup?104+76*t:214-85*u)*Math.min(1,(1-t)*(startup?12:5))));
-                last=point;
+        if(radius<.35)return;
+        int marks=low?8:12;double fade=Math.min(1,(1-t)*7);
+        for(int i=0;i<marks;i++){
+            double theta=i*Math.TAU/marks;
+            filament(b,m,radial(at,theta,radius,.065),radial(at,theta,radius-.26,.07),
+                .033,FLAME,(int)((startup?110:162)*fade));
+        }
+        for(int i=0;i<3;i++){
+            double theta=i*Math.TAU/3+age*(startup?.06:.14);
+            for(int j=0;j<(low?2:3);j++){
+                double q=j*.22,a=theta-q*.91;
+                filament(b,m,radial(at,a,radius*(.81-q),.10+q*.38),
+                    radial(at,a-.19,radius*(.66-q),.18+q*.55),.037,EMBER,(int)((startup?94:175)*fade));
             }
         }
     }

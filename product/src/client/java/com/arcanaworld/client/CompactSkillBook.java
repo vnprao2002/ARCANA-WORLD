@@ -13,7 +13,7 @@ import net.minecraft.util.Identifier;
 
 /** Reads live server slots; paging schools never changes the equipped school by itself. */
 final class CompactSkillBook extends Screen {
-    private static final int ROW_TOP=49, FOOTER=24;
+    private static final int ROW_TOP=46, FOOTER=24, ROW_COUNT=5;
     private final List<ArcanaTheme.Button> tabs=new ArrayList<>();
     private List<String> schoolIds=List.of();
     private ArcanaTheme.Button previous,next;
@@ -31,9 +31,9 @@ final class CompactSkillBook extends Screen {
         panelWidth=Math.min(392,width-12);panelHeight=Math.min(250,height-12);
         left=(width-panelWidth)/2;top=(height-panelHeight)/2;
         int usableHeight=Math.max(20,panelHeight-ROW_TOP-FOOTER);
-        visibleRows=Math.clamp(usableHeight/20,1,4);
+        visibleRows=Math.clamp(usableHeight/20,1,ROW_COUNT);
         rowHeight=Math.clamp(usableHeight/visibleRows,20,40);
-        firstRow=Math.clamp(firstRow,0,4-visibleRows);
+        firstRow=Math.clamp(firstRow,0,ROW_COUNT-visibleRows);
         tabs.clear();
         int tabCount=Math.clamp((panelWidth-58)/72,1,4);
         int tabWidth=(panelWidth-58-3*(tabCount-1))/tabCount;
@@ -86,11 +86,18 @@ final class CompactSkillBook extends Screen {
             ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
     }
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontal,double vertical){
-        if(visibleRows<4&&vertical!=0&&mouseX>=left&&mouseX<left+panelWidth&&mouseY>=top+ROW_TOP&&mouseY<top+panelHeight-FOOTER){
-            firstRow=Math.clamp(firstRow+(vertical>0?-1:1),0,4-visibleRows);
+        if(visibleRows<ROW_COUNT&&vertical!=0&&mouseX>=left&&mouseX<left+panelWidth&&mouseY>=top+ROW_TOP&&mouseY<top+panelHeight-FOOTER){
+            firstRow=Math.clamp(firstRow+(vertical>0?-1:1),0,ROW_COUNT-visibleRows);
             return true;
         }
         return super.mouseScrolled(mouseX,mouseY,horizontal,vertical);
+    }
+    @Override public boolean keyPressed(int key,int scan,int modifiers){
+        if(visibleRows<ROW_COUNT&&(key==org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP||key==org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN)){
+            firstRow=Math.clamp(firstRow+(key==org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP?-1:1),0,ROW_COUNT-visibleRows);
+            return true;
+        }
+        return super.keyPressed(key,scan,modifiers);
     }
     @Override public void render(DrawContext draw,int mouseX,int mouseY,float delta){
         ArcanaTheme.backdrop(draw,width,height);
@@ -110,11 +117,30 @@ final class CompactSkillBook extends Screen {
             var skills=school.getList("skills",NbtElement.COMPOUND_TYPE);
             draw.enableScissor(left+6,top+ROW_TOP,left+panelWidth-6,top+panelHeight-FOOTER);
             try{
-                for(int j=firstRow;j<skills.size()&&j<firstRow+visibleRows;j++){
-                    var skill=skills.getCompound(j);String id=skill.getString("id");if(id.isEmpty())continue;
-                    int row=top+ROW_TOP+(j-firstRow)*rowHeight,pad=Math.min(rowHeight-4,24);
-                    boolean unlocked=skill.getBoolean("unlocked");
+                var live=ArcanaPresentation.state().activeSchoolView();
+                int size=skills.size()+(live!=null?1:0);
+                for(int j=firstRow;j<size&&j<firstRow+visibleRows;j++){
+                    int row=top+ROW_TOP+(j-firstRow)*rowHeight,pad=Math.min(rowHeight-7,20);
                     boolean hover=mouseX>=left+10&&mouseX<left+panelWidth-10&&mouseY>=row&&mouseY<row+rowHeight-2;
+                    if(j==skills.size()&&live!=null){
+                        int tx=left+pad+21,bw=Math.max(0,panelWidth-pad-31);
+                        ArcanaTheme.card(draw,left+10,row,panelWidth-20,rowHeight-3,ArcanaTheme.schoolColor(active),hover);
+                        draw.drawTexture(Identifier.of("arcanaworld","textures/gui/passive_socket.png"),left+13,row+1,pad+2,pad+2,0,0,32,32,32,32);
+                        draw.drawTexture(live.passiveIconTexture(),left+14,row+2,0,0,pad,pad,pad,pad);
+                        String title=Text.translatable("passive."+live.passiveId().replace(':','.')).getString();
+                        long time=live.passiveType().equals("STANCE")&&!active.endsWith(":sound")?live.stanceCooldown():live.passiveCooldown();
+                        String tag=time>0?ArcanaHudOverlay.formatCooldown(time):live.passiveType().equals("STANCE")?ArcanaPresentation.innateKey():
+                            live.passiveType().equals("ACCUMULATION")?live.passiveCharge()+"/"+(active.endsWith(":lightning")?4:active.endsWith(":chrono")?2:3):"";
+                        if(!tag.isEmpty())title+=" · "+tag;
+                        draw.drawText(textRenderer,textRenderer.trimToWidth(title,bw),tx,row+(rowHeight>=25?2:4),ArcanaTheme.GOLD,false);
+                        String key="passive."+live.passiveId().replace(':','.')+".details";
+                        String help=net.minecraft.client.resource.language.I18n.hasTranslation(key)?Text.translatable(key).getString():"";
+                        if(rowHeight>=25)draw.drawText(textRenderer,textRenderer.trimToWidth(help,bw),tx,row+13,ArcanaTheme.MUTED,false);
+                        if(hover){tip=title;body=help;}
+                        continue;
+                    }
+                    var skill=skills.getCompound(j);String id=skill.getString("id");if(id.isEmpty())continue;
+                    boolean unlocked=skill.getBoolean("unlocked");
                     ArcanaTheme.card(draw,left+10,row,panelWidth-20,rowHeight-3,unlocked?ArcanaTheme.schoolColor(active):0xff514360,hover);
                     ArcanaTheme.sprite(draw,unlocked?"slot_idle":"slot_locked",left+13,row+1,pad+2,pad+2);
                     draw.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+Identifier.of(id).getPath()+".png"),
@@ -122,24 +148,24 @@ final class CompactSkillBook extends Screen {
                     int tx=left+pad+21,bodyWidth=Math.max(0,panelWidth-pad-31);
                     int slot=skill.getInt("slot");
                     String heading="["+ArcanaPresentation.boundKey(slot)+"] "+Text.translatable("skill."+id.replace(':','.')).getString();
-                    draw.drawText(textRenderer,textRenderer.trimToWidth(heading,bodyWidth),tx,row+2,unlocked?0xfff2e4d2:0xff99a7b5,false);
+                    draw.drawText(textRenderer,textRenderer.trimToWidth(heading,bodyWidth),tx,row+(rowHeight>=25?2:4),unlocked?0xfff2e4d2:0xff99a7b5,false);
                     long cd=skill.getLong("cooldown");
                     String details=unlocked
                         ?Text.translatable("screen.arcanaworld.book_skill_cost",skill.getInt("mana_cost"),cd>0
                             ?Text.translatable("screen.arcanaworld.book_cooldown",String.format(Locale.ROOT,"%.1f",cd/20.0))
                             :Text.translatable("screen.arcanaworld.book_ready")).getString()
                         :Text.translatable("screen.arcanaworld.skill_locked").getString();
-                    draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+(rowHeight>=28?15:10),cd>0?0xffeec587:0xffa8c4c7,false);
+                    if(rowHeight>=25)draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+13,cd>0?0xffeec587:0xffa8c4c7,false);
                     if(rowHeight>=35)ArcanaTheme.meter(draw,tx,row+rowHeight-9,bodyWidth-4,3,
                         unlocked?(cd>0?0:1):0,cd>0?ArcanaTheme.GOLD:ArcanaTheme.schoolColor(active));
                     if(hover){tip=heading;body=details;}
                 }
             }finally{draw.disableScissor();}
-            if(visibleRows<4)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/4",left+11,top+panelHeight-16,0xffa8c4c7,false);
+            if(visibleRows<ROW_COUNT)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/"+ROW_COUNT,left+11,top+panelHeight-16,0xffa8c4c7,false);
             super.render(draw,mouseX,mouseY,delta);
             if(tip!=null){
                 int tw=Math.min(width-8,14+Math.max(textRenderer.getWidth(tip),textRenderer.getWidth(body)));
-                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=mouseY>38?mouseY-35:mouseY+9;
+                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=Math.clamp(mouseY>38?mouseY-35:mouseY+9,4,Math.max(4,height-34));
                 ArcanaTheme.sprite(draw,"inscription",tx,ty,tw,30);
                 draw.drawText(textRenderer,textRenderer.trimToWidth(tip,tw-12),tx+6,ty+5,ArcanaTheme.GOLD,false);
                 draw.drawText(textRenderer,textRenderer.trimToWidth(body,tw-12),tx+6,ty+16,ArcanaTheme.BLUE,false);

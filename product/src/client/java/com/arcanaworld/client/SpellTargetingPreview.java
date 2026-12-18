@@ -3,6 +3,7 @@ package com.arcanaworld.client;
 import com.arcanaworld.client.vfx.SpellMesh;
 import com.arcanaworld.magic.*;
 import com.arcanaworld.network.CastIntentPayload;
+import com.arcanaworld.presentation.AimFootprint;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.io.InputStreamReader;
@@ -62,10 +63,15 @@ final class SpellTargetingPreview {
             var mc=MinecraftClient.getInstance();
             if(aiming==null||!ArcanaPresentation.hudVisible(mc))return;
             String label=Text.translatable("hud.arcanaworld."+status).getString()+"  ["+cancelKey.getBoundKeyLocalizedText().getString()+"] "+Text.translatable("key.arcanaworld.cancel_aim").getString();
-            int width=d.getScaledWindowWidth(),height=d.getScaledWindowHeight();
-            int start=ArcanaHudOverlay.fits(width,height)?188:0;
-            label=mc.textRenderer.trimToWidth(label,width-start-12);
-            d.drawCenteredTextWithShadow(mc.textRenderer,label,(width+start)/2,height/2+13,0xff000000|color());
+            int width=d.getScaledWindowWidth();
+            var layout=HudClearance.sample(mc).fit();
+            var band=layout.cast();
+            if(!band.present())return;
+            label=mc.textRenderer.trimToWidth(label,Math.max(1,band.width()-10));
+            int y=band.y()+2;
+            int labelWidth=mc.textRenderer.getWidth(label);
+            d.fill(width/2-labelWidth/2-4,y-2,width/2+(labelWidth+1)/2+4,y+10,0x9824211c);
+            d.drawCenteredTextWithShadow(mc.textRenderer,label,width/2,y,0xff000000|color());
         });
     }
     static SpellProgram read(String id){
@@ -87,7 +93,7 @@ final class SpellTargetingPreview {
         var school=ArcanaPresentation.activeRow(state);
         boolean valid=mc.player!=null&&mc.world!=null&&mc.currentScreen==null&&mc.isWindowFocused()
             &&mc.player.isAlive()&&!mc.player.isSpectator()&&ClientPlayNetworking.canSend(CastIntentPayload.ID);
-        if(aiming!=null&&(!valid||school==null||!owner.equals(mc.player.getUuid())||!aiming.id().startsWith(school.getString("id")+"_")))abort=true;
+        if(aiming!=null&&(!valid||school==null||!owner.equals(mc.player.getUuid())||!AimFootprint.sameSchool(aiming.id(),school.getString("id"))))abort=true;
         startup(state,school);
         if(abort||!valid){
             if(aiming!=null&&slot>=0)ignoreUntilUp=slot;
@@ -126,7 +132,7 @@ final class SpellTargetingPreview {
             ||fall>0&&mc.world.raycast(new RaycastContext(point.add(0,fall,0),point.add(0,.03,0),RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,player)).getType()!=HitResult.Type.MISS)
             status="blocked";
     }
-    private static int color(){if(aiming==null)return 0x80cddd;return switch(status){case "range"->0xffb44c;case "blocked"->0xff535e;default->0x6bfddd;};}
+    private static int color(){if(aiming==null)return 0x80cddd;return switch(status){case "range"->0xe8be72;case "blocked"->0xf2897b;default->0xc4dfb0;};}
     private static void render(WorldRenderContext ctx){
         var mc=MinecraftClient.getInstance();
         if(ctx.matrixStack()==null||!ArcanaPresentation.hudVisible(mc))return;
@@ -143,28 +149,25 @@ final class SpellTargetingPreview {
             var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_COLOR);
             var f=Vec3d.fromPolar(0,mc.player.getYaw());
             var right=f.crossProduct(UP);
-            double r=aiming.optional("radius",0),h=aiming.optional("height",0);
-            boolean box=aiming.shape().equals("GRID")||aiming.shape().equals("RECTANGLE_ZONE");
-            boolean cylinder=Set.of("RAIN","CYLINDER","HORIZON","PILLAR").contains(aiming.shape());
-            if(cylinder&&!aiming.shape().equals("PILLAR"))center=center.subtract(UP);
-            if(box||cylinder){
-                if(box)r=aiming.value("width")/Math.sqrt(2);
-                int n=box?4:48;
-                ring(b,m,center,f,right,r,n);ring(b,m,center.add(0,h,0),f,right,r,n);
-                for(int i=0;i<4;i++){
-                    double a=Math.PI*i/2+(box?Math.PI/4:0);
-                    var base=center.add(f.multiply(r*Math.cos(a))).add(right.multiply(r*Math.sin(a)));
-                    line(b,m,base,base.add(0,h,0));
-                }
-            }else if(aiming.shape().equals("HEXAGON"))ring(b,m,center,new Vec3d(0,0,1),new Vec3d(1,0,0),r,6);
-            else{
-                ring(b,m,center,f,right,r,48);
-                ring(b,m,center,f,UP,r,48);ring(b,m,center,right,UP,r,48);
+            // One advisory outline rather than a luminous cage. It is not a second hitbox.
+            if(Set.of("RAIN","CYLINDER","HORIZON").contains(aiming.shape()))center=center.subtract(UP);
+            for(var mark:AimFootprint.outline(aiming.shape(),aiming.optional("radius",0),
+                                              aiming.optional("width",0),aiming.optional("length",0))){
+                var a=pointOnPlane(center,f,right,mark.from());
+                var z=pointOnPlane(center,f,right,mark.to());
+                groundLine(b,m,a,z,142);
             }
-            line(b,m,center.subtract(f.multiply(.35)),center.add(f.multiply(.35)));
-            line(b,m,center.subtract(right.multiply(.35)),center.add(right.multiply(.35)));
+            groundLine(b,m,center.subtract(f.multiply(.22)),center.add(f.multiply(.22)),196);
+            groundLine(b,m,center.subtract(right.multiply(.22)),center.add(right.multiply(.22)),196);
             var built=b.endNullable();if(built!=null)BufferRenderer.drawWithGlobalProgram(built);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
+    }
+    private static Vec3d pointOnPlane(Vec3d center,Vec3d forward,Vec3d right,AimFootprint.Point point){
+        return center.add(forward.multiply(point.forward())).add(right.multiply(point.right()));
+    }
+    private static void groundLine(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,int alpha){
+        var side=z.subtract(a).crossProduct(UP).normalize().multiply(.022);
+        SpellMesh.kite(b,m,a.subtract(side),z.subtract(side),z.add(side),a.add(side),color(),alpha);
     }
     private static void drawStartup(WorldRenderContext ctx,MinecraftClient mc,SpellProgram p){
         var camera=ctx.camera().getPos();

@@ -2,6 +2,6 @@
   "required": true,
   "package": "com.arcanaworld.client.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["BossBarHudAccess", "PlayerCastingPose", "CameraShakeMixin"],
+  "client": ["BossBarHudAccess", "ChatHudAccess", "PlayerCastingPose", "CameraShakeMixin"],
   "injectors": {"defaultRequire": 1}
 }

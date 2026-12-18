@@ -14,6 +14,7 @@ final class SkillBookScreen extends Screen {
     private int panelX, panelY, panelW, panelH;
 
     private String shown="";
+    private int schoolPage;
     private final Screen back;
     SkillBookScreen(){this(null);}
     SkillBookScreen(Screen back) {
@@ -33,20 +34,27 @@ final class SkillBookScreen extends Screen {
         panelY = (height - panelH) / 2;
 
         var state = ArcanaPresentation.state();
-        shown=state.activeSchool();
-        var schools = state.schools();
-
-        // School selector buttons (below header)
-        int tabX = panelX + 12;
-        int tabY = panelY + 42;
-        int tabW = Math.min(74, Math.max(54, (panelW - 24) / Math.max(1, schools.size()) - 2));
-        for (int i = 0; i < schools.size(); i++) {
-            String id = schools.get(i).id();
-            addDrawableChild(new ArcanaTheme.Button(tabX + i * (tabW + 2), tabY, tabW, 18,Text.translatable("school." + id.replace(':', '.')), b -> {
-                if (ClientPlayNetworking.canSend(SelectSchoolPayload.ID)) {
-                    ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
-                }
+        String selected=state.activeSchool();boolean changed=!shown.equals(selected);shown=selected;
+        var schools=state.schools();
+        int tabY=panelY+29,inner=panelW-68;
+        int perPage=Math.max(1,Math.min(5,inner/66)),pages=Math.max(1,(schools.size()+perPage-1)/perPage);
+        if(changed)for(int i=0;i<schools.size();i++)if(schools.get(i).id().equals(shown)){schoolPage=i/perPage;break;}
+        schoolPage=Math.clamp(schoolPage,0,pages-1);
+        int tabX=panelX+34,tabW=(inner-3*(perPage-1))/perPage;
+        if(pages>1){
+            var prev=addDrawableChild(new ArcanaTheme.Button(panelX+12,tabY,18,18,Text.literal("<"),b->{schoolPage--;clearChildren();init();},false,()->false));
+            prev.active=schoolPage>0;
+            prev.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(Text.translatable("screen.arcanaworld.previous_schools")));
+            var next=addDrawableChild(new ArcanaTheme.Button(panelX+panelW-30,tabY,18,18,Text.literal(">"),b->{schoolPage++;clearChildren();init();},false,()->false));
+            next.active=schoolPage+1<pages;
+            next.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(Text.translatable("screen.arcanaworld.next_schools")));
+        }
+        for(int col=0;col<perPage&&schoolPage*perPage+col<schools.size();col++){
+            String id=schools.get(schoolPage*perPage+col).id();var title=Text.translatable("school."+id.replace(':','.'));
+            var btn=addDrawableChild(new ArcanaTheme.Button(tabX+col*(tabW+3),tabY,tabW,18,title,b->{
+                if(ClientPlayNetworking.canSend(SelectSchoolPayload.ID))ClientPlayNetworking.send(new SelectSchoolPayload(Identifier.of(id)));
             },true,()->id.equals(shown)));
+            btn.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(title));
         }
 
         // Bottom control bar: UX/VFX settings & Passive Stance toggle (when applicable) + Done
@@ -99,8 +107,8 @@ final class SkillBookScreen extends Screen {
         ArcanaTheme.backdrop(draw,width,height);
         MagitechGui.drawPanel(draw, panelX, panelY, panelW, panelH);
 
-        // Header ARCANA WORLD Logo banner
-        draw.drawTexture(MagitechGui.LOGO, panelX + (panelW - 208) / 2, panelY + 2, 0, 0, 208, 40, 208, 40);
+        // Leave the title/logo as a single line; let the skills use the freed vertical space.
+        draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,panelY+12,ArcanaTheme.LIGHT);
 
         var state = ArcanaPresentation.state();
         var active = state.activeSchoolView();
@@ -113,9 +121,9 @@ final class SkillBookScreen extends Screen {
         var theme = SchoolTheme.of(active.id());
         // Inset sub-panel for active school summary + 5 abilities
         int bodyX = panelX + 12;
-        int bodyY = panelY + 64;
+        int bodyY = panelY + 51;
         int bodyW = panelW - 24;
-        int bodyH = panelH - 96;
+        int bodyH = panelH - 83;
         MagitechGui.drawInsetPanel(draw, bodyX, bodyY, bodyW, bodyH);
 
         // School Emblem + Mastery header
@@ -154,7 +162,7 @@ final class SkillBookScreen extends Screen {
         int py = rowY;
         MagitechGui.drawPassiveSocket(draw, col2X, py);
         draw.drawTexture(active.passiveIconTexture(), col2X + 5, py + 5, 0, 0, 18, 18, 18, 18);
-        draw.drawText(textRenderer, Text.translatable("passive." + active.passiveId().replace(':', '.')),
+        draw.drawText(textRenderer,textRenderer.trimToWidth(Text.translatable("passive."+active.passiveId().replace(':','.')).getString(),col1W-34),
             col2X + 32, py + 2, 0xff8df0e8, true);
         String passiveStatus = describePassiveStatus(active, theme);
         draw.drawText(textRenderer, textRenderer.trimToWidth(passiveStatus,col1W-34), col2X + 32, py + 13, 0xffa6bcc4, false);
@@ -176,7 +184,7 @@ final class SkillBookScreen extends Screen {
             draw.drawText(textRenderer, textRenderer.trimToWidth("["+ArcanaPresentation.boundKey(4)+"] "+Text.translatable("skill." + ult.id().replace(':', '.')).getString(),col1W-42),
                 col2X + 40, uy + 6, ult.unlocked() ? 0xffffdf7a : 0xff7b858b, true);
             draw.drawText(textRenderer,
-                label("stats",String.format(Locale.ROOT,"%.1f",ult.damage()),ult.manaCost()),
+                textRenderer.trimToWidth(label("stats",String.format(Locale.ROOT,"%.1f",ult.damage()),ult.manaCost()),col1W-42),
                 col2X + 40, uy + 18, 0xffc8d4dc, false);
             draw.drawText(textRenderer,
                 textRenderer.trimToWidth(label("timing",String.format(Locale.ROOT,"%.2f",ult.castTicks()/20.),ArcanaHudOverlay.formatCooldown(ult.cooldownTicks())),col1W-42),

@@ -7,7 +7,6 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.text.Text;
-import net.minecraft.util.Arm;
 import net.minecraft.util.Identifier;
 
 /** Adds only contextual mod elements. Minecraft continues rendering its own HUD. */
@@ -24,37 +23,35 @@ final class SpellHud {
         if(next==0)return;
         resultUntil=now+36;
     }
-    void render(DrawContext d,MinecraftClient client,NbtCompound state,long now,net.minecraft.client.option.KeyBinding[] keys,net.minecraft.client.option.KeyBinding stance,long flashUntil){
-        if(!ArcanaPresentation.hudVisible(client))return;
+    HudLayout render(DrawContext d,MinecraftClient client,NbtCompound state,long now,HudClearance clearance){
+        if(!ArcanaPresentation.hudVisible(client))return null;
         var school=ArcanaPresentation.activeRow(state);
-        if(school==null)return;
+        if(school==null)return null;
         var font=client.textRenderer;
         var skills=school.getList("skills",NbtElement.COMPOUND_TYPE);
         int sw=client.getWindow().getScaledWidth(),sh=client.getWindow().getScaledHeight();
-        if(sw<116||sh<102)return;
+        if(sw<116||sh<102)return null;
         int casting=state.getInt("casting_slot"),maxMana=state.getInt("max_mana");
         double mana=state.getDouble("mana");
         long remaining=state.getLong("startup");
         String result=state.getString("cast_feedback");
         boolean denied=!result.isEmpty()&&!result.equals("CAST_RELEASED")&&!result.equals("CAST_STARTED")&&now<resultUntil;
         boolean active=SpellTargetingPreview.targeting()||state.getBoolean("in_combat")||casting>0||now<resultUntil||mana<maxMana-.001;
-        if(!active&&!ArcanaUiSettings.enabled(ArcanaUiSettings.Option.SPELLS_ALWAYS))return;
-        var layout=HudLayout.fit(sw,sh,client.player.getMainArm()==Arm.RIGHT&&!client.player.getOffHandStack().isEmpty());
-        boolean expanded=ArcanaHudOverlay.fits(sw,sh);
-        if(expanded)ArcanaHudOverlay.render(d,ArcanaPresentation.state(),now,flashUntil,keys,stance);
+        if(!active&&!ArcanaUiSettings.enabled(ArcanaUiSettings.Option.SPELLS_ALWAYS))return null;
+        var layout=clearance.fit();
         String castingName="";
         int castTicks=0;
-        if(!expanded){
         for(int i=0;i<skills.size();i++){
             var skill=skills.getCompound(i);int slot=skill.getInt("slot");if(slot<1||slot>4)continue;
             String id=skill.getString("id");
             var skillId=Identifier.tryParse(id);if(skillId==null||id.isBlank())continue;
+            if(slot==casting){castingName=Text.translatable("skill."+id.replace(':','.')).getString();castTicks=skill.getInt("windup");}
+            if(!layout.strip().present())continue;
             int x=layout.x()+(slot-1)*(layout.slot()+HudLayout.GAP),y=layout.y();
             int side=layout.slot(),art=Math.min(16,side-4),icon=(side-art)/2;
             long cd=Math.max(0,skill.getLong("cooldown"));
             boolean unlocked=skill.getBoolean("unlocked"),dry=mana<skill.getInt("mana_cost");
-            if(slot==casting){castingName=Text.translatable("skill."+id.replace(':','.')).getString();castTicks=skill.getInt("windup");}
-            ArcanaTheme.sprite(d,!unlocked?"slot_locked":slot==casting?"slot_selected":"slot_idle",x,y,side,side);
+            ArcanaTheme.sprite(d,!unlocked?"slot_locked":slot==casting||SpellTargetingPreview.activeSlot()==slot-1?"slot_selected":"slot_idle",x,y,side,side);
             d.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+skillId.getPath()+".png"),
                 x+icon,y+icon,art,art,0,0,32,32,32,32);
             if(!unlocked||dry)d.fill(x+2,y+2,x+side-2,y+side-2,0xaa14101d);
@@ -65,31 +62,39 @@ final class SpellHud {
                 d.fill(x+2,y+side-2-cover,x+side-2,y+side-2,0xb3111221);
                 d.fill(x+2,y+side-2-cover,x+side-2,y+side-1-cover,0x7775cddd);
             }
-            if(slot==casting)d.fill(x+3,y+side-2,x+side-3,y+side-1,ArcanaTheme.schoolColor(school.getString("id")));
+            if(slot==4&&unlocked){d.fill(x+1,y+1,x+5,y+2,0xffbc965e);d.fill(x+side-5,y+1,x+side-1,y+2,0xffbc965e);}
+            if(slot==casting&&castTicks>0){
+                int fill=(int)Math.round((side-6)*(1-Math.clamp(remaining/(double)castTicks,0,1)));
+                if(fill>0)d.fill(x+3,y+side-2,x+3+fill,y+side-1,GOLD);
+            }
             String status=!unlocked?"×":cd>0?seconds(cd):ArcanaPresentation.boundKey(slot);
             tiny(d,client,status,x+side/2,y+side-8,side-2,!unlocked?ArcanaTheme.MUTED:cd>0?GOLD:dry?BAD:ArcanaTheme.LIGHT);
         }
-        passive(d,client,school,layout);
-        boolean low=denied&&result.equals("CAST_FAILED_INSUFFICIENT_MANA");
-        ArcanaTheme.meter(d,layout.x(),layout.manaY(),layout.width(),4,maxMana>0?mana/maxMana:0,low?BAD:MANA);
+        if(layout.strip().present()){
+            passive(d,client,school,layout);
+            boolean low=denied&&result.equals("CAST_FAILED_INSUFFICIENT_MANA");
+            ArcanaTheme.meter(d,layout.x(),layout.manaY(),layout.width(),4,maxMana>0?mana/maxMana:0,low?BAD:MANA);
         }
-        if(denied){
-            String labelKey="hud.arcanaworld.feedback."+result.toLowerCase(Locale.ROOT);
-            Text label=Text.translatable(labelKey);
-            if(net.minecraft.client.resource.language.I18n.hasTranslation(labelKey))
-                d.drawText(font,font.trimToWidth(label.getString(),Math.max(layout.width(),Math.min(sw/2-12,146))),
-                    expanded?10:layout.x(),expanded?sh-190:layout.y()-10,BAD,true);
+        boolean feedback=denied&&casting==0&&layout.feedback().present()&&!SpellTargetingPreview.targeting();
+        if(feedback){
+            var box=layout.feedback();
+            String key="hud.arcanaworld.feedback."+result.toLowerCase(Locale.ROOT);
+            if(net.minecraft.client.resource.language.I18n.hasTranslation(key))
+                d.drawText(font,font.trimToWidth(Text.translatable(key).getString(),box.width()),box.x(),box.y(),BAD,true);
         }
-        if(casting>0&&remaining>0&&castTicks>0&&!castingName.isEmpty()){
-            int x=sw/2-36,y=layout.castY();
-            d.drawCenteredTextWithShadow(font,font.trimToWidth(castingName,Math.min(150,sw-18)),sw/2,y-10,ArcanaTheme.LIGHT);
-            ArcanaTheme.meter(d,x,y,72,3,1-remaining/(double)castTicks,GOLD);
+        boolean windup=casting>0&&remaining>0&&castTicks>0&&!castingName.isEmpty()&&layout.cast().present()&&!SpellTargetingPreview.targeting();
+        if(windup){
+            var band=layout.cast();int meter=Math.min(casting==4?100:72,band.width()-2);
+            d.drawCenteredTextWithShadow(font,font.trimToWidth(castingName,band.width()-2),sw/2,band.y(),ArcanaTheme.LIGHT);
+            ArcanaTheme.meter(d,sw/2-meter/2,band.bottom()-4,meter,3,1-Math.clamp(remaining/(double)castTicks,0,1),GOLD);
         }
         if(now<hitUntil){
             int cx=sw/2,cy=sh/2;
             d.fill(cx-8,cy-8,cx-5,cy-7,GOLD);d.fill(cx+6,cy-8,cx+9,cy-7,GOLD);
             d.fill(cx-8,cy+7,cx-5,cy+8,GOLD);d.fill(cx+6,cy+7,cx+9,cy+8,GOLD);
         }
+        return new HudLayout(layout.strip(),layout.slot(),windup?layout.cast():HudLayout.Box.NONE,
+            feedback?layout.feedback():HudLayout.Box.NONE);
     }
     private static void passive(DrawContext d,MinecraftClient client,NbtCompound row,HudLayout layout){
         var book=ArcanaGrimoire.catalog();

@@ -1,0 +1,20 @@
+# Kiểm tra HUD và hiệu ứng theo phong cách Minecraft
+
+Baseline: `4a3963f`. Đối chiếu sáu contact sheet của bản chạy trên máy Owner: bảng Magitech lớn xuất hiện trong cảnh gameplay, thanh niệm lệch sang phải, preview bao quanh mục tiêu như một khung xanh, và các lớp vòng/cột phụ chồng lên hình dạng riêng của nhiều Ultimate.
+
+## Các thay đổi
+
+- HUD dùng một hàng nhỏ ở sát hotbar, ưu tiên bên trái khi đủ chỗ. Vẫn có bốn ô kỹ năng, một ô nội tại và thanh Mana. Nếu chat đang hiện, có sidebar hoặc GUI scale quá lớn, hàng sẽ đổi chỗ; vùng vanilla và tâm ngắm luôn được ưu tiên. Không vẽ lại hotbar, XP, tim, giáp hay thanh đói. Thanh cast chỉ hiện khi niệm; kích thước quá chật vẫn có tiến độ trên ô đang cast.
+- Sổ kỹ năng rộng phân trang hệ thay vì cho hàng tab chạy ra ngoài khung. Bản hẹp có đủ năm hàng kể cả nội tại; cuộn hoặc Page Up/Down để xem. Ở độ cao thấp, phần mô tả chuyển xuống tooltip thay vì xếp hai dòng quá sát.
+- Giữ phím của phép có chế độ ngắm để thấy đường biên đứt trên mặt phẳng, thả để gửi aim như trước, X để hủy nếu giữ phím mặc định. Dấu này chỉ là ước lượng, không phải đồ họa hitbox hay kiểm tra hợp lệ phía server.
+- Bỏ lớp dùng chung tự đắp thêm vòng/cột/ribbon vào các hình dạng đã do từng hệ render. Giữ geometry/warning và âm thanh theo sự kiện xác nhận. Hỏa có nét chém ngắn theo hướng đánh, xoáy có mốc viền thưa, và thiên thạch dùng khối đá pixel cùng tro/lửa Minecraft. Hai texture 16×16 được tạo bằng `product/tools/author_native_vfx.py`. Không đổi hitbox, sát thương, hồi chiêu, Mana, thời gian cast hay dữ liệu lưu.
+
+## Kiểm tra trong game
+
+Chạy `.\product\tools\run_client.ps1 -AudioBackend default` từ gốc repo. Để đối chiếu với các ảnh dev cũ, có thể chạy `.\gradlew.bat runClient -ParcanaInterfaceStudy` hoặc `.\gradlew.bat runClient -ParcanaMotionStudy` từ `product/`. Các chế độ chụp tạo world test riêng, không mở save đang chơi; chúng không thay bài test thao tác phím thật.
+
+1. Chụp HUD ở GUI scale chuẩn và cao, có đồ tay phụ, tin nhắn chat, hiệu ứng hoặc boss bar. So sánh có/không chiến đấu, F1/F3, mở rương. Kiểm tra màn hẹp vẫn thấy nút Done, đọc được đầy đủ năm hàng bằng cuộn.
+2. Giữ ngắm rồi thả hoặc hủy Hỏa Thiên Thạch; kiểm tra dấu ngắm mất đúng lúc, không trừ Mana khi hủy. Thử vùng chữ nhật của Lôi để kiểm tra chiều dài/rộng, thử gần tường và dưới vật cản.
+3. Ở góc nhìn thứ nhất và thứ ba, so Hỏa chém/xoáy/thiên thạch và Ultimate Hỗn Mang, Mộc, Độc, Âm Thanh. Ở mức hạt Minimal, biên vùng nguy hiểm và hình dạng quan trọng vẫn cần đọc được. Thử tắt rung/chớp. Chụp riêng windup, release và impact; một contact sheet không đủ để xác nhận animation, hiệu năng hay đồng bộ multiplayer.
+
+Kiểm chứng trên cloud là biên dịch Java và unit test, không phải nghiệm thu framebuffer trong Minecraft.
