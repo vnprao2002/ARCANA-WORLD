@@ -51,6 +51,7 @@ final class AdvancedSkillArt {
         var camera=ctx.camera().getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         double now=tick+ctx.tickCounter().getTickDelta(false);
         boolean low=MinecraftClient.getInstance().getCurrentFps()<45||ACTIVE.size()>18;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         try{
@@ -63,6 +64,7 @@ final class AdvancedSkillArt {
                 var side=f.crossProduct(new Vec3d(0,1,0)).normalize();if(side.lengthSquared()==0)side=new Vec3d(1,0,0);
                 double age=Math.max(0,now-e.start),t=Math.clamp(age/Math.max(1,e.end-e.start),0,1);
                 double a=(p.phase()==SpellVisualPayload.TELEGRAPH?130:218)*Math.clamp((e.end-now)/2,0,1);
+                SpellAccents.draw(b,m,p,at,f,side,age,t,a,low);
                 boolean child=!p.instance().equals(p.cast());
                 var id=p.skill().getPath();var g=p.dimensions();int underscore=id.indexOf('_');
                 if(id.equals("sound_innate_echo")){

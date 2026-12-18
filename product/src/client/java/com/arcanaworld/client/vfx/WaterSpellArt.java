@@ -72,6 +72,7 @@ final class WaterSpellArt {
         var camera=ctx.camera().getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         double now=tick+ctx.tickCounter().getTickDelta(false);
         boolean low=client.getCurrentFps()<45||RUNNING.size()>14;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         try{
@@ -87,6 +88,7 @@ final class WaterSpellArt {
                 double age=Math.max(0,now-e.started),time=Math.clamp(age/Math.max(1,e.ends-e.started),0,1);
                 boolean windup=p.phase()==SpellVisualPayload.TELEGRAPH;
                 int alpha=Math.min(229,(int)((windup?105:217)*Math.min(1,(e.ends-now)/2.5)));
+                SpellAccents.draw(mesh,m,p,at,dir,side,age,time,alpha,low);
                 switch(e.art){
                     case NEEDLE->needle(mesh,m,at,dir,side,p,age,time,windup,alpha);
                     case PRISON->prison(mesh,m,at,p.dimensions(),age,time,windup,alpha,low);

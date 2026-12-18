@@ -6,6 +6,8 @@ public final class ArcanaClient implements ClientModInitializer {
         ArcanaActorRenderers.register();
         ArcanaPresentation.register();
         if(net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()
+                && Boolean.getBoolean("arcanaworld.presentationCapture"))PresentationCapture.register();
+        if(net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment()
                 && Boolean.getBoolean("arcanaworld.integrationProbe")) com.arcanaworld.verification.ClientIntegrationProbe.register();
     }
 }

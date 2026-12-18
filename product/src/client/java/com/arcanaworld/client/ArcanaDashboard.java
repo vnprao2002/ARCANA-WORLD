@@ -67,13 +67,14 @@ final class ArcanaDashboard extends ArcanaFrame {
         }
     }
     @Override protected void heading(DrawContext d){
-        super.heading(d);
+        if(w>=182)d.drawTexture(net.minecraft.util.Identifier.of("arcanaworld","textures/gui/arcana_world.png"),width/2-46,top+5,92,16,0,0,184,32,184,32);
+        else super.heading(d);
         ArcanaTheme.mark(d,ArcanaTheme.Mark.values()[page.ordinal()],left+10,top+4,13);
     }
     private void character(DrawContext d,int mx,int my,NbtCompound state){
         if(client.player==null)return;
         int y=flow,available=innerW(),portrait=available>=181?52:36;
-        d.fill(innerX(),y,innerX()+portrait,y+58,0xff13111b);
+        ArcanaTheme.card(d,innerX(),y,portrait,58,ArcanaTheme.schoolColor(state.getString("active_school")),false);
         InventoryScreen.drawEntity(d,innerX()+1,y+2,innerX()+portrait-1,y+57,Math.min(25,portrait/2),.0625f,mx,my,client.player);
         int x=innerX()+portrait+8,max=available-portrait-8;
         line(d,client.player.getName(),ArcanaTheme.GOLD,x,max);

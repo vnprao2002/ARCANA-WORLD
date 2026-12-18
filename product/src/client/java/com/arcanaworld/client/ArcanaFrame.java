@@ -16,7 +16,7 @@ abstract class ArcanaFrame extends Screen {
     @Override public boolean shouldPause(){return false;}
     @Override public void close(){if(client!=null)client.setScreen(previous);}
     @Override protected final void init(){
-        w=Math.min(width-8,356);h=Math.min(height-8,234);left=(width-w)/2;top=(height-h)/2;
+        w=Math.min(width-12,408);h=Math.min(height-12,264);left=(width-w)/2;top=(height-h)/2;
         bodyTop=top+(h<134?40:50);bodyBottom=top+h-25;
         layout();
     }
@@ -40,6 +40,8 @@ abstract class ArcanaFrame extends Screen {
     protected void gap(int pixels){flow+=pixels;}
     protected void section(DrawContext d,Text title){
         if(flow>bodyTop-scroll)flow+=3;
+        int labelY=flow;
+        d.fillGradient(innerX(),labelY-2,innerX()+innerW(),labelY+textRenderer.fontHeight+4,0x333f3552,0x001d192a);
         line(d,title,ArcanaTheme.GOLD);
         d.fill(innerX(),flow,innerX()+innerW(),flow+1,ArcanaTheme.DIVIDER);flow+=5;
     }
@@ -53,12 +55,14 @@ abstract class ArcanaFrame extends Screen {
         ArcanaTheme.meter(d,innerX()+1,flow+2,innerW()-2,4,value,color);flow+=11;
     }
     @Override public final void render(DrawContext d,int mx,int my,float delta){
-        d.fill(0,0,width,height,0x73100e1a);
+        ArcanaTheme.backdrop(d,width,height);
+        d.fill(left+3,top+5,left+w+4,top+h+5,0x55000000);
         ArcanaTheme.sprite(d,"panel",left,top,w,h);
         ArcanaTheme.sprite(d,"crest",width/2-17,top-3,34,11);
+        d.fillGradient(left+7,top+3,left+w-7,top+20,0x442a2642,0x00171322);
         heading(d);
         if(bodyBottom>bodyTop){
-            d.fill(innerX()-2,bodyTop-2,left+w-PAD+2,bodyBottom+1,ArcanaTheme.WELL);
+            ArcanaTheme.card(d,innerX()-2,bodyTop-3,innerW()+7,bodyBottom-bodyTop+5,0xff423c56,false);
             flow=bodyTop-scroll;
             d.enableScissor(innerX(),bodyTop,left+w-PAD+1,bodyBottom);
             try{content(d,mx,my,delta);}finally{d.disableScissor();}

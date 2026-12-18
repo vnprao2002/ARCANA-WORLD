@@ -412,6 +412,7 @@ public final class ArcanaServer {
                 var skillRow=new NbtCompound();skillRow.putString("id",spec.id());skillRow.putInt("slot",spec.slot());
                 skillRow.putBoolean("unlocked",spec.available(s.state.coreRealm(),progress.elementalRealm()));
                 skillRow.putInt("windup",spec.castTicks());
+                skillRow.putLong("cooldown_total",spec.cooldownTicks());
                 skillRow.putInt("mana_cost",com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()
                     +PassiveRules.spatialManaReduction(school,SpellRuntime.teleportsCaster(SkillResources.program(spec.id())))));
                 skillRow.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault(spec.id(),0L)-now));skillRows.add(skillRow);

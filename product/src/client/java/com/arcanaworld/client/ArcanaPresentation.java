@@ -39,10 +39,10 @@ public final class ArcanaPresentation {
     private static final SpellHud SPELL_HUD=new SpellHud();
     private static final KeyBinding[] SKILL_KEYS=new KeyBinding[4];
     static String boundKey(int slot){
-        if(slot<1||slot>4||SKILL_KEYS[slot-1].isUnbound())return "–";
+        if(slot<1||slot>4||SKILL_KEYS[slot-1].isUnbound())return "-";
         return SKILL_KEYS[slot-1].getBoundKeyLocalizedText().getString();
     }
-    static String innateKey(){return stance==null||stance.isUnbound()?"–":stance.getBoundKeyLocalizedText().getString();}
+    static String innateKey(){return stance==null||stance.isUnbound()?"-":stance.getBoundKeyLocalizedText().getString();}
     public static void confirmedSpellHit(){SPELL_HUD.hit(ticks);}
     private static long ticks, flashUntil, failureTick=Long.MIN_VALUE;
     private static Identifier dimension;
@@ -54,6 +54,7 @@ public final class ArcanaPresentation {
     public static void register() {
         com.arcanaworld.client.vfx.SpellWorldVfx.register();
         ArcanaUiSettings.load();
+        SpellTargetingPreview.register();
         dashboard=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.dashboard",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_J,"category.arcanaworld.skills"));
         wheel=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.radial_wheel",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_G,"category.arcanaworld.skills"));
         ClientPlayNetworking.registerGlobalReceiver(OpenOfficialPayload.ID,(payload,context)->context.client().execute(()->{
@@ -110,16 +111,13 @@ public final class ArcanaPresentation {
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             ticks++;
             Identifier current=client.world==null?null:client.world.getRegistryKey().getValue();
-            if(!Objects.equals(current,dimension)){VISUALS.clear();dimension=current;}
+            if(!Objects.equals(current,dimension)){VISUALS.clear();SpellTargetingPreview.cancel();dimension=current;}
             VISUALS.values().removeIf(visual->ticks-visual.start>6);
             MAP.tick(client,ticks,(client.currentScreen instanceof ArcanaDashboard screen&&screen.wantsMap())
                 ||(ArcanaUiSettings.enabled(ArcanaUiSettings.Option.MINIMAP)&&hudVisible(client)));
             while(dashboard.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new ArcanaDashboard());
             while(wheel.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new SchoolWheelScreen(wheel));
-            while(cast.wasPressed())if(client.player!=null && client.currentScreen==null && ClientPlayNetworking.canSend(CastIntentPayload.ID))
-                ClientPlayNetworking.send(new CastIntentPayload(0,client.player.getRotationVec(1),Optional.empty()));
-            for(int i=0;i<3;i++)while(otherCasts[i].wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(CastIntentPayload.ID))
-                ClientPlayNetworking.send(new CastIntentPayload(i+1,client.player.getRotationVec(1),Optional.empty()));
+            SpellTargetingPreview.input(client,SKILL_KEYS,state);
             while(skillBook.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new SkillBookScreen());
             while(stance.wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(ToggleStancePayload.ID))
                 ClientPlayNetworking.send(new ToggleStancePayload((byte)1));
@@ -175,5 +173,5 @@ public final class ArcanaPresentation {
             RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();
         });
     }
-    private static void clear(){MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
+    private static void clear(){SpellTargetingPreview.cancel();MAP.clear();SPELL_HUD.clear();com.arcanaworld.magic.SpellPassives.clearClient();state=new NbtCompound();VISUALS.clear();dimension=null;flashUntil=0;failureTick=Long.MIN_VALUE;}
 }

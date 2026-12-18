@@ -30,10 +30,13 @@ git pull --ff-only
 | **J** | Mở bảng nhân vật, Tu luyện, Sổ tay, Thế giới và Cài đặt. Mở sổ kỹ năng từ thẻ Tu luyện. |
 | **Giữ G** | Mở vòng chọn hệ. Chọn một hệ đã thức tỉnh rồi thả phím hoặc bấm chuột. |
 | **R** | Dùng chiêu ở ô 2 theo cài đặt mặc định. |
+| **X** | Hủy ngắm phép khi đang giữ phím chiêu. Có thể đổi phím trong Controls. |
 | **V** | Đổi thế với Kim, Ám và Trọng Lực; dùng Dội Âm với Âm Thanh. Các hệ khác không cần phím nội tại. |
 | **E** | Mở túi đồ vanilla. |
 
 Ô chiêu 1, 3, 4 và phím mở sổ riêng chưa có phím mặc định. Vào **Options → Controls → Key Binds → Arcana World skills** (Kỹ năng Arcana World) để gán hoặc sửa phím nếu bị trùng.
+
+Với phép chọn điểm có thời gian niệm, giữ phím chiêu để xem vùng dự kiến, chỉnh tâm ngắm rồi thả để thi triển. Màu lam là vị trí dự kiến, vàng báo giới hạn tầm và đỏ cảnh báo vật cản. Server xác nhận kết quả thực tế. Chiêu tức thời vẫn dùng ngay. Ô viền riêng bên phải bốn chiêu cho biết trạng thái nội tại của hệ hiện tại.
 
 ## Build, test và tài liệu
 

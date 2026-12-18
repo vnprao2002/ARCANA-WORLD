@@ -366,5 +366,9 @@
   "progression.arcanaworld.element_advanced": "Active school advanced to Elemental rank 2.",
   "progression.arcanaworld.recovery_required": "Breakthrough settlement needs recovery. Reconnect so the server can reconcile it.",
   "progression.arcanaworld.meditation_start": "Meditation started. Keep still, avoid damage, and don't cast.",
-  "progression.arcanaworld.meditation_end": "Meditation stopped."
+  "progression.arcanaworld.meditation_end": "Meditation stopped.",
+  "key.arcanaworld.cancel_aim": "Cancel spell aim",
+  "hud.arcanaworld.aim": "Aim",
+  "hud.arcanaworld.blocked": "Obstructed",
+  "hud.arcanaworld.range": "Beyond range"
 }

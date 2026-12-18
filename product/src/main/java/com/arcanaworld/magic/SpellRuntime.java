@@ -119,7 +119,10 @@ public final class SpellRuntime {
         return outcome.cancelled();
     }
     public static Vec3d targetPoint(ServerPlayerEntity player,double range){
-        var world=player.getServerWorld();var start=player.getEyePos();var direction=player.getRotationVec(1);double loaded=0;
+        return sightPoint(player,range);
+    }
+    public static Vec3d sightPoint(net.minecraft.entity.player.PlayerEntity player,double range){
+        var world=player.getWorld();var start=player.getEyePos();var direction=player.getRotationVec(1);double loaded=0;
         for(double d=0;d<=range;d+=.5){if(!world.isChunkLoaded(BlockPos.ofFloored(start.add(direction.multiply(d)))))break;loaded=d;}
         var end=start.add(direction.multiply(loaded));var block=world.raycast(new RaycastContext(start,end,RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,player));
         if(block.getType()!=HitResult.Type.MISS)end=block.getPos();final Vec3d endpoint=end;

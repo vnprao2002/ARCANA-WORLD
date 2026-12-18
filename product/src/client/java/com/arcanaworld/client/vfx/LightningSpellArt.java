@@ -63,6 +63,7 @@ final class LightningSpellArt {
         var client=MinecraftClient.getInstance();var camera=ctx.camera().getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         double now=time+ctx.tickCounter().getTickDelta(false);
         boolean low=client.getCurrentFps()<45||LIVE.size()>13;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         try{
@@ -75,6 +76,7 @@ final class LightningSpellArt {
                 double age=Math.max(0,now-e.start),t=Math.clamp(age/Math.max(1,e.end-e.start),0,1);
                 boolean aim=p.phase()==SpellVisualPayload.TELEGRAPH,hit=p.phase()==SpellVisualPayload.IMPACT;
                 double a=(aim?140:216)*Math.clamp((e.end-now)/2,0,1);
+                SpellAccents.draw(b,m,p,pos,d,side,age,t,a,low);
                 switch(e.art){
                     case JOLT->zig(b,m,pos,pos.add(d.multiply(aim?.30:p.dimensions().z)),side,aim?.026:p.dimensions().x,a,t,low);
                     case STEP->{

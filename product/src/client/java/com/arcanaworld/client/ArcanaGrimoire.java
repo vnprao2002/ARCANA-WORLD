@@ -12,11 +12,11 @@ import net.minecraft.util.Identifier;
 import net.minecraft.text.Text;
 
 /** Reads the packaged File 03 catalog, never the player's permissions or mutable server tuning. */
-final class ArcanaGrimoire extends ArcanaFrame {
+public final class ArcanaGrimoire extends ArcanaFrame {
     private static MagicCatalog catalog;
     private int index;
     ArcanaGrimoire(Screen parent){super(ui("grimoire.title"),parent);}
-    private static MagicCatalog catalog(){
+    public static MagicCatalog catalog(){
         if(catalog==null){
             try(var stream=ArcanaGrimoire.class.getResourceAsStream("/data/arcanaworld/magic/catalog.json")){
                 if(stream==null)return null;
@@ -37,7 +37,8 @@ final class ArcanaGrimoire extends ArcanaFrame {
     @Override protected void content(DrawContext d,int mx,int my,float delta){
         if(catalog==null){line(d,ui("unconnected"),ArcanaTheme.MUTED);return;}
         var school=catalog.schools().get(school());
-        line(d,ui("grimoire.page",index+1,MagicSchool.values().length,school.school().tier()),ArcanaTheme.GOLD);
+        ArcanaTheme.schoolCrest(d,school.school().id(),innerX()+innerW()-26,flow,24);
+        line(d,ui("grimoire.page",index+1,MagicSchool.values().length,school.school().tier()),ArcanaTheme.schoolColor(school.school().id()),innerX(),innerW()-30);
         line(d,ui("grimoire.read_only"),ArcanaTheme.MUTED);
         String passive="passive."+school.passiveId().replace(':','.');
         section(d,Text.translatable(passive));
@@ -68,13 +69,19 @@ final class ArcanaGrimoire extends ArcanaFrame {
         for(var spec:school.skills()){
             String path=Identifier.of(spec.id()).getPath();
             int y=flow;
-            ArcanaTheme.sprite(d,"slot_idle",innerX(),y,22,22);
+            int textWidth=innerW()-38;
+            int nameLines=textRenderer.wrapLines(Text.translatable("skill."+spec.id().replace(':','.')),Math.max(1,textWidth)).size();
+            int valueLines=textRenderer.wrapLines(ui("grimoire.numbers",spec.manaCost(),seconds(spec.castTicks()),seconds(spec.cooldownTicks())),Math.max(1,textWidth)).size();
+            int cardHeight=Math.max(35,(nameLines+valueLines)*(textRenderer.fontHeight+3)+8);
+            ArcanaTheme.card(d,innerX(),y,innerW(),cardHeight,ArcanaTheme.schoolColor(school.school().id()),false);
+            flow+=4;
+            ArcanaTheme.sprite(d,"slot_idle",innerX()+5,y+5,22,22);
             d.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+path+".png"),
-                innerX()+3,y+3,16,16,0,0,32,32,32,32);
-            int x=innerX()+29,w=innerW()-29;
+                innerX()+8,y+8,16,16,0,0,32,32,32,32);
+            int x=innerX()+33,w=innerW()-38;
             line(d,Text.translatable("skill."+spec.id().replace(':','.')),ArcanaTheme.GOLD,x,w);
             line(d,ui("grimoire.numbers",spec.manaCost(),seconds(spec.castTicks()),seconds(spec.cooldownTicks())),ArcanaTheme.LIGHT,x,w);
-            flow=Math.max(y+27,flow+4);
+            flow=Math.max(y+cardHeight+5,flow+7);
         }
     }
     private static String seconds(int ticks){return String.format(Locale.ROOT,"%.2f",ticks/20.0);}

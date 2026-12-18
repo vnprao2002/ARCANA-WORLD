@@ -57,7 +57,24 @@ final class SchoolWheelScreen extends Screen {
         return super.mouseReleased(x,y,button);
     }
     @Override public void render(DrawContext draw,int x,int y,float delta){
-        draw.fill(0,0,width,height,0x47121118);
+        ArcanaTheme.backdrop(draw,width,height);
+        int cx=width/2,cy=height/2;
+        int r=Math.clamp(Math.min(width,height)/3,25,54);
+        for(int i=0;i<48;i++){
+            double angle=i*Math.TAU/48;
+            int px=cx+(int)Math.round(Math.cos(angle)*(r-9)),py=cy+(int)Math.round(Math.sin(angle)*(r-9));
+            draw.fill(px,py,px+1,py+1,i%4==0?0xaae3c799:0x664d586c);
+        }
+        for(int i=0;i<sectors.size();i++){
+            var sector=sectors.get(i);String id=ids.get(i);
+            int sx=sector.getX()+sector.getWidth()/2,sy=sector.getY()+sector.getHeight()/2;
+            for(int j=1;j<7;j++){
+                int px=cx+(sx-cx)*j/8,py=cy+(sy-cy)*j/8;
+                draw.fill(px,py,px+1,py+1,0x66568b9f);
+            }
+            int iconY=sector.getY()-17;
+            if(iconY>=0)ArcanaTheme.schoolCrest(draw,id,sx-8,iconY,16);
+        }
         ArcanaTheme.sprite(draw,"crest",width/2-23,height/2-13,46,16);
         Text hint=ids.isEmpty()?ArcanaFrame.ui("no_school"):getTitle();
         draw.drawCenteredTextWithShadow(textRenderer,hint,width/2,height/2+6,ArcanaTheme.GOLD);

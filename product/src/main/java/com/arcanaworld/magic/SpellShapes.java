@@ -539,8 +539,11 @@ public final class SpellShapes {
         return new OrientedBox(rear.x,rear.y,rear.z,horizontal.x,horizontal.z,width,height,length);
     }
     public static Vec3d ground(SpellCast c,Vec3d point){
-        var pos=BlockPos.ofFloored(point);for(int y=0;y<6;y++){var sample=pos.down(y);if(!c.world.isChunkLoaded(sample))break;
-            if(c.world.getBlockState(sample).isSideSolidFullSquare(c.world,sample,Direction.UP))return Vec3d.ofBottomCenter(sample.up());}
+        return groundAt(c.world,point);
+    }
+    public static Vec3d groundAt(net.minecraft.world.World world,Vec3d point){
+        var pos=BlockPos.ofFloored(point);for(int y=0;y<6;y++){var sample=pos.down(y);if(!world.isChunkLoaded(sample))break;
+            if(world.getBlockState(sample).isSideSolidFullSquare(world,sample,Direction.UP))return Vec3d.ofBottomCenter(sample.up());}
         return point;
     }
 }

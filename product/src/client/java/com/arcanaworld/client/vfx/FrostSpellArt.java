@@ -66,6 +66,7 @@ final class FrostSpellArt {
         var eye=ctx.camera().getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         double now=tick+ctx.tickCounter().getTickDelta(false);
         boolean low=client.getCurrentFps()<45||LIVE.size()>18;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         try{
@@ -78,6 +79,7 @@ final class FrostSpellArt {
                 var pos=e.previous.lerp(p.origin(),Math.clamp((now-e.update)/2,0,1)).subtract(eye);
                 var f=p.direction().normalize();if(f.lengthSquared()==0)f=new Vec3d(0,0,1);
                 var side=f.crossProduct(new Vec3d(0,1,0)).normalize();if(side.lengthSquared()==0)side=new Vec3d(1,0,0);
+                SpellAccents.draw(b,m,p,pos,f,side,age,t,alpha,low);
                 switch(e.art){
                     case FLURRY->{
                         if(hit){for(int i=0;i<5;i++){

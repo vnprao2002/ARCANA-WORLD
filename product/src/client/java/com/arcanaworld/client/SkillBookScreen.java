@@ -28,11 +28,11 @@ final class SkillBookScreen extends Screen {
     // The book paints its own background before any content instead.
     @Override public void renderBackground(DrawContext draw,int mouseX,int mouseY,float delta){}
     @Override protected void init(){
-        panelWidth=Math.min(352,width-8);panelHeight=Math.min(218,height-8);
+        panelWidth=Math.min(392,width-12);panelHeight=Math.min(250,height-12);
         left=(width-panelWidth)/2;top=(height-panelHeight)/2;
         int usableHeight=Math.max(20,panelHeight-ROW_TOP-FOOTER);
         visibleRows=Math.clamp(usableHeight/20,1,4);
-        rowHeight=Math.clamp(usableHeight/visibleRows,20,32);
+        rowHeight=Math.clamp(usableHeight/visibleRows,20,40);
         firstRow=Math.clamp(firstRow,0,4-visibleRows);
         tabs.clear();
         int tabCount=Math.clamp((panelWidth-58)/72,1,4);
@@ -93,7 +93,8 @@ final class SkillBookScreen extends Screen {
         return super.mouseScrolled(mouseX,mouseY,horizontal,vertical);
     }
     @Override public void render(DrawContext draw,int mouseX,int mouseY,float delta){
-        draw.fill(0,0,width,height,0x660b1017);
+        ArcanaTheme.backdrop(draw,width,height);
+        String tip=null,body=null;
         ArcanaTheme.sprite(draw,"panel",left,top,panelWidth,panelHeight);
         ArcanaTheme.sprite(draw,"crest",width/2-20,top-5,40,12);
         draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,top+5,0xffffdaa2);
@@ -113,8 +114,8 @@ final class SkillBookScreen extends Screen {
                     var skill=skills.getCompound(j);String id=skill.getString("id");if(id.isEmpty())continue;
                     int row=top+ROW_TOP+(j-firstRow)*rowHeight,pad=Math.min(rowHeight-4,24);
                     boolean unlocked=skill.getBoolean("unlocked");
-                    draw.fill(left+10,row,left+panelWidth-10,row+rowHeight-2,0xff1e162d);
-                    draw.fill(left+10,row,left+11,row+rowHeight-2,unlocked?0xff9872b0:0xff514360);
+                    boolean hover=mouseX>=left+10&&mouseX<left+panelWidth-10&&mouseY>=row&&mouseY<row+rowHeight-2;
+                    ArcanaTheme.card(draw,left+10,row,panelWidth-20,rowHeight-3,unlocked?ArcanaTheme.schoolColor(active):0xff514360,hover);
                     ArcanaTheme.sprite(draw,unlocked?"slot_idle":"slot_locked",left+13,row+1,pad+2,pad+2);
                     draw.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/"+Identifier.of(id).getPath()+".png"),
                         left+14,row+2,pad,pad,0,0,32,32,32,32);
@@ -128,11 +129,21 @@ final class SkillBookScreen extends Screen {
                             ?Text.translatable("screen.arcanaworld.book_cooldown",String.format(Locale.ROOT,"%.1f",cd/20.0))
                             :Text.translatable("screen.arcanaworld.book_ready")).getString()
                         :Text.translatable("screen.arcanaworld.skill_locked").getString();
-                    draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+10,cd>0?0xffeec587:0xffa8c4c7,false);
+                    draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+(rowHeight>=28?15:10),cd>0?0xffeec587:0xffa8c4c7,false);
+                    if(rowHeight>=35)ArcanaTheme.meter(draw,tx,row+rowHeight-9,bodyWidth-4,3,
+                        unlocked?(cd>0?0:1):0,cd>0?ArcanaTheme.GOLD:ArcanaTheme.schoolColor(active));
+                    if(hover){tip=heading;body=details;}
                 }
             }finally{draw.disableScissor();}
             if(visibleRows<4)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/4",left+11,top+panelHeight-16,0xffa8c4c7,false);
             super.render(draw,mouseX,mouseY,delta);
+            if(tip!=null){
+                int tw=Math.min(width-8,14+Math.max(textRenderer.getWidth(tip),textRenderer.getWidth(body)));
+                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=mouseY>38?mouseY-35:mouseY+9;
+                ArcanaTheme.sprite(draw,"inscription",tx,ty,tw,30);
+                draw.drawText(textRenderer,textRenderer.trimToWidth(tip,tw-12),tx+6,ty+5,ArcanaTheme.GOLD,false);
+                draw.drawText(textRenderer,textRenderer.trimToWidth(body,tw-12),tx+6,ty+16,ArcanaTheme.BLUE,false);
+            }
             return;
         }
         draw.drawText(textRenderer,Text.translatable("screen.arcanaworld.no_school"),left+12,top+ROW_TOP+3,0xffc4d0d4,false);

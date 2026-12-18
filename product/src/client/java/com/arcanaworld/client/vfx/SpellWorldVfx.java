@@ -43,19 +43,20 @@ public final class SpellWorldVfx {
         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->clear());
         ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->clear());
         ClientTickEvents.END_CLIENT_TICK.register(client->{
-            tick++;particleBudget=client.getCurrentFps()<45?12:24;
+            tick++;SpellPerformance.tick(tick);particleBudget=client.getCurrentFps()<45?12:24;
             var world=client.world;
             var next=world==null?null:world.getRegistryKey().getValue();
             if(!Objects.equals(next,dimension)){clear();dimension=next;}
             ACTIVE.values().removeIf(e->e.expiry<=tick);
             ENDED.values().removeIf(end->end<=tick);WaterSpellArt.tick(tick);FrostSpellArt.tick(tick);LightningSpellArt.tick(tick);TerrainSpellArt.tick(tick);AdvancedSkillArt.tick(tick);
         });
-        WorldRenderEvents.LAST.register(ctx->{render(ctx);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);TerrainSpellArt.render(ctx,tick);AdvancedSkillArt.render(ctx,tick);});
+        WorldRenderEvents.LAST.register(ctx->{render(ctx);SpellPerformance.render(ctx,tick);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);TerrainSpellArt.render(ctx,tick);AdvancedSkillArt.render(ctx,tick);});
     }
-    private static void clear(){ACTIVE.clear();ENDED.clear();WaterSpellArt.clear();FrostSpellArt.clear();LightningSpellArt.clear();TerrainSpellArt.clear();AdvancedSkillArt.clear();dimension=null;}
+    private static void clear(){SpellPerformance.clear();ACTIVE.clear();ENDED.clear();WaterSpellArt.clear();FrostSpellArt.clear();LightningSpellArt.clear();TerrainSpellArt.clear();AdvancedSkillArt.clear();dimension=null;}
     private static void accept(MinecraftClient client,SpellVisualPayload p){
         if(client.world==null||!client.world.getRegistryKey().getValue().equals(p.dimension()))return;
         if(!Objects.equals(dimension,p.dimension())){clear();dimension=p.dimension();}
+        SpellPerformance.accept(p,tick);
         WaterSpellArt.accept(client,p,tick);FrostSpellArt.accept(client,p,tick);LightningSpellArt.accept(client,p,tick);TerrainSpellArt.accept(client,p,tick);AdvancedSkillArt.accept(client,p,tick);
         var art=Art.of(p.skill());
         if(p.phase()==SpellVisualPayload.IMPACT&&!p.instance().equals(p.cast())){
@@ -146,6 +147,7 @@ public final class SpellWorldVfx {
         var camera=ctx.camera().getPos();var matrix=ctx.matrixStack().peek().getPositionMatrix();
         double now=tick+ctx.tickCounter().getTickDelta(false);
         boolean low=client.getCurrentFps()<45||ACTIVE.values().stream().filter(e->e.art.ultimate).count()>4;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
         try{
@@ -356,7 +358,7 @@ public final class SpellWorldVfx {
         }
     }
     private static void faceted(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d c,Vec3d d,Vec3d z,int color,int alpha){
-        colored(b,m,a,color,alpha);colored(b,m,c,color,alpha);colored(b,m,d,color,alpha);colored(b,m,z,color,alpha);
+        colored(b,m,a,color,(int)(alpha*.66));colored(b,m,c,SpellMesh.tint(color,.24),alpha);colored(b,m,d,color,alpha);colored(b,m,z,color,(int)(alpha*.78));
     }
     private static void sweep(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d flat,Vec3d side,Vec3d dims,double t,boolean low){
         // Transverse slash smears across the confirmed box rather than pushing a flat crescent toward the eye.
@@ -424,13 +426,9 @@ public final class SpellWorldVfx {
         filament(b,m,a,z,width*.32,CORE,Math.min(255,alpha+21));
     }
     private static void filament(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,double width,int color,int alpha){
-        if(alpha<=0)return;
-        var axis=z.subtract(a).normalize();
-        var n=axis.crossProduct(new Vec3d(0,1,0)).normalize();
-        if(n.lengthSquared()==0)n=new Vec3d(1,0,0);
-        band(b,m,a,z,n.multiply(width),color,alpha);
-        band(b,m,a,z,axis.crossProduct(n).multiply(width),color,alpha);
+        SpellMesh.beam(b,m,a,z,width,color,alpha);
     }
+
     private static void band(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,Vec3d n,int color,int alpha){
         colored(b,m,a.subtract(n),color,alpha);colored(b,m,z.subtract(n),color,alpha);
         colored(b,m,z.add(n),color,alpha);colored(b,m,a.add(n),color,alpha);

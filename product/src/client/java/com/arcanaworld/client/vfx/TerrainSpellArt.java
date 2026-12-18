@@ -96,6 +96,7 @@ final class TerrainSpellArt {
         var eye=ctx.camera().getPos();var mat=ctx.matrixStack().peek().getPositionMatrix();
         double now=tick+ctx.tickCounter().getTickDelta(false);
         boolean low=mc.getCurrentFps()<45||LIVE.size()>20;
+        SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
         try{
@@ -111,6 +112,7 @@ final class TerrainSpellArt {
                 double age=Math.max(0,now-e.start),u=Math.clamp(age/Math.max(1,e.expiry-e.start),0,1);
                 boolean aim=p.phase()==SpellVisualPayload.TELEGRAPH,impact=p.phase()==SpellVisualPayload.IMPACT;
                 var g=p.dimensions();double a=(aim?120:220)*Math.clamp((e.expiry-now)/2.5,0,1);
+                SpellAccents.draw(mesh,mat,p,at,f,side,age,u,a,low);
                 switch(e.art){
                     case PEBBLE->pebble(mesh,mat,at,f,side,age,u,a,aim,impact,low);
                     case WALL->masonry(mesh,mat,at,flat,side,g,aim,u,a,low);

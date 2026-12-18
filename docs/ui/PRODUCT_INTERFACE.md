@@ -32,3 +32,15 @@ Scope: the isolated `product/` Fabric build. The root legacy UI and its resource
 - Move and change dimension with the minimap enabled. Unknown columns are dark until received. Neither the minimap nor the journal should imply hidden mobs, loot, or quests. Verify scoreboard and vanilla effect placement.
 - Right-click an official in the test world, open Sell, hover items, and confirm the real inventory and credits do not change. Open each directory page and verify unconnected features say so. When the pre-existing training feature is enabled, only a current valid official session accepts start/cancel. No automatic test requires an existing save.
 - Compilation, layout unit tests, sprite inspection and asset coverage are not Minecraft framebuffer acceptance. Capture from the actual `product` run before signing off visual quality.
+
+## Presentation refinement
+
+The shared Obsidian/Amethyst frame now has a restrained header wash, inset reading surface and stronger separation of sections. Cards, meters and button focus use the same border and color language; the two skill books use school-colored card edges. Original 24px school crests are generated from editable geometry in `product/tools/author_arcana_gui.py`. The window can use more space on larger scaled displays while retaining clipping, scroll and the native font. The spell strip retains its original placement relative to Vanilla and reads locked/casting/dry/cooldown state from the server. A cooldown curtain uses a percentage only if the server supplies its denominator; otherwise the displayed countdown remains authoritative.
+
+The current main also contains real Core EXP synchronization and the opt-in progression breakthrough screen; the older wiring table above predates PR #3. Those actions remain subject to `ProgressionTest` and its server/world checks. This visual refinement adds no new progression actions or services.
+
+### Spell targeting and passive socket
+
+Owner approved hold, release and a separate cancel key. For timed point spells hold the bound skill key, release to send normal aim, or press X (remappable) while held to cancel. Instant abilities keep immediate dispatch. Opening a screen or losing focus drops pending input. Cyan indicates the local estimate, amber the range limit and red an obstruction such as an overhead collider. Warnings are advisory. Server ray tests and release rules remain authoritative. The secondary preview during startup is descriptive only.
+
+The separate passive socket uses school type, server charges, stance I/II and remaining ICD. Sound displays its activation key without a fictitious stance. Run tools/author_hybrid.py after regenerating the base GUI and icon sources. The dedicated passive silhouettes supersede the initial skill-one fallback.

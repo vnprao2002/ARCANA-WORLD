@@ -43,3 +43,15 @@ Perform one correction/verification pass for obvious silhouette and motion defec
 
 The [approved production roadmap](../DEVELOPMENT_ROADMAP.md) defines the current cross-domain concept/material/authoring/geometry/UV/animation/runtime/art-review gate; the removed asset manifest is not restored or treated as a current source. VFX build or event coverage never implies ART_ACCEPTED. Previous effect implementation descriptions above are historical candidates, not selected new-product components; OAD-DEVELOPMENT-01 requires separate approval before legacy reuse. New product work follows roadmap A–G rather than former R phases and has no fixed art-iteration cap.
 
+
+## Product presentation refinement — 2026-12-18
+
+Owner requested improving the current main product VFX and GUI. The original product family renderers keep their individual silhouettes, authoritative positions and lifetimes. Their shared strokes now use a dim edge, saturated crossed facets, a narrow pale ridge and tapered ends. The existing low-detail path omits the outer/ridge layers and added impact fragments. Fire uses the same material strokes and differently lit head/meteor facets. New accents are small school-colored mesh fragments rendered only during an existing server-confirmed IMPACT; no added particle emitters, collision, camera shake or bloom dependency.
+
+Original UI source is `product/tools/author_arcana_gui.py`: revised machined borders, subdued button gradients, cyan Mana material and 17 authored pixel school crests. Shared client frame/card/button/progress components carry this palette through the dashboard, services, cultivation, skill book, Grimoire, wheel and spell HUD. No registry, balance, save or network identity changes are part of this pass.
+
+Visual evidence must come from the actual product client. Optional development-only `-ParcanaPresentationCapture` creates a new disposable normal singleplayer world and saves unaltered framebuffer images of real screens and C2S cast requests. It neither injects local spell events nor asserts art, multiplayer or performance acceptance. It never opens existing worlds or bypasses EULA. Screenshots and their actual review findings belong in the roadmap's short completion note.
+
+### Hybrid spell cues
+
+SpellPerformance composites original eight-frame school materials with existing authoritative world meshes, a bounded burst of native accents and third-person arm gestures. UltimateForms supplies additional camera-relative volumes. Gestures use shared motifs selected per school and slot. Cosmetic effects never settle damage. The texture source is product/tools/author_hybrid.py (Pillow). The 17 mono finale mixes use product/tools/author_ultimate_mix.py (NumPy and FFmpeg) with the authored product cues as stems. No third-party reference pixels or sound samples are included. -ParcanaMotionStudy selects a muted developer capture of the UI, local preview geometry and Ultimate sequences in a disposable world. The preview sample does not exercise physical key presses.
