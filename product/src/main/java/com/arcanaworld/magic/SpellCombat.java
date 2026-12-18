@@ -116,7 +116,11 @@ public final class SpellCombat {
         if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(p.shape()))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale*disrupt),(int)p.optional("slow_ticks",20));
         if(p.has("armor_reduction")&&bio)EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),Math.min(.15,p.value("armor_reduction")*c.effectScale),owner,c.spec.id(),c.id,false);
         if(p.has("root_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.ROOTED,p.ticks("root_ticks"),0,owner,c.spec.id(),c.id,false);
-        if(p.has("freeze_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.FREEZE,p.ticks("freeze_ticks"),0,owner,c.spec.id(),c.id,false);
+        if(p.has("freeze_ticks")){
+            int ticks=EntityCombatStatuses.applySpell(target,StatusKey.FREEZE,p.ticks("freeze_ticks"),0,owner,c.spec.id(),c.id,false);
+            if(ticks>0&&c.spec.school()==MagicSchool.ICE&&EntityCombatStatuses.has(target,StatusKey.FREEZE))
+                c.world.spawnParticles(net.minecraft.particle.ParticleTypes.SNOWFLAKE,target.getX(),target.getBodyY(.35),target.getZ(),8,.29,.22,.29,.012);
+        }
         if(p.has("stun_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.STUN,0,p.ticks("stun_ticks"));
         if(p.has("stagger_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.STUN,0,(int)Math.ceil(p.ticks("stagger_ticks")*disrupt));
         if(p.has("magnetic_ticks"))CombatConditions.apply(target,c.id,CombatConditions.Kind.MAGNETIC,0,p.ticks("magnetic_ticks"));
@@ -125,11 +129,12 @@ public final class SpellCombat {
         if(p.has("blind_ticks")&&target instanceof MobEntity)target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,p.ticks("blind_ticks"),0,false,false));
         if(p.has("accuracy_reduction")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.ACCURACY,Math.min(1,p.value("accuracy_reduction")*c.effectScale),p.ticks("accuracy_ticks"));
         if(p.has("vision_reduction")&&!p.shape().equals("ECLIPSE")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,Math.min(1,p.value("vision_reduction")*c.effectScale),(int)p.optional("vision_ticks",20));
-        if(p.has("push")){var away=target.getPos().subtract(c.point);if(away.horizontalLengthSquared()==0)away=c.direction;SpellTasks.force(c,target,new Vec3d(away.x,0,away.z).normalize().multiply(p.value("push")));}
+        if(p.has("push")){var away=c.spec.school()==MagicSchool.WATER&&p.shape().equals("WAVE")?c.direction:target.getPos().subtract(c.point);if(away.horizontalLengthSquared()==0)away=c.direction;SpellTasks.force(c,target,new Vec3d(away.x,0,away.z).normalize().multiply(p.value("push")));}
         if(p.has("lift"))SpellTasks.force(c,target,new Vec3d(0,p.value("lift"),0));
         if(p.has("suspend_ticks")&&!p.shape().equals("GRAVITY_FIELD")){
             if(target instanceof BossControlTarget)CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,p.optional("boss_slow",.4),p.ticks("suspend_ticks"));
             else CombatConditions.apply(target,c.id,CombatConditions.Kind.SUSPEND,0,p.ticks("suspend_ticks"));
+            if(c.spec.school()==MagicSchool.WATER)SpellShapes.waterPrisonVisual(c,target);
         }
         if(p.has("interrupt"))SpellRuntime.interrupt(target,CastLifecycle.Cause.SOUND_INTERRUPT);
         if(p.has("heal_on_hit")&&c.ownerPresent()&&!c.healed&&SpellProgress.hostile(target)&&!SpellProgress.dummy(target)){
@@ -149,10 +154,13 @@ public final class SpellCombat {
         EntityCombatStatuses.ledger(ally).remove(StatusKey.BURN);
         ally.extinguish();
     }
-    static void cleanseTidalWave(LivingEntity ally){
+    static boolean cleanseTidalWave(LivingEntity ally){
+        boolean burning=ally.getFireTicks()>0||EntityCombatStatuses.has(ally,StatusKey.BURN);
+        boolean corroded=EntityCombatStatuses.has(ally,StatusKey.ACID_CORROSION);
         extinguishBurn(ally);
         ally.removeStatusEffect(ControlEffects.entry(StatusKey.ACID_CORROSION));
         EntityCombatStatuses.ledger(ally).remove(StatusKey.ACID_CORROSION);
+        return burning||corroded;
     }
     public static void allies(SpellCast c,Vec3d center,double radius){
         supportAllies(c,SkillTargets.sphere(c.world,center,radius,c.program.targets(),e->allied(c,e)));

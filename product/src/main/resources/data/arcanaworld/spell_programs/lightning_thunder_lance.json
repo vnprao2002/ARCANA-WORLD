@@ -6,5 +6,6 @@
   "damage": 44,
   "max_targets": 16,
   "radius": 10,
+  "fall_height": 10,
   "stun_ticks": 36
 }

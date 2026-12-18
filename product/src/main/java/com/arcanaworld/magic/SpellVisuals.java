@@ -13,7 +13,9 @@ public final class SpellVisuals {
         for(var viewer:PlayerLookup.around(cast.world,position,64))if(ServerPlayNetworking.canSend(viewer,SpellVisualPayload.ID))ServerPlayNetworking.send(viewer,payload);
     }
     public static void main(SpellCast c,byte phase,Vec3d center,int duration){
-        double r=c.parameter("radius",0);var dimensions=new Vec3d(c.parameter("width",r*2),c.parameter("height",r*2),c.parameter("length",r*2));
+        double r=c.parameter("radius",0);
+        // Nova's custom art interprets Y as the authored count, not the height of a collider.
+        var dimensions=new Vec3d(c.parameter("width",r*2),c.parameter("visual_shards",c.parameter("height",r*2)),c.parameter("length",r*2));
         send(c,c.id,phase,center,c.direction,dimensions,duration);
     }
     public static void impact(SpellCast c,net.minecraft.entity.LivingEntity target){

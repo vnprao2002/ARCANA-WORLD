@@ -48,13 +48,36 @@ public final class SpellRuntime {
             point=Vec3d.ofCenter(target);
         }else point=targetPoint(player,program.value("range"));
         var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now);
-        if(program.id().equals("arcanaworld:fire_meteor_cataclysm"))cast.point=SpellShapes.ground(cast,point);
+        if(program.id().equals("arcanaworld:fire_meteor_cataclysm")||spec.school()==MagicSchool.LIGHTNING&&(spec.slot()==2||spec.slot()==4))
+            cast.point=SpellShapes.ground(cast,point);
+        if(spec.school()==MagicSchool.WATER&&spec.slot()==3&&!SpellShapes.canStartWaterWave(cast)){
+            ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
+        }
         var cds=new HashMap<>(state.cooldowns());cds.put(spec.id(),cast.lifecycle.readyAt());
         if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
         PENDING.put(player.getUuid(),cast);ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_STARTED");
         if(cast.lifecycle.mode()==CastLifecycle.Mode.SKYFALL)SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,cast.point,spec.castTicks());
         else if(spec.school()==MagicSchool.FIRE&&spec.slot()!=1&&spec.castTicks()>0){
             var origin=program.shape().equals("SPHERE")?cast.point:player.getEyePos();
+            SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
+        }else if(spec.school()==MagicSchool.WATER&&spec.castTicks()>0){
+            // The wave gathers at the caster; the Maelstrom marks its real cylinder.
+            var origin=switch(spec.slot()){
+                case 2,4->cast.point;
+                default->player.getEyePos().add(player.getRotationVec(1).multiply(.65)).add(0,-.22,0);
+            };
+            SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
+        }else if(spec.school()==MagicSchool.ICE&&spec.castTicks()>0){
+            var origin=switch(spec.slot()){
+                case 2->SpellShapes.ground(cast,player.getPos().add(net.minecraft.util.math.Vec3d.fromPolar(0,player.getYaw()).multiply(program.value("range"))));
+                case 3->cast.point;
+                case 4->player.getBoundingBox().getCenter();
+                default->player.getEyePos().add(player.getRotationVec(1).multiply(.61)).add(0,-.25,0);
+            };
+            SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
+        }
+        if(spec.school()==MagicSchool.LIGHTNING&&spec.castTicks()>0&&cast.lifecycle.mode()!=CastLifecycle.Mode.SKYFALL){
+            var origin=spec.slot()==2?cast.point:player.getEyePos().add(player.getRotationVec(1).multiply(.65)).add(0,-.19,0);
             SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
         }
         if(spec.castTicks()==0)release(cast,now);

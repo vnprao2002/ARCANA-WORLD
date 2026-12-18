@@ -46,7 +46,8 @@ public final class SpellTasks {
         var flight=ProjectileFlight.straight(v(start),v(direction),range,c.projectileSpeed);var instance=UUID.randomUUID();var contacts=new HashSet<UUID>();
         final Vec3d[] position={start};
         final boolean[] discarded={false};
-        SpellVisuals.send(c,instance,SpellVisualPayload.RELEASE,start,direction,new Vec3d(width,width,range),100);
+        var dimensions=new Vec3d(width,c.spec.school()==MagicSchool.ICE&&c.spec.slot()==1?phase+1:width,range);
+        SpellVisuals.send(c,instance,SpellVisualPayload.RELEASE,start,direction,dimensions,100);
         add(c,Kind.PROJECTILE,age->{
             SpellFields.gravity(c,flight,position[0]);
             var frame=flight.advance((x,z)->c.world.isChunkLoaded(new BlockPos(x<<4,0,z<<4)),SpellFields.temporal(c,position[0]));
@@ -66,7 +67,7 @@ public final class SpellTasks {
                 }
             }
             if(contacts.size()>=maximumContacts)return false;position[0]=b;
-            if(age%2==0)SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,direction,new Vec3d(width,width,range),100-age);
+            if(age%2==0)SpellVisuals.send(c,instance,SpellVisualPayload.UPDATE,b,direction,dimensions,100-age);
             return !stopped&&!frame.get().finalSegment();
         },natural->{SpellVisuals.send(c,instance,SpellVisualPayload.END,position[0],direction,Vec3d.ZERO,0);if(natural&&!discarded[0])finish.accept(position[0]);});
     }

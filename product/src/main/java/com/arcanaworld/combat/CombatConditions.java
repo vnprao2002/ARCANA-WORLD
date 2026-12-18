@@ -36,6 +36,12 @@ public final class CombatConditions {
         return ACTIVE.getOrDefault(entity,List.of()).stream().filter(b->b.kind==kind&&b.until>time).mapToDouble(Buff::amount).max().orElse(0);
     }
     public static boolean has(LivingEntity entity,Kind kind){return !entity.getWorld().isClient&&ACTIVE.getOrDefault(entity,List.of()).stream().anyMatch(b->b.kind==kind&&b.until>now(entity));}
+    public static int remainingFromCast(LivingEntity entity,UUID cast,Kind kind){
+        if(entity.getWorld().isClient)return 0;
+        long time=now(entity);
+        return (int)ACTIVE.getOrDefault(entity,List.of()).stream().filter(b->b.kind==kind&&b.cast.equals(cast)&&b.until>time)
+            .mapToLong(b->Math.min(Integer.MAX_VALUE,b.until-time)).max().orElse(0);
+    }
     public static boolean hardControl(LivingEntity entity){return has(entity,Kind.STUN)||has(entity,Kind.STASIS);}
     public static float shield(LivingEntity entity,float amount,net.minecraft.entity.damage.DamageSource source){
         if(entity.getWorld().isClient||amount<=0)return amount;

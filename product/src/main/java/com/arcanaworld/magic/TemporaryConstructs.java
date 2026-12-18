@@ -85,6 +85,14 @@ public final class TemporaryConstructs {
             }
             persist();
         }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);return false;}
+        if(wall&&c.spec.school()==MagicSchool.ICE){
+            for(var entry:prepared){
+                var pos=BlockPos.fromLong(entry.position);
+                if(c.world.getBlockEntity(pos) instanceof TemporaryConstructEntity)
+                    SpellVisuals.send(c,UUID.randomUUID(),com.arcanaworld.network.SpellVisualPayload.RELEASE,
+                        Vec3d.ofBottomCenter(pos),c.direction,new Vec3d(1,1,1),12);
+            }
+        }
         wallContact(c,contacts);
         return true;
     }

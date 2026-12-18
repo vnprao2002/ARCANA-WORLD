@@ -48,5 +48,18 @@
     "sounds": [
       "arcanaworld:magic/fire/meteor_impact"
     ]
-  }
+  },
+  "skill.water.needle": {"sounds":[{"name":"arcanaworld:magic/water/needle","stream":false}]},
+  "skill.water.prison": {"sounds":[{"name":"arcanaworld:magic/water/prison","stream":false}]},
+  "skill.water.wave": {"sounds":[{"name":"arcanaworld:magic/water/wave","stream":false}]},
+  "skill.water.leviathan": {"sounds":[{"name":"arcanaworld:magic/water/leviathan","stream":false}]},
+  "skill.ice.flurry": {"sounds":[{"name":"arcanaworld:magic/ice/flurry","stream":false}]},
+  "skill.ice.wall": {"sounds":[{"name":"arcanaworld:magic/ice/wall","stream":false}]},
+  "skill.ice.nova": {"sounds":[{"name":"arcanaworld:magic/ice/nova","stream":false}]},
+  "skill.ice.zero": {"sounds":[{"name":"arcanaworld:magic/ice/zero","stream":false}]},
+  "skill.ice.shatter": {"sounds":[{"name":"arcanaworld:magic/ice/shatter","stream":false}]},
+  "skill.lightning.jolt": {"sounds":[{"name":"arcanaworld:magic/lightning/jolt","stream":false}]},
+  "skill.lightning.step": {"sounds":[{"name":"arcanaworld:magic/lightning/step","stream":false}]},
+  "skill.lightning.pylon": {"sounds":[{"name":"arcanaworld:magic/lightning/pylon","stream":false}]},
+  "skill.lightning.thunder": {"sounds":[{"name":"arcanaworld:magic/lightning/thunder","stream":false}]}
 }
