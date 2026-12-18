@@ -48,15 +48,15 @@ public final class SpellWorldVfx {
             var next=world==null?null:world.getRegistryKey().getValue();
             if(!Objects.equals(next,dimension)){clear();dimension=next;}
             ACTIVE.values().removeIf(e->e.expiry<=tick);
-            ENDED.values().removeIf(end->end<=tick);WaterSpellArt.tick(tick);FrostSpellArt.tick(tick);LightningSpellArt.tick(tick);
+            ENDED.values().removeIf(end->end<=tick);WaterSpellArt.tick(tick);FrostSpellArt.tick(tick);LightningSpellArt.tick(tick);TerrainSpellArt.tick(tick);
         });
-        WorldRenderEvents.LAST.register(ctx->{render(ctx);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);});
+        WorldRenderEvents.LAST.register(ctx->{render(ctx);WaterSpellArt.render(ctx,tick);FrostSpellArt.render(ctx,tick);LightningSpellArt.render(ctx,tick);TerrainSpellArt.render(ctx,tick);});
     }
-    private static void clear(){ACTIVE.clear();ENDED.clear();WaterSpellArt.clear();FrostSpellArt.clear();LightningSpellArt.clear();dimension=null;}
+    private static void clear(){ACTIVE.clear();ENDED.clear();WaterSpellArt.clear();FrostSpellArt.clear();LightningSpellArt.clear();TerrainSpellArt.clear();dimension=null;}
     private static void accept(MinecraftClient client,SpellVisualPayload p){
         if(client.world==null||!client.world.getRegistryKey().getValue().equals(p.dimension()))return;
         if(!Objects.equals(dimension,p.dimension())){clear();dimension=p.dimension();}
-        WaterSpellArt.accept(client,p,tick);FrostSpellArt.accept(client,p,tick);LightningSpellArt.accept(client,p,tick);
+        WaterSpellArt.accept(client,p,tick);FrostSpellArt.accept(client,p,tick);LightningSpellArt.accept(client,p,tick);TerrainSpellArt.accept(client,p,tick);
         var art=Art.of(p.skill());
         if(p.phase()==SpellVisualPayload.IMPACT&&!p.instance().equals(p.cast())){
             if(client.player!=null&&client.player.getUuid().equals(p.owner()))com.arcanaworld.client.ArcanaPresentation.confirmedSpellHit();

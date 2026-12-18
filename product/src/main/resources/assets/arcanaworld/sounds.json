@@ -61,5 +61,18 @@
   "skill.lightning.jolt": {"sounds":[{"name":"arcanaworld:magic/lightning/jolt","stream":false}]},
   "skill.lightning.step": {"sounds":[{"name":"arcanaworld:magic/lightning/step","stream":false}]},
   "skill.lightning.pylon": {"sounds":[{"name":"arcanaworld:magic/lightning/pylon","stream":false}]},
-  "skill.lightning.thunder": {"sounds":[{"name":"arcanaworld:magic/lightning/thunder","stream":false}]}
+  "skill.lightning.thunder": {"sounds":[{"name":"arcanaworld:magic/lightning/thunder","stream":false}]},
+  "skill.earth.pebble": {"sounds":[{"name":"arcanaworld:magic/earth/pebble","stream":false}]},
+  "skill.earth.wall": {"sounds":[{"name":"arcanaworld:magic/earth/wall","stream":false}]},
+  "skill.earth.spikes": {"sounds":[{"name":"arcanaworld:magic/earth/spikes","stream":false}]},
+  "skill.earth.fracture": {"sounds":[{"name":"arcanaworld:magic/earth/fracture","stream":false}]},
+  "skill.wind.razor": {"sounds":[{"name":"arcanaworld:magic/wind/razor","stream":false}]},
+  "skill.wind.dash": {"sounds":[{"name":"arcanaworld:magic/wind/dash","stream":false}]},
+  "skill.wind.typhoon": {"sounds":[{"name":"arcanaworld:magic/wind/typhoon","stream":false}]},
+  "skill.wind.tempest": {"sounds":[{"name":"arcanaworld:magic/wind/tempest","stream":false}]},
+  "skill.plant.dart": {"sounds":[{"name":"arcanaworld:magic/plant/dart","stream":false}]},
+  "skill.plant.root": {"sounds":[{"name":"arcanaworld:magic/plant/root","stream":false}]},
+  "skill.plant.bramble": {"sounds":[{"name":"arcanaworld:magic/plant/bramble","stream":false}]},
+  "skill.plant.grove": {"sounds":[{"name":"arcanaworld:magic/plant/grove","stream":false}]},
+  "skill.plant.life": {"sounds":[{"name":"arcanaworld:magic/plant/life","stream":false}]}
 }

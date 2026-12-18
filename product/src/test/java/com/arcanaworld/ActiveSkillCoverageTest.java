@@ -66,7 +66,8 @@ class ActiveSkillCoverageTest {
     }
     @Test void allNewPositionalSoundAssetsArePackaged(){
         for(String file:List.of("water/needle","water/prison","water/wave","water/leviathan","ice/flurry","ice/wall",
-            "ice/nova","ice/zero","ice/shatter","lightning/jolt","lightning/step","lightning/pylon","lightning/thunder"))
+            "ice/nova","ice/zero","ice/shatter","lightning/jolt","lightning/step","lightning/pylon","lightning/thunder","earth/pebble","earth/wall","earth/spikes","earth/fracture",
+            "wind/razor","wind/dash","wind/typhoon","wind/tempest","plant/dart","plant/root","plant/bramble","plant/grove","plant/life"))
             assertNotNull(getClass().getResource("/assets/arcanaworld/sounds/magic/"+file+".ogg"),file);
     }
 }

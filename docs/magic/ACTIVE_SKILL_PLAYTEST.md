@@ -1,12 +1,15 @@
 # Kiểm tra trọn nhóm 68 chiêu chủ động
 Phạm vi là bản **`product/`**, không phải code legacy ở gốc. Ma trận đối chiếu 68 ID, ô, thời gian niệm, Mana và hồi với catalog File 03. Cả 68 ID có dữ liệu thực thi và đi tới một nhánh xử lý; điều đó không chứng minh từng chiêu đã đúng đặc tả hoặc đã chơi được đẹp trong game.
 
-Đợt này triển khai đường hình/âm riêng cho **12 chiêu của Thủy, Băng và Lôi**; giữ các nhịp Hỏa có sẵn. Đối với từng hàng, tiêu chí là thứ cần nhìn/đo khi chạy game, không phải kết quả test đã đạt. Không skill nào được đánh dấu đã nghiệm thu trong Minecraft ở lượt này. Nội tại theo dõi riêng trong [Innate playtest](INNATE_PLAYTEST.md).
+Hai đợt gần nhất triển khai hình/âm riêng cho **24 chiêu của Thủy, Băng, Lôi, Thổ, Phong và Mộc**; giữ các nhịp Hỏa có sẵn. Hình riêng không đồng nghĩa đã hoàn thiện pose, keyframe 1P/3P hoặc nghiệm thu trong game. Đối với từng hàng, tiêu chí là thứ cần nhìn/đo khi chạy game, không phải kết quả test đã đạt. Không skill nào được đánh dấu đã nghiệm thu trong Minecraft ở lượt này. Nội tại theo dõi riêng trong [Innate playtest](INNATE_PLAYTEST.md).
 
 ## Các thay đổi gameplay cần thử cả nhóm
 - **Thủy:** ba Water Needle là ba ray bị cắt bởi cùng mặt va chạm dùng cho hình; Ngục Bong Bóng chỉ gắn vỏ khi khống chế thật, boss có vành ở chân thay vì bị báo treo; Sóng chạy theo mặt nền, dừng ở bờ gãy/tường, không đẩy hoặc cleanse xuyên tường; chỉ burst hơi nước khi thực xóa cháy/ăn mòn. Leviathan hiện trong chính hình trụ kéo và tắt cùng vùng.
 - **Băng:** ba mảnh có đầu khác nhau; dựng băng chỉ lóe ở ô đã đặt thật; Bão Tuyết dùng 12 tinh thể từ số khai báo; Tuyệt Đối Độ phát vỡ ở hit thứ hai thật, không báo hit HUD nếu không có đích.
 - **Lôi:** nhánh điện tới đúng mục tiêu đã trúng, không nảy qua tường; Blink đánh dấu điểm rời/đến theo vị trí an toàn, không vẽ thân chạy; Pylon báo chân cắt lưới thật; Thiên Lôi báo điểm rơi, đi từ trên xuống, va mới gây sát thương và EMP. Tầm, Mana, Windup, cooldown và số damage catalog giữ nguyên; độ cao rơi 10 block là giá trị khởi điểm mới.
+- **Thổ:** Nham Thạch quay từ đúng điểm phát; tường có hiệu ứng theo từng ô được dựng thật; kiểm 15 nhịp gai từ đoạn đầu tới đoạn cuối và giới hạn 8 đích toàn cast. Dựng tường giữa đường và ở mép vực để xác nhận gai dừng đúng, không xuyên vật cản. Địa Liệt nứt đồ họa, không đào block.
+- **Phong:** Lưỡi Gió đẩy theo chiều đòn, không kéo về người cast. Đặt tường cách điểm lướt hai block và đứng mob phía sau: không có hit hay vệt đuôi ngoài đoạn đã di chuyển. Lốc mẹ tách đúng bốn tâm sát thương; lục giác hiện từng nhịp quét trong 20 nhịp server.
+- **Mộc:** Kim Gai chỉ báo lá hồi nếu HP thực tăng. Xóa Root giữa chừng để kiểm rễ rút cùng trạng thái. Ra khỏi ô Gai phải hết chậm riêng của vùng; Grove chỉ phát lá hồi trên đồng minh thực nhận HP, không để lại cây/va chạm ở cuối hiệu lực.
 - Chạy ở 1P/3P, rồi thử lại lúc hình/âm Minecraft giảm hoặc tắt; tín hiệu gameplay quan trọng phải còn hình dạng độc lập màu và không có flash toàn màn.
 
 ## Ma trận chiêu (chưa nghiệm thu live)
@@ -20,18 +23,18 @@ Phạm vi là bản **`product/`**, không phải code legacy ở gốc. Ma tr�
 | `water_bubble_prison` | 2 / `SINGLE` | 48 / 6 / 200 | Có pha riêng mới | 1P đọc được mob qua vỏ; 3P boss không có tín hiệu bay, vỏ biến mất khi mục tiêu hết hiệu lực. |
 | `water_tidal_wave` | 3 / `WAVE` | 68 / 12 / 300 | Có pha riêng mới | 1P thấy mép sóng mà không che tâm; 3P bọt đi đúng chiều đẩy; đồng minh không cháy không có cue cleanse giả. |
 | `water_leviathan_maelstrom` | 4 / `CYLINDER` | 180 / 25 / 1200 | Có pha riêng mới | 1P nhận được tâm và vành an toàn; 3P vây không báo thành thực thể triệu hồi đánh riêng; hết vùng không còn âm. |
-| `earth_pebble_burst` | 1 / `ERUPTION_PROJECTILE` | 15 / 5 / 26 | Chưa có dựng hình riêng | 1P thấy viên đá rời mặt đất; 3P đạn dừng đúng collider, không có dăm trên mục tiêu hụt. |
-| `earth_bulwark_wall` | 2 / `WALL` | 40 / 4 / 240 | Chưa có dựng hình riêng | 1P thử nền dốc hay ô bị chiếm; 3P số khối nhìn thấy và chặn đạn trùng thật, không báo sát thương. |
-| `earth_spike_line` | 3 / `ERUPTION_LINE` | 65 / 8 / 280 | Chưa có dựng hình riêng | 1P thấy đường chạy, 3P chân mục tiêu ra khỏi vùng không bị báo hất; không vẽ gai xuyên địa hình chưa tải. |
-| `earth_continental_fracture` | 4 / `SELF_SPHERE` | 185 / 20 / 1300 | Chưa có dựng hình riêng | 1P không che hết tầm nhìn; 3P đối chiếu rìa 14 m và mục tiêu kháng/giảm CC. |
-| `wind_razor_blade` | 1 / `PROJECTILE` | 10 / 2 / 16 | Chưa có dựng hình riêng | 1P đọc hướng khi ngắm ngang; 3P phân biệt vệt hỗ trợ với phần tác dụng, không tạo chớp khi hụt. |
-| `wind_slipstream_dash` | 2 / `DASH` | 28 / 0 / 120 | Chưa có dựng hình riêng | 1P gặp tường không thấy mình vượt tường; 3P thấy đường kết thúc và hiệu ứng slow chỉ đúng đối tượng. |
-| `wind_typhoon_vortex` | 3 / `RECURSIVE_VORTEX` | 60 / 6 / 260 | Chưa có dựng hình riêng | 1P thấy lúc lốc tách, 3P đếm đủ bốn khi đủ tải; Low vẫn thấy tâm từng lốc. |
-| `wind_vacuum_tempest` | 4 / `HEXAGON` | 170 / 18 / 1000 | Chưa có dựng hình riêng | 1P thấy cạnh sát mình; 3P phân biệt hướng gom với đẩy; so 20 nhịp trong 4 giây bằng log, không chỉ bằng số particle. |
-| `plant_thorn_dart` | 1 / `ORGANIC_PROJECTILE` | 14 / 3 / 24 | Chưa có dựng hình riêng | 1P thấy gai và cue hồi khác nhau; 3P kiểm tra quái thật so với mục tiêu không cho hồi. |
-| `plant_grasping_roots` | 2 / `ROOT_PATCH` | 38 / 5 / 180 | Chưa có dựng hình riêng | 1P nhìn rễ không che thân mob; 3P tháo root sớm thì nút không còn và không bám mục tiêu miễn nhiễm. |
-| `plant_bramble_patch` | 3 / `RECTANGLE_ZONE` | 65 / 8 / 260 | Chưa có dựng hình riêng | 1P biết mép để tránh; 3P kiểm tra bốn góc và ra/vào vùng, không có tường vật lý giả. |
-| `plant_primeval_grove` | 4 / `SELF_GROVE` | 180 / 22 / 1200 | Chưa có dựng hình riêng | 1P tán không chắn toàn cảnh; 3P phân biệt địch bị hất, đồng minh được hồi và người đứng ngoài. |
+| `earth_pebble_burst` | 1 / `ERUPTION_PROJECTILE` | 15 / 5 / 26 | Có pha riêng mới | 1P thấy viên đá rời mặt đất; 3P đạn dừng đúng collider, không có dăm trên mục tiêu hụt. |
+| `earth_bulwark_wall` | 2 / `WALL` | 40 / 4 / 240 | Có pha riêng mới | 1P thử nền dốc hay ô bị chiếm; 3P số khối nhìn thấy và chặn đạn trùng thật, không báo sát thương. |
+| `earth_spike_line` | 3 / `ERUPTION_LINE` | 65 / 8 / 280 | Có pha riêng mới | 1P thấy đường chạy, 3P chân mục tiêu ra khỏi vùng không bị báo hất; không vẽ gai xuyên địa hình chưa tải. |
+| `earth_continental_fracture` | 4 / `SELF_SPHERE` | 185 / 20 / 1300 | Có pha riêng mới | 1P không che hết tầm nhìn; 3P đối chiếu rìa 14 m và mục tiêu kháng/giảm CC. |
+| `wind_razor_blade` | 1 / `PROJECTILE` | 10 / 2 / 16 | Có pha riêng mới | 1P đọc hướng khi ngắm ngang; 3P phân biệt vệt hỗ trợ với phần tác dụng, không tạo chớp khi hụt. |
+| `wind_slipstream_dash` | 2 / `DASH` | 28 / 0 / 120 | Có pha riêng mới | 1P gặp tường không thấy mình vượt tường; 3P thấy đường kết thúc và hiệu ứng slow chỉ đúng đối tượng. |
+| `wind_typhoon_vortex` | 3 / `RECURSIVE_VORTEX` | 60 / 6 / 260 | Có pha riêng mới | 1P thấy lúc lốc tách, 3P đếm đủ bốn khi đủ tải; Low vẫn thấy tâm từng lốc. |
+| `wind_vacuum_tempest` | 4 / `HEXAGON` | 170 / 18 / 1000 | Có pha riêng mới | 1P thấy cạnh sát mình; 3P phân biệt hướng gom với đẩy; so 20 nhịp trong 4 giây bằng log, không chỉ bằng số particle. |
+| `plant_thorn_dart` | 1 / `ORGANIC_PROJECTILE` | 14 / 3 / 24 | Có pha riêng mới | 1P thấy gai và cue hồi khác nhau; 3P kiểm tra quái thật so với mục tiêu không cho hồi. |
+| `plant_grasping_roots` | 2 / `ROOT_PATCH` | 38 / 5 / 180 | Có pha riêng mới | 1P nhìn rễ không che thân mob; 3P tháo root sớm thì nút không còn và không bám mục tiêu miễn nhiễm. |
+| `plant_bramble_patch` | 3 / `RECTANGLE_ZONE` | 65 / 8 / 260 | Có pha riêng mới | 1P biết mép để tránh; 3P kiểm tra bốn góc và ra/vào vùng, không có tường vật lý giả. |
+| `plant_primeval_grove` | 4 / `SELF_GROVE` | 180 / 22 / 1200 | Có pha riêng mới | 1P tán không chắn toàn cảnh; 3P phân biệt địch bị hất, đồng minh được hồi và người đứng ngoài. |
 | `lightning_jolt` | 1 / `CHAIN` | 16 / 2 / 20 | Có pha riêng mới | 1P không thấy nhánh tự sinh khi hụt; 3P nhóm mục tiêu xác nhận đúng thứ tự, không xuyên vật che nếu server chặn. |
 | `lightning_flash_step` | 2 / `BLINK` | 38 / 0 / 140 | Có pha riêng mới | 1P không rung góc nhìn; 3P đích bị từ chối không có vệt blink, hai đầu khớp vị trí thật. |
 | `lightning_pylon_array` | 3 / `GRID` | 72 / 8 / 300 | Có pha riêng mới | 1P đọc cạnh vuông khỏi cần màu; 3P thử đứng sẵn và bước cắt biên, cue slow đi theo trạng thái thật. |

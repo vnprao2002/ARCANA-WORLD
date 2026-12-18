@@ -48,9 +48,13 @@ public final class SpellRuntime {
             point=Vec3d.ofCenter(target);
         }else point=targetPoint(player,program.value("range"));
         var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now);
-        if(program.id().equals("arcanaworld:fire_meteor_cataclysm")||spec.school()==MagicSchool.LIGHTNING&&(spec.slot()==2||spec.slot()==4))
+        if(program.id().equals("arcanaworld:fire_meteor_cataclysm")||spec.school()==MagicSchool.LIGHTNING&&(spec.slot()==2||spec.slot()==4)
+                ||spec.school()==MagicSchool.WIND&&spec.slot()==4)
             cast.point=SpellShapes.ground(cast,point);
         if(spec.school()==MagicSchool.WATER&&spec.slot()==3&&!SpellShapes.canStartWaterWave(cast)){
+            ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
+        }
+        if(spec.school()==MagicSchool.EARTH&&spec.slot()==3&&!TerrainSpells.canAnchor(cast)){
             ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
         }
         var cds=new HashMap<>(state.cooldowns());cds.put(spec.id(),cast.lifecycle.readyAt());
@@ -80,6 +84,8 @@ public final class SpellRuntime {
             var origin=spec.slot()==2?cast.point:player.getEyePos().add(player.getRotationVec(1).multiply(.65)).add(0,-.19,0);
             SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,origin,spec.castTicks());
         }
+        if(spec.castTicks()>0&&TerrainSpells.usesTerrainArt(spec.school()))
+            SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,TerrainSpells.windupPoint(cast),spec.castTicks());
         if(spec.castTicks()==0)release(cast,now);
     }
     private static void release(SpellCast c,long now){

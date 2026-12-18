@@ -113,9 +113,16 @@ public final class SpellCombat {
         if(p.has("wet_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.WET,p.ticks("wet_ticks"),0,owner,c.spec.id(),c.id,false);
         if(p.has("burn_dps"))burn(c,target,p.value("burn_dps"),p.ticks("burn_ticks"));
         if(p.has("bleed_dps"))EntityCombatStatuses.applySpell(target,StatusKey.BLEEDING,p.ticks("bleed_ticks"),p.value("bleed_dps")*c.damageScale*(target instanceof ServerPlayerEntity?.75:1),owner,c.spec.id(),c.id,!bio);
-        if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(p.shape()))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale*disrupt),(int)p.optional("slow_ticks",20));
+        if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(p.shape())&&!p.id().equals("arcanaworld:plant_bramble_patch")){
+            CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale*disrupt),(int)p.optional("slow_ticks",20));
+            if(c.spec.school()==MagicSchool.WIND&&c.spec.slot()==2)
+                c.world.spawnParticles(net.minecraft.particle.ParticleTypes.CLOUD,target.getX(),target.getY()+.13,target.getZ(),3,.15,.10,.15,.007);
+        }
         if(p.has("armor_reduction")&&bio)EntityCombatStatuses.applySpell(target,StatusKey.ACID_CORROSION,p.ticks("armor_ticks"),Math.min(.15,p.value("armor_reduction")*c.effectScale),owner,c.spec.id(),c.id,false);
-        if(p.has("root_ticks"))EntityCombatStatuses.applySpell(target,StatusKey.ROOTED,p.ticks("root_ticks"),0,owner,c.spec.id(),c.id,false);
+        if(p.has("root_ticks")){
+            int ticks=EntityCombatStatuses.applySpell(target,StatusKey.ROOTED,p.ticks("root_ticks"),0,owner,c.spec.id(),c.id,false);
+            if(ticks>0&&c.spec.school()==MagicSchool.PLANT)TerrainSpells.rootBinding(c,target);
+        }
         if(p.has("freeze_ticks")){
             int ticks=EntityCombatStatuses.applySpell(target,StatusKey.FREEZE,p.ticks("freeze_ticks"),0,owner,c.spec.id(),c.id,false);
             if(ticks>0&&c.spec.school()==MagicSchool.ICE&&EntityCombatStatuses.has(target,StatusKey.FREEZE))
@@ -129,7 +136,8 @@ public final class SpellCombat {
         if(p.has("blind_ticks")&&target instanceof MobEntity)target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS,p.ticks("blind_ticks"),0,false,false));
         if(p.has("accuracy_reduction")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.ACCURACY,Math.min(1,p.value("accuracy_reduction")*c.effectScale),p.ticks("accuracy_ticks"));
         if(p.has("vision_reduction")&&!p.shape().equals("ECLIPSE")&&target instanceof MobEntity)CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,Math.min(1,p.value("vision_reduction")*c.effectScale),(int)p.optional("vision_ticks",20));
-        if(p.has("push")){var away=c.spec.school()==MagicSchool.WATER&&p.shape().equals("WAVE")?c.direction:target.getPos().subtract(c.point);if(away.horizontalLengthSquared()==0)away=c.direction;SpellTasks.force(c,target,new Vec3d(away.x,0,away.z).normalize().multiply(p.value("push")));}
+        if(p.has("push")){var away=c.spec.school()==MagicSchool.WATER&&p.shape().equals("WAVE")||c.spec.school()==MagicSchool.WIND&&c.spec.slot()==1
+            ?c.direction:target.getPos().subtract(c.point);if(away.horizontalLengthSquared()==0)away=c.direction;SpellTasks.force(c,target,new Vec3d(away.x,0,away.z).normalize().multiply(p.value("push")));}
         if(p.has("lift"))SpellTasks.force(c,target,new Vec3d(0,p.value("lift"),0));
         if(p.has("suspend_ticks")&&!p.shape().equals("GRAVITY_FIELD")){
             if(target instanceof BossControlTarget)CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,p.optional("boss_slow",.4),p.ticks("suspend_ticks"));
@@ -138,7 +146,9 @@ public final class SpellCombat {
         }
         if(p.has("interrupt"))SpellRuntime.interrupt(target,CastLifecycle.Cause.SOUND_INTERRUPT);
         if(p.has("heal_on_hit")&&c.ownerPresent()&&!c.healed&&SpellProgress.hostile(target)&&!SpellProgress.dummy(target)){
-            c.owner.heal((float)p.value("heal_on_hit"));c.healed=true;
+            float hp=c.owner.getHealth();c.owner.heal((float)p.value("heal_on_hit"));c.healed=true;
+            if(c.spec.school()==MagicSchool.PLANT&&c.owner.getHealth()>hp)
+                TerrainSpells.healingLeaf(c,target.getBoundingBox().getCenter(),c.owner.getBoundingBox().getCenter());
         }
     }
     public static void burn(SpellCast c,LivingEntity target,double dps,int ticks){
@@ -167,7 +177,12 @@ public final class SpellCombat {
     }
     static void supportAllies(SpellCast c,List<LivingEntity> allies){
         for(var ally:allies){
-            double heal=c.parameter("ally_heal",0)+c.parameter("ally_heal_fraction",0)*ally.getMaxHealth();if(heal>0)ally.heal((float)heal);
+            double heal=c.parameter("ally_heal",0)+c.parameter("ally_heal_fraction",0)*ally.getMaxHealth();
+            if(heal>0){
+                float hp=ally.getHealth();ally.heal((float)heal);
+                if(c.spec.school()==MagicSchool.PLANT&&ally.getHealth()>hp)
+                    TerrainSpells.healingLeaf(c,ally.getPos(),ally.getBoundingBox().getCenter().add(0,.8,0));
+            }
             if(c.program.has("cleanse_burn"))cleanseTidalWave(ally);
             if(c.program.has("cleanse_one")){
                 var effect=ally.getStatusEffects().stream().filter(s->!s.getEffectType().value().isBeneficial())

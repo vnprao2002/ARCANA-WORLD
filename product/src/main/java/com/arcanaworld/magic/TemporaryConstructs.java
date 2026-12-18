@@ -85,7 +85,7 @@ public final class TemporaryConstructs {
             }
             persist();
         }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);return false;}
-        if(wall&&c.spec.school()==MagicSchool.ICE){
+        if(wall&&(c.spec.school()==MagicSchool.ICE||c.spec.school()==MagicSchool.EARTH)){
             for(var entry:prepared){
                 var pos=BlockPos.fromLong(entry.position);
                 if(c.world.getBlockEntity(pos) instanceof TemporaryConstructEntity)

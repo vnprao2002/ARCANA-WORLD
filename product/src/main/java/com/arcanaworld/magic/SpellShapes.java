@@ -23,7 +23,7 @@ public final class SpellShapes {
             return;
         }
         if(shape.equals("WALL")){
-            if(c.spec.school()==MagicSchool.ICE){
+            if(c.spec.school()==MagicSchool.ICE||c.spec.school()==MagicSchool.EARTH){
                 SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);
                 TemporaryConstructs.wall(c);
             }else if(TemporaryConstructs.wall(c))SpellVisuals.main(c,SpellVisualPayload.RELEASE,c.point,Math.min(16,duration));
@@ -34,9 +34,11 @@ public final class SpellShapes {
         // Projectile shapes emit their own release snapshot at the confirmed projectile origin.
         boolean waterOwnRelease=c.spec.school()==MagicSchool.WATER&&c.spec.slot()!=4;
         boolean lightningOwnRelease=c.spec.school()==MagicSchool.LIGHTNING&&(shape.equals("BLINK")||shape.equals("CHAIN"));
-        if(!waterOwnRelease&&!lightningOwnRelease&&!(c.spec.school()==MagicSchool.ICE&&c.spec.slot()==1)&&!Set.of("SELF_SHATTER","SERPENT","EXPLODING_PROJECTILE","RECURSIVE_VORTEX","PROJECTILE","ORGANIC_PROJECTILE","ERUPTION_PROJECTILE","MORPHING_PROJECTILE").contains(shape))
+        boolean terrainOwnRelease=TerrainSpells.usesOwnRelease(c);
+        if(!waterOwnRelease&&!lightningOwnRelease&&!terrainOwnRelease&&!(c.spec.school()==MagicSchool.ICE&&c.spec.slot()==1)&&!Set.of("SELF_SHATTER","SERPENT","EXPLODING_PROJECTILE","RECURSIVE_VORTEX","PROJECTILE","ORGANIC_PROJECTILE","ERUPTION_PROJECTILE","MORPHING_PROJECTILE").contains(shape))
             SpellVisuals.main(c,SpellVisualPayload.RELEASE,shape.equals("BOX")?c.origin:c.point,duration);
-        if(waterOwnRelease||lightningOwnRelease||(c.spec.school()==MagicSchool.ICE&&c.spec.slot()==1))
+        if(waterOwnRelease||lightningOwnRelease||terrainOwnRelease&&!p.shape().equals("SELF_GROVE")&&!p.shape().equals("RECTANGLE_ZONE")
+                ||(c.spec.school()==MagicSchool.ICE&&c.spec.slot()==1))
             SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);
         if(shape.equals("SELF_SHATTER"))SpellVisuals.main(c,SpellVisualPayload.RELEASE,c.point,p.ticks("secondary_delay"));
         switch(shape){
@@ -72,22 +74,21 @@ public final class SpellShapes {
                     SpellCombat.hitMany(c,ring,p.value("secondary"),1,false);
                     });
                 }
-                if(shape.equals("RECURSIVE_VORTEX"))SpellTasks.zone(c,p.ticks("duration"),age->{
-                    var union=new LinkedHashSet<LivingEntity>();for(int i=0;i<p.ticks("children");i++){
-                        double angle=age*2*Math.PI/p.ticks("duration")+i*2*Math.PI/p.ticks("children");
-                        union.addAll(sphere(c,point.add(Math.cos(angle)*p.value("radius"),0,Math.sin(angle)*p.value("radius")),p.value("child_radius")));
-                    }
-                    if(age>0&&age%20==0)SpellCombat.hitMany(c,union.stream().limit(p.targets()).toList(),p.value("dps"),age/20,false);
-                });
+                if(shape.equals("RECURSIVE_VORTEX"))TerrainSpells.splitTyphoon(c,point);
             });
             case "SINGLE"->{
                 var target=SkillTargets.sphere(c.world,c.point,p.value("radius"),1,e->SpellCombat.valid(c,e)&&c.owner.canSee(e)).stream().findFirst();
                 target.ifPresent(entity->SpellCombat.hit(c,entity,p.value("damage"),0,false));
             }
             case "CHAIN"->chain(c);
-            case "DASH","BLINK"->mobility(c,shape.equals("BLINK"));
+            case "DASH","BLINK"->{
+                if(c.spec.school()==MagicSchool.WIND)TerrainSpells.slipstream(c);else mobility(c,shape.equals("BLINK"));
+            }
             case "SWAP"->swap(c);
-            case "WAVE","ERUPTION_LINE","DRAGON_RUSH","REALITY_CLEAVE"->movingLine(c,shape);
+            case "WAVE","ERUPTION_LINE","DRAGON_RUSH","REALITY_CLEAVE"->{
+                if(shape.equals("ERUPTION_LINE")&&c.spec.school()==MagicSchool.EARTH)TerrainSpells.spikeLine(c);
+                else movingLine(c,shape);
+            }
             case "CONE","SELF_CONE"->{
                 var center=c.owner.getBoundingBox().getCenter();
                 var hit=SpellCombat.hitMany(c,SkillTargets.cone(c.world,center,c.direction,p.value("range"),p.value("angle"),
@@ -96,10 +97,13 @@ public final class SpellShapes {
             }
             case "ROOT_PATCH","ERUPTION_SPHERE","EMERGENCE"->{
                 c.point=ground(c,c.point);var targets=shape.equals("EMERGENCE")?rayTargets(c,c.origin,c.direction,p.value("range"),p.value("width")):sphere(c,c.point,p.value("radius"));
+                if(c.spec.school()==MagicSchool.PLANT)TerrainSpells.groundFlash(c,c.point,11,0);
                 SpellCombat.hitMany(c,targets,p.value("damage"),0,false);
             }
-            case "SELF_SPHERE","CONVERGENCE","CONSTELLATION_BURST","RESONANCE_BURST"->
+            case "SELF_SPHERE","CONVERGENCE","CONSTELLATION_BURST","RESONANCE_BURST"->{
+                if(c.spec.school()==MagicSchool.EARTH)TerrainSpells.groundFlash(c,c.owner.getPos(),16,0);
                 SpellCombat.hitMany(c,sphere(c,c.point,p.value("radius")),p.value("damage"),0,false);
+            }
             case "PILLAR"->{
                 var base=ground(c,c.point);
                 SpellCombat.hitMany(c,SkillTargets.cylinder(c.world,base,p.value("radius"),p.value("height"),p.targets(),
@@ -108,8 +112,13 @@ public final class SpellShapes {
                     target->SpellCombat.allied(c,target)));
             }
             case "SELF_HEAL"->SpellCombat.allies(c,c.point,p.value("radius"));
-            case "SELF_GROVE"->{SpellCombat.hitMany(c,sphere(c,c.point,p.value("radius")),p.value("damage"),0,false);SpellCombat.allies(c,c.point,p.value("radius"));
-                SpellTasks.zone(c,p.ticks("duration"),age->{});}
+            case "SELF_GROVE"->{
+                // The real damage volume remains centred on the caster; only the drawn roots sit on the ground.
+                SpellVisuals.main(c,SpellVisualPayload.RELEASE,c.owner.getPos(),p.ticks("duration"));
+                SpellCombat.hitMany(c,sphere(c,c.point,p.value("radius")),p.value("damage"),0,false);
+                SpellCombat.allies(c,c.point,p.value("radius"));
+                SpellTasks.zone(c,p.ticks("duration"),age->{});
+            }
             case "SELF_SHATTER"->{
                 SpellCombat.hitMany(c,sphere(c,c.point,p.value("radius")),p.value("damage"),0,false);
                 SpellTasks.zone(c,p.ticks("secondary_delay"),age->{
@@ -123,7 +132,13 @@ public final class SpellShapes {
                     }
                 });
             }
-            case "SPHERE","CYLINDER","RECTANGLE_ZONE","GRID","CLOUD","RAIN","SKYFALL","BLADE_STORM","HEXAGON","ECLIPSE","HORIZON","GENESIS","TIME_FIELD","GRAVITY_FIELD","SINGULARITY","STASIS","TRAP","DOME"->area(c);
+            case "SPHERE","CYLINDER","RECTANGLE_ZONE","GRID","CLOUD","RAIN","SKYFALL","BLADE_STORM","HEXAGON","ECLIPSE","HORIZON","GENESIS","TIME_FIELD","GRAVITY_FIELD","SINGULARITY","STASIS","TRAP","DOME"->{
+                if(c.spec.school()==MagicSchool.PLANT&&shape.equals("RECTANGLE_ZONE")){
+                    c.point=ground(c,c.point);
+                    SpellVisuals.main(c,SpellVisualPayload.RELEASE,c.point,p.ticks("duration"));
+                }
+                area(c);
+            }
             case "EPIDEMIC"->{var list=rayTargets(c,c.origin,c.direction,p.value("range"),.5);if(!list.isEmpty()){
                 var target=list.getFirst();if(SpellCombat.hit(c,target,p.value("damage"),0,false))SpellLinks.epidemic(c,target);}}
             case "TETHER"->{var list=rayTargets(c,c.origin,c.direction,p.value("range"),.5);if(!list.isEmpty())SpellLinks.tether(c,list.getFirst());}
@@ -291,7 +306,7 @@ public final class SpellShapes {
         var hit=c.world.raycast(new RaycastContext(from,from.add(0,-2.18,0),RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.ANY,c.owner));
         return hit.getType()==HitResult.Type.MISS?null:hit.getPos();
     }
-    private static boolean unobstructed(SpellCast c,Vec3d from,LivingEntity target){
+    static boolean unobstructed(SpellCast c,Vec3d from,LivingEntity target){
         return c.world.raycast(new RaycastContext(from,target.getBoundingBox().getCenter(),RaycastContext.ShapeType.COLLIDER,
             RaycastContext.FluidHandling.NONE,c.owner)).getType()==HitResult.Type.MISS;
     }
@@ -322,7 +337,8 @@ public final class SpellShapes {
         if(p.has("terrain"))TemporaryConstructs.terrain(c);
         if(kind.equals("TIME_FIELD"))SpellFields.add(c,c.point,p.value("radius"),p.ticks("duration"),true);
         if(kind.equals("GRAVITY_FIELD")||kind.equals("SINGULARITY"))SpellFields.add(c,c.point,p.value("radius"),p.ticks("duration"),false);
-        if(p.id().equals("arcanaworld:plant_bramble_patch"))SpellFields.addBramble(c,rectangularArea(c),p.ticks("duration"));
+        boolean bramble=p.id().equals("arcanaworld:plant_bramble_patch");
+        if(bramble)SpellFields.addBramble(c,rectangularArea(c),p.ticks("duration"));
         int duration=(int)p.optional("duration",0);if(duration==0)return;
         final boolean[] sprung={false};
         var controlled=new HashSet<UUID>();
@@ -341,12 +357,13 @@ public final class SpellShapes {
                 });
             }
             int remaining=duration-age;
-            if(kind.equals("GRID")){
+            // A Bramble slow is leased only while inside. Grid has the extra crossing gate.
+            if(kind.equals("GRID")||bramble){
                 var inside=new HashMap<UUID,LivingEntity>();
                 for(var target:list){
                     var id=target.getUuid();inside.put(id,target);
-                    boolean crossed=age>0&&!gridOccupancy.containsKey(id)&&gridCrossers.add(id);
-                    if(remaining>0&&gridCrossers.contains(id)){
+                    boolean crossed=!bramble&&age>0&&!gridOccupancy.containsKey(id)&&gridCrossers.add(id);
+                    if(remaining>0&&(bramble||gridCrossers.contains(id))){
                         CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,
                             Math.min(1,p.value("slow")*c.effectScale),Math.min(2,remaining));
                         if(crossed)c.world.spawnParticles(net.minecraft.particle.ParticleTypes.ELECTRIC_SPARK,
@@ -386,7 +403,10 @@ public final class SpellShapes {
                 CombatConditions.apply(c.owner,c.id,CombatConditions.Kind.PROJECTILE_RESISTANCE,p.value("projectile_resistance"),2);
                 for(var target:list)if(target.squaredDistanceTo(c.point)<=Math.pow(p.value("radius"),2))SpellCombat.hit(c,target,p.value("damage"),0,false);return;
             }
-            if(age>0&&p.has("shots")&&age%p.ticks("spacing")==0&&age/p.ticks("spacing")<=p.ticks("shots"))SpellCombat.hitMany(c,list,p.value("damage"),age/p.ticks("spacing"),false);
+            if(age>0&&p.has("shots")&&age%p.ticks("spacing")==0&&age/p.ticks("spacing")<=p.ticks("shots")){
+                if(kind.equals("HEXAGON"))TerrainSpells.groundFlash(c,c.point,4,0);
+                SpellCombat.hitMany(c,list,p.value("damage"),age/p.ticks("spacing"),false);
+            }
             int pulse=TimedDamage.pulseTicks(age,duration);
             if(pulse>0&&p.has("dps")&&!fireBurn)SpellCombat.hitMany(c,list,p.value("dps")*pulse/20,100+age,false);
             if(kind.equals("BLADE_STORM")){
@@ -397,7 +417,7 @@ public final class SpellShapes {
             if(kind.equals("STASIS")&&age==duration)SpellCombat.hitMany(c,list,p.value("secondary"),1,false);
             if(age%5==0)for(var target:list){
                 if(fireBurn&&remaining>0)SpellCombat.burn(c,target,p.value("dps"),remaining);
-                if(p.has("slow")&&!Set.of("TIME_FIELD","GRID").contains(kind))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale),6);
+                if(p.has("slow")&&!bramble&&!Set.of("TIME_FIELD","GRID").contains(kind))CombatConditions.apply(target,c.id,CombatConditions.Kind.SLOW,Math.min(1,p.value("slow")*c.effectScale),6);
                 if(p.has("vision_reduction")&&target instanceof net.minecraft.entity.mob.MobEntity){
                     int ticks=kind.equals("ECLIPSE")?Math.max(0,p.ticks("vision_ticks")-age):6;
                     CombatConditions.apply(target,c.id,CombatConditions.Kind.VISION,p.value("vision_reduction"),ticks);
@@ -433,13 +453,13 @@ public final class SpellShapes {
         double boundary=c.program.value("radius")*Math.cos(Math.PI/6)/Math.cos(((angle+Math.PI/6)%sector+sector)%sector-Math.PI/6);
         return delta.horizontalLengthSquared()<=boundary*boundary;
     }
-    private static Vec3d flat(SpellCast c){var result=new Vec3d(c.direction.x,0,c.direction.z);return result.lengthSquared()==0?new Vec3d(0,0,1):result.normalize();}
+    static Vec3d flat(SpellCast c){var result=new Vec3d(c.direction.x,0,c.direction.z);return result.lengthSquared()==0?new Vec3d(0,0,1):result.normalize();}
     private static List<LivingEntity> sphere(SpellCast c,Vec3d center,double radius){return SkillTargets.sphere(c.world,center,radius,c.program.targets(),e->SpellCombat.valid(c,e));}
     private static List<LivingEntity> box(SpellCast c,Vec3d rear,Vec3d direction,double width,double height,double length){
         if(length<=0)return List.of();
         return SkillTargets.oriented(c.world,volume(rear,direction,width,height,length),c.program.targets(),e->SpellCombat.valid(c,e));
     }
-    private static OrientedBox volume(Vec3d rear,Vec3d direction,double width,double height,double length){
+    static OrientedBox volume(Vec3d rear,Vec3d direction,double width,double height,double length){
         var horizontal=new Vec3d(direction.x,0,direction.z);
         if(horizontal.lengthSquared()==0)horizontal=new Vec3d(0,0,1);
         return new OrientedBox(rear.x,rear.y,rear.z,horizontal.x,horizontal.z,width,height,length);
