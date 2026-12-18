@@ -1,8 +1,11 @@
 package com.arcanaworld.magic;
 
 import com.arcanaworld.combat.*;
+import com.arcanaworld.equipment.ArcaneFocusContent;
+import com.arcanaworld.equipment.ArcaneFocusRules;
 import com.arcanaworld.network.*;
 import com.arcanaworld.player.*;
+import com.arcanaworld.progression.SchoolMastery;
 import java.util.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.entity.event.v1.*;
@@ -40,14 +43,16 @@ public final class SpellRuntime {
         if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.castFeedback(player,intent.slot()+1,"GROUNDED");return;}
         if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.castFeedback(player,intent.slot()+1,"ROOTED");return;}
         if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.castFeedback(player,intent.slot()+1,"COOLDOWN");return;}
-        int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),teleportsCaster(program)));
+        // Hold a single item snapshot across debit, timed release, and all of this cast's projectiles.
+        var focus=ArcaneFocusContent.snapshot(player);
+        int cost=manaCost(spec,program,progress.mastery().mastery(),focus);
         if(state.mana()<cost){ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_FAILED_INSUFFICIENT_MANA");return;}
         Vec3d point;
         if(intent.target().isPresent()){
             var target=intent.target().get();if(!player.getServerWorld().isChunkLoaded(target)||player.squaredDistanceTo(Vec3d.ofCenter(target))>Math.pow(program.value("range")+1.5,2)){ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;}
             point=Vec3d.ofCenter(target);
         }else point=targetPoint(player,program.value("range"));
-        var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now);
+        var cast=new SpellCast(player,spec,program,aim,point,cost,spec.cooldownTicks(),now,focus);
         if(program.id().equals("arcanaworld:fire_meteor_cataclysm")||spec.school()==MagicSchool.LIGHTNING&&(spec.slot()==2||spec.slot()==4)
                 ||spec.school()==MagicSchool.WIND&&spec.slot()==4)
             cast.point=SpellShapes.ground(cast,point);
@@ -92,6 +97,11 @@ public final class SpellRuntime {
     }
     public static void soundBarrierMitigated(LivingEntity target,net.minecraft.entity.damage.DamageSource source){
         AdvancedSpellPresentation.domeMitigated(target,source);
+    }
+    /** Shared by authoritative admission and the advertised HUD cost. */
+    public static int manaCost(SpellSpec spec,SpellProgram program,SchoolMastery mastery,ArcaneFocusRules.CastFocus focus){
+        return focus.manaCost(spec.manaCost(),mastery.manaReduction()
+            +PassiveRules.spatialManaReduction(spec.school(),teleportsCaster(program)));
     }
     public static boolean teleportsCaster(SpellProgram program){
         return program.shape().equals("SWAP")||program.shape().equals("BLINK");

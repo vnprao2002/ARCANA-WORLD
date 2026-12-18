@@ -399,6 +399,7 @@ public final class ArcanaServer {
         delta.putBoolean("training_reward",training.rewardDelivered());
         delta.putInt("pending_nature",(int)s.state.natureReceipts().values().stream().filter(String::isEmpty).count());
         var schoolRows=new net.minecraft.nbt.NbtList();
+        var focus=com.arcanaworld.equipment.ArcaneFocusContent.snapshot(player);
         for(var entry:new TreeMap<>(s.state.schools()).entrySet()){
             var row=new NbtCompound();var school=MagicSchool.byId(entry.getKey());var progress=entry.getValue();var passive=s.state.magic().passive(school);
             row.putString("id",entry.getKey());row.putInt("elemental_realm",progress.elementalRealm());row.putInt("mastery_level",progress.mastery().mastery().level());
@@ -412,8 +413,7 @@ public final class ArcanaServer {
                 var skillRow=new NbtCompound();skillRow.putString("id",spec.id());skillRow.putInt("slot",spec.slot());
                 skillRow.putBoolean("unlocked",spec.available(s.state.coreRealm(),progress.elementalRealm()));
                 skillRow.putInt("windup",spec.castTicks());
-                skillRow.putInt("mana_cost",com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()
-                    +PassiveRules.spatialManaReduction(school,SpellRuntime.teleportsCaster(SkillResources.program(spec.id())))));
+                skillRow.putInt("mana_cost",SpellRuntime.manaCost(spec,SkillResources.program(spec.id()),progress.mastery().mastery(),focus));
                 skillRow.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault(spec.id(),0L)-now));skillRows.add(skillRow);
             }
             row.put("skills",skillRows);schoolRows.add(row);
