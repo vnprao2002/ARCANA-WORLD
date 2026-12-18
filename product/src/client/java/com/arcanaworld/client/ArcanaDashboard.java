@@ -23,9 +23,10 @@ final class ArcanaDashboard extends ArcanaFrame {
         switch(page){
             case CHARACTER->action(innerX(),y,button,ui("open_inventory"),()->{if(client.player!=null)client.setScreen(new InventoryScreen(client.player));});
             case CULTIVATION->{
-                int split=Math.min(101,(w-88)/2);
-                action(innerX(),y,split,ui("open_skills"),()->client.setScreen(new SkillBookScreen(this)));
-                action(innerX()+split+3,y,split,ui("open_grimoire"),()->client.setScreen(new ArcanaGrimoire(this)));
+                int split=Math.min(88,(w-94)/3);
+                action(innerX(),y,split,ui("cultivation.breakthrough"),()->client.setScreen(new CultivationBreakthroughScreen(this)));
+                action(innerX()+split+3,y,split,ui("open_skills"),()->client.setScreen(new SkillBookScreen(this)));
+                action(innerX()+(split+3)*2,y,split,ui("open_grimoire"),()->client.setScreen(new ArcanaGrimoire(this)));
             }
             case WORLD->action(innerX(),y,button,ui("open_services"),()->client.setScreen(new ArcanaServicesScreen(this,false)));
             default->{}
@@ -106,14 +107,18 @@ final class ArcanaDashboard extends ArcanaFrame {
         if(!ArcanaPresentation.hasSnapshot()){line(d,ui("waiting"),ArcanaTheme.MUTED);return;}
         section(d,ui("cultivation.core"));
         line(d,ui("core",state.getInt("core_realm")),ArcanaTheme.LIGHT);
-        line(d,ui("cultivation.core_hint"),ArcanaTheme.MUTED);
+        if(!progress(d,state,"core_xp_milli","core_xp_threshold_milli"))
+            line(d,ui("cultivation.core_hint"),ArcanaTheme.MUTED);
         var schools=state.getList("schools",NbtElement.COMPOUND_TYPE);
         if(schools.isEmpty())line(d,ui("no_school"),ArcanaTheme.MUTED);
         for(int i=0;i<schools.size();i++){
             var school=schools.getCompound(i);
             section(d,ArcanaPresentation.schoolName(school.getString("id")));
             int level=school.getInt("mastery_level");
-            line(d,ui("cultivation.elemental",school.getInt("elemental_realm"),xp(school.getLong("elemental_exp"))),ArcanaTheme.LIGHT);
+            Text experience=school.contains("elemental_exp",NbtElement.NUMBER_TYPE)?Text.literal(xp(school.getLong("elemental_exp")))
+                :Text.literal("–");
+            line(d,ui("cultivation.elemental",school.getInt("elemental_realm"),experience),ArcanaTheme.LIGHT);
+            progress(d,school,"elemental_exp","elem_xp_threshold_milli");
             line(d,ui("cultivation.mastery",level),ArcanaTheme.GOLD);
             long value=school.getLong("mastery_exp"),threshold=school.getLong("mastery_threshold");
             if(level>=1000){meter(d,1,ArcanaTheme.GOLD);line(d,ui("cultivation.mastery_max"),ArcanaTheme.MUTED);}
@@ -125,6 +130,14 @@ final class ArcanaDashboard extends ArcanaFrame {
         section(d,ui("cultivation.methods"));
         line(d,ui("cultivation.method_list"),ArcanaTheme.LIGHT);
         line(d,ui("cultivation.method_note"),ArcanaTheme.MUTED);
+    }
+    private boolean progress(DrawContext d,NbtCompound state,String valueKey,String thresholdKey){
+        if(!state.contains(valueKey,NbtElement.NUMBER_TYPE)||!state.contains(thresholdKey,NbtElement.NUMBER_TYPE))return false;
+        long current=state.getLong(valueKey),needed=state.getLong(thresholdKey);
+        if(current<0||needed<=0)return false;
+        meter(d,current/(double)needed,ArcanaTheme.BLUE);
+        line(d,ui("cultivation.xp",xp(current),xp(needed)),ArcanaTheme.MUTED);
+        return true;
     }
     private void journal(DrawContext d,NbtCompound state){
         section(d,ui("journal.training"));

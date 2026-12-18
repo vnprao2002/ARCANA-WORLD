@@ -130,7 +130,12 @@ public final class ArcanaServer {
         ServerPlayNetworking.registerGlobalReceiver(CastIntentPayload.ID, (payload, context) -> context.server().execute(() -> cast(context.player(),payload)));
         ServerPlayNetworking.registerGlobalReceiver(SelectSchoolPayload.ID,(payload,context)->context.server().execute(()->selectSchool(context.player(),payload)));
         ServerPlayNetworking.registerGlobalReceiver(ToggleStancePayload.ID,(payload,context)->context.server().execute(()->toggleStance(context.player(),payload)));
-        ServerPlayConnectionEvents.JOIN.register((handler,sender,server) -> { session(handler.player); SpellPassives.clearExistingBurn(handler.player); sync(handler.player,clock(server)); });
+        ServerPlayConnectionEvents.JOIN.register((handler,sender,server) -> {
+            var player=handler.player;
+            session(player);
+            if(!com.arcanaworld.progression.CultivationRuntime.recover(player)){blockCultivationAndDisconnect(player);return;}
+            SpellPassives.clearExistingBurn(player);sync(player,clock(server));
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> {
             var s=PLAYERS.remove(handler.player.getUuid()); if(s!=null) { s.pending=null; if(!s.locked)s.commit(s.state); }
         });
@@ -139,8 +144,13 @@ public final class ArcanaServer {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer,newPlayer,alive) -> {
             var s=session(newPlayer); s.pending=null;
             if(!alive && !s.locked) {
-                var cds=new HashMap<>(s.state.cooldowns()); cds.remove("arcanaworld:fire_spark_slash");
-                s.commit(s.state.with(PlayerArcana.maximumMana(s.state.coreRealm())*.5,cds,s.state.schools(),-160,0).withMagic(s.state.magic().death()));
+                boolean cultivated=com.arcanaworld.progression.CultivationRuntime.ready(newPlayer.getServer())&&!s.state.fixture();
+                var current=cultivated?s.state.cultivationDeath(false):s.state;
+                var cds=new HashMap<>(current.cooldowns());
+                if(cultivated){
+                    for(var spec:SkillResources.fullCatalog().skills().values())if(!spec.ultimate())cds.remove(spec.id());
+                }else cds.remove("arcanaworld:fire_spark_slash");
+                s.commit(current.with(PlayerArcana.maximumMana(current.coreRealm())*.5,cds,current.schools(),-160,0).withMagic(current.magic().death()));
             }
             s.lastSync=-20; sync(newPlayer,clock(newPlayer.getServer()));
         });
@@ -249,7 +259,17 @@ public final class ArcanaServer {
     private static void reject(Session s, String result, long now) {
         if(now-s.lastFailure>=10) {s.result=result; s.lastFailure=now;}
     }
-    public static void cast(ServerPlayerEntity player,CastIntentPayload intent){SpellRuntime.cast(player,intent);}
+    public static void cast(ServerPlayerEntity player,CastIntentPayload intent){
+        com.arcanaworld.progression.CultivationRuntime.cancelMeditation(player);
+        SpellRuntime.cast(player,intent);
+    }
+    public static void syncProgression(ServerPlayerEntity player){
+        session(player).lastSync=-20;sync(player,clock(player.getServer()));
+    }
+    public static void blockCultivationAndDisconnect(ServerPlayerEntity player){
+        var s=session(player);s.locked=true;s.pending=null;
+        player.networkHandler.disconnect(Text.translatable("progression.arcanaworld.recovery_required"));
+    }
     private static void castLegacySpark(ServerPlayerEntity player, CastIntentPayload intent) {
         long now=clock(player.getServer()); var s=session(player);
         while(!s.intents.isEmpty() && s.intents.peekFirst()<=now-20)s.intents.removeFirst();
@@ -347,7 +367,7 @@ public final class ArcanaServer {
                 } else if(s.pending.castState.takeImpact(now)) {var pending=s.pending;s.pending=null;release(player,s,pending,now);}
             }
             if(!s.locked && player.isAlive() && !s.state.schools().isEmpty()) {
-                double mana=Math.min(PlayerArcana.maximumMana(s.state.coreRealm()),s.state.mana()+s.state.regeneration(now));
+                double mana=Math.min(PlayerArcana.maximumMana(s.state.coreRealm()),s.state.mana()+s.state.regeneration(now)*com.arcanaworld.progression.CultivationRuntime.meditationRegen(player,s.state,now));
                 s.state=s.state.with(mana,s.state.cooldowns(),s.state.schools(),s.state.lastCombatTick(),s.state.regenBlockedUntil());
                 if(now%20==0 && !s.state.equals(s.committed))s.commit(s.state);
             }
@@ -398,6 +418,7 @@ public final class ArcanaServer {
             }
             row.put("skills",skillRows);schoolRows.add(row);
         }
+        com.arcanaworld.progression.CultivationRuntime.sync(player,s.state,delta,schoolRows);
         delta.put("schools",schoolRows);
         delta.putDouble("mana",s.state.mana());delta.putInt("max_mana",PlayerArcana.maximumMana(s.state.coreRealm()));delta.putString("result",s.result);delta.putLong("failure_tick",s.lastFailure);
         delta.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault("arcanaworld:fire_spark_slash",0L)-now));

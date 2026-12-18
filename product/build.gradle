@@ -10,8 +10,12 @@ loom {
    client {
      runDir 'run-client'; vmArg '-Darcanaworld.developmentFixtures=true'
      if(project.hasProperty('arcanaProbe')) vmArg '-Darcanaworld.integrationProbe=true'
+     if(project.hasProperty('arcanaProgressionTest')) vmArg '-Darcanaworld.progressionPlaytest=true'
    }
-   server { runDir 'run-server'; programArgs '--nogui'; vmArg '-Darcanaworld.developmentFixtures=true' }
+   server {
+     runDir 'run-server'; programArgs '--nogui'; vmArg '-Darcanaworld.developmentFixtures=true'
+     if(project.hasProperty('arcanaProgressionTest')) vmArg '-Darcanaworld.progressionPlaytest=true'
+   }
  }
 }
 dependencies {

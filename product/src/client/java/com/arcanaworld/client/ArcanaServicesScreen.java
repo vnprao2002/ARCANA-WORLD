@@ -8,25 +8,26 @@ import net.minecraft.text.Text;
 
 /** Honest service states: previews never act like a trading menu or a native inventory. */
 final class ArcanaServicesScreen extends ArcanaFrame {
-    private enum Service { DIALOGUE, BUY, SELL, TERMINAL, CONTRACTS, WORKSHOP, PROFESSIONS, BEASTS, PARTY }
+    private enum Service { DIALOGUE, TRAINING, BUY, SELL, TERMINAL, CONTRACTS, WORKSHOP, PROFESSIONS, BEASTS, PARTY }
     private final boolean official;
     private final Service[] access;
     private int index;
-    private ArcanaTheme.Button start,cancel;
+    private ArcanaTheme.Button start,cancel,awaken,rite;
+    private int awakenDebounce;
     ArcanaServicesScreen(Screen previous,boolean official){
         super(official?Text.translatable("npc.arcanaworld.registration_official"):ui("services.title"),previous);
         this.official=official;
-        access=official?new Service[]{Service.DIALOGUE,Service.BUY,Service.SELL}:
+        access=official?new Service[]{Service.DIALOGUE,Service.TRAINING,Service.BUY,Service.SELL}:
             new Service[]{Service.BUY,Service.SELL,Service.TERMINAL,Service.CONTRACTS,Service.WORKSHOP,Service.PROFESSIONS,Service.BEASTS,Service.PARTY};
     }
     private Service service(){return access[index];}
     private Text serviceLabel(Service s){return ui("service."+s.name().toLowerCase(Locale.ROOT));}
     private void select(int index){this.index=Math.floorMod(index,access.length);resetLayout();}
     @Override protected void layout(){
-        start=cancel=null;
+        start=cancel=awaken=rite=null;
         int tx=left+10,y=top+21;
         if(official){
-            int tabWidth=(w-24)/3;
+            int tabWidth=(w-20-2*(access.length-1))/access.length;
             for(int i=0;i<access.length;i++){
                 final int target=i;
                 tab(tx+i*(tabWidth+2),y,tabWidth,serviceLabel(access[i]),()->select(target),index==i);
@@ -37,6 +38,12 @@ final class ArcanaServicesScreen extends ArcanaFrame {
             action(left+w-32,y,22,Text.literal(">"),()->select(index+1));
         }
         if(official&&service()==Service.DIALOGUE){
+            awaken=action(innerX(),top+h-21,Math.min(135,w-92),ui("npc.awakening_action"),this::awaken);
+            awaken.active=canAwaken(ArcanaPresentation.stateView())&&awakenDebounce==0;
+            rite=action(innerX(),top+h-21,Math.min(135,w-92),ui("npc.core_rite"),this::claimCoreRite);
+            updateRite(ArcanaPresentation.stateView());
+        }
+        if(official&&service()==Service.TRAINING){
             int bw=Math.min(90,(w-92)/2),foot=top+h-21;
             start=action(innerX(),foot,bw,Text.translatable("training.arcanaworld.start"),()->command("start"));
             cancel=action(innerX()+bw+3,foot,bw,Text.translatable("training.arcanaworld.cancel"),()->command("cancel"));
@@ -45,12 +52,48 @@ final class ArcanaServicesScreen extends ArcanaFrame {
         done();
     }
     @Override public void tick(){
-        if(start==null)return;
+        if(awakenDebounce>0)awakenDebounce--;
         var state=ArcanaPresentation.stateView();
+        if(awaken!=null)updateRite(state);
+        if(start==null)return;
         var status=state.getString("training_state");
         boolean enabled=state.getBoolean("training_enabled")&&client.getNetworkHandler()!=null;
         start.active=enabled&&(status.equals("not_started")||status.equals("failed")||status.equals("cancelled"));
         cancel.active=enabled&&(status.equals("active")||status.equals("preparing")||status.equals("failed"));
+    }
+    private void updateRite(NbtCompound state){
+        boolean mode=state.getBoolean("progression_playtest")&&!state.getString("active_school").isEmpty()&&state.getInt("core_realm")==1;
+        awaken.visible=!mode;
+        awaken.active=!mode&&canAwaken(state)&&awakenDebounce==0;
+        rite.visible=mode;
+        rite.active=mode&&state.getBoolean("core_official_ready")&&awakenDebounce==0;
+    }
+    private void claimCoreRite(){
+        if(rite==null||!rite.active||client==null||client.getNetworkHandler()==null
+                ||!ArcanaPresentation.stateView().getBoolean("core_official_ready"))return;
+        awakenDebounce=12;rite.active=false;
+        client.getNetworkHandler().sendChatCommand("arcana_progress core");
+    }
+    private boolean canAwaken(NbtCompound state){
+        return official&&service()==Service.DIALOGUE&&ArcanaPresentation.hasSnapshot()&&state.getBoolean("awaken_available")
+            &&client!=null&&client.getNetworkHandler()!=null;
+    }
+    private void awaken(){
+        if(awakenDebounce>0||!canAwaken(ArcanaPresentation.stateView()))return;
+        // Only an NPC-opened screen sends this. The server revalidates its own session and eligibility.
+        client.getNetworkHandler().sendChatCommand("arcana_progress awaken");
+        awakenDebounce=12;
+        awaken.active=false;
+    }
+    private static Text awakeningStatus(NbtCompound state){
+        if(!ArcanaPresentation.hasSnapshot())return ui("waiting");
+        if(state.getBoolean("awaken_available"))return ui("npc.awakening_ready");
+        String reason=state.getString("awaken_reason").toLowerCase(Locale.ROOT);
+        if(reason.matches("[a-z0-9_]{1,48}")){
+            String key="ui.arcanaworld.npc.awakening_reason."+reason;
+            if(net.minecraft.client.resource.language.I18n.hasTranslation(key))return Text.translatable(key);
+        }
+        return ui("npc.awakening_unavailable");
     }
     private void command(String verb){
         if(!official||client.getNetworkHandler()==null)return;
@@ -78,6 +121,12 @@ final class ArcanaServicesScreen extends ArcanaFrame {
             case DIALOGUE->{
                 section(d,ui("service.dialogue"));
                 line(d,ui("npc.welcome"),ArcanaTheme.LIGHT);
+                section(d,ui("npc.awakening"));
+                line(d,ui("npc.awakening_intro"),ArcanaTheme.LIGHT);
+                line(d,awakeningStatus(state),state.getBoolean("awaken_available")?ArcanaTheme.GOLD:ArcanaTheme.MUTED);
+                if(rite!=null&&rite.visible)line(d,ui("npc.core_rite_hint"),ArcanaTheme.LIGHT);
+            }
+            case TRAINING->{
                 section(d,ui("journal.training"));
                 line(d,ArcanaPresentation.hasSnapshot()?ui("training."+state.getString("training_state")):ui("waiting"),ArcanaTheme.GOLD);
                 if(state.getBoolean("training_enabled")){

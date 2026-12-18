@@ -10,6 +10,7 @@ public final class ArcanaWorld implements ModInitializer {
     @Override public void onInitialize() {
         com.arcanaworld.equipment.ProductComponents.register();
         com.arcanaworld.equipment.ProductItems.register();
+        com.arcanaworld.progression.CultivationContent.register(com.arcanaworld.progression.CultivationRuntime::meditate);
         com.arcanaworld.equipment.SpearCombat.register();
         com.arcanaworld.magic.SkillResources.register();
         com.arcanaworld.combat.ControlEffects.register();
@@ -18,6 +19,7 @@ public final class ArcanaWorld implements ModInitializer {
         com.arcanaworld.entities.ProductEntities.register();
         com.arcanaworld.magic.SpellRuntime.register();
         com.arcanaworld.player.ArcanaServer.register();
+        com.arcanaworld.progression.CultivationRuntime.register();
         com.arcanaworld.combat.EntityCombatStatuses.register();
         com.arcanaworld.combat.CombatConditions.register();
         com.arcanaworld.magic.SpellPassives.register();
@@ -29,8 +31,10 @@ public final class ArcanaWorld implements ModInitializer {
         if(Boolean.getBoolean("arcanaworld.developmentTraining")){
             com.arcanaworld.training.TrainingCoordinator.register();
             com.arcanaworld.training.OfficialInteraction.register();
-            com.arcanaworld.training.OfficialPlacement.register();
         }
+        if(Boolean.getBoolean("arcanaworld.developmentTraining")
+                ||Boolean.getBoolean(com.arcanaworld.progression.CultivationRuntime.PLAYTEST_FLAG))
+            com.arcanaworld.training.OfficialPlacement.register();
         LOGGER.info("ARCANA WORLD product bootstrap; no innate school is granted");
     }
 }
