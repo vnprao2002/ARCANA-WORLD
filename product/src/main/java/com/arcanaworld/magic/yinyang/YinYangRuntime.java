@@ -32,9 +32,12 @@ public final class YinYangRuntime {
     private static final class Zone{
         final Cast cast;
         final long started;
-        final Set<UUID> struck=new HashSet<>();
+        final FieldAdmission<UUID> veilRecipients;
         Map<UUID,LivingEntity> leased=Map.of();
-        Zone(Cast cast,long now){this.cast=cast;this.started=now;}
+        Zone(Cast cast,long now){
+            this.cast=cast;this.started=now;
+            this.veilRecipients=cast.plan.spec().shape()==Shape.PATCH?new FieldAdmission<>(cast.plan.spec().cap()):null;
+        }
         void remove(){leased.values().forEach(e->CombatConditions.removeFromCast(e,cast.id,CombatConditions.Kind.SLOW));leased=Map.of();}
     }
     private static final Map<UUID,Cast> PENDING=new HashMap<>();
@@ -255,7 +258,8 @@ public final class YinYangRuntime {
         else{
             var f=SpellAim.horizontal(c.player,c.aim);var rear=c.point.subtract(f.multiply(1.5)).add(0,1.25,0);
             var shape=new OrientedBox(rear.x,rear.y,rear.z,f.x,f.z,s.width(),2.5,3);
-            targets=SkillTargets.oriented(c.world,shape,s.cap(),allowed);
+            // Exclude new candidates before the sorted scan cap when every lifetime slot is reserved.
+            targets=SkillTargets.oriented(c.world,shape,s.cap(),allowed.and(e->z.veilRecipients.canConsider(e.getUuid())));
         }
         if(age>=lifetime){
             if(well){targets.forEach(e->hit(c,e));outline(c,.68);puff(c.world,c.point.add(0,.38,0),Form.YIN,12);}
@@ -263,8 +267,12 @@ public final class YinYangRuntime {
         }
         var inside=new HashMap<UUID,LivingEntity>();
         for(var e:targets){
+            if(!well){
+                var entry=z.veilRecipients.enter(e.getUuid());
+                if(entry==FieldAdmission.Entry.REJECTED)continue;
+                if(entry==FieldAdmission.Entry.FIRST)hit(c,e);
+            }
             inside.put(e.getUuid(),e);
-            if(!well&&z.struck.size()<s.cap()&&z.struck.add(e.getUuid()))hit(c,e);
             if(!(e instanceof BossControlTarget)){
                 CombatConditions.apply(e,c.id,CombatConditions.Kind.SLOW,well?.20:.15,2);
                 if(well){
