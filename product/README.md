@@ -64,6 +64,15 @@ sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product runClient
 
 ### Bản thử nhắm chiêu và sinh tồn đầu game
 
+Không mở save chính bằng nhánh thử, kể cả khi chạy không có cờ test.
+Tách hai world chơi thử:
+
+- **Thức tỉnh và tu luyện:** chạy `.\product\tools\run_client.ps1 -ProgressionTest -AudioBackend default` **trước khi tạo** world Survival địa hình thường, không cheat. Xem [vòng thử](../docs/magic/CULTIVATION_PLAYTEST.md).
+- **Âm/Dương:** chạy `.\product\tools\run_client.ps1 -YinYangTest -AudioBackend default` rồi tạo world khác, bật lệnh và dùng `/arcana_fixture yin_yang`. Không dùng lại world tu luyện.
+
+Nếu world đã có hồ sơ người chơi mà chưa bật chế độ tu luyện từ đầu, hãy
+tạo world thử khác đúng cờ; không cần xóa save hoặc sửa file đánh dấu.
+
 - [Đặt điểm, tầm chiêu và vùng tác động](../docs/magic/CAST_PLACEMENT_AND_FIELD_RULES.md)
 - [Đối chiếu HUD / VFX trong Minecraft](../docs/ui/PRESENTATION_PLAYTEST.md)
 - [Quặng và nguồn drop](../docs/progression/CULTIVATION_ACQUISITION.md) ·
