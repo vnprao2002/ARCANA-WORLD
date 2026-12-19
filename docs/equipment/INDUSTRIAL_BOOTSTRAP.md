@@ -8,7 +8,14 @@ sách công thức có thể sử dụng trong bản survival hiện tại.
 Trong [File 05](../integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md),
 `induction_smelter` cần `flame_forged_ingot` do chính lò đó sản xuất.
 `hydraulic_densifier` cần `stabilized_energy_core` do chính máy ép tạo,
-và tay thủy lực lại cần cả tấm ép và thỏi Khinh Lôi từ lò. Không mở khóa
+và tay thủy lực lại cần cả tấm ép và thỏi Khinh Lôi từ lò.
+
+Còn vòng dây dẫn: lò #041 cần **2** dây #031. Dây cần nhựa #033 từ máy
+ly tâm #043, còn máy ly tâm cần kính #032 do lò luyện, dùng tấm #025 từ
+máy ép. Nếu dịch vụ chỉ gia công kim loại và lõi, lò vẫn không thể lắp
+được. Cần cho thợ xử lý cả mẻ nhựa theo công thức #033: **2 Mộc Tinh Thô
++ 1 Slimeball**. Xác minh số dây đầu ra mỗi mẻ trước khi ấn định số đơn.
+Không mở khóa
 bằng cách đưa thành phẩm T3 vào crafting table hoặc loot ngẫu nhiên của mob T1.
 
 ## Quyết định thiết kế cho lần triển khai đầu
@@ -22,11 +29,17 @@ bằng cách đưa thành phẩm T3 vào crafting table hoặc loot ngẫu nhiê
    lý server** với NPC đặt trong thế giới sau này. Không tự cấp máy hoặc cấp
    nguyên liệu bằng tương tác. Đơn giá và lượng giới hạn cần cân theo nhà cung
    cấp/trữ lượng; không dùng các giá mẫu xung đột trong File 09 làm giá cuối.
+   Hai bản vẽ vẫn có điều kiện riêng: bản vẽ lò #181 mua ở Hội Thợ Săn hoặc
+   từ trạm nghiên cứu; bản vẽ máy ép #182 từ hợp đồng Rank C hoặc loot mỏ.
+   Lệnh triệu hồi chỉ đặt NPC kiểm thử; không chứng minh đường kiếm bản vẽ.
 3. **Tự sản xuất:** sau khi đặt máy, dùng nhiên liệu/nguồn Mana, nguyên liệu và
    chỗ trống đầu ra, theo máy trạng thái ở [File 06](../integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md).
    Rút một lô gốc → gia công → kiểm nhận phôi hợp lệ. Pause không sinh vật phẩm;
-   đập máy giữa chừng vẫn chỉ trả vật phẩm đang thật sự nằm trong máy. Dùng máy
-   của người chơi thay vì phụ thuộc NPC để sản xuất tiếp.
+   đập máy giữa chừng vẫn chỉ trả vật phẩm đang thật sự nằm trong máy.
+   Lò dùng `soul_cinder_coal` hoặc Pylon đã cấp Mana, không mặc định dùng than
+   vanilla. Hai máy cần **2 lõi lắp máy**. Nếu cấp trực tiếp cho máy ép mà không
+   có Pylon đang hoạt động, dự trữ **lõi thứ 3** để chạy mẻ đầu. Đặt được máy
+   hoặc đặt được một Pylon chưa có điện không tính là sản xuất.
 4. **Rèn trang bị:** phôi luyện + linh kiện gia công → rèn/hiệu chỉnh trên
    đe Magitech. Không có công thức crafting table song song cho cùng món.
    Công cụ và vũ khí không yêu cầu người chơi phải mang đúng hệ để dùng; cộng
@@ -35,8 +48,11 @@ bằng cách đưa thành phẩm T3 vào crafting table hoặc loot ngẫu nhiê
 
 ## Cổng kiểm thử trước khi gọi là hoàn thiện
 
-- Từ world mới, người chơi có thể đi đến hai máy đầu tiên mà không làm ra
-  một linh kiện trước khi có cách hợp lệ để sản xuất nó.
+- Từ world mới không có kho dự trữ, có đường kiếm hai bản vẽ, đủ phôi kim
+  loại/nhựa/lõi và nguồn năng lượng. Nghiệm thu khi **hai máy do người chơi
+  lắp tự gia công được mẻ đầu** mà không cần thêm giao dịch gia công NPC.
+  Chạy riêng ca triệu hồi NPC để kiểm tuyến server; không dùng nó thay bằng
+  chứng survival tự nhiên.
 - Một mẻ gia công đầu tiên qua NPC dùng đúng nguyên liệu, currency và khoảng
   cách; giao dịch từ chối khi thiếu/đầy kho không đổi bất kỳ số dư nào.
 - Hai người lấy/đập máy cùng lúc, Hopper đầy, di chuyển chunk, restart ở
