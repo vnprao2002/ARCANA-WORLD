@@ -37,3 +37,16 @@ rộng trước khi tăng GUI scale nếu giao diện tự chuyển sang bản n
   Low không phải là công tắc của toàn bộ hình học cách điệu trong mod.
 - **Ám:** khi Phục Kích đang hồi nhưng đổi thế sẵn, HUD vẫn hiện phím đổi.
   Sổ rộng và bản nhỏ đọc hai thời gian riêng. **Âm Thanh** chỉ có hồi Dội Âm.
+
+### Ảnh nhịp vỡ băng
+
+Motion Study giữ riêng cảnh Ultimate Băng thêm thời gian. Khi client nhận
+sự kiện vỡ băng thứ hai và bộ VFX nhận hiệu ứng này, công cụ đợi hai khung
+hình thế giới rồi lưu `magitech-ice-4-shatter.png`. Bản chụp thường lưu
+`presentation-ice-4-shatter.png`. Lịch chiêu không đổi: nhịp vỡ cách lúc
+phát phép 40 tick. Nếu hết cảnh mà chưa chụp, xem cảnh báo trong log; ảnh
+`followthrough` ở +30 tick không dùng để kết luận nhịp vỡ bị lỗi.
+
+Công cụ chụp tắt âm thanh, dùng F5 và gửi lệnh cast trực tiếp. Khi nghiệm
+thu, dùng phím thật trên client thường với âm thanh bật: so hai nhịp đóng
+băng/vỡ ở góc nhìn thứ nhất và F5. Công cụ chụp không kiểm tra Âm/Dương.

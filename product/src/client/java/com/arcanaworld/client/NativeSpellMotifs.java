@@ -58,6 +58,7 @@ final class NativeSpellMotifs {
             ACTIVE.remove(replace);
         }
         ACTIVE.put(p.instance(),new Beat(p,tile,p.origin(),p.origin(),now,now,now+p.duration()));
+        if(tile==ICE)PresentationCapture.onIceShatter(p);
     }
 
     static void tick(MinecraftClient mc,long now){

@@ -3,10 +3,12 @@ package com.arcanaworld.client;
 import com.arcanaworld.ArcanaWorld;
 import com.arcanaworld.magic.*;
 import com.arcanaworld.network.CastIntentPayload;
+import com.arcanaworld.network.SpellVisualPayload;
 import com.arcanaworld.player.*;
 import java.util.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.util.ScreenshotRecorder;
@@ -29,8 +31,18 @@ final class PresentationCapture {
     private static boolean started,prepared,finished;
     private static int elapsed,scene,age,exitAt;
     private static volatile boolean sceneReady;
+    private static boolean waitingForIceShatter,iceShatterSeen,iceShatterCaptured;
+    private static int iceFrames;
+    private static UUID iceOwner;
     private PresentationCapture(){}
-    static void register(){ClientTickEvents.END_CLIENT_TICK.register(PresentationCapture::tick);}
+    static void register(){
+        ClientTickEvents.END_CLIENT_TICK.register(PresentationCapture::tick);
+        WorldRenderEvents.END.register(ctx->{if(waitingForIceShatter&&iceShatterSeen&&iceFrames<2)iceFrames++;});
+    }
+    /** Called only when the native renderer admits the Ice shatter material. */
+    static void onIceShatter(SpellVisualPayload event){
+        if(waitingForIceShatter&&!iceShatterSeen&&event.owner().equals(iceOwner))iceShatterSeen=true;
+    }
     private static void tick(MinecraftClient client){
         elapsed++;
         client.options.getSoundVolumeOption(net.minecraft.sound.SoundCategory.MASTER).setValue(0.0);
@@ -110,10 +122,28 @@ final class PresentationCapture {
             int offset=age-12-spec.castTicks();
             if(offset==2||offset==10||offset==17)capture(client,prefix+"t"+offset);
         }
-        if(age==12){client.setScreen(null);ClientPlayNetworking.send(new CastIntentPayload(slot,client.player.getRotationVec(1),Optional.empty()));}
+        boolean iceUltimate=school==MagicSchool.ICE&&slot==3;
+        if(age==12){
+            if(iceUltimate){
+                waitingForIceShatter=true;iceShatterSeen=false;iceShatterCaptured=false;iceFrames=0;
+                iceOwner=client.player.getUuid();
+            }
+            client.setScreen(null);ClientPlayNetworking.send(new CastIntentPayload(slot,client.player.getRotationVec(1),Optional.empty()));
+        }
         if(age==12+spec.castTicks()+6)capture(client,school.name().toLowerCase(Locale.ROOT)+"-"+(slot+1)+"-release");
         if(slot==3&&age==12+spec.castTicks()+30)capture(client,school.name().toLowerCase(Locale.ROOT)+"-4-followthrough");
-        if(age>=(MOTION?50:90)+spec.castTicks()){age=0;scene++;}
+        // The child RELEASE happens after the ordinary Motion scene boundary. Keep only this
+        // scene open longer and sample the real packet, not an estimate of server tick ordering.
+        if(waitingForIceShatter&&iceFrames>=2){
+            capture(client,"ice-4-shatter");
+            waitingForIceShatter=false;iceShatterCaptured=true;
+        }
+        if(age>=(MOTION?(iceUltimate?78:50):90)+spec.castTicks()){
+            if(iceUltimate&&!iceShatterCaptured)
+                ArcanaWorld.LOGGER.warn("Presentation capture: no rendered Ice shatter sample within the scene window");
+            waitingForIceShatter=false;iceOwner=null;
+            age=0;scene++;
+        }
     }
     private static void capture(MinecraftClient client,String name){
         ScreenshotRecorder.saveScreenshot(client.runDirectory,(UI_ONLY?"interface-":MOTION?"magitech-":"presentation-")+name+".png",client.getFramebuffer(),
