@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "arcanaworld:abyssal_ocean_trench",
+      "required": false
+    }
+  ]
+}

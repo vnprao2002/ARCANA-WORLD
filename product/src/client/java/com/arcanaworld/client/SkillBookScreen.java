@@ -162,16 +162,26 @@ final class SkillBookScreen extends Screen {
         int py = rowY;
         MagitechGui.drawPassiveSocket(draw, col2X, py);
         draw.drawTexture(active.passiveIconTexture(), col2X + 5, py + 5, 0, 0, 18, 18, 18, 18);
-        draw.drawText(textRenderer,textRenderer.trimToWidth(Text.translatable("passive."+active.passiveId().replace(':','.')).getString(),col1W-34),
-            col2X + 32, py + 2, 0xff8df0e8, true);
-        String passiveStatus = describePassiveStatus(active, theme);
-        draw.drawText(textRenderer, textRenderer.trimToWidth(passiveStatus,col1W-34), col2X + 32, py + 13, 0xffa6bcc4, false);
-        if (mouseX >= col2X && mouseX <= bodyX + bodyW - 8 && mouseY >= py && mouseY <= py + 30) {
-            hoverTooltip = List.of(
-                Text.translatable("passive." + active.passiveId().replace(':', '.')),
-                Text.translatable("passive."+active.passiveId().replace(':','.')+".details"),
-                Text.literal(passiveStatus)
-            );
+        var timers=InnateUi.timers(active);
+        String passiveKey="passive."+active.passiveId().replace(':','.');
+        String title=Text.translatable(passiveKey).getString();
+        if(timers.separateProc())title=(active.stanceAlternate()?"II · ":"I · ")+title;
+        draw.drawText(textRenderer,textRenderer.trimToWidth(title,col1W-34),col2X+32,py+2,0xff8df0e8,true);
+        var statuses=new ArrayList<Text>();
+        if(timers.separateProc()){
+            statuses.add(InnateUi.track("switch",timers.primaryTicks()));
+            statuses.add(InnateUi.track("ambush",timers.procTicks()));
+        }else if(timers.manual()==com.arcanaworld.presentation.InnateTimers.Manual.ACTIVATE){
+            statuses.add(InnateUi.track("activation",timers.primaryTicks()));
+        }else statuses.add(Text.literal(describePassiveStatus(active)));
+        for(int j=0;j<statuses.size();j++)draw.drawText(textRenderer,textRenderer.trimToWidth(statuses.get(j).getString(),col1W-34),
+            col2X+32,py+13+j*10,0xffa6bcc4,false);
+        if(mouseX>=col2X&&mouseX<=bodyX+bodyW-8&&mouseY>=py&&mouseY<=py+32){
+            hoverTooltip=new ArrayList<>();
+            hoverTooltip.add(Text.translatable(passiveKey));
+            hoverTooltip.add(Text.translatable(passiveKey+".details"));
+            if(timers.separateProc())hoverTooltip.add(Text.translatable(passiveKey+(active.stanceAlternate()?".alternate":".default")));
+            hoverTooltip.addAll(statuses);
         }
 
         // Right column bottom: ULTIMATE Showcase Card
@@ -202,10 +212,9 @@ final class SkillBookScreen extends Screen {
         }
     }
 
-    private String describePassiveStatus(ClientArcanaState.SchoolView active, SchoolTheme.Theme theme) {
+    private String describePassiveStatus(ClientArcanaState.SchoolView active) {
         return switch (active.passiveType()) {
             case "STANCE" -> {
-                if(active.id().endsWith(":sound"))yield ArcanaPresentation.innateKey()+" / "+ArcanaHudOverlay.formatCooldown(active.passiveCooldown());
                 String mode = Text.translatable("passive."+active.passiveId().replace(':','.')+(active.stanceAlternate()?".alternate":".default")).getString();
                 yield active.stanceCooldown() > 0 ? mode + " (CD " + ArcanaHudOverlay.formatCooldown(active.stanceCooldown()) + ")" : mode;
             }

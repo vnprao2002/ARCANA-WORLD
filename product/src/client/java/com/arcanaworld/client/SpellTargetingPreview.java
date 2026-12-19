@@ -18,25 +18,20 @@ import net.minecraft.client.render.*;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.nbt.*;
 import net.minecraft.text.Text;
-import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.*;
-import net.minecraft.world.RaycastContext;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 
 /** Local aim only. Never sends a block position or predicts a combat outcome. */
 final class SpellTargetingPreview {
-    private static final Set<String> POINT=Set.of("SPHERE","SINGLE","CYLINDER","SKYFALL","HEXAGON",
-        "ROOT_PATCH","RECTANGLE_ZONE","GRID","CONVERGENCE","BLADE_STORM","CLOUD","RAIN",
-        "CONSTELLATION_BURST","PILLAR","CLONE_SEQUENCE","ECLIPSE","RESONANCE_BURST","ERUPTION_SPHERE",
-        "GRAVITY_FIELD","SINGULARITY","HORIZON","PORTAL_BARRAGE","TIME_FIELD","STASIS","TRAP","CLUSTER_NOVA","GENESIS");
     private static final Map<String,SpellProgram> programs=new HashMap<>();
     private static KeyBinding cancelKey;
     private static SpellProgram aiming,windup;
     static int activeSlot(){return aiming==null?-1:slot;}
     static boolean targeting(){return aiming!=null;}
     static void inspect(MinecraftClient mc,String id){
-        start(read(id),-1,mc.player.getUuid());updateAim(mc);
+        var p=read(id);
+        if(p!=null&&mc.player!=null&&mc.world!=null){start(p,-1,mc.player.getUuid());updateAim(mc);}
     }
     private static void start(SpellProgram program,int key,UUID caster){aiming=program;slot=key;owner=caster;}
     private static void startup(NbtCompound state,NbtCompound school){
@@ -46,15 +41,15 @@ final class SpellTargetingPreview {
             var row=(NbtCompound)value;
             if(row.getInt("slot")==state.getInt("casting_slot")){
                 var p=read(row.getString("id"));
-                if(p!=null&&!POINT.contains(p.shape()))windup=p;
+                if(p!=null&&switch(SpellAim.mode(p.shape())){case CASTER,DIRECTION,WALL->true;default->false;})windup=p;
                 break;
             }
         }
     }
     private static int slot,ignoreUntilUp=-1;
     private static UUID owner;
-    private static Vec3d point;
-    private static String status;
+    private static SpellAim.Pick selection;
+    private static String status="aim";
     private static final Vec3d UP=new Vec3d(0,1,0);
     static void register(){
         cancelKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.arcanaworld.cancel_aim",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_X,"category.arcanaworld.skills"));
@@ -83,7 +78,7 @@ final class SpellTargetingPreview {
             }catch(Exception ex){com.arcanaworld.ArcanaWorld.LOGGER.warn("Invalid aim descriptor {}",key,ex);return null;}
         });
     }
-    static void cancel(){aiming=null;point=null;owner=null;}
+    static void cancel(){aiming=null;selection=null;owner=null;status="aim";}
     private static void send(MinecraftClient mc,int index){
         ClientPlayNetworking.send(new CastIntentPayload(index,mc.player.getRotationVec(1),Optional.empty()));
     }
@@ -103,9 +98,9 @@ final class SpellTargetingPreview {
             if(!valid||aiming!=null||abort||i==ignoreUntilUp)continue;
             if(school!=null)for(var e:school.getList("skills",NbtElement.COMPOUND_TYPE)){
                 var row=(NbtCompound)e;
-                if(row.getInt("slot")!=i+1||!row.getBoolean("unlocked")||row.getInt("windup")<=0)continue;
+                if(row.getInt("slot")!=i+1||!row.getBoolean("unlocked"))continue;
                 var program=read(row.getString("id"));
-                if(program!=null&&POINT.contains(program.shape())){
+                if(program!=null){
                     start(program,i,mc.player.getUuid());break;
                 }
             }
@@ -114,23 +109,18 @@ final class SpellTargetingPreview {
         if(ignoreUntilUp>=0&&!keys[ignoreUntilUp].isPressed())ignoreUntilUp=-1;
         if(aiming==null)return;
         if(slot<0){cancel();return;}
-        if(!keys[slot].isPressed()){int index=slot;cancel();send(mc,index);return;}
+        // Compute against the latest camera before key-up. Releasing a red placement consumes nothing.
         updateAim(mc);
+        if(!keys[slot].isPressed()){
+            int index=slot;boolean ready=selection!=null&&selection.valid();
+            cancel();
+            if(ready)send(mc,index);
+            else mc.inGameHud.setOverlayMessage(Text.translatable("hud.arcanaworld.blocked"),false);
+        }
     }
     private static void updateAim(MinecraftClient mc){
-        double range=aiming.value("range");
-        var player=mc.player;
-        point=SpellRuntime.sightPoint(player,range);
-        var eye=player.getEyePos();
-        status=eye.distanceTo(point)>=range-.001?"range":"aim";
-        if(Set.of("SKYFALL","HEXAGON","ROOT_PATCH","PILLAR","ERUPTION_SPHERE","RECTANGLE_ZONE").contains(aiming.shape()))
-            point=SpellShapes.groundAt(mc.world,point);
-        double fall=aiming.optional("fall_height",0);
-        var pos=BlockPos.ofFloored(point);
-        if(player.squaredDistanceTo(point)>Math.pow(range+1.5,2))status="range";
-        if(!mc.world.isChunkLoaded(pos)||!mc.world.getWorldBorder().contains(pos)
-            ||fall>0&&mc.world.raycast(new RaycastContext(point.add(0,fall,0),point.add(0,.03,0),RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,player)).getType()!=HitResult.Type.MISS)
-            status="blocked";
+        selection=SpellAim.select(mc.player,aiming,mc.player.getRotationVec(1));
+        status=switch(selection.status()){case READY->"aim";case LIMIT->"range";case BLOCKED->"blocked";};
     }
     private static int color(){if(aiming==null)return 0x80cddd;return switch(status){case "range"->0xe8be72;case "blocked"->0xf2897b;default->0xc4dfb0;};}
     private static void render(WorldRenderContext ctx){
@@ -140,8 +130,11 @@ final class SpellTargetingPreview {
             if(windup!=null)drawStartup(ctx,mc,windup);
             return;
         }
-        if(point==null)return;
-        var center=point.subtract(ctx.camera().getPos()).add(0,.045,0);
+        if(selection==null)return;
+        if(selection.mode()==SpellAim.Mode.CASTER||selection.mode()==SpellAim.Mode.DIRECTION||selection.mode()==SpellAim.Mode.WALL){
+            drawStartup(ctx,mc,aiming);return;
+        }
+        var center=selection.point().subtract(ctx.camera().getPos()).add(0,.045,0);
         var m=ctx.matrixStack().peek().getPositionMatrix();
         RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         try{
@@ -151,7 +144,12 @@ final class SpellTargetingPreview {
             var right=f.crossProduct(UP);
             // One advisory outline rather than a luminous cage. It is not a second hitbox.
             if(Set.of("RAIN","CYLINDER","HORIZON").contains(aiming.shape()))center=center.subtract(UP);
-            for(var mark:AimFootprint.outline(aiming.shape(),aiming.optional("radius",0),
+            if(selection.mode()==SpellAim.Mode.ENTITY){
+                var from=mc.player.getEyePos().subtract(ctx.camera().getPos());
+                line(b,m,from,center);
+                if(selection.entity()!=null)ring(b,m,center,f,right,Math.max(.3,selection.entity().getWidth()*.6),12);
+                if(aiming.shape().equals("SWAP"))ring(b,m,mc.player.getPos().subtract(ctx.camera().getPos()).add(0,.07,0),f,right,aiming.value("radius"),32);
+            }else for(var mark:AimFootprint.outline(aiming.shape(),aiming.optional("radius",0),
                                               aiming.optional("width",0),aiming.optional("length",0))){
                 var a=pointOnPlane(center,f,right,mark.from());
                 var z=pointOnPlane(center,f,right,mark.to());
@@ -196,14 +194,11 @@ final class SpellTargetingPreview {
                     }
                 }
                 case "WALL" -> {
-                    var center=SpellShapes.groundAt(mc.world,mc.player.getPos().add(f.multiply(length)));
-                    int w=p.ticks("width");
-                    var seen=new HashSet<BlockPos>();
-                    for(int i=0;i<w;i++){
-                        var pos=BlockPos.ofFloored(center.add(side.multiply(i-(w-1)*.5)));
-                        if(!seen.add(pos))continue;
+                    var center=SpellAim.wallCenter(mc.player,p,mc.player.getRotationVec(1));
+                    if(center==null)center=mc.player.getPos().add(f.multiply(length));
+                    for(var pos:SpellAim.wallCells(mc.player,p,mc.player.getRotationVec(1),center)){
                         var base=Vec3d.ofBottomCenter(pos).subtract(camera);
-                        for(int j=0;j<=h;j++)ring(b,m,base.add(0,j+.035,0),new Vec3d(1,0,0),new Vec3d(0,0,1),Math.sqrt(.5),4);
+                        ring(b,m,base.add(0,.035,0),new Vec3d(1,0,0),new Vec3d(0,0,1),Math.sqrt(.5),4);
                     }
                 }
                 case "BOX","REALITY_CLEAVE","ERUPTION_LINE","RIFT_LINE" -> {
@@ -219,10 +214,19 @@ final class SpellTargetingPreview {
                 }
                 case "DOME","SELF_GROVE","SELF_HEAL","SELF_SHATTER","SELF_SPHERE" ->
                     ring(b,m,at,f,side,p.value("radius"),48);
-                case "SWAP" -> {
-                    var end=SpellRuntime.sightPoint(mc.player,length).subtract(camera);
-                    line(b,m,at,end);ring(b,m,at,f,side,p.value("radius"),32);
-                    ring(b,m,end,f,side,.35,16);
+                case "DASH","BLINK","WAVE","DRAGON_RUSH" -> {
+                    var from=mc.player.getPos().subtract(camera).add(0,.09,0);
+                    var axis=SpellAim.horizontal(mc.player,mc.player.getRotationVec(1));
+                    var to=SpellAim.blockSight(mc.player,mc.player.getPos().add(0,.7,0),axis,length).subtract(camera).add(0,-.61,0);
+                    var edge=side.multiply(p.optional("width",p.optional("radius",1)*2)*.5);
+                    line(b,m,from.subtract(edge),to.subtract(edge));
+                    line(b,m,from.add(edge),to.add(edge));
+                    line(b,m,to.subtract(edge),to.add(edge));
+                }
+                default -> {
+                    var to=SpellAim.blockSight(mc.player,mc.player.getEyePos(),mc.player.getRotationVec(1),length).subtract(camera);
+                    line(b,m,eye,to);
+                    ring(b,m,to,f,side,Math.max(.19,p.optional("width",.4)*.5),12);
                 }
             }
             var built=b.endNullable();if(built!=null)BufferRenderer.drawWithGlobalProgram(built);

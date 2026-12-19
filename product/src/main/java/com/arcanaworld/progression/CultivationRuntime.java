@@ -35,7 +35,8 @@ public final class CultivationRuntime {
     private static final Map<UUID,Meditation> SEATED=new HashMap<>();
     private static MinecraftServer readyServer;
     private record Dialogue(UUID official,net.minecraft.registry.RegistryKey<World> world,long expires){}
-    private record Meditation(net.minecraft.registry.RegistryKey<World> world,BlockPos mat,Vec3d start,long since,long lastAward){}
+    private record Meditation(net.minecraft.registry.RegistryKey<World> world,BlockPos mat,Vec3d start,long since,long lastAward,
+                              CultivationCrafting.IncenseSearch incense){}
     private CultivationRuntime(){}
 
     public static void register(){
@@ -179,7 +180,7 @@ public final class CultivationRuntime {
         if(!live(p)||state.schools().isEmpty()||!idle(state,now(p))||ArcanaServer.isCasting(p)||!withinMat(p,mat)){
             tell(p,"busy",false);return;
         }
-        var session=new Meditation(p.getWorld().getRegistryKey(),mat.toImmutable(),p.getPos(),now(p),0);
+        var session=new Meditation(p.getWorld().getRegistryKey(),mat.toImmutable(),p.getPos(),now(p),0,new CultivationCrafting.IncenseSearch());
         SEATED.put(p.getUuid(),session);
         tell(p,"meditation_start",true);
         ArcanaServer.syncProgression(p);
@@ -198,7 +199,10 @@ public final class CultivationRuntime {
     }
     public static double meditationRegen(ServerPlayerEntity p,PlayerArcana state,long time){
         var phase=SEATED.get(p.getUuid());
-        return phase!=null&&idle(state,time)&&seated(p,phase)?2:1;
+        if(phase==null||!idle(state,time)||!seated(p,phase))return 1;
+        long age=time-phase.since;
+        if(age>=CultivationAuraRules.END_BONUS_TICKS)return 1;
+        return CultivationAuraRules.regenerationMultiplier(true,phase.incense.active(p.getServerWorld(),phase.mat,time),age);
     }
     private static void tick(MinecraftServer server){
         if(!ready(server))return;
@@ -211,7 +215,7 @@ public final class CultivationRuntime {
             long elapsed=time-m.since;
             long award=ProgressionPlaytest.meditationAward(elapsed);
             if(award>0&&m.lastAward!=elapsed){
-                SEATED.put(e.getKey(),new Meditation(m.world,m.mat,m.start,m.since,elapsed));
+                SEATED.put(e.getKey(),new Meditation(m.world,m.mat,m.start,m.since,elapsed,m.incense));
                 ArcanaServer.update(p,s->s.awardCore(award,CultivationRules.Source.MEDITATION));
             }
         }

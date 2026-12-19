@@ -326,6 +326,12 @@
   "passive.arcanaworld.shadow_veil_assault.alternate": "Current stance: Ambush",
   "passive.arcanaworld.gravity_polarity.default": "Current stance: Anchor",
   "passive.arcanaworld.gravity_polarity.alternate": "Current stance: Orbit",
+  "ui.arcanaworld.innate.switch_cd": "Switch cooldown: %s",
+  "ui.arcanaworld.innate.ambush_cd": "Ambush cooldown: %s",
+  "ui.arcanaworld.innate.activation_cd": "Activation cooldown: %s",
+  "ui.arcanaworld.innate.ready": "ready",
+  "ui.arcanaworld.innate.switch_mark": "S",
+  "ui.arcanaworld.innate.ambush_mark": "A",
   "ui.arcanaworld.grimoire.innate_key": "Innate key: %s",
   "ui.arcanaworld.grimoire.innate_charge": "Charge: %s/%s",
   "ui.arcanaworld.grimoire.innate_cooldown": "Innate recharge: %s seconds",
@@ -378,5 +384,11 @@
   "ui.arcanaworld.magitech.stats": "Dmg %s · Mana %s",
   "ui.arcanaworld.magitech.timing": "Cast %ss · CD %s",
   "ui.arcanaworld.magitech.ready": "Reaction ready",
-  "ui.arcanaworld.magitech.always": "Always active"
+  "ui.arcanaworld.magitech.always": "Always active",
+  "block.arcanaworld.aquamarine_ore": "Aquamarine Ore",
+  "block.arcanaworld.deepslate_aquamarine_ore": "Deepslate Aquamarine Ore",
+  "block.arcanaworld.verdant_ore": "Verdant Spore Ore",
+  "block.arcanaworld.deepslate_verdant_ore": "Deepslate Verdant Spore Ore",
+  "item.arcanaworld.raw_aquamarine": "Raw Aquamarine Chunk",
+  "block.arcanaworld.qi_gathering_incense": "Qi-Focus Incense Stick"
 }

@@ -61,3 +61,12 @@ sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product runClient
 4. Thử trúng, hụt, bị vật cản và ngắt niệm; quan sát Mana, hồi chiêu, hiệu ứng và âm thanh. Fixture tạo hồ sơ thử một hệ mới. Để kiểm tra giữ hồi chiêu/nấc nội tại khi đổi hệ hoặc relog, dùng cùng hồ sơ đã mở hai hệ và đổi bằng **G**, không chạy lại lệnh fixture.
 
 **Tài liệu:** [Tổng quan repository](../README.md) · [Ma trận 68 chiêu](../docs/magic/ACTIVE_SKILL_PLAYTEST.md) · [Checklist 17 nội tại](../docs/magic/INNATE_PLAYTEST.md) · [GUI/HUD](../docs/ui/PRODUCT_INTERFACE.md).
+
+### Bản thử nhắm chiêu và sinh tồn đầu game
+
+- [Đặt điểm, tầm chiêu và vùng tác động](../docs/magic/CAST_PLACEMENT_AND_FIELD_RULES.md)
+- [Đối chiếu HUD / VFX trong Minecraft](../docs/ui/PRESENTATION_PLAYTEST.md)
+- [Quặng và nguồn drop](../docs/progression/CULTIVATION_ACQUISITION.md) ·
+  [Công thức và thử thiền có nhang](../docs/progression/CULTIVATION_CRAFTING.md)
+- [Thiết kế Âm/Dương](../docs/gameplay/YIN_YANG_SUPPLEMENTAL_KIT.md) mới có luật và test riêng; chưa cho chọn trong game.
+- [Mở máy và rèn trang bị](../docs/equipment/INDUSTRIAL_BOOTSTRAP.md) là lộ trình chưa phát hành, không phải công thức có sẵn.

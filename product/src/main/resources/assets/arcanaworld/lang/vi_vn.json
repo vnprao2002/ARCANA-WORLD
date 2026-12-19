@@ -326,6 +326,12 @@
   "passive.arcanaworld.shadow_veil_assault.alternate": "Thế hiện tại: Phục Kích",
   "passive.arcanaworld.gravity_polarity.default": "Thế hiện tại: Trọng Neo",
   "passive.arcanaworld.gravity_polarity.alternate": "Thế hiện tại: Khinh Quỹ",
+  "ui.arcanaworld.innate.switch_cd": "Hồi đổi thế: %s",
+  "ui.arcanaworld.innate.ambush_cd": "Hồi Phục Kích: %s",
+  "ui.arcanaworld.innate.activation_cd": "Hồi kích hoạt: %s",
+  "ui.arcanaworld.innate.ready": "sẵn",
+  "ui.arcanaworld.innate.switch_mark": "Đ",
+  "ui.arcanaworld.innate.ambush_mark": "P",
   "ui.arcanaworld.grimoire.innate_key": "Phím nội tại: %s",
   "ui.arcanaworld.grimoire.innate_charge": "Nấc: %s/%s",
   "ui.arcanaworld.grimoire.innate_cooldown": "Hồi nội tại: %s giây",
@@ -378,5 +384,11 @@
   "ui.arcanaworld.magitech.stats": "ST %s · Mana %s",
   "ui.arcanaworld.magitech.timing": "Niệm %ss · Hồi %s",
   "ui.arcanaworld.magitech.ready": "Phản ứng sẵn sàng",
-  "ui.arcanaworld.magitech.always": "Luôn hoạt động"
+  "ui.arcanaworld.magitech.always": "Luôn hoạt động",
+  "block.arcanaworld.aquamarine_ore": "Thủy Tinh Quặng",
+  "block.arcanaworld.deepslate_aquamarine_ore": "Thủy Tinh Quặng Đá Phiến Sâu",
+  "block.arcanaworld.verdant_ore": "Mộc Tinh Quặng",
+  "block.arcanaworld.deepslate_verdant_ore": "Mộc Tinh Quặng Đá Phiến Sâu",
+  "item.arcanaworld.raw_aquamarine": "Thủy Tinh Thạch Thô",
+  "block.arcanaworld.qi_gathering_incense": "Nhang Định Thần Ngưng Khí"
 }

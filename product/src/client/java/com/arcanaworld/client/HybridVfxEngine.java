@@ -45,13 +45,14 @@ public final class HybridVfxEngine {
     private static boolean primary(SpellVisualPayload e){return e.cast().equals(e.instance());}
     private static boolean hit(SpellVisualPayload e){return e.phase()==SpellVisualPayload.IMPACT&&!primary(e);}
     private static boolean fire(SpellVisualPayload e){return e.skill().getPath().startsWith("fire_");}
-    public static void clear(){ACTIVE.clear();ENDED.clear();dimension=null;flash=0;shake=0;}
+    public static void clear(){NativeSpellMotifs.clear();ACTIVE.clear();ENDED.clear();dimension=null;flash=0;shake=0;}
 
     public static void onVisualPacket(SpellVisualPayload p){
         var mc=MinecraftClient.getInstance();
         if(mc.world==null||!mc.world.getRegistryKey().getValue().equals(p.dimension())
                 ||!p.skill().getNamespace().equals("arcanaworld"))return;
         if(!p.dimension().equals(dimension)){clear();dimension=p.dimension();}
+        NativeSpellMotifs.accept(p,tick);
         var id=p.instance();
         if(p.phase()==SpellVisualPayload.END){
             ACTIVE.remove(id);ENDED.put(id,tick+120);
@@ -82,6 +83,7 @@ public final class HybridVfxEngine {
     public static void tick(MinecraftClient mc){
         tick++;
         if(mc.world==null||dimension!=null&&!dimension.equals(mc.world.getRegistryKey().getValue())){clear();return;}
+        NativeSpellMotifs.tick(mc,tick);
         if(flash>0)flash--;
         shake=Math.max(0,shake*.8f-.03f);
         ACTIVE.values().removeIf(v->tick>=v.expires);
@@ -125,6 +127,7 @@ public final class HybridVfxEngine {
     }
 
     public static void renderWorld(WorldRenderContext ctx){
+        NativeSpellMotifs.render(ctx,tick);
         if(ACTIVE.isEmpty()||ctx.matrixStack()==null)return;
         var camera=ctx.camera();var eye=camera.getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         float sub=ctx.tickCounter().getTickDelta(false);

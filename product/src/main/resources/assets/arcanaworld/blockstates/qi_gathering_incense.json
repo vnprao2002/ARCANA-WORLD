@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "arcanaworld:block/qi_gathering_incense"
+    },
+    "lit=true": {
+      "model": "arcanaworld:block/qi_gathering_incense_lit"
+    }
+  }
+}

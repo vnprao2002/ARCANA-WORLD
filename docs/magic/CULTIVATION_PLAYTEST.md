@@ -41,3 +41,6 @@ Việc gắn vai trò vào từng vị trí, phe phái và cấp dịch vụ đ�
 - Với mảnh hoặc đan có trong túi, server ghi nhật ký trước khi tiêu; khi relog, đối chiếu biên nhận NBT rồi chốt bậc đúng một lần. Test lỗi IO/recovery bằng ca có kiểm soát. Unit test không là bằng chứng phục hồi crash trên Minecraft thật.
 
 Tham chiếu: [File 02](../integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.md), [vật phẩm](../integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md), [thiết bị tu luyện](../integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md).
+
+- Hồ sơ mới C1/B1 chỉ có ô 1: **gán phím ô 1 trong vanilla Controls** trước khi thử, vì R là ô 2. Xác nhận một lần đánh giảm HP quái cho +20 Elemental EXP, và một lần giết hợp lệ cho +20 Core EXP. Chỉ sau đó tiếp tục thử vòng EXP. Dùng world địa hình thường có geode; đừng dùng world superflat của capture.
+- Vòng đào quặng, craft bồ đoàn và thắp nhang: [thu thập](../progression/CULTIVATION_ACQUISITION.md) và [chế tạo](../progression/CULTIVATION_CRAFTING.md).

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "arcanaworld:raw_verdant"
+    },
+    {
+      "item": "arcanaworld:raw_verdant"
+    },
+    {
+      "item": "arcanaworld:raw_aquamarine"
+    }
+  ],
+  "result": {
+    "id": "arcanaworld:cultivation_meditation_mat",
+    "count": 1
+  }
+}

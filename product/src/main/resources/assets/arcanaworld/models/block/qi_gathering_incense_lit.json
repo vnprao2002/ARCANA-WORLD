@@ -1,0 +1,6 @@
+{
+  "parent": "arcanaworld:block/qi_gathering_incense",
+  "textures": {
+    "tip": "arcanaworld:block/qi_gathering_incense_ember"
+  }
+}

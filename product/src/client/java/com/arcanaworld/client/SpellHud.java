@@ -1,6 +1,7 @@
 package com.arcanaworld.client;
 
 import com.arcanaworld.presentation.HudLayout;
+import com.arcanaworld.presentation.InnateTimers;
 import java.util.Locale;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -104,14 +105,16 @@ final class SpellHud {
         if(entry==null)return;
         int side=layout.slot(),x=layout.x()+layout.width()-side,y=layout.y();
         int tint=ArcanaTheme.schoolColor(school.id());
-        long cd=row.getLong("passive_cooldown");
+        var timers=InnateTimers.from(school.id(),school.passiveType().name(),row.getLong("passive_cooldown"),row.getLong("stance_cooldown"));
+        long cd=timers.primaryTicks();
         String label="";
         switch(school.passiveType()){
             case ALWAYS -> label="+";
             case STANCE -> {
-                boolean pulse=school==com.arcanaworld.magic.MagicSchool.SOUND;
-                if(!pulse)cd=Math.max(cd,row.getLong("stance_cooldown"));
-                label=ArcanaPresentation.innateKey()+(pulse?"":row.getBoolean("stance_alternate")?" II":" I");
+                boolean pulse=timers.manual()==InnateTimers.Manual.ACTIVATE;
+                String mode=row.getBoolean("stance_alternate")?"II":"I";
+                label=ArcanaPresentation.innateKey()+(pulse?"":" "+mode);
+                if(timers.separateProc()&&cd>0)label=mode+" "+InnateTimers.compactSeconds(cd);
             }
             case CONDITIONAL -> label="*";
             case ACCUMULATION -> {
@@ -127,17 +130,26 @@ final class SpellHud {
             x+2,y+2,side-4,side-4,0,0,32,32,32,32);
         if(cd>0)d.fill(x+3,y+3,x+side-3,y+side-3,0xa1131022);
         d.fill(x+2,y+side-8,x+side-2,y+side-1,0xb0121122);
-        tiny(d,client,cd>0?seconds(cd):label,x+side/2,y+side-8,side-1,cd>0?GOLD:tint);
+        if(timers.separateProc()){
+            // The upper, explicitly marked badge is the on-hit recharge: never disables the manual key.
+            d.fill(x+2,y+1,x+side-2,y+8,0x94191522);
+            String proc=InnateUi.mark("ambush")+InnateTimers.compactSeconds(timers.procTicks());
+            tiny(d,client,proc,x+side/2,y+2,side-3,0xffd2b9e7,.66f);
+            tiny(d,client,label,x+side/2,y+side-8,side-1,cd>0?GOLD:tint,.66f);
+        }else tiny(d,client,cd>0?seconds(cd):label,x+side/2,y+side-8,side-1,cd>0?GOLD:tint);
     }
     private static String seconds(long ticks){
         return ticks>=200?Long.toString((ticks+19)/20):String.format(Locale.ROOT,"%.1f",Math.ceil(ticks/2.0)/10.0);
     }
     private static void tiny(DrawContext d,MinecraftClient client,String s,int cx,int y,int w,int color){
+        tiny(d,client,s,cx,y,w,color,.76f);
+    }
+    private static void tiny(DrawContext d,MinecraftClient client,String s,int cx,int y,int w,int color,float scale){
         var matrices=d.getMatrices();matrices.push();
         try{
-            matrices.translate(cx,y,0);matrices.scale(.76f,.76f,1);
+            matrices.translate(cx,y,0);matrices.scale(scale,scale,1);
             var font=client.textRenderer;
-            d.drawCenteredTextWithShadow(font,font.trimToWidth(s,(int)(w/.76f)),0,0,color);
+            d.drawCenteredTextWithShadow(font,font.trimToWidth(s,(int)(w/scale)),0,0,color);
         }finally{matrices.pop();}
     }
 }

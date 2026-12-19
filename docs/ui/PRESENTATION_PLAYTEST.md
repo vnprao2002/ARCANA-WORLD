@@ -18,3 +18,22 @@ Chạy `.\product\tools\run_client.ps1 -AudioBackend default` từ gốc repo. �
 3. Ở góc nhìn thứ nhất và thứ ba, so Hỏa chém/xoáy/thiên thạch và Ultimate Hỗn Mang, Mộc, Độc, Âm Thanh. Ở mức hạt Minimal, biên vùng nguy hiểm và hình dạng quan trọng vẫn cần đọc được. Thử tắt rung/chớp. Chụp riêng windup, release và impact; một contact sheet không đủ để xác nhận animation, hiệu năng hay đồng bộ multiplayer.
 
 Kiểm chứng trên cloud là biên dịch Java và unit test, không phải nghiệm thu framebuffer trong Minecraft.
+
+## Nhịp phép bổ sung
+
+Ở Controls, gán ô 4 trước khi thử các Ultimate; mặc định R là ô 2, các
+ô còn lại có thể chưa có phím. Đổi mức VFX và giảm lóe/rung ở Sổ kỹ năng
+rộng trước khi tăng GUI scale nếu giao diện tự chuyển sang bản nhỏ.
+
+- Khi giữ để ngắm chỉ có viền vùng tác động; nhả để server chấp nhận thì
+  mới có dấu sáng nhỏ phía tay khi sự kiện niệm có hướng. Nhấn X phải thoát
+  ngắm mà không hiện dấu niệm. So sánh tay không và cầm vật phẩm ở 1P/F5.
+- **Thủy:** Leviathan xoáy bằng các mép sóng pixel trong vùng thật. **Băng:**
+  vỡ mảnh ở nhịp hai Tuyệt Đối Độ, không hiện sớm trong lúc đóng băng.
+  **Lôi:** Thiên Lôi có nét điện góc cạnh lúc rơi/va, không thêm cột sáng
+  cố định. Không thay vùng trúng hay lịch sát thương.
+- Đặt hai mục tiêu sát rìa trong/ngoài. Thử Low và High của Arcana với
+  cùng vanilla Particles và FPS ổn định. Những lớp bổ sung có giới hạn riêng;
+  Low không phải là công tắc của toàn bộ hình học cách điệu trong mod.
+- **Ám:** khi Phục Kích đang hồi nhưng đổi thế sẵn, HUD vẫn hiện phím đổi.
+  Sổ rộng và bản nhỏ đọc hai thời gian riêng. **Âm Thanh** chỉ có hồi Dội Âm.

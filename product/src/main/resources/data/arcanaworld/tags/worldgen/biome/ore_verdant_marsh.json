@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "arcanaworld:verdant_spore_marsh",
+      "required": false
+    }
+  ]
+}

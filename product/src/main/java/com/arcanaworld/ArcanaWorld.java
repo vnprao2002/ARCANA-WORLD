@@ -17,6 +17,7 @@ public final class ArcanaWorld implements ModInitializer {
         com.arcanaworld.combat.AcidEffects.register();
         com.arcanaworld.presentation.ArcanaSounds.register();
         com.arcanaworld.entities.ProductEntities.register();
+        com.arcanaworld.worldgen.CultivationOreSources.register();
         com.arcanaworld.magic.SpellRuntime.register();
         com.arcanaworld.player.ArcanaServer.register();
         com.arcanaworld.progression.CultivationRuntime.register();

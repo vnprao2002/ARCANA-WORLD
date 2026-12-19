@@ -37,13 +37,9 @@ public final class TemporaryConstructs {
         Files.move(pending,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
     }
     public static boolean wall(SpellCast c){
-        var forward=new Vec3d(c.direction.x,0,c.direction.z).normalize();
-        if(forward.lengthSquared()==0)forward=Vec3d.fromPolar(0,c.owner.getYaw());
-        var side=new Vec3d(forward.z,0,-forward.x);
-        var center=SpellShapes.ground(c,c.owner.getPos().add(forward.multiply(c.program.value("range"))));
-        var positions=new LinkedHashSet<BlockPos>();
-        int width=c.program.ticks("width"),height=c.program.ticks("height");
-        for(int x=0;x<width;x++)for(int y=0;y<height;y++)positions.add(BlockPos.ofFloored(center.add(side.multiply(x-(width-1)/2.0))).up(y));
+        var center=SpellAim.wallCenter(c.owner,c.program,c.direction);
+        if(center==null)return false;
+        var positions=SpellAim.wallCells(c.owner,c.program,c.direction,center);
         c.point=center;
         return install(c,positions,c.program.ticks("wall_material"),true);
     }
@@ -59,6 +55,7 @@ public final class TemporaryConstructs {
         var contacts=new LinkedHashSet<net.minecraft.entity.LivingEntity>();
         long expiry=c.world.getServer().getOverworld().getTime()+(long)c.parameter("duration",100);
         for(var pos:candidates){
+            if(wall&&!SpellAim.wallCellOpen(c.owner,c.program,pos))continue;
             if(!c.world.isChunkLoaded(pos)||!c.world.getWorldBorder().contains(pos)||!c.world.canPlayerModifyAt(c.owner,pos)||c.world.getBlockEntity(pos)!=null)continue;
             var original=c.world.getBlockState(pos);
             if(original.getHardness(c.world,pos)<0||(wall&&!original.isReplaceable())||!PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(c.world,c.owner,pos,original,null))continue;
@@ -75,16 +72,17 @@ public final class TemporaryConstructs {
         if(prepared.isEmpty()){
             wallContact(c,contacts);return false;
         }
+        boolean applied=false;
         try{
             for(var entry:prepared)JOURNAL.put(key(c.world,BlockPos.fromLong(entry.position)),entry);persist();
             var previous=JOURNAL.values().stream().filter(e->e.owner.equals(c.owner.getUuid())&&!e.cast.equals(c.id)).toList();
             int excess=previous.size()+prepared.size()-24;for(int i=0;i<excess;i++)restoreEntry(previous.get(i),null);
             for(var entry:prepared){var pos=BlockPos.fromLong(entry.position);
-                c.world.setBlockState(pos,BLOCK.getDefaultState().with(TemporaryConstructBlock.STYLE,style),Block.NOTIFY_ALL);
+                applied|=c.world.setBlockState(pos,BLOCK.getDefaultState().with(TemporaryConstructBlock.STYLE,style),Block.NOTIFY_ALL);
                 if(c.world.getBlockEntity(pos) instanceof TemporaryConstructEntity entity)entity.initialize(originals.get(entry.position),c.id,c.owner.getUuid(),expiry);
             }
             persist();
-        }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);return false;}
+        }catch(Exception error){blocked=true;ArcanaWorld.LOGGER.error("Construct transaction retained; refusing additional mutations",error);return applied;}
         if(wall&&(c.spec.school()==MagicSchool.ICE||c.spec.school()==MagicSchool.EARTH)){
             for(var entry:prepared){
                 var pos=BlockPos.fromLong(entry.position);
@@ -101,7 +99,7 @@ public final class TemporaryConstructs {
             }
         }
         wallContact(c,contacts);
-        return true;
+        return applied;
     }
     private static void wallContact(SpellCast c,Collection<net.minecraft.entity.LivingEntity> contacts){
         if(contacts.isEmpty())return;

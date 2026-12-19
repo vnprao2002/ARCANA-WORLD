@@ -2,6 +2,7 @@ package com.arcanaworld.client;
 
 import com.arcanaworld.magic.MagicCatalog;
 import com.arcanaworld.magic.MagicSchool;
+import com.arcanaworld.presentation.InnateTimers;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -51,17 +52,23 @@ public final class ArcanaGrimoire extends ArcanaFrame {
             for(var nbt:snapshot.getList("schools",net.minecraft.nbt.NbtElement.COMPOUND_TYPE)){
                 var row=(net.minecraft.nbt.NbtCompound)nbt;
                 if(!row.getString("id").equals(school.school().id()))continue;
-                long cool=row.getLong("passive_cooldown");
+                var timers=InnateTimers.from(school.school().id(),school.school().passiveType().name(),
+                    row.getLong("passive_cooldown"),row.getLong("stance_cooldown"));
+                long cool=timers.primaryTicks();
                 if(school.school().passiveType()==MagicSchool.PassiveType.STANCE&&school.school()!=MagicSchool.SOUND){
                     String stance=passive+(row.getBoolean("stance_alternate")?".alternate":".default");
                     line(d,Text.translatable(stance),ArcanaTheme.LIGHT);
-                    cool=Math.max(cool,row.getLong("stance_cooldown"));
                 }
                 if(school.school().passiveType()==MagicSchool.PassiveType.ACCUMULATION){
                     int cap=school.school()==MagicSchool.LIGHTNING?4:school.school()==MagicSchool.CHRONO?2:3;
                     line(d,Text.translatable("ui.arcanaworld.grimoire.innate_charge",row.getInt("passive_charge"),cap),ArcanaTheme.GOLD);
                 }
-                if(cool>0)line(d,Text.translatable("ui.arcanaworld.grimoire.innate_cooldown",seconds((int)Math.min(cool,Integer.MAX_VALUE))),ArcanaTheme.MUTED);
+                if(timers.separateProc()){
+                    line(d,InnateUi.track("switch",cool),ArcanaTheme.MUTED);
+                    line(d,InnateUi.track("ambush",timers.procTicks()),ArcanaTheme.MUTED);
+                }else if(timers.manual()==InnateTimers.Manual.ACTIVATE){
+                    line(d,InnateUi.track("activation",cool),ArcanaTheme.MUTED);
+                }else if(cool>0)line(d,Text.translatable("ui.arcanaworld.grimoire.innate_cooldown",seconds((int)Math.min(cool,Integer.MAX_VALUE))),ArcanaTheme.MUTED);
                 break;
             }
         }

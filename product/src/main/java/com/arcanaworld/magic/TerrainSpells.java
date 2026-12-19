@@ -31,11 +31,11 @@ final class TerrainSpells {
         return switch(c.spec.school()){
             case EARTH->switch(c.spec.slot()){
                 case 1,3,4->feet;
-                default->SpellShapes.ground(c,feet.add(SpellShapes.flat(c).multiply(c.program.value("range"))));
+                default->c.point;
             };
             case WIND->c.spec.slot()==2?feet:c.spec.slot()==4?c.point:c.owner.getEyePos().add(SpellShapes.flat(c).multiply(.48)).add(0,-.17,0);
             case PLANT->switch(c.spec.slot()){
-                case 2,3->SpellShapes.ground(c,c.point);
+                case 2,3->c.point;
                 case 4->feet;
                 default->c.owner.getEyePos().add(SpellShapes.flat(c).multiply(.48)).add(0,-.18,0);
             };

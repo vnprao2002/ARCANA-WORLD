@@ -40,7 +40,7 @@ final class AdvancedSpellPresentation {
             case "RIFT_LINE","REALITY_CLEAVE","DRAGON_RUSH","RAY","DELAYED_RAY","EMERGENCE"->aiming?c.owner.getEyePos():c.origin;
             case "DOME","CONE","SELF_CONE","SELF_HEAL","SELF_SPHERE","BOX"->c.owner.getBoundingBox().getCenter();
             case "PROJECTILE","MORPHING_PROJECTILE","EXPLODING_PROJECTILE"->c.owner.getEyePos().add(c.direction.multiply(.54)).add(0,-.15,0);
-            case "PILLAR","ROOT_PATCH","ERUPTION_SPHERE"->SpellShapes.ground(c,c.point);
+            case "PILLAR","ROOT_PATCH","ERUPTION_SPHERE"->c.point;
             default->c.point;
         };
     }

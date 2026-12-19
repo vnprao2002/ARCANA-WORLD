@@ -43,6 +43,7 @@ public final class CultivationContent {
         var mat=Identifier.of("arcanaworld","cultivation_meditation_mat");
         Registry.register(Registries.BLOCK,mat,CULTIVATION_MEDITATION_MAT);
         Registry.register(Registries.ITEM,mat,CULTIVATION_MEDITATION_MAT_ITEM);
+        CultivationCrafting.register();
     }
 
     private static final class MeditationMat extends Block {

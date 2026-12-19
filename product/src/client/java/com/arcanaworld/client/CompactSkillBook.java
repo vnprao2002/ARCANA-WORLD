@@ -101,7 +101,7 @@ final class CompactSkillBook extends Screen {
     }
     @Override public void render(DrawContext draw,int mouseX,int mouseY,float delta){
         ArcanaTheme.backdrop(draw,width,height);
-        String tip=null,body=null;
+        String tip=null,body=null,detail=null;
         ArcanaTheme.sprite(draw,"panel",left,top,panelWidth,panelHeight);
         ArcanaTheme.sprite(draw,"crest",width/2-20,top-5,40,12);
         draw.drawCenteredTextWithShadow(textRenderer,getTitle(),width/2,top+5,0xffffdaa2);
@@ -128,15 +128,27 @@ final class CompactSkillBook extends Screen {
                         draw.drawTexture(Identifier.of("arcanaworld","textures/gui/passive_socket.png"),left+13,row+1,pad+2,pad+2,0,0,32,32,32,32);
                         draw.drawTexture(live.passiveIconTexture(),left+14,row+2,0,0,pad,pad,pad,pad);
                         String title=Text.translatable("passive."+live.passiveId().replace(':','.')).getString();
-                        long time=live.passiveType().equals("STANCE")&&!active.endsWith(":sound")?live.stanceCooldown():live.passiveCooldown();
+                        var timers=InnateUi.timers(live);
+                        long time=timers.primaryTicks();
+                        boolean sound=timers.manual()==com.arcanaworld.presentation.InnateTimers.Manual.ACTIVATE;
                         String tag=time>0?ArcanaHudOverlay.formatCooldown(time):live.passiveType().equals("STANCE")?ArcanaPresentation.innateKey():
                             live.passiveType().equals("ACCUMULATION")?live.passiveCharge()+"/"+(active.endsWith(":lightning")?4:active.endsWith(":chrono")?2:3):"";
-                        if(!tag.isEmpty())title+=" · "+tag;
-                        draw.drawText(textRenderer,textRenderer.trimToWidth(title,bw),tx,row+(rowHeight>=25?2:4),ArcanaTheme.GOLD,false);
                         String key="passive."+live.passiveId().replace(':','.')+".details";
                         String help=net.minecraft.client.resource.language.I18n.hasTranslation(key)?Text.translatable(key).getString():"";
-                        if(rowHeight>=25)draw.drawText(textRenderer,textRenderer.trimToWidth(help,bw),tx,row+13,ArcanaTheme.MUTED,false);
-                        if(hover){tip=title;body=help;}
+                        String head=title,second=help;
+                        if(timers.separateProc()){
+                            String summary=InnateUi.mixedSummary(timers);
+                            head=(live.stanceAlternate()?"II · ":"I · ")+(rowHeight>=25?title:summary+" · "+title);
+                            second=summary;
+                        }else if(!tag.isEmpty())head+=" · "+tag;
+                        if(sound)second=InnateUi.track("activation",time).getString();
+                        draw.drawText(textRenderer,textRenderer.trimToWidth(head,bw),tx,row+(rowHeight>=25?2:4),ArcanaTheme.GOLD,false);
+                        if(rowHeight>=25)draw.drawText(textRenderer,textRenderer.trimToWidth(second,bw),tx,row+13,ArcanaTheme.MUTED,false);
+                        if(hover){
+                            tip=title;
+                            body=timers.separateProc()?InnateUi.track("switch",time).getString():sound?second:help;
+                            detail=timers.separateProc()?InnateUi.track("ambush",timers.procTicks()).getString():null;
+                        }
                         continue;
                     }
                     var skill=skills.getCompound(j);String id=skill.getString("id");if(id.isEmpty())continue;
@@ -164,11 +176,13 @@ final class CompactSkillBook extends Screen {
             if(visibleRows<ROW_COUNT)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/"+ROW_COUNT,left+11,top+panelHeight-16,0xffa8c4c7,false);
             super.render(draw,mouseX,mouseY,delta);
             if(tip!=null){
-                int tw=Math.min(width-8,14+Math.max(textRenderer.getWidth(tip),textRenderer.getWidth(body)));
-                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=Math.clamp(mouseY>38?mouseY-35:mouseY+9,4,Math.max(4,height-34));
-                ArcanaTheme.sprite(draw,"inscription",tx,ty,tw,30);
+                int tw=Math.min(width-8,14+Math.max(Math.max(textRenderer.getWidth(tip),textRenderer.getWidth(body)),detail==null?0:textRenderer.getWidth(detail)));
+                int th=detail==null?30:41;
+                int tx=Math.max(4,Math.min(mouseX+9,width-tw-4)),ty=Math.clamp(mouseY>th+8?mouseY-th-5:mouseY+9,4,Math.max(4,height-th-4));
+                ArcanaTheme.sprite(draw,"inscription",tx,ty,tw,th);
                 draw.drawText(textRenderer,textRenderer.trimToWidth(tip,tw-12),tx+6,ty+5,ArcanaTheme.GOLD,false);
                 draw.drawText(textRenderer,textRenderer.trimToWidth(body,tw-12),tx+6,ty+16,ArcanaTheme.BLUE,false);
+                if(detail!=null)draw.drawText(textRenderer,textRenderer.trimToWidth(detail,tw-12),tx+6,ty+27,ArcanaTheme.BLUE,false);
             }
             return;
         }
