@@ -151,7 +151,7 @@ public final class SpellRuntime {
     }
 
     public static boolean interrupt(LivingEntity actor,CastLifecycle.Cause cause){
-        if(!(actor instanceof ServerPlayerEntity player))return false;var c=PENDING.get(player.getUuid());if(c==null)return false;
+        if(!(actor instanceof ServerPlayerEntity player))return false;var c=PENDING.get(player.getUuid());if(c==null)return com.arcanaworld.magic.yinyang.YinYangRuntime.interrupt(player);
         var outcome=c.lifecycle.interrupt(cause,now(player));
         if(outcome.cancelled()){
             LOCKED.remove(c);

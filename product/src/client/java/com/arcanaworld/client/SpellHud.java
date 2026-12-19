@@ -26,7 +26,8 @@ final class SpellHud {
     }
     HudLayout render(DrawContext d,MinecraftClient client,NbtCompound state,long now,HudClearance clearance){
         if(!ArcanaPresentation.hudVisible(client))return null;
-        var school=ArcanaPresentation.activeRow(state);
+        var supplemental=state.getCompound("yin_yang");
+        var school=supplemental.contains("revision")?supplemental:ArcanaPresentation.activeRow(state);
         if(school==null)return null;
         var font=client.textRenderer;
         var skills=school.getList("skills",NbtElement.COMPOUND_TYPE);
@@ -98,6 +99,17 @@ final class SpellHud {
             feedback?layout.feedback():HudLayout.Box.NONE);
     }
     private static void passive(DrawContext d,MinecraftClient client,NbtCompound row,HudLayout layout){
+        if(row.contains("revision")){
+            int side=layout.slot(),x=layout.x()+layout.width()-side,y=layout.y();
+            boolean yang=row.getBoolean("stance_alternate");
+            d.drawTexture(Identifier.of("arcanaworld","textures/gui/passive_socket.png"),x,y,side,side,0,0,32,32,32,32);
+            d.drawTexture(Identifier.of("arcanaworld","textures/gui/skills/yin_yang_shift_"+(yang?"yang":"yin")+".png"),
+                x+2,y+2,side-4,side-4,0,0,32,32,32,32);
+            long cd=row.getLong("stance_cooldown");
+            d.fill(x+2,y+side-8,x+side-2,y+side-1,0xbb151124);
+            tiny(d,client,cd>0?seconds(cd):ArcanaPresentation.innateKey(),x+side/2,y+side-8,side-1,cd>0?GOLD:yang?0xffffc66e:0xffc0aeff);
+            return;
+        }
         var book=ArcanaGrimoire.catalog();
         if(book==null)return;
         var school=com.arcanaworld.magic.MagicSchool.byId(row.getString("id"));

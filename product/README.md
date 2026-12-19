@@ -68,5 +68,5 @@ sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product runClient
 - [Đối chiếu HUD / VFX trong Minecraft](../docs/ui/PRESENTATION_PLAYTEST.md)
 - [Quặng và nguồn drop](../docs/progression/CULTIVATION_ACQUISITION.md) ·
   [Công thức và thử thiền có nhang](../docs/progression/CULTIVATION_CRAFTING.md)
-- [Thiết kế Âm/Dương](../docs/gameplay/YIN_YANG_SUPPLEMENTAL_KIT.md) mới có luật và test riêng; chưa cho chọn trong game.
+- [Âm/Dương](../docs/gameplay/YIN_YANG_SUPPLEMENTAL_KIT.md) chạy bằng fixture riêng: `-YinYangTest` và `/arcana_fixture yin_yang` trong world thử mới; chưa đưa vào thức tỉnh survival.
 - [Mở máy và rèn trang bị](../docs/equipment/INDUSTRIAL_BOOTSTRAP.md) là lộ trình chưa phát hành, không phải công thức có sẵn.

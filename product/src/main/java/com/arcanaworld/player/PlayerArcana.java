@@ -28,6 +28,8 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         natureReceipts = natureReceipts==null?Map.of():Map.copyOf(natureReceipts);
         training=training==null?com.arcanaworld.training.TrainingProgress.fresh():training;
         magic=magic==null?MagicState.fresh():magic;
+        if(magic.yinYang()!=null&&(!fixture||coreRealm!=6||!schools.isEmpty()||!activeSchool.isEmpty()))
+            throw new IllegalArgumentException("Supplemental pilot must be an isolated fixture");
         for(var school:magic.passives().keySet())if(!schools.containsKey(school.id()))throw new IllegalArgumentException("Passive for an unawakened school");
         for(String assigned:natureReceipts.values())
             if(!assigned.isEmpty() && !assigned.equals("arcanaworld:poison") && !assigned.equals("arcanaworld:plant"))
@@ -54,6 +56,11 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         var progress=new School(4,0,new MasteryAwards(new SchoolMastery(id,1,0,Map.of())).snapshot());
         return new PlayerArcana(221,true,6,Map.of(id,progress),id,maximumMana(6),Map.of(),-160,0,
             Map.of(),com.arcanaworld.training.TrainingProgress.fresh(),MagicState.fresh());
+    }
+    public static PlayerArcana yinYangFixture(){
+        return new PlayerArcana(221,true,6,Map.of(),"",maximumMana(6),Map.of(),-160,0,Map.of(),
+            com.arcanaworld.training.TrainingProgress.fresh(),MagicState.fresh()
+                .withYinYang(com.arcanaworld.magic.yinyang.YinYangProfile.fresh()));
     }
     public static int maximumMana(int core) { return switch (core) { case 1 -> 100; case 2 -> 250; case 3 -> 450; case 4 -> 800; case 5 -> 1500; case 6 -> 3000; default -> throw new IllegalArgumentException("Core realm"); }; }
     public double regeneration(long now) {

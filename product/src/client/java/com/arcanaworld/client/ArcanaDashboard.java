@@ -25,7 +25,7 @@ final class ArcanaDashboard extends ArcanaFrame {
             case CULTIVATION->{
                 int split=Math.min(88,(w-94)/3);
                 action(innerX(),y,split,ui("cultivation.breakthrough"),()->client.setScreen(new CultivationBreakthroughScreen(this)));
-                action(innerX()+split+3,y,split,ui("open_skills"),()->client.setScreen(new SkillBookScreen(this)));
+                action(innerX()+split+3,y,split,ui("open_skills"),()->client.setScreen(ArcanaPresentation.stateView().contains("yin_yang")?new YinYangBook(this):new SkillBookScreen(this)));
                 action(innerX()+(split+3)*2,y,split,ui("open_grimoire"),()->client.setScreen(new ArcanaGrimoire(this)));
             }
             case WORLD->action(innerX(),y,button,ui("open_services"),()->client.setScreen(new ArcanaServicesScreen(this,false)));
@@ -83,7 +83,7 @@ final class ArcanaDashboard extends ArcanaFrame {
         else{
             line(d,ui("core",state.getInt("core_realm")),ArcanaTheme.LIGHT,x,max);
             line(d,ui("mana_value",Math.round(state.getDouble("mana")),state.getInt("max_mana")),ArcanaTheme.BLUE,x,max);
-            String school=state.getString("active_school");
+            String school=state.contains("yin_yang")?"arcanaworld:yin_yang":state.getString("active_school");
             line(d,ui("equipped_school",school.isEmpty()?ui("no_school"):ArcanaPresentation.schoolName(school)),ArcanaTheme.MUTED,x,max);
         }
         flow=Math.max(flow,y+64);
@@ -111,7 +111,9 @@ final class ArcanaDashboard extends ArcanaFrame {
         if(!progress(d,state,"core_xp_milli","core_xp_threshold_milli"))
             line(d,ui("cultivation.core_hint"),ArcanaTheme.MUTED);
         var schools=state.getList("schools",NbtElement.COMPOUND_TYPE);
-        if(schools.isEmpty())line(d,ui("no_school"),ArcanaTheme.MUTED);
+        if(state.contains("yin_yang"))
+            line(d,Text.translatable("ui.arcanaworld.yin_yang.fixture_note"),ArcanaTheme.MUTED);
+        else if(schools.isEmpty())line(d,ui("no_school"),ArcanaTheme.MUTED);
         for(int i=0;i<schools.size();i++){
             var school=schools.getCompound(i);
             section(d,ArcanaPresentation.schoolName(school.getString("id")));

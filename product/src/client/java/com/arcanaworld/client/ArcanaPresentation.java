@@ -106,9 +106,9 @@ public final class ArcanaPresentation {
             MAP.tick(client,ticks,(client.currentScreen instanceof ArcanaDashboard screen&&screen.wantsMap())
                 ||(ArcanaUiSettings.enabled(ArcanaUiSettings.Option.MINIMAP)&&hudVisible(client)));
             while(dashboard.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new ArcanaDashboard());
-            while(wheel.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new SchoolWheelScreen(wheel));
+            while(wheel.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(state.contains("yin_yang")?new YinYangBook(null):new SchoolWheelScreen(wheel));
             SpellTargetingPreview.input(client,SKILL_KEYS,state);
-            while(skillBook.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(new SkillBookScreen());
+            while(skillBook.wasPressed())if(client.player!=null&&client.currentScreen==null)client.setScreen(state.contains("yin_yang")?new YinYangBook(null):new SkillBookScreen());
             while(stance.wasPressed())if(client.player!=null&&client.currentScreen==null&&ClientPlayNetworking.canSend(ToggleStancePayload.ID))
                 ClientPlayNetworking.send(new ToggleStancePayload((byte)1));
         });

@@ -3,6 +3,9 @@ package com.arcanaworld.client;
 import com.arcanaworld.client.vfx.SpellMesh;
 import com.arcanaworld.magic.*;
 import com.arcanaworld.network.CastIntentPayload;
+import com.arcanaworld.network.YinYangCastPayload;
+import com.arcanaworld.magic.yinyang.YinYangAim;
+import com.arcanaworld.magic.yinyang.YinYangRules;
 import com.arcanaworld.presentation.AimFootprint;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -36,7 +39,7 @@ final class SpellTargetingPreview {
     private static void start(SpellProgram program,int key,UUID caster){aiming=program;slot=key;owner=caster;}
     private static void startup(NbtCompound state,NbtCompound school){
         windup=null;
-        if(school==null||state.getLong("startup")<=0)return;
+        if(school==null||school.contains("revision")||state.getLong("startup")<=0)return;
         for(var value:school.getList("skills",NbtElement.COMPOUND_TYPE)){
             var row=(NbtCompound)value;
             if(row.getInt("slot")==state.getInt("casting_slot")){
@@ -47,6 +50,7 @@ final class SpellTargetingPreview {
         }
     }
     private static int slot,ignoreUntilUp=-1;
+    private static long formRevision;
     private static UUID owner;
     private static SpellAim.Pick selection;
     private static String status="aim";
@@ -70,6 +74,7 @@ final class SpellTargetingPreview {
         });
     }
     static SpellProgram read(String id){
+        if(id.startsWith(YinYangRules.ID+"_"))return YinYangRules.find(id).map(YinYangAim::program).orElse(null);
         return programs.computeIfAbsent(id,key->{
             try(var stream=SpellTargetingPreview.class.getResourceAsStream("/data/arcanaworld/spell_programs/"+net.minecraft.util.Identifier.of(key).getPath()+".json")){
                 if(stream==null)return null;
@@ -79,16 +84,21 @@ final class SpellTargetingPreview {
         });
     }
     static void cancel(){aiming=null;selection=null;owner=null;status="aim";}
-    private static void send(MinecraftClient mc,int index){
-        ClientPlayNetworking.send(new CastIntentPayload(index,mc.player.getRotationVec(1),Optional.empty()));
+    private static void send(MinecraftClient mc,int index,long revision){
+        if(revision>0){
+            if(ClientPlayNetworking.canSend(YinYangCastPayload.ID))
+                ClientPlayNetworking.send(new YinYangCastPayload(index+1,revision,mc.player.getRotationVec(1)));
+        }else ClientPlayNetworking.send(new CastIntentPayload(index,mc.player.getRotationVec(1),Optional.empty()));
     }
     static void input(MinecraftClient mc,KeyBinding[] keys,NbtCompound state){
         boolean abort=false;
         while(cancelKey.wasPressed())abort=true;
-        var school=ArcanaPresentation.activeRow(state);
+        var yin=state.getCompound("yin_yang");
+        long revision=yin.getLong("revision");
+        var school=revision>0?yin:ArcanaPresentation.activeRow(state);
         boolean valid=mc.player!=null&&mc.world!=null&&mc.currentScreen==null&&mc.isWindowFocused()
             &&mc.player.isAlive()&&!mc.player.isSpectator()&&ClientPlayNetworking.canSend(CastIntentPayload.ID);
-        if(aiming!=null&&(!valid||school==null||!owner.equals(mc.player.getUuid())||!AimFootprint.sameSchool(aiming.id(),school.getString("id"))))abort=true;
+        if(aiming!=null&&(!valid||school==null||!owner.equals(mc.player.getUuid())||!AimFootprint.sameSchool(aiming.id(),school.getString("id"))||formRevision!=revision))abort=true;
         startup(state,school);
         if(abort||!valid){
             if(aiming!=null&&slot>=0)ignoreUntilUp=slot;
@@ -101,10 +111,10 @@ final class SpellTargetingPreview {
                 if(row.getInt("slot")!=i+1||!row.getBoolean("unlocked"))continue;
                 var program=read(row.getString("id"));
                 if(program!=null){
-                    start(program,i,mc.player.getUuid());break;
+                    start(program,i,mc.player.getUuid());formRevision=revision;break;
                 }
             }
-            if(aiming==null)send(mc,i);
+            if(aiming==null&&revision==0)send(mc,i,0);
         }
         if(ignoreUntilUp>=0&&!keys[ignoreUntilUp].isPressed())ignoreUntilUp=-1;
         if(aiming==null)return;
@@ -114,12 +124,17 @@ final class SpellTargetingPreview {
         if(!keys[slot].isPressed()){
             int index=slot;boolean ready=selection!=null&&selection.valid();
             cancel();
-            if(ready)send(mc,index);
+            if(ready)send(mc,index,formRevision);
             else mc.inGameHud.setOverlayMessage(Text.translatable("hud.arcanaworld.blocked"),false);
         }
     }
     private static void updateAim(MinecraftClient mc){
         selection=SpellAim.select(mc.player,aiming,mc.player.getRotationVec(1));
+        if(aiming.id().startsWith(YinYangRules.ID+"_")){
+            var skill=YinYangRules.find(aiming.id()).orElseThrow();
+            if(!YinYangAim.zoneAvailable(mc.world,selection.point(),skill))
+                selection=new SpellAim.Pick(selection.mode(),selection.point(),selection.entity(),SpellAim.Status.BLOCKED);
+        }
         status=switch(selection.status()){case READY->"aim";case LIMIT->"range";case BLOCKED->"blocked";};
     }
     private static int color(){if(aiming==null)return 0x80cddd;return switch(status){case "range"->0xe8be72;case "blocked"->0xf2897b;default->0xc4dfb0;};}
@@ -217,6 +232,7 @@ final class SpellTargetingPreview {
                 case "DASH","BLINK","WAVE","DRAGON_RUSH" -> {
                     var from=mc.player.getPos().subtract(camera).add(0,.09,0);
                     var axis=SpellAim.horizontal(mc.player,mc.player.getRotationVec(1));
+                    if(p.id().endsWith(":yin_yang_hoi_nguyet"))axis=axis.negate();
                     var to=SpellAim.blockSight(mc.player,mc.player.getPos().add(0,.7,0),axis,length).subtract(camera).add(0,-.61,0);
                     var edge=side.multiply(p.optional("width",p.optional("radius",1)*2)*.5);
                     line(b,m,from.subtract(edge),to.subtract(edge));
@@ -224,8 +240,11 @@ final class SpellTargetingPreview {
                     line(b,m,to.subtract(edge),to.add(edge));
                 }
                 default -> {
-                    var to=SpellAim.blockSight(mc.player,mc.player.getEyePos(),mc.player.getRotationVec(1),length).subtract(camera);
-                    line(b,m,eye,to);
+                    boolean cleave=p.id().endsWith(":yin_yang_duong_phach");
+                    var origin=cleave?mc.player.getEyePos().add(0,-.39,0):mc.player.getEyePos();
+                    var look=cleave?f:mc.player.getRotationVec(1);
+                    var to=SpellAim.blockSight(mc.player,origin,look,length).subtract(camera);
+                    line(b,m,origin.subtract(camera),to);
                     ring(b,m,to,f,side,Math.max(.19,p.optional("width",.4)*.5),12);
                 }
             }

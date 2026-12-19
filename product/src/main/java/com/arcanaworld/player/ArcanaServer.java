@@ -3,6 +3,7 @@ package com.arcanaworld.player;
 import com.arcanaworld.ArcanaWorld;
 import com.arcanaworld.combat.*;
 import com.arcanaworld.magic.*;
+import com.arcanaworld.magic.yinyang.YinYangRuntime;
 import com.arcanaworld.network.*;
 import com.arcanaworld.persistence.PlayerArcanaStore;
 import com.arcanaworld.progression.MasteryAwards;
@@ -74,7 +75,7 @@ public final class ArcanaServer {
         return session!=null&&session.state.activeSchool().equals(school.id());
     }
     public static boolean isProcessingPeriodicDamage(){return processingDot;}
-    public static boolean isCasting(ServerPlayerEntity player) { return session(player).pending!=null||SpellRuntime.isCasting(player); }
+    public static boolean isCasting(ServerPlayerEntity player) { return session(player).pending!=null||SpellRuntime.isCasting(player)||YinYangRuntime.slot(player)>0; }
     public static void markCombat(ServerPlayerEntity player){combat(player);}
     public static void feedback(ServerPlayerEntity player,String result){
         var s=session(player);reject(s,result,clock(player.getServer()));
@@ -122,6 +123,7 @@ public final class ArcanaServer {
         });
     }
     public static void register() {
+        YinYangRuntime.register();
         PayloadTypeRegistry.playC2S().register(CastIntentPayload.ID, CastIntentPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(SelectSchoolPayload.ID,SelectSchoolPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(ToggleStancePayload.ID,ToggleStancePayload.CODEC);
@@ -140,7 +142,7 @@ public final class ArcanaServer {
             var s=PLAYERS.remove(handler.player.getUuid()); if(s!=null) { s.pending=null; if(!s.locked)s.commit(s.state); }
         });
         ServerTickEvents.END_SERVER_TICK.register(ArcanaServer::tick);
-        ServerLivingEntityEvents.AFTER_DEATH.register((entity,source) -> { if(entity instanceof ServerPlayerEntity player) session(player).pending=null; });
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity,source) -> { if(entity instanceof ServerPlayerEntity player){session(player).pending=null;YinYangRuntime.clear(player);} });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer,newPlayer,alive) -> {
             var s=session(newPlayer); s.pending=null;
             if(!alive && !s.locked) {
@@ -176,7 +178,7 @@ public final class ArcanaServer {
             dispatcher.register(literal("arcana_fixture").requires(source -> source.hasPermissionLevel(2))
                 .then(literal("fire").then(argument("core",integer(1,6)).then(argument("mastery",integer(1,1000)).then(argument("mana",integer(0,3000)).executes(context -> {
                     var player=context.getSource().getPlayerOrThrow(); var s=session(player);
-                    if(!s.state.schools().isEmpty() && !s.state.fixture()) { context.getSource().sendError(Text.literal("Cannot overwrite a production profile")); return 0; }
+                    if(s.state.magic().yinYang()!=null||!s.state.schools().isEmpty() && !s.state.fixture()) { context.getSource().sendError(Text.literal("Cannot overwrite a production profile")); return 0; }
                     int core=getInteger(context,"core"), mana=getInteger(context,"mana");
                     if(mana>PlayerArcana.maximumMana(core))return 0;
                     s.pending=null;
@@ -194,7 +196,7 @@ public final class ArcanaServer {
                     }).executes(context -> {
                         var player=context.getSource().getPlayerOrThrow();
                         var s=session(player);
-                        if(!s.state.fixture()&&!s.state.equals(PlayerArcana.unregistered())){
+                        if(s.state.magic().yinYang()!=null||!s.state.fixture()&&!s.state.equals(PlayerArcana.unregistered())){
                             context.getSource().sendError(Text.literal("Use a fresh development world; will not overwrite existing progression."));
                             return 0;
                         }
@@ -208,6 +210,17 @@ public final class ArcanaServer {
                         context.getSource().sendFeedback(()->Text.literal("Development fixture: "+school.id()+", all four slots unlocked."),false);
                         return 1;
                     })))
+                .then(literal("yin_yang").executes(context -> {
+                    var player=context.getSource().getPlayerOrThrow();var s=session(player);
+                    if(!YinYangRuntime.enabled()){context.getSource().sendError(Text.translatable("ui.arcanaworld.yin_yang.disabled"));return 0;}
+                    if(s.state.magic().yinYang()!=null){syncProgression(player);return 1;}
+                    if(!s.state.equals(PlayerArcana.unregistered())){
+                        context.getSource().sendError(Text.translatable("ui.arcanaworld.yin_yang.clean_world"));return 0;
+                    }
+                    if(!s.commit(PlayerArcana.yinYangFixture()))return 0;
+                    s.result="FIXTURE_ENABLED";syncProgression(player);
+                    context.getSource().sendFeedback(()->Text.translatable("ui.arcanaworld.yin_yang.enabled"),false);return 1;
+                }))
                 .then(literal("cast").executes(context -> { var p=context.getSource().getPlayerOrThrow(); cast(p,new CastIntentPayload(0,p.getRotationVec(1),Optional.empty())); return 1; }))
                 .then(literal("stats").executes(context -> {var p=context.getSource().getPlayerOrThrow();var s=session(p);context.getSource().sendFeedback(()->Text.literal(s.state.toString()+" pending="+s.pending),false);return 1;})));
         });
@@ -236,7 +249,9 @@ public final class ArcanaServer {
     }
     private static void toggleStance(ServerPlayerEntity player,ToggleStancePayload payload){
         var s=session(player);long now=clock(player.getServer());
-        if(!admit(s.stanceIntents,now,2)||s.locked||s.state.activeSchool().isEmpty())return;
+        if(!admit(s.stanceIntents,now,2)||s.locked)return;
+        if(YinYangRuntime.active(s.state)){YinYangRuntime.toggle(player);return;}
+        if(s.state.activeSchool().isEmpty())return;
         var school=MagicSchool.byId(s.state.activeSchool());var mastery=s.state.schools().get(school.id()).mastery().mastery();
         if(school==MagicSchool.SOUND){
             var passive=s.state.magic().passive(school);
@@ -366,7 +381,7 @@ public final class ArcanaServer {
                     s.commit(s.state.with(s.state.mana(),cds,s.state.schools(),s.state.lastCombatTick(),s.state.regenBlockedUntil()));s.result="INTERRUPTED";
                 } else if(s.pending.castState.takeImpact(now)) {var pending=s.pending;s.pending=null;release(player,s,pending,now);}
             }
-            if(!s.locked && player.isAlive() && !s.state.schools().isEmpty()) {
+            if(!s.locked && player.isAlive() && (!s.state.schools().isEmpty()||YinYangRuntime.active(s.state))) {
                 double mana=Math.min(PlayerArcana.maximumMana(s.state.coreRealm()),s.state.mana()+s.state.regeneration(now)*com.arcanaworld.progression.CultivationRuntime.meditationRegen(player,s.state,now));
                 s.state=s.state.with(mana,s.state.cooldowns(),s.state.schools(),s.state.lastCombatTick(),s.state.regenBlockedUntil());
                 if(now%20==0 && !s.state.equals(s.committed))s.commit(s.state);
@@ -440,8 +455,12 @@ public final class ArcanaServer {
         delta.put("schools",schoolRows);
         delta.putDouble("mana",s.state.mana());delta.putInt("max_mana",PlayerArcana.maximumMana(s.state.coreRealm()));delta.putString("result",s.result);delta.putLong("failure_tick",s.lastFailure);
         delta.putLong("cooldown",Math.max(0,s.state.cooldowns().getOrDefault("arcanaworld:fire_spark_slash",0L)-now));
-        delta.putLong("startup",Math.max(SpellRuntime.startup(player,now),s.pending==null?0:Math.max(0,s.pending.releaseAt-now)));
-        delta.putInt("casting_slot",SpellRuntime.castingSlot(player));
+        var supplemental=YinYangRuntime.snapshot(s.state,now);
+        if(!supplemental.isEmpty())delta.put("yin_yang",supplemental);
+        delta.putLong("startup",Math.max(YinYangRuntime.startup(player,now),
+            Math.max(SpellRuntime.startup(player,now),s.pending==null?0:Math.max(0,s.pending.releaseAt-now))));
+        int yinSlot=YinYangRuntime.slot(player);
+        delta.putInt("casting_slot",yinSlot>0?yinSlot:SpellRuntime.castingSlot(player));
         delta.putInt("cast_feedback_slot",s.castFeedbackSlot);
         delta.putString("cast_feedback",s.castFeedbackResult);
         delta.putLong("cast_feedback_seq",s.castFeedbackSequence);

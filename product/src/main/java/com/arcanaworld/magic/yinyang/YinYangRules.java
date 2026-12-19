@@ -61,6 +61,10 @@ public final class YinYangRules {
     public static Skill skill(Form f,int slot){return skills(f).get(checkSlot(slot)-1);}
     public static List<Skill> skills(Form f){return Objects.requireNonNull(f)==Form.YIN?YIN:YANG;}
 
+    public static java.util.Optional<Skill> find(String id){
+        return java.util.stream.Stream.concat(YIN.stream(),YANG.stream()).filter(s->s.id.equals(id)).findFirst();
+    }
+
     /** Save keys do not depend on either form's spell ID. */
     public static String deadlineKey(int slot){return switch(checkSlot(slot)){
         case 1->ID+"_slot_one";case 2->ID+"_slot_two";case 3->ID+"_slot_three";default->ID+"_ultimate";

@@ -14,11 +14,43 @@ Không phải Âm Thanh, Ám, Quang hay đổi tên hệ cũ. Không sửa 17 h�
 
 V chỉ hợp lệ khi sống, không spectator, đang chọn Âm/Dương, không cast/channelling và không hard CC. V hồi 8 giây/160 tick, không kích hoạt chiêu/tiêu Mana. Mặc định Âm khi mở hoặc sau chết/đổi hệ; relog/chuyển chiều giữ dạng nếu vẫn chọn. Bốn ô có bốn deadline logic; Ultimate dùng đúng một deadline 55 giây. Commit Mana/deadline một lần khi chấp nhận, trước phát effect; từ chối/hủy không tự xóa hay đổi deadline. Mỗi cast giữ immutable dạng, skill ID, aim/đích đã xác minh. V tăng revision dạng; client gửi intent stale bị từ chối chứ không dùng nhầm chiêu. Không nhận damage/Mana/CD do client khai.
 
-## Mốc vận hành thực tế
-1. **Fixture mặc định tắt.** Thêm YinYangProfile optional trong MagicState, default absent khi đọc save 221 cũ. Lưu selected, ID hệ canonical trước đó, form, V deadline, revision, tiến trình riêng, và bốn deadline vào PlayerArcanaStore ở cùng commit nguyên tử với Mana. Khi chọn supplemental, canonical activeSchool trống và ID cũ được giữ trong profile (không nhận nội tại hệ cũ). Khi quay về, khôi phục hệ canonical đã mở, reset Âm, giữ hồi. Chỉ một nguồn deadline; dùng record hoặc keys trong cooldowns, không ghi cả hai. Không tự thức tỉnh bằng skill fixture. Không đổi enum/canonical IDs.
-2. **C2S/S2C có quyền rõ.** ArcanaServer.toggleStance kiểm supplemental trước nhánh activeSchool trống, sau rate-limit và storage/session guard. Additive C2S cast_yin_yang gửi slot (0-based), aim, optional vị trí block và revision. Route khi supplemental selected; legacy cast không dùng khi mode này active. Pending lưu immutable commitment/world/actor và có guard chung với SpellRuntime.isCasting để các mode không chồng. Hủy/dọn với hard CC, disconnect/đổi chiều/chết/storage fail. Không đổi packet cũ.
-3. **Executor độc lập.** Tái dùng SpellRuntime.sightPoint, SkillTargets, CastHitLedger, CombatConditions và swept movement. Thuộc damage resource yin_yang_magic, không dựng SpellCast gắn một MagicSchool cũ để ghi damage/progression giả. Dùng OwnedMagicDamage và hit cap thật, hạt/âm chỉ phát theo origin/phase đã xác minh trên máy chủ. Pilot không được farm Mastery trường cũ. Fixture command cần quyền kiểm thử, không là đường thức tỉnh production.
-4. **UI và art.** PlayerSync đồng bộ yin_yang riêng với form + revision + 4 hàng skill + cooldown. Dùng lại 4 slot và đúng một V, không thêm phím riêng từng dạng. Sổ phù phép hiển thị 2 bộ và icon/biểu trưng mới, không vay Âm Thanh. Âm hình ngoặc khuyết/thấp; Dương nêm mở/hướng thẳng; đọc được silhouette không cần màu. Tàng miền tròn, Nhật Môn nón; preview không đổi số geometry.
-5. **Nghiệm thu.** Chạy fixture đủ 8 chiêu ở 1P/3P có/không particles. Test V khi windup/relog/world-change/death; Ultimate rồi V và không dùng lại trước tick hồi chung; intent stale; Mana thiếu, ngoài tầm, qua tường, ally, mob, boss, PvP. Test dirty/old save và catalog 17×4 trước/sau; đổi hệ không reset timer. Test hiệu ứng lớp cũ không còn áp khi supplemental đang dùng.
+## Bản thử vận hành trong Minecraft
 
-Scaffold chỉ có quy tắc domain và kiểm thử máy chủ thuần. Chưa có V hoạt động, damage mới, VFX, save migration hay nghiệm thu Minecraft từ scaffold này.
+Phần này là code thử Java/Fabric. Chưa đổi thuật toán thức tỉnh, bảng 17 hệ/68
+chiêu, ID cũ hoặc Mastery. Bộ Âm/Dương không xuất hiện trong hồ sơ survival
+chính và không ghi EXP vào hệ khác.
+
+1. Chạy từ gốc repo: `./product/tools/run_client.ps1 -YinYangTest -AudioBackend default`.
+   Với Gradle trực tiếp dùng `-p product runClient -ParcanaYinYangTest`.
+2. Tạo **world thường mới**, bật lệnh và dùng `/arcana_fixture yin_yang`.
+   Lệnh chỉ khi bật development fixture và cờ riêng. Từ chối ghi đè hồ sơ
+   canonical, kể cả hồ sơ fixture hệ cũ. Gọi lại lệnh không xóa hồi chiêu.
+   Hồ sơ thử mở C6, bốn ô của cả hai dạng, Mana 3.000; không phải cân bằng mở hệ.
+3. Gán ô chưa có phím trong Controls; R mặc định là ô 2, V là đổi thế, X hủy
+   ngắm. G mở sổ Âm/Dương trong hồ sơ này. Trang đang không sử dụng chỉ xem
+   mô tả; không đổi dạng từ sổ. Thanh kỹ năng giữ bốn ô cộng một nội tại.
+4. Giữ chiêu đặt vùng để xem dấu, thả để chốt. Màn Khuyết và Tàng Nguyệt
+   dùng cùng bộ dò điểm/nền với các hệ cũ; ký hiệu đỏ không gửi yêu cầu.
+   Nếu vị trí hợp lệ lúc nhận nhưng không còn hợp lệ lúc phát, hoàn phần
+   Mana đã giữ và trả lại mốc hồi của ô đó. Tia/quạt thi triển hợp lệ mà
+   không trúng vẫn tốn Mana. Di chuyển cần đứng đất, không lướt qua mép vực,
+   tường hay chunk chưa nạp. Không bypass Rooted/Grounded.
+5. Thử từng cặp ô, rồi dùng Ultimate Âm, chờ hết niệm, đổi Dương và thử
+   Ultimate trước khi hết 55 giây. Sau khi đăng nhập lại và chuyển chiều,
+   dạng và mốc hồi còn nguyên; chết trở về Âm nhưng không xóa hồi.
+   Thử đặt hộp/tường vào điểm giữa lúc niệm để kiểm hoàn dự trữ, và thử
+   đổi dạng khi đang niệm hoặc bị khống chế. Đánh mob, đồng đội và boss để
+   xác nhận mục tiêu/giới hạn; so góc nhìn 1P/F5 với âm thanh bật.
+
+Lưu dạng, revision và bốn mốc hồi cùng bản ghi Mana hiện hành; không mở
+file lưu thứ hai và không sửa schema đọc bản cũ. Không dùng các key hồi của
+17 hệ cho pilot. Đổi dạng không chuyển vị trí hoặc thay hiệu ứng đã phát;
+trường tồn tại độc lập theo cast đến lúc kết thúc, chết, thoát hoặc đổi chiều.
+Từng chiêu có icon pixel riêng; server phát hạt Minecraft theo hình thật,
+không dùng web/Canvas. Đây chưa phải bản hoàn thiện hoạt ảnh tay/nhân vật
+và chưa đo cân bằng PvP trong game.
+
+Thông số vận hành của pilot: PvP dùng hệ số 0,65; niệm bị ngắt bởi hard CC
+hoặc Âm Thanh giữ phí và hồi như đã chốt. Việc không thể đặt điểm hoặc không
+dịch chuyển được chút nào được xử lý riêng bằng hoàn dự trữ. Các thay đổi
+này chỉ áp dụng Âm/Dương, không thay luật ngắt của 17 hệ cũ.

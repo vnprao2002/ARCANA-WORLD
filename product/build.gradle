@@ -20,10 +20,12 @@ loom {
      }
      if(project.hasProperty('arcanaPresentationCapture')) vmArg '-Darcanaworld.presentationCapture=true'
      if(project.hasProperty('arcanaProgressionTest')) vmArg '-Darcanaworld.progressionPlaytest=true'
+     if(project.hasProperty('arcanaYinYangTest')) vmArg '-Darcanaworld.yinYangTest=true'
    }
    server {
      runDir 'run-server'; programArgs '--nogui'; vmArg '-Darcanaworld.developmentFixtures=true'
      if(project.hasProperty('arcanaProgressionTest')) vmArg '-Darcanaworld.progressionPlaytest=true'
+     if(project.hasProperty('arcanaYinYangTest')) vmArg '-Darcanaworld.yinYangTest=true'
    }
  }
 }
