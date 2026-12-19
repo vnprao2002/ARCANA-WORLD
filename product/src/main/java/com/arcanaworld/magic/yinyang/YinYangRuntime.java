@@ -165,7 +165,7 @@ public final class YinYangRuntime {
     }
     private static boolean eligible(Cast c,LivingEntity e){
         var p=c.player;
-        if(e==p||!e.isAlive()||e.isSpectator()||e.isInvulnerable()||e.isTeammate(p)||e.getWorld()!=c.world)return false;
+        if(e==p||!e.isAlive()||e.isSpectator()||e.isInvulnerable()||e.isTeammate(p)||e.getWorld()!=c.world||!NoncombatServiceNpc.canTarget(e))return false;
         if(e instanceof TameableEntity pet&&p.getUuid().equals(pet.getOwnerUuid()))return false;
         if(e instanceof com.arcanaworld.entities.CausticSpiderEntity spider&&spider.trainingOwner()!=null)return false;
         return !(e instanceof ServerPlayerEntity other)||p.shouldDamagePlayer(other);
@@ -183,11 +183,12 @@ public final class YinYangRuntime {
         var spec=c.plan.spec();var from=c.player.getEyePos().add(0,spec.shape()==Shape.CLEAVE?-.39:0,0);
         var to=SpellAim.blockSight(c.player,from,look,spec.range());double r=spec.width()*.5;
         var targets=c.world.getEntitiesByClass(LivingEntity.class,new Box(from,to).expand(r),e->eligible(c,e)&&c.player.canSee(e));
-        targets.stream().flatMap(e->{var b=e.getBoundingBox().expand(r);return (b.contains(from)?Optional.of(from):b.raycast(from,to))
-            .stream().map(point->Map.entry(e,point.squaredDistanceTo(from)));})
-            .min(Comparator.<Map.Entry<LivingEntity,Double>>comparingDouble(Map.Entry::getValue).thenComparing(x->x.getKey().getUuid()))
-            .ifPresent(e->{if(hit(c,e.getKey())&&spec.shape()==Shape.RAY)
-                CombatConditions.apply(e.getKey(),c.id,CombatConditions.Kind.SLOW,.20,16);});
+        SkillTargets.firstRayContact(targets,e->{
+            var bounds=e.getBoundingBox().expand(r);
+            return (bounds.contains(from)?Optional.of(from):bounds.raycast(from,to)).map(from::squaredDistanceTo);
+        },LivingEntity::getUuid)
+            .ifPresent(e->{if(hit(c,e)&&spec.shape()==Shape.RAY)
+                CombatConditions.apply(e,c.id,CombatConditions.Kind.SLOW,.20,16);});
         trail(c,from,to,spec.shape()==Shape.RAY?17:24);
     }
     private static void cone(Cast c,Vec3d f){

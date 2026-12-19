@@ -1,6 +1,7 @@
 package com.arcanaworld.magic;
 
 import com.arcanaworld.combat.BossControlTarget;
+import com.arcanaworld.combat.NoncombatServiceNpc;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.IntBinaryOperator;
@@ -140,7 +141,7 @@ public final class SpellAim {
 
     private static boolean eligible(PlayerEntity player,SpellProgram program,LivingEntity target){
         if(target==player||!target.isAlive()||target.isRemoved()||target.isSpectator()||target.getWorld()!=player.getWorld()
-            ||target.isInvulnerable()||target.isTeammate(player))return false;
+            ||target.isInvulnerable()||target.isTeammate(player)||!NoncombatServiceNpc.canTarget(target))return false;
         if(program.shape().equals("SWAP")&&(target instanceof BossControlTarget||target.hasVehicle()||target.hasPassengers()||player.hasVehicle()||player.hasPassengers()))return false;
         if(target instanceof net.minecraft.entity.passive.TameableEntity pet&&player.getUuid().equals(pet.getOwnerUuid()))return false;
         // Preview may not know all server team/PVP checks. The server always uses the combat policy, too.

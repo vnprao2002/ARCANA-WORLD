@@ -1,6 +1,7 @@
 package com.arcanaworld.combat;
 
 import java.util.*;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -56,8 +57,18 @@ public final class SkillTargets {
     private static List<LivingEntity> select(ServerWorld world,Box bounds,Vec3d center,int maximum,Predicate<LivingEntity> policy,Predicate<LivingEntity> intersects){
         if(maximum<1||maximum>16)throw new IllegalArgumentException("AoE scan limit must be1..16");
         var targets=world.getEntitiesByClass(LivingEntity.class,bounds,target->target.isAlive()&&!target.isRemoved()&&!target.isSpectator()&&policy.test(target)&&intersects.test(target));
-        targets.sort(Comparator.comparingDouble((LivingEntity target)->target.squaredDistanceTo(center)).thenComparing(LivingEntity::getUuid));
-        return List.copyOf(targets.subList(0,Math.min(maximum,targets.size())));
+        return nearest(targets,maximum,Comparator.comparingDouble((LivingEntity target)->target.squaredDistanceTo(center)).thenComparing(LivingEntity::getUuid));
+    }
+    static <T> List<T> nearest(Collection<T> targets,int maximum,Comparator<T> order){
+        return targets.stream().filter(NoncombatServiceNpc::canTarget).sorted(order).limit(maximum).toList();
+    }
+    /** Select the earliest admitted contact; distances come from the caller's terrain-clipped ray. */
+    public static <T> Optional<T> firstRayContact(Collection<T> targets,Function<T,Optional<Double>> distance,
+            Function<T,UUID> id){
+        return targets.stream().filter(NoncombatServiceNpc::canTarget)
+            .flatMap(target->distance.apply(target).stream().map(d->Map.entry(target,d)))
+            .min(Comparator.<Map.Entry<T,Double>>comparingDouble(Map.Entry::getValue).thenComparing(e->id.apply(e.getKey())))
+            .map(Map.Entry::getKey);
     }
     private static void positive(double value){if(!Double.isFinite(value)||value<=0)throw new IllegalArgumentException("Invalid volume dimension");}
     private static void finite(Vec3d value){if(value==null||!Double.isFinite(value.x)||!Double.isFinite(value.y)||!Double.isFinite(value.z))throw new IllegalArgumentException("Invalid targeting vector");}

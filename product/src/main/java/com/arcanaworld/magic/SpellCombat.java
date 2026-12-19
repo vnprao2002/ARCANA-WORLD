@@ -15,7 +15,7 @@ import net.minecraft.util.math.Vec3d;
 public final class SpellCombat {
     private SpellCombat(){}
     public static boolean valid(SpellCast c,LivingEntity target){
-        if(target==c.owner||!target.isAlive()||target.isSpectator()||target.isInvulnerable()||target.isTeammate(c.owner))return false;
+        if(target==c.owner||!target.isAlive()||target.isSpectator()||target.isInvulnerable()||target.isTeammate(c.owner)||!NoncombatServiceNpc.canTarget(target))return false;
         if(target instanceof TameableEntity pet&&c.owner.getUuid().equals(pet.getOwnerUuid()))return false;
         return !(target instanceof ServerPlayerEntity player)||c.owner.shouldDamagePlayer(player);
     }

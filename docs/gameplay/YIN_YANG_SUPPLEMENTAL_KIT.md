@@ -54,3 +54,17 @@ Thông số vận hành của pilot: PvP dùng hệ số 0,65; niệm bị ngắ
 hoặc Âm Thanh giữ phí và hồi như đã chốt. Việc không thể đặt điểm hoặc không
 dịch chuyển được chút nào được xử lý riêng bằng hoàn dự trữ. Các thay đổi
 này chỉ áp dụng Âm/Dương, không thay luật ngắt của 17 hệ cũ.
+
+### NPC dịch vụ không chiếm ô mục tiêu
+
+Quan đăng ký không phải mục tiêu chiến đấu. Nguyệt Châm bỏ qua NPC khi
+chọn thực thể đầu tiên trên đường tia; tường vẫn chặn chiêu. Tàng Nguyệt
+và Màn Khuyết không tính NPC vào giới hạn mục tiêu, gây chậm hay kéo NPC.
+Quy tắc chọn mục tiêu của 17 hệ gốc cũng bỏ qua vai trò NPC này. Đây không
+phải thay đổi va chạm, luật PvP, hay quyền tìm mục tiêu xuyên tường.
+
+Khi test trong world riêng, triệu hồi Quan Đăng Ký bằng
+`/summon arcanaworld:arcana_npc ~ ~ ~`. Trên địa hình thoáng, đặt NPC trước
+một mob rồi dùng Nguyệt Châm; mob phải nhận đòn. Chèn tường vào giữa tia
+và mob rồi thử lại: mob không được nhận đòn. Đặt Tàng Nguyệt chồng lên cả
+hai: mob hợp lệ chịu hiệu ứng, NPC giữ nguyên vị trí và vẫn mở được hội thoại.
