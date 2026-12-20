@@ -20,10 +20,10 @@ final class MetalPoisonArt {
                      Vec3d forward, Vec3d side, Vec3d d, double age, double t, double alpha, boolean low) {
         if (phase == END || alpha <= 0) return;
         switch (id) {
-            case "metal_shrapnel_needle" -> shrapnel(b,m,at,forward,side,phase,child,age,t,alpha);
-            case "metal_magnetic_grasp" -> magnetic(b,m,at,forward,side,d,phase,child,age,t,alpha,low);
+            case "metal_shrapnel_needle" -> shrapnel(b,m,at,forward,side,phase,child,age,t,alpha,low);
+            case "metal_magnetic_grasp" -> magnetic(b,m,at,forward,d,phase,child,t,alpha,low);
             case "metal_sword_storm" -> storm(b,m,at,d,phase,child,age,t,alpha,low);
-            case "metal_colossus_aegis" -> aegis(b,m,at,forward,side,d,phase,child,t,alpha,low);
+            case "metal_colossus_aegis" -> aegis(b,m,at,forward,d,phase,child,age,t,alpha,low);
             case "poison_acid_spit" -> acid(b,m,at,forward,side,d,phase,child,age,t,alpha,low);
             case "poison_miasma_veil" -> veil(b,m,at,d,phase,child,age,t,alpha,low);
             case "poison_epidemic_burst" -> epidemic(b,m,at,forward,side,d,phase,child,age,t,alpha,low);
@@ -33,143 +33,226 @@ final class MetalPoisonArt {
     }
 
     private static void shrapnel(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d side,
-                                 byte phase, boolean child, double age, double t, double a) {
+                                 byte phase, boolean child, double age, double t, double a, boolean low) {
         if (phase == IMPACT) {
-            // The spark points along the piercing line. It doesn't imply an explosion or armor failure.
+            // Confirmed contact gives a short glancing spark, not an explosion or inferred armor break.
             for (int i=-1;i<=1;i++) {
-                var tip=p.add(f.multiply(.25+.43*t)).add(side.multiply(i*(.13+.16*t))).add(0,.06*t,0);
-                beam(b,m,p.subtract(f.multiply(.17)),tip,.016,BRONZE,a*(1-t));
+                var tip=p.add(f.multiply(.16+.37*t)).add(side.multiply(i*(.08+.16*t))).add(0,.07*t,0);
+                beam(b,m,p.subtract(f.multiply(.12)),tip,.024,BRONZE,a*(1-t));
             }
             return;
         }
         if (!child && phase != TELEGRAPH) return;
-        var point=phase==TELEGRAPH?p.add(f.multiply(.37)).add(0,-.24,0):p;
-        var wing=side.multiply(Math.cos(age*.22)).add(UP.multiply(Math.sin(age*.22)*.32));
-        var tip=point.add(f.multiply(.59)); var tail=point.subtract(f.multiply(.46));
-        var l=point.add(wing.multiply(.14)); var r=point.subtract(wing.multiply(.14));
-        var ridge=point.add(0,.045,0);
-        kite(b,m,tip,l,tail,ridge,STEEL,a);
-        kite(b,m,tip,ridge,tail,r,SILVER,a);
-        beam(b,m,tip,r,.018,EDGE,a);
-        for (int i=0;i<2;i++) {
-            var tooth=point.subtract(f.multiply(.15+.17*i));
-            kite(b,m,tooth.add(wing.multiply(.13)),tooth.add(f.multiply(.105)).add(wing.multiply(.22)),
-                 tooth.subtract(f.multiply(.12)).add(wing.multiply(.10)),tooth.subtract(f.multiply(.12)).add(wing.multiply(.10)),STEEL,a*.8);
+        var point=phase==TELEGRAPH?p.add(f.multiply(.50)).add(0,-.31,0):p;
+        if(point.lengthSquared()<.32)return; // A point-blank moving child must not cross the near plane.
+        var up=f.crossProduct(side).normalize();
+        var wing=side.multiply(Math.cos(age*.34)).add(up.multiply(Math.sin(age*.34)));
+        var spine=f.crossProduct(wing).normalize();
+        var nose=point.add(f.multiply(.60));var tail=point.subtract(f.multiply(.44));
+        var shoulder=point.subtract(f.multiply(.03));
+        var left=shoulder.subtract(wing.multiply(.165));var right=shoulder.add(wing.multiply(.165));
+        var ridge=shoulder.add(spine.multiply(.074));var keel=shoulder.subtract(spine.multiply(.045));
+        kite(b,m,nose,ridge,tail,left,STEEL,a*.91);
+        kite(b,m,nose,right,tail,ridge,SILVER,a*.91);
+        kite(b,m,nose,keel,tail,right,STEEL,a*.76);
+        kite(b,m,nose,left,tail,keel,EDGE,a*.72);
+        beam(b,m,nose,ridge,.019,EDGE,a*.96);
+        if(!low){
+            // Three aft-barbed facets distinguish this needle from the swords in Vạn Kiếm.
+            for(int i=-1;i<=1;i++){
+                var root=tail.add(f.multiply(.22)).add(wing.multiply(i*.10));
+                var barb=root.subtract(f.multiply(.29)).add(wing.multiply(i*.076)).subtract(spine.multiply(.048));
+                kite(b,m,root,tail.add(f.multiply(.06)),barb,barb,i==0?BRONZE:STEEL,a*.83);
+            }
         }
-        if (child) beam(b,m,tail,tail.subtract(f.multiply(.52)),.012,BRONZE,a*.59);
+        if(child){
+            var wake=tail.subtract(f.multiply(.61));
+            if(wake.lengthSquared()>.25)beam(b,m,tail,wake,.016,SILVER,a*.57);
+        }
     }
 
-    private static void magnetic(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d side, Vec3d d,
-                                 byte phase, boolean child, double age, double t, double a, boolean low) {
-        if (phase==IMPACT) return; // A confirmed hit alone is not a confirmed bind.
-        if (child) {
-            if (d.z>0 || phase==TELEGRAPH) return;
-            double r=Math.max(.25,d.x*.60), y=-Math.max(.13,d.y*.33);
-            for (int sign : new int[]{-1,1}) {
-                var heel=p.add(0,y,0).add(side.multiply(sign*r));
-                var arm=heel.add(f.multiply(.26));
-                var clip=arm.add(side.multiply(-sign*.14)).add(0,.12,0);
-                beam(b,m,heel,arm,.048,STEEL,a);
-                beam(b,m,arm,clip,.043,SILVER,a);
+    private static void magnetic(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d d,
+                                 byte phase, boolean child, double t, double a, boolean low) {
+        if(phase==IMPACT)return; // A damage receipt alone is not a confirmed ROOTED receipt.
+        var flat=flat(f);var across=flat.crossProduct(UP);
+        if(child){
+            if(d.z!=0||phase==TELEGRAPH||p.lengthSquared()<.85)return;
+            double r=Math.clamp(d.x*.61,.25,.90), y=-Math.max(.13,d.y*.37);
+            for(int sign=-1;sign<=1;sign+=2){
+                var heel=p.add(0,y,0).add(across.multiply(sign*r));
+                var jaw=heel.add(flat.multiply(.29)).add(0,.10,0);
+                var hook=jaw.add(across.multiply(-sign*.19)).add(0,.12,0);
+                var lip=heel.add(flat.multiply(.12)).add(0,.16,0);
+                kite(b,m,heel,jaw,hook,lip,STEEL,a*.87);
+                beam(b,m,jaw,hook,.031,SILVER,a*.90);
+                if(!low)beam(b,m,heel,lip,.024,BRONZE,a*.78);
             }
             return;
         }
-        double half=Math.toRadians(d.x>=20?d.x:60)*.5;
-        double range=d.z>0?d.z:10;
-        int lines=low?3:5, divisions=low?6:11;
+        if(d.z<=0||d.x<=0)return;
+        double half=Math.toRadians(d.x)*.5;
         double y=-Math.max(.35,Math.min(.83,d.y*.28));
-        for(int i=0;i<lines;i++){
-            double bend=half*(i*2.0/(lines-1)-1);
-            Vec3d prev=null;
-            for(int j=0;j<=divisions;j++){
-                double u=.11+.89*j/divisions;
-                double ang=bend*Math.pow(u,1.25);
-                var point=p.add(f.multiply(range*u*Math.cos(ang))).add(side.multiply(range*u*Math.sin(ang)))
-                    .add(0,y+(phase==TELEGRAPH?.06:.29)*Math.sin(u*Math.PI),0);
-                if(prev!=null){
-                    double pulse=phase==TELEGRAPH?.36:.48+.33*Math.sin(u*12+age*.87+i*.57);
-                    beam(b,m,prev,point,.028,i==lines/2?BRONZE:SILVER,a*pulse);
-                    if(!low&&phase==RELEASE&&j%3==0)beam(b,m,point,point.subtract(f.multiply(.14)).add(0,.09,0),.039,STEEL,a*.72);
-                }
-                prev=point;
+        if(phase==TELEGRAPH){
+            // A thin compass fan describes the cone without showing a successful pull or bind.
+            for(int i=-2;i<=2;i++){
+                double angle=half*i*.48;
+                var edge=sector(p,flat,across,angle,d.z*.987,y);
+                var inside=sector(p,flat,across,angle,d.z*(i==0?.86:.91),y);
+                beam(b,m,inside,edge,.028,i==0?BRONZE:STEEL,a*.79);
+            }
+            return;
+        }
+        // Broken dogleg flux lanes with steel fragments pulled toward the caster, not toward a mock target.
+        int lanes=low?3:5;
+        for(int i=0;i<lanes;i++){
+            double angle=half*(i*2.0/(lanes-1)-1)*.91;
+            for(int j=0;j<(low?2:4);j++){
+                double u=1-(.22+t*1.34+j*.229+i*.063)%1;
+                double r=d.z*(.14+u*.81);
+                var at=sector(p,flat,across,angle*(.72+u*.28),r,y+.11+.26*u);
+                var next=sector(p,flat,across,angle*(.70+u*.26),r*.89,y+.14+.17*u);
+                if(next.lengthSquared()<.80||at.lengthSquared()<.80)continue;
+                var hook=next.add(across.multiply(i<lanes/2?.11:-.11)).add(0,.09,0);
+                double brightness=(.49+.40*(1-u))*Math.min(1,(1-t)*5);
+                beam(b,m,at,next,.035,STEEL,a*brightness);
+                kite(b,m,at.lerp(next,.56),next,hook,hook.add(0,.067,0),i==lanes/2?BRONZE:SILVER,a*brightness);
             }
         }
     }
 
     private static void storm(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d d, byte phase, boolean child,
                               double age, double t, double a, boolean low) {
-        if (phase==IMPACT) return;
-        double r=Math.max(.7,d.x*.5);
-        if (child) {
-            if(phase!=RELEASE || d.y>0)return;
-            for(int i=0;i<(low?3:6);i++){
-                double theta=i*TAU/(low?3:6);
-                var start=ring(p,theta,r*(.66+.24*t),.07);
-                var last=ring(p,theta+.27,r*(.70+.27*t),.26);
-                beam(b,m,start,last,.044,EDGE,a*(1-t));
+        if(phase==IMPACT||d.x<=0)return;
+        double r=d.x*.5;
+        if(child){
+            if(phase!=RELEASE||d.y!=0)return;
+            // Only the server's true scheduled blade-storm pulse goes through here.
+            int cuts=low?4:8;
+            for(int i=0;i<cuts;i++){
+                double theta=i*TAU/cuts+.15, reach=r*(.55+.32*t);
+                var guard=ring(p,theta-.15,reach,.12);
+                var tip=ring(p,theta+.20,reach,.40);
+                if(tip.lengthSquared()<.65||guard.lengthSquared()<.65)continue;
+                var bend=ring(p,theta+.065,reach*.93,.08);
+                kite(b,m,guard,bend,tip,ring(p,theta+.095,reach*.98,.27),SILVER,a*(1-t)*.79);
+                if(!low)beam(b,m,bend,tip,.023,BRONZE,a*(1-t)*.82);
             }
             return;
         }
         if(phase==TELEGRAPH){
-            for(int i=0;i<4;i++){
-                double ang=i*TAU/4;
-                beam(b,m,ring(p,ang,r,.06),ring(p,ang+.12,r*.89,.08),.031,STEEL,a*.72);
+            for(int i=0;i<6;i++){
+                double ang=i*TAU/6;
+                beam(b,m,ring(p,ang-.03,r*.985,.08),ring(p,ang+.08,r*.985,.08),.029,STEEL,a*.75);
             }
             return;
         }
-        int blades=low?5:9;
-        double descent=Math.min(1,(1-t)*8);
+        int blades=low?4:8;
         for(int i=0;i<blades;i++){
-            double ang=i*TAU/blades+age*.136;
-            double y=.30+(.4+.70*Math.sin(ang))*descent;
-            var mid=ring(p,ang,r*.83,y);
-            var tangent=new Vec3d(-Math.sin(ang),0,Math.cos(ang));
-            var across=new Vec3d(Math.cos(ang),0,Math.sin(ang));
-            var top=mid.add(tangent.multiply(i%3==1?.75:.55)).add(0,.34*descent,0);
-            var tail=mid.subtract(tangent.multiply(i%3==2?.57:.40)).add(0,-.18,0);
-            var edge=mid.add(across.multiply(i%3==0?.19:.13));
-            kite(b,m,tail,mid.subtract(across.multiply(.09)),top,edge,STEEL,a);
-            beam(b,m,top,edge,.028,SILVER,a*.94);
-            beam(b,m,tail.subtract(across.multiply(.17)),tail.add(across.multiply(.19)),.026,BRONZE,a);
-            if(!low)beam(b,m,mid,ring(p,ang-.23,r*.81,y-.09),.023,EDGE,a*.39);
+            double theta=i*TAU/blades+age*.16;
+            double launch=smooth((age-i%3*.9)/5);
+            double fade=Math.min(1,(1-t)*6);
+            double sweep=.34*Math.sin(age*.27+i*1.3);
+            var at=ring(p,theta,r*(.77+.072*Math.cos(age*.18+i)),.48+sweep+(1-launch)*.63);
+            if(at.lengthSquared()<1.4)continue;
+            var tangent=new Vec3d(-Math.sin(theta),0,Math.cos(theta));
+            var across=new Vec3d(Math.cos(theta),0,Math.sin(theta));
+            var axis=tangent.add(0,.54*Math.cos(theta+age*.09),0).normalize();
+            double life=a*launch*fade;
+            var guard=at.subtract(axis.multiply(.27));
+            var point=at.add(axis.multiply(Math.min(.80,r*.21)));
+            var handle=guard.subtract(axis.multiply(.24));
+            var l=at.subtract(across.multiply(.126));var right=at.add(across.multiply(.126));
+            var fuller=at.add(0,.061,0);
+            kite(b,m,guard,l,point,fuller,STEEL,life*.94);
+            kite(b,m,guard,fuller,point,right,SILVER,life*.89);
+            beam(b,m,guard.subtract(across.multiply(.19)),guard.add(across.multiply(.19)),.035,BRONZE,life);
+            beam(b,m,guard,handle,.027,STEEL,life);
+            if(!low)beam(b,m,point,fuller,.016,EDGE,life*.82);
         }
     }
 
-    private static void aegis(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d side, Vec3d d, byte phase,
-                              boolean child, double t, double a, boolean low) {
-        if(phase==IMPACT)return;
+    private static void aegis(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d d, byte phase,
+                              boolean child, double age, double t, double a, boolean low) {
+        if(phase==IMPACT)return; // Never animate a block or armor strike from a damage-only receipt.
         if(child){
-            if(d.z>0||phase==TELEGRAPH)return;
-            double radius=Math.max(.47,d.x*.71),h=Math.max(.29,d.y*.39);
-            for(int i=-1;i<=1;i++){
-                var center=p.add(f.multiply(.27-.14*Math.abs(i))).add(side.multiply(i*radius*.73));
-                var upL=center.add(side.multiply(-.15)).add(0,h,0);
-                var upR=center.add(side.multiply(.15)).add(0,h,0);
-                var down=center.add(0,-h*.83,0);
-                var edge=center.add(f.multiply(.16));
-                kite(b,m,upL,upR,down,edge,STEEL,a*.43);
-                beam(b,m,upL,upR,.030,BRONZE,a*.81);
-                beam(b,m,upR,down,.021,SILVER,a*.65);
+            if(d.z!=0||phase==TELEGRAPH||d.x<=0||d.y<=0||p.lengthSquared()<1.55)return;
+            // The child is a verified, tracked shield buff with a center but no facing. Four discrete
+            // world-axis facets leave gaps, carry no block angle and never rise above the bearer's neck.
+            double width=Math.clamp(d.x,.38,1.15),height=Math.clamp(d.y,.65,2.7);
+            for(int i=0;i<4;i++){
+                double theta=TAU*(.125+i*.25);
+                double lock=smooth((age-2*(i%2)-(i>=2?3:0))/5);
+                if(lock<=0)continue;
+                var normal=new Vec3d(Math.cos(theta),0,Math.sin(theta));
+                var tangent=normal.crossProduct(UP);
+                double radius=width*(.76+(1-lock)*.66);
+                double y=height*(i%2==0?.13:-.065);
+                var at=p.add(normal.multiply(radius)).add(0,y+(1-lock)*height*.13,0);
+                if(at.lengthSquared()<.66)continue;
+                shellPlate(b,m,at,normal,tangent,width*(i%2==0?.34:.31),height*(i%2==0?.137:.113),
+                    a*lock,low);
+                if(!low&&i%2==0&&lock>.42){
+                    var lower=at.add(0,-height*.275,0).subtract(normal.multiply(width*.055));
+                    shellPlate(b,m,lower,normal,tangent,width*.25,height*.072,a*lock*.80,true);
+                }
             }
             return;
         }
-        double half=Math.toRadians(d.x>=20?d.x:43.6028189727)*.5;
-        double range=d.z>0?d.z:10;
-        int stone=low?6:10;
-        for(int i=0;i<stone;i++){
-            double u=i/(double)stone,v=(i+.80)/stone;
-            double ang=(u*2-1)*half, next=(v*2-1)*half;
-            double r=phase==TELEGRAPH?range:range*(.25+.75*Math.min(1,2.2*t));
-            var q=sector(p,f,side,ang,r,-.68);
-            var s=sector(p,f,side,next,r,-.68);
-            if(phase==TELEGRAPH)beam(b,m,q,s,.046,BRONZE,a*.65);
-            else {
-                var front=q.add(0,.36+Math.sin(t*Math.PI)*.65,0);
-                var lip=s.add(0,.33+Math.sin(t*Math.PI)*.57,0);
-                kite(b,m,q,front,lip,s,STEEL,a*.41);
-                beam(b,m,front,lip,.049,SILVER,a*(1-.68*t));
+        if(d.z<=0||d.x<=0)return;
+        // Gameplay selects a horizontal SELF_CONE. These low metal strokes mark it, never imply cover.
+        var flat=flat(f);var across=flat.crossProduct(UP);
+        double half=Math.toRadians(d.x)*.5;
+        int count=low?5:9;
+        for(int i=0;i<count;i++){
+            double u=(i+.14)/count,v=(i+.86)/count;
+            double angle=(u*2-1)*half,next=(v*2-1)*half;
+            double radius=d.z*.987*(phase==TELEGRAPH?1:.32+.68*smooth(t*2.65-i%3*.085));
+            var left=sector(p,flat,across,angle,radius,-.74);
+            var right=sector(p,flat,across,next,radius,-.74);
+            if(Math.min(left.lengthSquared(),right.lengthSquared())<1.2)continue;
+            if(phase==TELEGRAPH){
+                beam(b,m,left,right,.031,BRONZE,a*.74);
+            }else{
+                var inside=sector(p,flat,across,angle+.019,radius*.91,-.64+.14*Math.sin(t*Math.PI));
+                var lip=sector(p,flat,across,next-.019,radius*.92,-.65+.14*Math.sin(t*Math.PI));
+                kite(b,m,left,inside,lip,right,STEEL,a*(1-t)*.76);
+                beam(b,m,inside,lip,.050,SILVER,a*(1-t)*.88);
             }
         }
+    }
+
+    private static void shellPlate(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d out,Vec3d side,double w,double h,
+                                   double a,boolean low){
+        // Square shoulders, stepped lower corners and a protruding folded ridge, not glass triangles.
+        var tl=platePoint(at,out,side,-w,h*.62,0);
+        var tr=platePoint(at,out,side,w,h*.62,0);
+        var bl=platePoint(at,out,side,-w*.67,-h*.67,0);
+        var br=platePoint(at,out,side,w*.67,-h*.67,0);
+        var crest=platePoint(at,out,side,0,h,w*.35);
+        var keel=platePoint(at,out,side,0,-h*.90,w*.26);
+        kite(b,m,tl,crest,keel,bl,STEEL,a*.88);
+        kite(b,m,crest,tr,br,keel,SILVER,a*.79);
+        beam(b,m,tl,crest,.027,BRONZE,a*.91);
+        beam(b,m,crest,tr,.027,BRONZE,a*.91);
+        if(!low){
+            kite(b,m,bl,keel,br,platePoint(at,out,side,0,-h*.84,-w*.16),STEEL,a*.77);
+            var rivet=crest.lerp(keel,.32);
+            beam(b,m,rivet,rivet.add(0,-h*.22,0),.026,EDGE,a*.86);
+        }
+    }
+
+    private static Vec3d platePoint(Vec3d p,Vec3d out,Vec3d side,double x,double y,double depth){
+        return p.add(side.multiply(x)).add(out.multiply(depth)).add(0,y,0);
+    }
+
+    private static Vec3d flat(Vec3d f){
+        var v=new Vec3d(f.x,0,f.z).normalize();
+        return v.lengthSquared()==0?new Vec3d(0,0,1):v;
+    }
+
+    private static double smooth(double x){
+        double u=Math.clamp(x,0,1);
+        return u*u*(3-2*u);
     }
 
     private static void acid(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d side, Vec3d d, byte phase,
