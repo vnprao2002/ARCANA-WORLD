@@ -15,7 +15,7 @@ class CultivationOreSourcesTest {
     private static final String DATA="/data/arcanaworld/";
     private static final String MIX="/data/minecraft/tags/block/";
     private static final String ASSETS="/assets/arcanaworld/";
-    private static final List<String> ORES=List.of("aquamarine_ore","deepslate_aquamarine_ore","verdant_ore","deepslate_verdant_ore");
+    private static final List<String> ORES=List.of("aquamarine_ore","deepslate_aquamarine_ore","verdant_ore","deepslate_verdant_ore","ember_ore","deepslate_ember_ore");
 
     private JsonObject json(String path) throws IOException {
         try(var in=getClass().getResourceAsStream(path)){
@@ -87,6 +87,36 @@ class CultivationOreSourcesTest {
         }
     }
 
+    @Test void emberUsesSeparateDeepAndExposedVeins() throws IOException {
+        int[][] cases={{7,6,-64,-16},{5,10,-16,40}};
+        var ids=List.of("ore_ember_deep","ore_ember_barrens_exposed");
+        for(int i=0;i<ids.size();i++){
+            String id=ids.get(i);
+            var def=json(DATA+"worldgen/configured_feature/"+id+".json").getAsJsonObject("config");
+            assertEquals(cases[i][0],def.get("size").getAsInt());
+            var targets=def.getAsJsonArray("targets");
+            assertEquals(ARCANA+"ember_ore",targets.get(0).getAsJsonObject().getAsJsonObject("state").get("Name").getAsString());
+            assertEquals(ARCANA+"deepslate_ember_ore",targets.get(1).getAsJsonObject().getAsJsonObject("state").get("Name").getAsString());
+            var placed=json(DATA+"worldgen/placed_feature/"+id+".json");
+            assertEquals(ARCANA+id,placed.get("feature").getAsString());
+            var policies=placed.getAsJsonArray("placement");
+            assertEquals(cases[i][1],policies.get(0).getAsJsonObject().get("count").getAsInt());
+            var height=policies.get(2).getAsJsonObject().getAsJsonObject("height");
+            assertEquals(cases[i][2],height.getAsJsonObject("min_inclusive").get("absolute").getAsInt());
+            assertEquals(cases[i][3],height.getAsJsonObject("max_inclusive").get("absolute").getAsInt());
+        }
+        assertEquals(List.of("#minecraft:is_overworld"),tag(DATA+"tags/worldgen/biome/ore_ember_deep.json"));
+        var optional=json(DATA+"tags/worldgen/biome/ore_ember_barrens_exposed.json")
+            .getAsJsonArray("values").get(0).getAsJsonObject();
+        assertEquals(ARCANA+"ashen_ember_barrens",optional.get("id").getAsString());
+        assertFalse(optional.get("required").getAsBoolean());
+        try(var texture=getClass().getResourceAsStream(ASSETS+"textures/item/raw_ember.png")){
+            assertNotNull(texture);
+            var image=ImageIO.read(texture);
+            assertEquals(16,image.getWidth());assertEquals(16,image.getHeight());
+        }
+    }
+
     @Test void naturalHabitatUsesTheDocumentedVanillaBiomesAndOptionalCustomMarsh() throws IOException {
         assertEquals(List.of("minecraft:jungle","minecraft:sparse_jungle","minecraft:bamboo_jungle",
             "minecraft:swamp","minecraft:mangrove_swamp",ARCANA+"verdant_spore_marsh"),
@@ -113,7 +143,7 @@ class CultivationOreSourcesTest {
         }
     }
 
-    @Test void oreModelsAndNativeTexturesResolveToAllFourCanonicalBlocks() throws IOException {
+    @Test void oreModelsAndNativeTexturesResolveToAllCanonicalBlocks() throws IOException {
         for(var ore:ORES){
             var block=json(ASSETS+"blockstates/"+ore+".json").getAsJsonObject("variants").getAsJsonObject("");
             assertEquals(ARCANA+"block/"+ore,block.get("model").getAsString());

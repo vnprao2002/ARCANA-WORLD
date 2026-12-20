@@ -1,7 +1,24 @@
 # Lộ trình mở máy Magitech và rèn trang bị
 
-Tài liệu quyết định thiết kế cho các bước **chưa triển khai**. Không phải danh
-sách công thức có thể sử dụng trong bản survival hiện tại.
+Tài liệu phân biệt nguyên liệu đã có trong bản thử với dịch vụ và máy
+**chưa triển khai**. Không phải danh sách công thức đã dùng được trong Survival.
+
+## Đã nối nguồn Hỏa Tinh trong bản thử
+
+`ember_ore` và `deepslate_ember_ore` cho `raw_ember` với cuốc sắt trở lên.
+Silk Touch giữ khối; Fortune áp dụng công thức quặng vanilla. Quặng phát
+sáng mức 7, có hạt dung nham nhẹ khi đào và có texture pixel riêng.
+Mạch sâu dùng biome Overworld, Y −64…−16 (6 lần thử/chunk, cỡ mạch 7).
+Mạch lộ thiên Y −16…40 (10 lần thử/chunk, cỡ 5) chỉ gắn với
+`arcanaworld:ashen_ember_barrens` nếu biome này được đăng ký; bản thử không
+tự tạo biome và không rải mạch đó vào biome vanilla.
+Các con số là tham số sinh mạch, không phải số mạch tìm được hay tỷ lệ
+đã đo so với kim cương. Chỉ sinh trong chunk mới.
+
+Trong world thử mới, đào hai loại bằng cuốc đá và sắt; so rơi đồ với Silk
+Touch/Fortune. `/place feature arcanaworld:ore_ember_deep` chỉ kiểm cấu hình
+feature, không chứng minh phân bố tự nhiên. Chưa có đường luyện
+`flame_forged_ingot` hoặc rèn thương trong bản này.
 
 ## Vòng phụ thuộc phải tháo trước khi phát hành
 
@@ -61,3 +78,18 @@ bằng cách đưa thành phẩm T3 vào crafting table hoặc loot ngẫu nhiê
   hưởng với một hệ khác; không grant Mastery chỉ vì trang bị được kích hoạt.
 
 Vòng quặng và tu luyện đầu game không phụ thuộc vào dịch vụ/máy nói trên.
+
+## Món nghiệm thu đầu tiên: Thương Dẫn Ma Chiến Thuật
+
+Dùng ID hiện có `arcanaworld:arcana_spear`, đầu vào File 05 #195 là
+**2 `flame_forged_ingot` + 2 gậy**, trên tuyến rèn Magitech; không dùng
+recipe bàn chế tạo hay miễn vật liệu. Công đoạn thợ gia công phôi phải
+tiêu đúng đầu vào của #023, chốt phí và số lượng đầu ra trước khi thử.
+Thương nhận được là đồ sở hữu bình thường, có hao độ bền và không có dấu
+cho mượn. Kết thúc nhiệm vụ không được thu hồi thương đó.
+
+Khi thử Anti-Charge, giữ khoảng 3 block, so đòn thường với cú vồ thật
+nhắm đúng người cầm thương; dùng cùng hồi đòn và loại trừ chí mạng.
+Hệ số trước giáp: **1,00× thường, 1,25× chống lao**. Dưới 1,8 block là
+**0,80× thường, 1,00× chống lao**. So HP sau giáp không đảm bảo ra đúng 25%.
+Kiểm thêm cú vồ nhắm người khác không kích hoạt cộng hưởng.

@@ -25,13 +25,15 @@ public final class ProductItems {
                     Identifier.of("arcanaworld", "spear_reach"), 1.5, EntityAttributeModifier.Operation.ADD_VALUE),
                     AttributeModifierSlot.MAINHAND)
                 .build()));
+    public static final Item RAW_EMBER = new Item(new Item.Settings());
     public static final Item RAW_VERDANT = new Item(new Item.Settings());
     public static final Item CAUSTIC_MUSHROOM_EXTRACT = new Item(new Item.Settings());
     public static void register() {
         Registry.register(Registries.ITEM, Identifier.of("arcanaworld", "arcana_spear"), SPEAR);
+        Registry.register(Registries.ITEM, Identifier.of("arcanaworld", "raw_ember"), RAW_EMBER);
         Registry.register(Registries.ITEM, Identifier.of("arcanaworld", "raw_verdant"), RAW_VERDANT);
         Registry.register(Registries.ITEM, Identifier.of("arcanaworld", "caustic_mushroom_extract"), CAUSTIC_MUSHROOM_EXTRACT);
         ItemGroupEvents.modifyEntriesEvent(RegistryKey.of(RegistryKeys.ITEM_GROUP,Identifier.ofVanilla("combat"))).register(entries -> entries.add(SPEAR));
-        ItemGroupEvents.modifyEntriesEvent(RegistryKey.of(RegistryKeys.ITEM_GROUP,Identifier.ofVanilla("ingredients"))).register(entries -> {entries.add(RAW_VERDANT);entries.add(CAUSTIC_MUSHROOM_EXTRACT);});
+        ItemGroupEvents.modifyEntriesEvent(RegistryKey.of(RegistryKeys.ITEM_GROUP,Identifier.ofVanilla("ingredients"))).register(entries -> {entries.add(RAW_EMBER);entries.add(RAW_VERDANT);entries.add(CAUSTIC_MUSHROOM_EXTRACT);});
     }
 }

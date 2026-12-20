@@ -416,5 +416,8 @@
   "progression.arcanaworld.nature.claim_plant": "Give 25 EXP to Plant",
   "progression.arcanaworld.nature.claim_poison": "Give 25 EXP to Poison",
   "progression.arcanaworld.nature.claimed": "Received 25 Elemental EXP.",
-  "progression.arcanaworld.nature.unavailable": "This reward cannot be claimed."
+  "progression.arcanaworld.nature.unavailable": "This reward cannot be claimed.",
+  "block.arcanaworld.ember_ore": "Ember Ore",
+  "block.arcanaworld.deepslate_ember_ore": "Deepslate Ember Ore",
+  "item.arcanaworld.raw_ember": "Raw Ember Shard"
 }

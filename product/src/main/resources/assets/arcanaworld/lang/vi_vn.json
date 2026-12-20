@@ -416,5 +416,8 @@
   "progression.arcanaworld.nature.claim_plant": "Nhận 25 EXP cho Mộc",
   "progression.arcanaworld.nature.claim_poison": "Nhận 25 EXP cho Độc",
   "progression.arcanaworld.nature.claimed": "Đã nhận 25 EXP Nguyên Tố.",
-  "progression.arcanaworld.nature.unavailable": "Không thể nhận biên nhận này."
+  "progression.arcanaworld.nature.unavailable": "Không thể nhận biên nhận này.",
+  "block.arcanaworld.ember_ore": "Hỏa Tinh Quặng",
+  "block.arcanaworld.deepslate_ember_ore": "Hỏa Tinh Quặng Đá Phiến Sâu",
+  "item.arcanaworld.raw_ember": "Mảnh Hỏa Thạch Thô"
 }
