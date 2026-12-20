@@ -57,6 +57,7 @@ class CultivationLoopTest {
         var state=PlayerArcana.unregistered().awaken(List.of(MagicSchool.ICE,MagicSchool.POISON));
         var old=new Gson().toJsonTree(state).getAsJsonObject();
         old.remove("coreExperienceMilli");
+        old.remove("meditationTicks");
         var envelope=new JsonObject();
         envelope.addProperty("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
             .digest(old.toString().getBytes(StandardCharsets.UTF_8))));

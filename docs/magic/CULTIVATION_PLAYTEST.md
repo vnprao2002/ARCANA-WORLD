@@ -14,7 +14,7 @@ Hoặc từ `product/`: `.\gradlew.bat runClient -ParcanaProgressionTest`. Khi t
 
 1. Gặp **NPC đăng ký** gần spawn và bấm **Thức tỉnh**. Nhận từ 1 đến 5 hệ bậc 1, bắt đầu ở Linh Hải C1; không có đặc cách Hỏa. Bấm lại hoặc relog không bốc lại.
 2. Hạ quái để tích **20 EXP Lõi** mỗi lần hợp lệ. Cast trúng quái gây mất máu để tích **20 EXP Nguyên tố**, tính tối đa một lần/cast. Không tính PvP, dummy, quái của buổi huấn luyện dev hoặc các tick DoT lặp lại. Mastery vẫn là thanh riêng.
-3. Chuột phải lên **bồ đoàn gần NPC** để thiền, ở ngoài giao tranh. Mỗi 30 giây được 20 EXP Lõi trong 5 phút đầu, sau đó còn 10 EXP đến hết phút 10, rồi ngừng cộng EXP. Di chuyển, nhận hoặc gây sát thương, bấm cast, mở container, đổi chiều hoặc rời game sẽ ngắt. Bồ đoàn tăng hồi Mana ngoài giao tranh trong thời gian hợp lệ. Bản thử chưa có animation ngồi riêng hay combo nhang/Mastery. Nhang có thể tăng hiệu quả thiền theo [hướng dẫn craft](../progression/CULTIVATION_CRAFTING.md), không tăng Mastery.
+3. Chuột phải lên **bồ đoàn gần NPC** để thiền, ở ngoài giao tranh. Mỗi 30 giây được 20 EXP Lõi trong 5 phút thiền tích lũy đầu, sau đó còn 10 EXP đến hết phút 10, rồi ngừng cộng EXP. Đứng dậy, đổi bồ đoàn, chết, đổi chiều hoặc đăng nhập lại không đặt lại mốc. Để hồi lượt, rời bồ đoàn rồi trực tiếp hạ một quái thù địch hợp lệ trong Survival. PvP, dummy, quái huấn luyện và DoT định kỳ không làm mới lượt. Hạ quái hợp lệ vẫn làm mới lượt ngay cả khi EXP Lõi đã đầy. Di chuyển, nhận hoặc gây sát thương, bấm cast, mở container, đổi chiều hoặc rời game sẽ ngắt. Bồ đoàn tăng hồi Mana ngoài giao tranh trong thời gian hợp lệ. Bản thử chưa có animation ngồi riêng hay combo nhang/Mastery. Nhang có thể tăng hiệu quả thiền theo [hướng dẫn craft](../progression/CULTIVATION_CRAFTING.md), không tăng Mastery.
 4. Khi đủ **1.000 EXP Lõi**, dùng **Đột phá C2** ở NPC. NPC dùng đan Khai Mạch ngay tại chỗ cho lần C1→C2; không cấp item rời để tích kho. Nếu đã có đan trong túi chính, nút C2 ở Tu luyện cũng có thể tiêu đúng một viên.
 5. Với hệ đang chọn đã đủ EXP Bậc 1, mở **J → Tu luyện → Đột phá → Nguyên tố**, dùng **1 mảnh thạch anh tím** trong túi chính để lên Bậc 2. Chuẩn một hệ là 800 EXP; bảng gánh nặng tạm dùng 1 / 1,5 / 2 / 2,5 / 3 cho 1–5 hệ. Đây là bảng test đề xuất trong quyết định, không chốt cân bằng phát hành.
 6. Sau khi đạt **cả C2 lẫn Bậc 2**, ô 2 mới mở. Hãy thử hai thứ tự nâng khác nhau, thoát/vào lại và so sánh Mana, EXP, Mastery và lựa chọn hệ. Không dùng debug fixture để xác nhận ổn định save.
@@ -44,3 +44,10 @@ Tham chiếu: [File 02](../integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.m
 
 - Hồ sơ mới C1/B1 chỉ có ô 1: **gán phím ô 1 trong vanilla Controls** trước khi thử, vì R là ô 2. Xác nhận một lần đánh giảm HP quái cho +20 Elemental EXP, và một lần giết hợp lệ cho +20 Core EXP. Chỉ sau đó tiếp tục thử vòng EXP. Dùng world địa hình thường có geode; đừng dùng world superflat của capture.
 - Vòng đào quặng, craft bồ đoàn và thắp nhang: [thu thập](../progression/CULTIVATION_ACQUISITION.md) và [chế tạo](../progression/CULTIVATION_CRAFTING.md).
+
+
+## Thử giới hạn thiền
+
+- Thiền 4 phút 50 giây rồi đứng lên/đổi bồ đoàn: phải chỉ còn 10 giây ở mức đầy. Đến đủ 5 phút, các nhịp EXP sau chỉ còn +10; đủ 10 phút thì tổng tối đa trước trần tiến trình là 300 EXP Lõi và hồi Mana trở về nền, dù nhang còn cháy.
+- Relog hoặc tắt/mở server đúng cách giữa hai mức: không tính thời gian offline, phải tự ngồi lại và giữ đúng số tick đã dùng. Bộ đếm lưu cùng EXP trong hồ sơ schema 221, không thêm file; hồ sơ cũ chưa có bộ đếm bắt đầu từ 0. Khi dừng đột ngột, phần lẻ chưa lưu có thể lùi dưới một giây theo nhịp lưu sẵn; nhịp cộng EXP ghi cùng bộ đếm.
+- Rời bồ đoàn, trực tiếp hạ quái đủ điều kiện, đợi hết giao tranh rồi ngồi lại: lượt mới bắt đầu ở mức đầy. Đánh hụt, chỉ đi vài bước hoặc gọi lại phiên không làm mới.

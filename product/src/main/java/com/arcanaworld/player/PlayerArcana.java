@@ -2,6 +2,7 @@ package com.arcanaworld.player;
 
 import com.arcanaworld.progression.MasteryAwards;
 import com.arcanaworld.progression.CultivationRules;
+import com.arcanaworld.progression.CultivationAuraRules;
 import com.arcanaworld.magic.MagicSchool;
 import com.arcanaworld.progression.SchoolMastery;
 import java.util.*;
@@ -10,12 +11,17 @@ import java.util.*;
 public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         Map<String, School> schools, String activeSchool, double mana, Map<String, Long> cooldowns,
         long lastCombatTick, long regenBlockedUntil, Map<java.util.UUID,String> natureReceipts,
-        com.arcanaworld.training.TrainingProgress training,MagicState magic,long coreExperienceMilli) {
+        com.arcanaworld.training.TrainingProgress training,MagicState magic,long coreExperienceMilli,int meditationTicks) {
     /** Existing callers and schema 221 snapshots without the new field start with zero Core EXP. */
     public PlayerArcana(int schema_version,boolean fixture,int coreRealm,Map<String,School> schools,String activeSchool,
             double mana,Map<String,Long> cooldowns,long lastCombatTick,long regenBlockedUntil,Map<UUID,String> natureReceipts,
             com.arcanaworld.training.TrainingProgress training,MagicState magic){
-        this(schema_version,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,magic,0);
+        this(schema_version,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,magic,0,0);
+    }
+    public PlayerArcana(int schema_version,boolean fixture,int coreRealm,Map<String,School> schools,String activeSchool,
+            double mana,Map<String,Long> cooldowns,long lastCombatTick,long regenBlockedUntil,Map<UUID,String> natureReceipts,
+            com.arcanaworld.training.TrainingProgress training,MagicState magic,long coreExperienceMilli){
+        this(schema_version,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,magic,coreExperienceMilli,0);
     }
     public record School(int elementalRealm, long elementalExperienceMilli, MasteryAwards.Snapshot mastery) {
         public School {
@@ -34,7 +40,8 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         for(String assigned:natureReceipts.values())
             if(!assigned.isEmpty() && !assigned.equals("arcanaworld:poison") && !assigned.equals("arcanaworld:plant"))
                 throw new IllegalArgumentException("Nature receipt assigned to a non-nature school");
-        if (schema_version != 221 || coreExperienceMilli < 0 || coreRealm < 1 || coreRealm > 6 || schools.size() > 5
+        if (schema_version != 221 || coreExperienceMilli < 0 || meditationTicks<0 || meditationTicks>CultivationAuraRules.END_BONUS_TICKS
+                || coreRealm < 1 || coreRealm > 6 || schools.size() > 5
                 || activeSchool == null || (!activeSchool.isEmpty() && !schools.containsKey(activeSchool))
                 || !Double.isFinite(mana) || mana < 0 || mana > maximumMana(coreRealm) || regenBlockedUntil < 0)
             throw new IllegalArgumentException("Invalid player arcana state");
@@ -69,13 +76,13 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         return (combat ? new double[]{.5,1,1.8,2.8,4,6} : new double[]{1.5,2.5,4,6.5,10,15})[coreRealm-1] / 20;
     }
     public PlayerArcana with(double nextMana, Map<String, Long> cds, Map<String, School> progress, long combat, long delay) {
-        return new PlayerArcana(221, fixture, coreRealm, progress, activeSchool, nextMana, cds, combat, delay, natureReceipts,training,magic,coreExperienceMilli);
+        return new PlayerArcana(221, fixture, coreRealm, progress, activeSchool, nextMana, cds, combat, delay, natureReceipts,training,magic,coreExperienceMilli,meditationTicks);
     }
     /** Exactly25 nature EXP; this is never Fire EXP or Mastery EXP. Empty school means durable pending. */
     public PlayerArcana receiveNature(java.util.UUID operation) {
         if(natureReceipts.containsKey(operation))return this;
         var receipts=new java.util.HashMap<>(natureReceipts);receipts.put(operation,"");
-        var pending=new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,receipts,training,magic,coreExperienceMilli);
+        var pending=new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,receipts,training,magic,coreExperienceMilli,meditationTicks);
         boolean poison=schools.containsKey("arcanaworld:poison"),plant=schools.containsKey("arcanaworld:plant");
         return poison!=plant?pending.redeemNature(operation,poison?"arcanaworld:poison":"arcanaworld:plant"):pending;
     }
@@ -86,15 +93,15 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         var progress=new java.util.HashMap<>(schools);var original=progress.get(school);
         progress.put(school,new School(original.elementalRealm(),Math.addExact(original.elementalExperienceMilli(),25000),original.mastery()));
         var receipts=new java.util.HashMap<>(natureReceipts);receipts.put(operation,school);
-        return new PlayerArcana(221,fixture,coreRealm,progress,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,receipts,training,magic,coreExperienceMilli);
+        return new PlayerArcana(221,fixture,coreRealm,progress,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,receipts,training,magic,coreExperienceMilli,meditationTicks);
     }
-    public PlayerArcana withTraining(com.arcanaworld.training.TrainingProgress next){return new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,next,magic,coreExperienceMilli);}
-    public PlayerArcana withMagic(MagicState next){return new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,next,coreExperienceMilli);}
+    public PlayerArcana withTraining(com.arcanaworld.training.TrainingProgress next){return new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,next,magic,coreExperienceMilli,meditationTicks);}
+    public PlayerArcana withMagic(MagicState next){return new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,next,coreExperienceMilli,meditationTicks);}
     public PlayerArcana selectSchool(String selected,long now){
         if(!schools.containsKey(selected)||selected.equals(activeSchool))throw new IllegalArgumentException("School not awakened or already active");
         if(now<magic.schoolSwitchReadyAt())throw new IllegalStateException("School switch cooldown");
         var next=activeSchool.isEmpty()?new MagicState(Math.addExact(now,10),magic.passives(),magic.rescueUntil()):magic.switchSchool(com.arcanaworld.magic.MagicSchool.byId(activeSchool),now);
-        return new PlayerArcana(221,fixture,coreRealm,schools,selected,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,next,coreExperienceMilli);
+        return new PlayerArcana(221,fixture,coreRealm,schools,selected,mana,cooldowns,lastCombatTick,regenBlockedUntil,natureReceipts,training,next,coreExperienceMilli,meditationTicks);
     }
     public PlayerArcana awaken(List<MagicSchool> selected){
         if(fixture||!schools.isEmpty()||coreRealm!=1||selected==null||selected.isEmpty()||selected.size()>5
@@ -107,12 +114,17 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         }
         int nature=(next.containsKey("arcanaworld:plant")?1:0)+(next.containsKey("arcanaworld:poison")?1:0);
         var result=new PlayerArcana(221,false,coreRealm,next,selected.getFirst().id(),mana,cooldowns,lastCombatTick,
-            regenBlockedUntil,natureReceipts,training,magic,coreExperienceMilli);
+            regenBlockedUntil,natureReceipts,training,magic,coreExperienceMilli,meditationTicks);
         if(nature==1){
             String dest=next.containsKey("arcanaworld:plant")?"arcanaworld:plant":"arcanaworld:poison";
             for(var entry:natureReceipts.entrySet())if(entry.getValue().isEmpty())result=result.redeemNature(entry.getKey(),dest);
         }
         return result;
+    }
+    public PlayerArcana withMeditationTicks(int ticks){
+        if(ticks==meditationTicks)return this;
+        return new PlayerArcana(221,fixture,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,
+            natureReceipts,training,magic,coreExperienceMilli,ticks);
     }
     public PlayerArcana awardCore(long offeredMilli,CultivationRules.Source source){
         if(fixture||coreRealm>=6||schools.isEmpty())return this;
@@ -120,7 +132,7 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
             CultivationRules.coreThresholdMilli(coreRealm)).progressMilli();
         if(next==coreExperienceMilli)return this;
         return new PlayerArcana(221,false,coreRealm,schools,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,
-            natureReceipts,training,magic,next);
+            natureReceipts,training,magic,next,meditationTicks);
     }
     public PlayerArcana awardElement(String school,long offeredMilli,long threshold,CultivationRules.Source source){
         var previous=schools.get(school);
@@ -136,7 +148,7 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
         schools.forEach((id,s)->updated.put(id,new School(s.elementalRealm(),
             CultivationRules.elementalAfterDeath(s.elementalExperienceMilli(),false),s.mastery())));
         return new PlayerArcana(221,false,coreRealm,updated,activeSchool,mana,cooldowns,lastCombatTick,regenBlockedUntil,
-            natureReceipts,training,magic,CultivationRules.coreAfterDeath(coreExperienceMilli,false));
+            natureReceipts,training,magic,CultivationRules.coreAfterDeath(coreExperienceMilli,false),meditationTicks);
     }
     /** Idempotent rank CAS. Preconditions and catalyst settlement are server-adapter responsibilities. */
     public Optional<PlayerArcana> advanceCultivation(String school,int before,int after){
@@ -146,7 +158,7 @@ public record PlayerArcana(int schema_version, boolean fixture, int coreRealm,
             if(coreRealm==after)return Optional.of(this);
             if(coreRealm!=before)return Optional.empty();
             return Optional.of(new PlayerArcana(221,false,after,schools,activeSchool,mana,cooldowns,lastCombatTick,
-                regenBlockedUntil,natureReceipts,training,magic,0));
+                regenBlockedUntil,natureReceipts,training,magic,0,meditationTicks));
         }
         var current=schools.get(school);
         if(current==null||after>4)return Optional.empty();

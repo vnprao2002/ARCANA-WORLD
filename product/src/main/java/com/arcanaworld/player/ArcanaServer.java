@@ -382,9 +382,12 @@ public final class ArcanaServer {
                 } else if(s.pending.castState.takeImpact(now)) {var pending=s.pending;s.pending=null;release(player,s,pending,now);}
             }
             if(!s.locked && player.isAlive() && (!s.state.schools().isEmpty()||YinYangRuntime.active(s.state))) {
-                double mana=Math.min(PlayerArcana.maximumMana(s.state.coreRealm()),s.state.mana()+s.state.regeneration(now)*com.arcanaworld.progression.CultivationRuntime.meditationRegen(player,s.state,now));
-                s.state=s.state.with(mana,s.state.cooldowns(),s.state.schools(),s.state.lastCombatTick(),s.state.regenBlockedUntil());
-                if(now%20==0 && !s.state.equals(s.committed))s.commit(s.state);
+                var meditation=com.arcanaworld.progression.CultivationRuntime.tickMeditation(player,s.state,now);
+                var current=meditation.state();
+                double mana=Math.min(PlayerArcana.maximumMana(current.coreRealm()),current.mana()+current.regeneration(now)*meditation.regenMultiplier());
+                s.state=current.with(mana,current.cooldowns(),current.schools(),current.lastCombatTick(),current.regenBlockedUntil());
+                if((now%20==0||current.coreExperienceMilli()!=s.committed.coreExperienceMilli())
+                        && !s.state.equals(s.committed))s.commit(s.state);
             }
             sync(player,now);
         }

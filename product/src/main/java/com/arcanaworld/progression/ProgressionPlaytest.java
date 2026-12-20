@@ -35,8 +35,21 @@ public final class ProgressionPlaytest {
         return state.awardElement(school,HIT_ELEMENT_MILLI,
             elementalThreshold(track.elementalRealm(),state.schools().size()),CultivationRules.Source.SAME_SCHOOL_CAST);
     }
+    /** Seated time and any award travel together in the normal player aggregate. */
+    public static PlayerArcana meditationTick(PlayerArcana state){
+        if(state.fixture()||state.schools().isEmpty()||state.meditationTicks()>=CultivationAuraRules.END_BONUS_TICKS)return state;
+        int elapsed=state.meditationTicks()+1;
+        long award=meditationAward(elapsed);
+        var advanced=state.withMeditationTicks(elapsed);
+        return award==0?advanced:advanced.awardCore(award,CultivationRules.Source.MEDITATION);
+    }
+    /** The event adapter qualifies the kill; a passive/periodic kill can keep its existing XP without a reset. */
+    public static PlayerArcana awardHostileKill(PlayerArcana state,boolean activePlay){
+        var awarded=state.awardCore(KILL_CORE_MILLI,CultivationRules.Source.HOSTILE_KILL);
+        return activePlay&&!state.fixture()&&!state.schools().isEmpty()?awarded.withMeditationTicks(0):awarded;
+    }
     public static long meditationAward(long running){
-        if(running<=0||running%MEDITATION_PERIOD!=0||running>12_000)return 0;
-        return running<=6_000?MEDITATION_HALF_MINUTE_MILLI:MEDITATION_HALF_MINUTE_MILLI/2;
+        if(running<=0||running%MEDITATION_PERIOD!=0||running>CultivationAuraRules.END_BONUS_TICKS)return 0;
+        return running<=CultivationAuraRules.THROTTLE_TICKS?MEDITATION_HALF_MINUTE_MILLI:MEDITATION_HALF_MINUTE_MILLI/2;
     }
 }

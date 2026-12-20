@@ -35,7 +35,7 @@ public final class CultivationRuntime {
     private static final Map<UUID,Meditation> SEATED=new HashMap<>();
     private static MinecraftServer readyServer;
     private record Dialogue(UUID official,net.minecraft.registry.RegistryKey<World> world,long expires){}
-    private record Meditation(net.minecraft.registry.RegistryKey<World> world,BlockPos mat,Vec3d start,long since,long lastAward,
+    private record Meditation(net.minecraft.registry.RegistryKey<World> world,BlockPos mat,Vec3d start,long startedAt,
                               CultivationCrafting.IncenseSearch incense){}
     private CultivationRuntime(){}
 
@@ -51,8 +51,10 @@ public final class CultivationRuntime {
             .then(literal("element").executes(ctx->element(ctx.getSource().getPlayerOrThrow())))));
         ServerLivingEntityEvents.AFTER_DEATH.register((entity,source)->{
             if(entity instanceof ServerPlayerEntity p){forget(p.getUuid());return;}
-            if(source.getAttacker() instanceof ServerPlayerEntity p&&ready(p.getServer())&&eligibleMob(p,entity))
-                ArcanaServer.update(p,s->s.awardCore(ProgressionPlaytest.KILL_CORE_MILLI,CultivationRules.Source.HOSTILE_KILL));
+            if(source.getAttacker() instanceof ServerPlayerEntity p&&ready(p.getServer())&&eligibleMob(p,entity)){
+                boolean activePlay=!SEATED.containsKey(p.getUuid())&&!ArcanaServer.isProcessingPeriodicDamage();
+                ArcanaServer.update(p,s->ProgressionPlaytest.awardHostileKill(s,activePlay));
+            }
         });
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity,source,amount)->{
             if(amount>0){
@@ -180,9 +182,9 @@ public final class CultivationRuntime {
         if(!live(p)||state.schools().isEmpty()||!idle(state,now(p))||ArcanaServer.isCasting(p)||!withinMat(p,mat)){
             tell(p,"busy",false);return;
         }
-        var session=new Meditation(p.getWorld().getRegistryKey(),mat.toImmutable(),p.getPos(),now(p),0,new CultivationCrafting.IncenseSearch());
+        var session=new Meditation(p.getWorld().getRegistryKey(),mat.toImmutable(),p.getPos(),now(p),new CultivationCrafting.IncenseSearch());
         SEATED.put(p.getUuid(),session);
-        tell(p,"meditation_start",true);
+        tell(p,state.meditationTicks()>=CultivationAuraRules.END_BONUS_TICKS?"meditation_exhausted":"meditation_start",true);
         ArcanaServer.syncProgression(p);
     }
     private static boolean withinMat(ServerPlayerEntity p,BlockPos pos){
@@ -197,28 +199,24 @@ public final class CultivationRuntime {
     public static void cancelMeditation(ServerPlayerEntity p){
         if(SEATED.remove(p.getUuid())!=null)tell(p,"meditation_end",true);
     }
-    public static double meditationRegen(ServerPlayerEntity p,PlayerArcana state,long time){
+    public record MeditationTick(PlayerArcana state,double regenMultiplier){}
+    /** Called once per server tick, in the aggregate's normal Mana update. Never advances offline. */
+    public static MeditationTick tickMeditation(ServerPlayerEntity p,PlayerArcana state,long time){
         var phase=SEATED.get(p.getUuid());
-        if(phase==null||!idle(state,time)||!seated(p,phase))return 1;
-        long age=time-phase.since;
-        if(age>=CultivationAuraRules.END_BONUS_TICKS)return 1;
-        return CultivationAuraRules.regenerationMultiplier(true,phase.incense.active(p.getServerWorld(),phase.mat,time),age);
+        if(phase==null)return new MeditationTick(state,1);
+        if(!ready(p.getServer())||!idle(state,time)||!seated(p,phase)){
+            cancelMeditation(p);return new MeditationTick(state,1);
+        }
+        int elapsed=state.meditationTicks();
+        if(time<=phase.startedAt||elapsed>=CultivationAuraRules.END_BONUS_TICKS)return new MeditationTick(state,1);
+        double regen=CultivationAuraRules.regenerationMultiplier(true,phase.incense.active(p.getServerWorld(),phase.mat,time),elapsed);
+        var advanced=ProgressionPlaytest.meditationTick(state);
+        if(advanced.meditationTicks()==CultivationAuraRules.END_BONUS_TICKS)tell(p,"meditation_exhausted",true);
+        return new MeditationTick(advanced,regen);
     }
     private static void tick(MinecraftServer server){
-        if(!ready(server))return;
         long time=server.getOverworld().getTime();
-        if(time%20==0)DIALOGUES.values().removeIf(d->time>=d.expires);
-        for(var e:new ArrayList<>(SEATED.entrySet())){
-            var p=server.getPlayerManager().getPlayer(e.getKey());var m=e.getValue();
-            if(p==null){SEATED.remove(e.getKey());continue;}
-            if(!seated(p,m)||!idle(ArcanaServer.stateOf(p),time)){cancelMeditation(p);continue;}
-            long elapsed=time-m.since;
-            long award=ProgressionPlaytest.meditationAward(elapsed);
-            if(award>0&&m.lastAward!=elapsed){
-                SEATED.put(e.getKey(),new Meditation(m.world,m.mat,m.start,m.since,elapsed,m.incense));
-                ArcanaServer.update(p,s->s.awardCore(award,CultivationRules.Source.MEDITATION));
-            }
-        }
+        if(ready(server)&&time%20==0)DIALOGUES.values().removeIf(d->time>=d.expires);
     }
     private static void forget(UUID id){DIALOGUES.remove(id);SEATED.remove(id);}
 
