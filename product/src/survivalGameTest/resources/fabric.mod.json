@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "arcana_survival_gametest",
+  "version": "1",
+  "name": "ARCANA WORLD Survival GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": ["com.arcanaworld.gametest.SurvivalAcquisitionTests"]
+  },
+  "depends": {
+    "arcanaworld": "*",
+    "fabric-gametest-api-v1": "2.0.5+6fc22b9919",
+    "minecraft": "1.21.1"
+  }
+}

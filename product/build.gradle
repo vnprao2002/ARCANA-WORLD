@@ -42,3 +42,50 @@ dependencies {
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
 test { useJUnitPlatform() }
+
+// Opt-in, isolated native 1.21.1 tests; not on the default game or mod JAR classpath.
+if (providers.gradleProperty('arcanaSurvivalGameTest').isPresent()) {
+    sourceSets {
+        survivalGameTest {
+            compileClasspath += main.compileClasspath + main.output
+            runtimeClasspath += main.runtimeClasspath
+        }
+    }
+    loom.createRemapConfigurations(sourceSets.survivalGameTest)
+    dependencies {
+        modSurvivalGameTestImplementation 'net.fabricmc.fabric-api:fabric-gametest-api-v1:2.0.5+6fc22b9919'
+    }
+    def runFolder = layout.buildDirectory.dir('gametest-survival')
+    def report = runFolder.map { it.file('junit.xml') }
+    loom {
+        mods {
+            arcana_survival_gametest { sourceSet sourceSets.survivalGameTest }
+        }
+        runs {
+            survivalGameTest {
+                server()
+                source sourceSets.survivalGameTest
+                name 'Arcana Survival GameTest'
+                ideConfigGenerated false
+                runDir project.relativePath(runFolder.get().asFile)
+                programArg '--nogui'
+                vmArg '-Dfabric-api.gametest'
+                vmArg "-Dfabric-api.gametest.report-file=${report.get().asFile.absolutePath}"
+            }
+        }
+    }
+    tasks.named('runSurvivalGameTest').configure {
+        dependsOn tasks.named('survivalGameTestClasses')
+        doFirst {
+            File file = report.get().asFile
+            if (file.exists() && !file.delete()) throw new GradleException("Cannot remove old GameTest report: ${file}")
+        }
+        doLast {
+            File file = report.get().asFile
+            if (!file.isFile()) throw new GradleException("Survival GameTest produced no XML report: ${file}")
+            def cases = new groovy.xml.XmlSlurper().parse(file).depthFirst().findAll { it.name() == 'testcase' }
+            if (cases.size() != 3 || cases.any { it.failure.size() || it.error.size() || it.skipped.size() })
+                throw new GradleException("Expected three passing Survival GameTests; see ${file}")
+        }
+    }
+}

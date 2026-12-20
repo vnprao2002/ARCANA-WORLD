@@ -79,3 +79,4 @@ tạo world thử khác đúng cờ; không cần xóa save hoặc sửa file đ
   [Công thức và thử thiền có nhang](../docs/progression/CULTIVATION_CRAFTING.md)
 - [Âm/Dương](../docs/gameplay/YIN_YANG_SUPPLEMENTAL_KIT.md) chạy bằng fixture riêng: `-YinYangTest` và `/arcana_fixture yin_yang` trong world thử mới; chưa đưa vào thức tỉnh survival.
 - [Mở máy và rèn trang bị](../docs/equipment/INDUSTRIAL_BOOTSTRAP.md) là lộ trình chưa phát hành, không phải công thức có sẵn.
+- [GameTest server: đào quặng, craft, đốt nhang](../docs/progression/SURVIVAL_GAMETEST.md) là bộ kiểm tra opt-in, không chạy chung với client thường.

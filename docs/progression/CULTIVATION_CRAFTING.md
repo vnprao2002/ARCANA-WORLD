@@ -17,3 +17,6 @@ Bản product Fabric 1.21.1. Các tỉ lệ và ID bên dưới lấy từ File0
 File05 #041 cần 4 `flame_forged_ingot` và một `stabilized_energy_core` để làm lò; #023 lại cần chính lò để luyện thỏi đầu tiên. #042 máy ép cũng cần lõi mà #028 giao cho chính máy ép sản xuất. Đây là các vòng phụ thuộc khởi đầu, không tự giải bằng công thức vòng hay chiến lợi phẩm phá cân bằng. [Lộ trình tiếp theo](../equipment/INDUSTRIAL_BOOTSTRAP.md) chọn một dịch vụ công xưởng NPC để gia công mẻ đầu với nguyên liệu thật. Không có đường vòng, công thức công nghiệp, thỏi tặng hay nguồn Đan mới trong patch này.
 
 Nguồn: `docs/integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md` (#007, #008, #010, #023, #028, #041–042, #049, #057), `docs/integrated_rework/06_BLOCKS_AND_MAGITECH_MACHINES.md` (mục 4 và MC-TEST-08).
+
+Bộ [GameTest nhóm sinh tồn](SURVIVAL_GAMETEST.md) kiểm riêng phần đào block
+đặt sẵn, recipe đã nạp và nén nhang hết hạn; không thay lượt chơi survival.
