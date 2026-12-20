@@ -65,3 +65,17 @@ thể cùng hiện một lúc vì dùng thời gian hiển thị của Minecraft
 của hai sự kiện đang có, không thêm lớp HUD, không đổi âm lượng, tệp OGG
 hay lịch phát. Chế độ âm thanh null và ảnh chụp tự động không dùng để kết
 luận có phụ đề hoặc âm thanh thật.
+
+### Minimap khi di chuyển
+
+Minimap ở HUD và trang Thế Giới chỉ đổi sang ảnh mới khi lấy đủ 24×24 ô
+(vẫn tối đa 96 cột mỗi tick). Trong lúc đó giữ ảnh cũ và tọa độ gốc cũ
+cùng nhau, nên dấu người chơi di chuyển trên đúng ảnh thay vì nhảy theo
+một ảnh chưa vẽ đủ. Ô chưa tải vẫn tối; đổi dimension hoặc vào world
+khác xóa ảnh cũ ngay. Không đổi kích thước, vị trí hay nút tắt minimap.
+
+Chạy qua nhiều mốc 3 block, rồi đứng lại để bản đồ cập nhật. Kiểm cả HUD
+và trang Thế Giới: không trống thành từng dải ở vùng địa hình đã tải, dấu
+người chơi không lệch khỏi ảnh. Thử tắt/bật minimap, đi ra cạnh vùng chunk
+đã tải và qua cổng Nether trong world thử. Trong world mới có thể trống
+ngắn lúc chưa lấy đủ ô; không được thấy ảnh dimension trước.
