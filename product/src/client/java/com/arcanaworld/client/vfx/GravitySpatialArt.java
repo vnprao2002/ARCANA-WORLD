@@ -12,6 +12,7 @@ final class GravitySpatialArt {
     private static final Vec3d UP=new Vec3d(0,1,0);
     private static final int VIOLET=0x9484cc, INDIGO=0x514474, DUST=0xaaa1bd, ICE=0xc0b9f4;
     private static final int THREAD=0x76d6d9, SEAM=0x63a4d5, GLASS=0xc0f9ee, VOID=0x426182;
+    private static final int BASALT=0x554961, SLATE=0x77668a, DEEP_GLASS=0x29546a;
     private GravitySpatialArt(){}
 
     static void draw(BufferBuilder b, Matrix4f m, String id, byte phase, boolean child, Vec3d at,
@@ -38,14 +39,13 @@ final class GravitySpatialArt {
     private static Vec3d radial(Vec3d at,Vec3d f,Vec3d s,double a,double r,double y){
         return at.add(f.multiply(Math.cos(a)*r)).add(s.multiply(Math.sin(a)*r)).add(0,y,0);
     }
-    private static void arc(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,double start,double end,double r,
-                            double y,int steps,double thickness,int color,double a){
-        var p=radial(at,f,s,start,r,y);
-        for(int i=1;i<=steps;i++){
-            var q=radial(at,f,s,start+(end-start)*i/steps,r,y);
-            beam(b,m,p,q,thickness,color,a);p=q;
-        }
+    /** A four-corner chip: flat shaded body, one restrained lit edge; never a detached flash. */
+    private static void facet(BufferBuilder b,Matrix4f m,Vec3d p,Vec3d q,Vec3d rise,
+                              int body,int edge,double a){
+        kite(b,m,p,q,q.add(rise.multiply(.74)),p.add(rise),body,a*.74);
+        beam(b,m,p.add(rise),q.add(rise.multiply(.74)),.024,edge,a*.88);
     }
+
     private static void pulse(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d g,
                               byte phase,boolean child,double t,double a,boolean low){
         if(hit(phase,child)){
@@ -60,15 +60,16 @@ final class GravitySpatialArt {
         double range=g.z>1?g.z:8;
         boolean aim=phase==TELEGRAPH;
         double crest=range*(aim?.09+.045*t:.10+.90*smooth(t));
-        for(int i:new int[]{-1,1}){
-            double near=i*.075,far=i*Math.PI/6;
-            arc(b,m,at,f,s,near,far,crest,aim?-.08:.10,low?4:7,aim?.024:.055,ICE,a);
-            if(!aim){
-                arc(b,m,at,f,s,near*1.3,far,crest*.84,-.42,low?3:6,.045,VIOLET,a*.65);
-                var outside=radial(at,f,s,far,crest,-.52);
-                var tip=outside.add(f.multiply(.16)).add(0,.23,0);
-                beam(b,m,outside,tip,.037,DUST,a*.72);
-            }
+        // Ridged pressure front. The gaps and rise are material details, not extra waves.
+        int teeth=low?6:10;
+        for(int i=0;i<teeth;i++){
+            double angle=(i/(double)teeth-.5)*Math.PI/3;
+            double end=angle+(i==teeth/2-1?.97:.86)*Math.PI/(3*teeth);
+            double central=1-Math.abs((i+.5)*2/teeth-1);
+            var p=radial(at,f,s,angle,crest,aim?-.12:-.08);
+            var q=radial(at,f,s,end,crest,aim?-.12:-.08);
+            facet(b,m,p,q,UP.multiply(aim?.10:.17+.37*central),i%2==0?SLATE:BASALT,
+                i%3==0?ICE:DUST,a*(aim?.72:1));
         }
     }
     private static void zeroField(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d g,
@@ -95,8 +96,14 @@ final class GravitySpatialArt {
             var base=radial(at,f,s,angle,r*(.68+(i%3)*.105),-.20);
             double lift=aim?(.10+.29*t):(.24+(.29+i%3*.17)*Math.sin(Math.PI*t)+.11*Math.sin(age*.22+i));
             var chip=base.add(0,lift,0);
-            kite(b,m,chip.subtract(s.multiply(.08)),chip.add(0,.095,0),chip.add(s.multiply(.075)),chip.add(0,-.048,0),DUST,a*.80);
-            if(i%2==0)beam(b,m,base.add(0,-.07,0),chip.add(0,-.09,0),.017,VIOLET,a*.47);
+            var foot=chip.subtract(s.multiply(.14));
+            var cap=chip.add(s.multiply(.12)).add(f.multiply(.05));
+            facet(b,m,foot,cap,UP.multiply(.18+i%3*.053),SLATE,i%2==0?ICE:DUST,a);
+            if(i%2==0)beam(b,m,base.add(0,-.09,0),foot.add(0,-.05,0),.025,VIOLET,a*.60);
+            if(!aim&&i%2==0){
+                var tick=radial(at,f,s,angle+.11,r,-.19);
+                beam(b,m,tick,radial(at,f,s,angle+.11,r*.93,-.16),.034,DUST,a*.75);
+            }
         }
     }
     private static void singularity(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d g,
@@ -114,14 +121,19 @@ final class GravitySpatialArt {
                 double rr=r*(.075+.80*(1-u)*(1-u))*(aim?.64+.36*t:1);
                 var p=at.add(f.multiply(Math.cos(twist)*rr)).add(s.multiply(Math.sin(twist)*rr*.72))
                     .add(0,.18+Math.sin(twist)*rr*.20,0);
-                if(previous!=null)beam(b,m,previous,p,.018+.031*u,arm==0?ICE:VIOLET,a*(.34+.53*u));
+                if(previous!=null){
+                    beam(b,m,previous,p,.022+.042*u,arm==0?ICE:VIOLET,a*(.46+.48*u));
+                    if(j%3==1)facet(b,m,p,previous,UP.multiply(.10+.08*u),BASALT,DUST,a*.79);
+                }
                 previous=p;
             }
         }
         if(!aim){
             var c=at.add(0,.09,0);double w=.23+.06*Math.sin(age*.30);
             kite(b,m,c.subtract(s.multiply(w)),c.add(0,w,0),c.add(s.multiply(w)),c.add(0,-w,0),INDIGO,a*.84);
-            beam(b,m,c.subtract(s.multiply(w)),c.add(0,w,0),.027,VIOLET,a);
+            facet(b,m,c.add(f.multiply(.14)).subtract(s.multiply(w)),c.add(f.multiply(.14)).add(s.multiply(w)),
+                UP.multiply(w*1.21),BASALT,ICE,a);
+            beam(b,m,c.subtract(s.multiply(w)),c.add(0,w,0),.036,VIOLET,a);
         }
     }
     private static void horizon(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d g,
@@ -149,7 +161,7 @@ final class GravitySpatialArt {
                 double angle=i*Math.TAU/n,rr=r*(1-.85*smooth(in));
                 var start=radial(base,f,s,angle,rr,.13+h*.11*(1-in));
                 var end=radial(base,f,s,angle+.12,rr*.72,.10);
-                beam(b,m,start,end,.059,ICE,a*(1-in));
+                facet(b,m,start,end,UP.multiply(.13+.12*(1-in)),BASALT,ICE,a*(1-in));
                 var debris=radial(base,f,s,angle,.55+r*.29*out,.14+.40*out*(1-out));
                 if(out>0)beam(b,m,debris,debris.add(s.multiply(.15)).add(0,.15,0),.040,DUST,a*(1-out));
             }
@@ -161,9 +173,12 @@ final class GravitySpatialArt {
             for(int i=0;i<n;i++){
                 double angle=i*Math.TAU/n,rad=r*(1-.06*layer);
                 var p=radial(base,f,s,angle,rad,y);
-                var q=radial(base,f,s,angle+.46*Math.TAU/n,rad,y);
-                beam(b,m,p,q,.036+layer*.009,layer==0?ICE:VIOLET,a*(1-layer*.17));
-                if(aim&&i%2==0)beam(b,m,p,p.add(0,.30,0),.028,VIOLET,a);
+                var q=radial(base,f,s,angle+(aim?.26:.34+(i%3)*.10)*Math.TAU/n,rad,y);
+                if(aim)beam(b,m,p,q,.033,DUST,a*.79);
+                else{
+                    double height=(.17+.09*(i%3)+.10*layer)*(1-.55*smooth(t));
+                    facet(b,m,p,q,UP.multiply(height),layer==0?SLATE:BASALT,layer==0?ICE:VIOLET,a*(1-layer*.14));
+                }
             }
         }
     }
@@ -187,10 +202,14 @@ final class GravitySpatialArt {
                 var point=at.add(f.multiply(length*reach*u)).add(s.multiply(sign*torn))
                     .add(0,.13*sign+.14*Math.sin(u*8+sign*.46)*shut,0);
                 if(past!=null){
-                    beam(b,m,past,point,aim?.021:.044,sign==-1?GLASS:SEAM,a*.82);
-                    if(!aim&&!low&&i%2==0){
-                        var seam=point.add(s.multiply(sign*.16*shut));
-                        beam(b,m,point,seam,.023,THREAD,a);
+                    if(aim)beam(b,m,past,point,.027,sign==-1?GLASS:SEAM,a*.81);
+                    else{
+                        double relief=(.08+shut*(i%3==0?.31:.19))*sign;
+                        facet(b,m,past,point,UP.multiply(relief),DEEP_GLASS,sign==-1?GLASS:SEAM,a);
+                        if(!low&&i%3==0){
+                            var chip=past.lerp(point,.64);
+                            beam(b,m,chip,chip.add(s.multiply(-sign*.13*shut)).add(0,relief*.5,0),.034,THREAD,a*.81);
+                        }
                     }
                 }
                 past=point;
@@ -209,7 +228,13 @@ final class GravitySpatialArt {
         for(int sign:new int[]{-1,1}){
             var mid=center.add(s.multiply(sign*reach));
             var top=mid.add(0,h,0);var foot=mid.add(0,-h,0);
-            beam(b,m,top,foot,.035,source?GLASS:THREAD,a);
+            var inset=s.multiply(-sign*(aim?.045:.093));
+            kite(b,m,foot,top,top.add(inset),foot.add(inset),DEEP_GLASS,a*.74);
+            beam(b,m,top,foot,aim?.032:.043,source?GLASS:THREAD,a);
+            if(!aim){
+                var rung=mid.add(0,(source?1:-1)*h*.43,0);
+                beam(b,m,rung,rung.add(inset.multiply(2.2)),.047,source?THREAD:GLASS,a*.86);
+            }
             for(var end:new Vec3d[]{top,foot}){
                 var tip=end.add(s.multiply(-sign*(source?.39:.27))).add(f.multiply((source?-1:1)*.07));
                 beam(b,m,end,tip,.038,SEAM,a);
@@ -243,12 +268,22 @@ final class GravitySpatialArt {
             double close=t<.24?Math.min(1,.45+t*2.3):1-.54*smooth(t);
             double w=Math.max(.24,g.x*.50)*close,h=Math.max(.43,g.y*.50)*close;
             frame(b,m,at,s,up,w,h,THREAD,a);
-            if(!low)frame(b,m,at,s,up,w*.77,h*.81,VOID,a*.52);
+            // Thick jamb cheeks, not a nested second portal or a tint-only rectangle.
+            for(int sign:new int[]{-1,1}){
+                var foot=at.add(s.multiply(sign*w)).subtract(up.multiply(h*.78));
+                var cap=at.add(s.multiply(sign*w)).add(up.multiply(h*.82));
+                var inset=s.multiply(-sign*w*.27);
+                kite(b,m,foot,cap,cap.add(inset),foot.add(inset),DEEP_GLASS,a*.73);
+                beam(b,m,cap.add(inset),cap,.036,GLASS,a*.82);
+            }
         }else if(phase==RELEASE||phase==UPDATE){
             Vec3d normal=f.lengthSquared()>0?f.normalize():new Vec3d(0,0,1);
             var nose=at.add(normal.multiply(.21));var tail=at.subtract(normal.multiply(.49));
-            kite(b,m,nose,at.add(s.multiply(.12)),tail,at.subtract(s.multiply(.095)),SEAM,a*.71);
-            beam(b,m,tail,nose,.028,GLASS,a*.83);
+            var upper=normal.crossProduct(s).normalize();
+            if(upper.lengthSquared()<1e-6)upper=UP;
+            kite(b,m,nose,at.add(s.multiply(.12)),tail,at.subtract(s.multiply(.095)),SEAM,a*.79);
+            kite(b,m,nose,at.add(upper.multiply(.14)),tail,at.subtract(upper.multiply(.08)),DEEP_GLASS,a*.74);
+            beam(b,m,tail,nose,.034,GLASS,a*.86);
         }
     }
     private static void frame(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d side,Vec3d up,double w,double h,int color,double a){
@@ -279,14 +314,14 @@ final class GravitySpatialArt {
                 double u=n/(double)steps;
                 double half=w*.5*open*(.51+.49*Math.sin(u*Math.PI));
                 var spine=at.add(f.multiply(l*u)).add(s.multiply(sign*half)).add(0,-h*.12,.0);
-                var far=spine.add(s.multiply(sign*(aim?.05:.39*open))).add(0,h*(n%3==0?.31:.23)*open,0);
+                // Paired low slabs with offset teeth; stay within the existing lateral aperture.
+                var far=spine.subtract(s.multiply(sign*(aim?.05:.38*open)))
+                    .add(0,h*(n%3==0?.40:.18)*open,0);
                 if(prior!=null){
-                    beam(b,m,prior,spine,aim?.023:.051,sign<0?GLASS:THREAD,a*.94);
-                    if(!aim&&!low){
-                        beam(b,m,past,far,.026,SEAM,a*.79);
-                        if(n%2==0)kite(b,m,prior,spine,far,past,VOID,a*.22);
-                        var inward=spine.subtract(s.multiply(sign*w*.14*open)).add(f.multiply(.11));
-                        if(n%3==0)beam(b,m,far,inward,.025,THREAD,a*.61);
+                    beam(b,m,prior,spine,aim?.023:.045,sign<0?GLASS:THREAD,a*.93);
+                    if(!aim&&open>.055){
+                        kite(b,m,prior,spine,far,past,n%2==0?VOID:DEEP_GLASS,a*.61);
+                        if(!low&&n%2==0)beam(b,m,past,far,.031,SEAM,a*.77);
                     }
                 }
                 prior=spine;past=far;
