@@ -1,6 +1,7 @@
 package com.arcanaworld.client.vfx;
 
 import static com.arcanaworld.client.vfx.SpellMesh.*;
+import com.arcanaworld.client.ClientPreferences;
 import com.arcanaworld.network.SpellVisualPayload;
 import com.arcanaworld.presentation.ArcanaSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -9,6 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
@@ -17,6 +19,8 @@ final class LightningSpellArt {
     private enum Art{ JOLT, STEP, PYLON, THUNDER }
     private record Effect(Art art,SpellVisualPayload p,Vec3d previous,long start,long update,long end){}
     private static final int CORE=0xfaf5b7, WIRE=0xebce61, EDGE=0x9987fa;
+    private static final int GOLD=0xeab953, HOT=0xffe7a1, ASH=0xb78362;
+    private static final Identifier THUNDER_SPALL=Identifier.of("arcanaworld","textures/vfx/native/thunder_spall.png");
     private static final Map<UUID,Effect> LIVE=new LinkedHashMap<>();
     private static final Map<UUID,Long> ENDED=new LinkedHashMap<>();
     private LightningSpellArt(){}
@@ -62,7 +66,11 @@ final class LightningSpellArt {
         if(LIVE.isEmpty()||ctx.matrixStack()==null)return;
         var client=MinecraftClient.getInstance();var camera=ctx.camera().getPos();var m=ctx.matrixStack().peek().getPositionMatrix();
         double now=time+ctx.tickCounter().getTickDelta(false);
-        boolean low=client.getCurrentFps()<45||LIVE.size()>13;
+        int fps=client.getCurrentFps();
+        var quality=ClientPreferences.vfxQuality();
+        boolean low=quality==ClientPreferences.VfxQuality.LOW||(fps>0&&fps<45)||LIVE.size()>13;
+        boolean rich=!low&&(quality==ClientPreferences.VfxQuality.HIGH||quality==ClientPreferences.VfxQuality.ULTRA);
+        boolean soft=ClientPreferences.reducedFlash();
         SpellMesh.quality(low);
         RenderSystem.enableDepthTest();RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.disableCull();RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -70,13 +78,13 @@ final class LightningSpellArt {
             var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_COLOR);
             for(var e:LIVE.values()){
                 var p=e.p;if(p.origin().squaredDistanceTo(camera)>4096)continue;
-                var pos=e.previous.lerp(p.origin(),Math.clamp((now-e.update)/2,0,1)).subtract(camera);
+                var pos=e.previous.lerp(p.origin(),Math.clamp((now-e.update)/(e.art==Art.THUNDER?1:2),0,1)).subtract(camera);
                 var d=p.direction().normalize();var flat=new Vec3d(d.x,0,d.z).normalize();if(flat.lengthSquared()==0)flat=new Vec3d(0,0,1);
                 var side=new Vec3d(-flat.z,0,flat.x);
                 double age=Math.max(0,now-e.start),t=Math.clamp(age/Math.max(1,e.end-e.start),0,1);
                 boolean aim=p.phase()==SpellVisualPayload.TELEGRAPH,hit=p.phase()==SpellVisualPayload.IMPACT;
                 double a=(aim?140:216)*Math.clamp((e.end-now)/2,0,1);
-                SpellAccents.draw(b,m,p,pos,d,side,age,t,a,low);
+                if(e.art!=Art.THUNDER)SpellAccents.draw(b,m,p,pos,d,side,age,t,a,low);
                 switch(e.art){
                     case JOLT->zig(b,m,pos,pos.add(d.multiply(aim?.30:p.dimensions().z)),side,aim?.026:p.dimensions().x,a,t,low);
                     case STEP->{
@@ -87,24 +95,21 @@ final class LightningSpellArt {
                     }
                     case PYLON->grid(b,m,pos,flat,side,p.dimensions(),aim,age,a,low);
                     case THUNDER->{
-                        double r=p.dimensions().x*.5;
-                        if(aim||hit){
-                            int n=low?8:16;
-                            for(int i=0;i<n;i++){
-                                double theta=i*Math.TAU/n,rr=r*(hit?(.16+.84*t):1);
-                                var front=ring(pos,theta,rr,.18);
-                                var end=ring(pos,theta+(hit?.13:.058),rr*(hit?.94:.89),.16);
-                                beam(b,m,front,end,hit?.064:.037,hit?CORE:EDGE,a*(hit?1-t:.80));
-                            }
-                        }else{
-                            var tip=pos.add(d.multiply(.77));
-                            zig(b,m,pos.subtract(d.multiply(1.71)),tip,side,.175,a,t,low);
-                            beam(b,m,pos,tip,.055,CORE,a);
+                        long seed=p.cast().getLeastSignificantBits();
+                        if(aim){
+                            if(d.lengthSquared()==0)
+                                thunderWarning(b,m,pos,p.dimensions().x*.5,seed,age,a,low);
+                            // Accepted windup at caster is handled by the native pose/motif.
+                        }else if(hit){
+                            thunderLanding(b,m,pos,p.dimensions().x*.5,seed,age,a,low,rich,soft);
+                        }else if(!p.cast().equals(p.instance())&&d.lengthSquared()>.5){
+                            thunderStroke(b,m,pos,d,seed,a,low,rich,soft,false);
                         }
                     }
                 }
             }
             var out=b.endNullable();if(out!=null)BufferRenderer.drawWithGlobalProgram(out);
+            if(!low&&!soft)renderSpall(m,camera,now,rich);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
     }
     private static void zig(BufferBuilder b,Matrix4f m,Vec3d from,Vec3d z,Vec3d side,double width,double a,double t,boolean low){
@@ -137,5 +142,137 @@ final class LightningSpellArt {
             beam(b,m,foot,foot.add(0,aim?.25:1.00,0),.074,CORE,a*.76);
         }
     }
-    private static Vec3d ring(Vec3d a,double t,double r,double y){return a.add(Math.cos(t)*r,y,Math.sin(t)*r);}
+    // A few ground notches indicate the server's landing envelope without an opaque airborne ring.
+    private static void thunderWarning(BufferBuilder b,Matrix4f m,Vec3d center,double r,long seed,double age,double a,boolean low){
+        if(r<=0)return;
+        double base=sample(seed,0)*Math.TAU;
+        int n=low?4:6;
+        for(int i=0;i<n;i++){
+            double angle=base+i*Math.TAU/n;
+            var out=direction(angle);var tangent=direction(angle+Math.PI/2);
+            var edge=center.add(out.multiply(r)).add(0,.055,0);
+            var heel=edge.subtract(out.multiply(Math.min(.61,r*.18)));
+            double light=a*(.49+.23*Math.clamp(age*.15-i*.025,0,1));
+            beam(b,m,heel,edge,.039,GOLD,light);
+            beam(b,m,edge,heel.add(tangent.multiply(i%2==0?-.38:.38)),.033,HOT,light);
+        }
+    }
+
+    // The leading tip is the interpolated server child origin. All bends/forks lie behind it.
+    private static void thunderStroke(BufferBuilder b,Matrix4f m,Vec3d tip,Vec3d travel,long seed,double a,
+                                      boolean low,boolean rich,boolean soft,boolean afterstroke){
+        double length=afterstroke?4.25:5.80;
+        var back=travel.negate();
+        var across=back.crossProduct(new Vec3d(0,0,1)).normalize();
+        if(across.lengthSquared()<.1)across=new Vec3d(1,0,0);
+        var cross=back.crossProduct(across).normalize();
+        var points=new Vec3d[7];
+        points[0]=tip;points[1]=tip.add(back.multiply(length/6.0));points[6]=tip.add(back.multiply(length));
+        // Keep the end facet perpendicular to travel, so even its visible thickness stops at contact.
+        for(int i=2;i<6;i++){
+            double u=i/6.0;
+            points[i]=tip.add(back.multiply(length*u))
+                .add(across.multiply((sample(seed,10+i)-.5)*(.40+u*.88)))
+                .add(cross.multiply((sample(seed,20+i)-.5)*(.30+u*.76)));
+        }
+        for(int i=6;i>0;i--){
+            double w=.227*(1-(i-1)*.118);
+            lightningEdge(b,m,points[i],points[i-1],w,soft?a*.77:a,soft);
+        }
+        int forks=low?2:rich?5:3;
+        for(int i=0;i<forks;i++){
+            int joint=5-i;
+            double angle=sample(seed,30+i)*Math.TAU;
+            var side=across.multiply(Math.cos(angle)).add(cross.multiply(Math.sin(angle)));
+            var root=points[joint];
+            double jointHeight=joint*length/6.0;
+            double elbowDrop=Math.min(jointHeight*.39,.35+.26*sample(seed,40+i));
+            double toeDrop=Math.min(jointHeight*.44,.39+.34*sample(seed,60+i));
+            var knuckle=root.add(back.multiply(-elbowDrop)).add(side.multiply(.62+.32*sample(seed,50+i)));
+            var stop=knuckle.add(back.multiply(-toeDrop)).add(side.multiply(.48+.58*sample(seed,70+i)))
+                .add(cross.multiply((sample(seed,80+i)-.5)*.51));
+            // Less than 83% of the joint's distance can be spent bending back toward the tip.
+            double glow=a*(.82-i*.073);
+            lightningEdge(b,m,root,knuckle,.090-i*.008,glow,soft);
+            lightningEdge(b,m,knuckle,stop,.052-i*.005,glow*.72,soft);
+            if(rich&&i%2==0){
+                var split=knuckle.add(back.multiply(.36)).add(side.multiply(.43)).add(cross.multiply(i%4==0?.37:-.37));
+                beam(b,m,knuckle,split,.032,ASH,glow*.65);
+            }
+        }
+    }
+
+    private static void lightningEdge(BufferBuilder b,Matrix4f m,Vec3d from,Vec3d to,double w,double alpha,boolean soft){
+        // Reduce geometry crossing the first-person near plane without removing the distant silhouette.
+        double fade=Math.clamp((from.lerp(to,.5).length()-.30)/.92,0,1);
+        beam(b,m,from,to,w,GOLD,alpha*fade);
+        beam(b,m,from,to,w*.47,soft?HOT:CORE,alpha*fade);
+    }
+
+    private static void thunderLanding(BufferBuilder b,Matrix4f m,Vec3d contact,double r,long seed,double age,double a,
+                                       boolean low,boolean rich,boolean soft){
+        if(!soft&&age<3.4){
+            thunderStroke(b,m,contact,new Vec3d(0,-1,0),seed,a*(1-age/3.4),low,rich,false,true);
+        }
+        // Only a confirmed main impact can start these short, outward, asymmetric contact arcs.
+        // Keep most of the footprint transparent; arcs describe the discharge, not additional victims.
+        int count=low?3:rich?6:4;
+        double turn=sample(seed,90)*Math.TAU;
+        for(int i=0;i<count;i++){
+            double u=Math.clamp((age+1.20-i*.24)/(3.9+i*.24),0,1);
+            double glow=a*Math.clamp(1-(age-i*.32)/10.4,0,1)*(.86-i*.052);
+            double angle=turn+i*2.39996+(sample(seed,100+i)-.5)*.36;
+            double reach=r*(.39+.56*sample(seed,110+i));
+            Vec3d last=contact.add(0,.09,0);
+            for(int j=1;j<=4;j++){
+                double p=j*.25;
+                double spread=angle+(sample(seed,120+i*4+j)-.5)*.43*(1-p*.46);
+                var next=contact.add(direction(spread).multiply(reach*p)).add(0,.10+Math.sin(p*Math.PI)*(.30+i*.034),0);
+                if(u<(j-1)/4.0)break;
+                var tip=last.lerp(next,Math.clamp(u*4-j+1,0,1));
+                double width=.105*(1-(j-1)*.205);
+                lightningEdge(b,m,last,tip,width,glow,soft);
+                if(rich&&j==2&&u>=.50){
+                    var branch=next.add(direction(spread+(i%2==0?.56:-.56)).multiply(reach*.23)).add(0,-.11,0);
+                    beam(b,m,next,branch,.045,ASH,glow*.76);
+                }
+                last=next;
+            }
+        }
+    }
+
+    // Original transparent nearest-pixel spall, two small crossed facets. Confirmed impact only.
+    private static void renderSpall(Matrix4f m,Vec3d camera,double now,boolean rich){
+        RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+        RenderSystem.setShaderTexture(0,THUNDER_SPALL);
+        var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_TEXTURE_COLOR);
+        for(var e:LIVE.values()){
+            if(e.art!=Art.THUNDER||e.p.phase()!=SpellVisualPayload.IMPACT)continue;
+            double age=Math.max(0,now-e.start);
+            if(age>7)continue;
+            var contact=e.p.origin().subtract(camera);
+            if(contact.lengthSquared()>1600||contact.lengthSquared()<2.25)continue;
+            double size=.36+.055*age,turn=sample(e.p.cast().getLeastSignificantBits(),91)*Math.TAU;
+            spall(b,m,contact,direction(turn).multiply(size),.45+.049*age,(int)(146*(1-age/7)));
+            if(rich)spall(b,m,contact,direction(turn+1.28).multiply(size*.79),.53+.05*age,(int)(111*(1-age/7)));
+        }
+        var out=b.endNullable();if(out!=null)BufferRenderer.drawWithGlobalProgram(out);
+    }
+
+    private static void spall(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d side,double h,int alpha){
+        for(int i=0;i<4;i++){
+            int x=i==1||i==2?1:0,y=i<2?1:0;
+            var p=at.add(side.multiply(x*2-1)).add(0,(1-y)*h+.035,0);
+            b.vertex(m,(float)p.x,(float)p.y,(float)p.z).texture((.5f+23*x)/24,(.5f+23*y)/24).color(255,255,255,alpha);
+        }
+    }
+
+    private static Vec3d direction(double radians){return new Vec3d(Math.cos(radians),0,Math.sin(radians));}
+
+    private static double sample(long seed,int index){
+        long v=seed+0x9e3779b97f4a7c15L*(index+1);
+        v=(v^(v>>>30))*0xbf58476d1ce4e5b9L;
+        v=(v^(v>>>27))*0x94d049bb133111ebL;
+        return ((v^(v>>>31))>>>40)/16777216.0;
+    }
 }

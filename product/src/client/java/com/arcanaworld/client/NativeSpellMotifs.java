@@ -143,17 +143,7 @@ final class NativeSpellMotifs {
                                 UP.add(radial.multiply(t*.65)).multiply(.49+.23*(i%3)),ICE,0xc7f5ff,alpha);
                         }
                     }
-                    case BOLT->{
-                        boolean land=p.phase()==IMPACT;
-                        double height=land?.8+3.2*(1-t):1.6;
-                        double width=land?.58+.47*t:.46;
-                        double angle=land?(p.cast().getLeastSignificantBits()&31)*.195:0;
-                        var right=new Vec3d(Math.cos(angle),0,Math.sin(angle)).multiply(width);
-                        var center=at.add(0,height*.82,0);
-                        face(buffer,matrix,center,right,UP.multiply(height),BOLT,0xffed9a,alpha);
-                        if(!lower)face(buffer,matrix,center,new Vec3d(-right.z,0,right.x),UP.multiply(height),
-                            BOLT,0xd5b8ff,alpha*2/3);
-                    }
+                    case BOLT->{ /* LightningSpellArt owns geometry. Packet-driven sparks stay here. */ }
                     default->{}
                 }
             }

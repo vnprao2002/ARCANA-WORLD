@@ -15,6 +15,9 @@ public final class AimFootprint {
         return qualified.startsWith("arcanaworld:")&&spellId.startsWith(qualified+"_");
     }
 
+    /** The server's HEXAGON is fixed to the world axes; cones and rectangles retain aim heading. */
+    public static boolean worldAligned(String shape){return "HEXAGON".equals(shape);}
+
     public static List<Mark> outline(String shape,double radius,double width,double length){
         if("GRID".equals(shape)||"RECTANGLE_ZONE".equals(shape)){
             if(width<=0||length<=0)return List.of();

@@ -14,9 +14,8 @@ import org.joml.Matrix4f;
 /** Authored earth, wind and plant signatures. Geometry is fed by authoritative spell snapshots. */
 final class TerrainSpellArt {
     private enum Art { PEBBLE, WALL, SPIKES, FRACTURE, RAZOR, DASH, TYPHOON, TEMPEST, THORN, ROOT, BRAMBLE, GROVE }
-    private record Effect(Art art,SpellVisualPayload p,Vec3d previous,long start,long update,long expiry){}
+    private record Effect(Art art,SpellVisualPayload p,Vec3d previous,long start,long update,long expiry,List<EarthRuptureMesh.Fault> faults){}
     private static final int OCHRE=0xc18e57, SAND=0xe6c78c, STONE=0x625255;
-    private static final int AIR=0xd3fbec, MINT=0x6ec8bd, SKY=0xbbdff0;
     private static final int LEAF=0x9cdb74, LIME=0xddeb93, BARK=0x675747, MOSS=0x47815d;
     private static final Map<UUID,Effect> LIVE=new LinkedHashMap<>();
     private static final Map<UUID,Long> ENDED=new LinkedHashMap<>(),SOUND=new LinkedHashMap<>();
@@ -59,7 +58,10 @@ final class TerrainSpellArt {
             if(transientArt.isPresent())LIVE.remove(transientArt.get().p.instance());else return;
         }
         if(prior!=null&&prior.p.phase()==p.phase()&&!update)return;
-        LIVE.put(id,new Effect(art,p,update?prior.p.origin():p.origin(),update?prior.start:time,time,time+Math.max(1,p.duration())));
+        var faults=art==Art.FRACTURE&&p.phase()==SpellVisualPayload.RELEASE
+            ?EarthRuptureMesh.sample(mc.world,p.origin(),Math.max(1,p.dimensions().x*.5))
+            :update?prior.faults:List.<EarthRuptureMesh.Fault>of();
+        LIVE.put(id,new Effect(art,p,update?prior.p.origin():p.origin(),update?prior.start:time,time,time+Math.max(1,p.duration()),faults));
         if(p.phase()!=SpellVisualPayload.RELEASE||mc.world==null)return;
         if(art==Art.TEMPEST&&!p.cast().equals(p.instance()))return;
         if((art==Art.THORN||art==Art.GROVE)&&p.dimensions().z==0){
@@ -117,11 +119,11 @@ final class TerrainSpellArt {
                     case PEBBLE->pebble(mesh,mat,at,f,side,age,u,a,aim,impact,low);
                     case WALL->masonry(mesh,mat,at,flat,side,g,aim,u,a,low);
                     case SPIKES->spikes(mesh,mat,at,flat,side,g,aim,u,a);
-                    case FRACTURE->fracture(mesh,mat,at,Math.max(1,g.x*.5),aim,u,a,low);
-                    case RAZOR->razor(mesh,mat,at,f,side,u,a,aim,impact,low);
-                    case DASH->wake(mesh,mat,at,flat,side,age,a,aim);
-                    case TYPHOON->typhoon(mesh,mat,at,(g.z==0?g.x*.5:.55),age,u,a,aim,low);
-                    case TEMPEST->tempest(mesh,mat,at,Math.max(1,g.x*.5),!p.cast().equals(p.instance()),aim,u,a,low);
+                    case FRACTURE->EarthRuptureMesh.draw(mesh,mat,at,eye,Math.max(1,g.x*.5),e.faults,aim,u,a,low);
+                    case RAZOR->WindSpellArt.razor(mesh,mat,at,f,side,g,u,a,aim,impact,low);
+                    case DASH->WindSpellArt.wake(mesh,mat,at,flat,side,g,age,a,aim);
+                    case TYPHOON->WindSpellArt.typhoon(mesh,mat,at,g.x*.5,age,a,aim,low);
+                    case TEMPEST->WindSpellArt.tempest(mesh,mat,at,g.x*.5,age,u,a,aim,!p.cast().equals(p.instance()),low);
                     case THORN->thorn(mesh,mat,at,f,side,g,aim,impact,u,a);
                     case ROOT->roots(mesh,mat,at,side,g,aim,u,a,low);
                     case BRAMBLE->bramble(mesh,mat,at,flat,side,g,aim,u,a,low);
@@ -139,8 +141,10 @@ final class TerrainSpellArt {
         }return;}
         var p=at.add(0,aim?.31+.13*t:0,0);
         var axis=side.multiply(Math.cos(age*.42)).add(0,Math.sin(age*.42),0);
-        chip(b,m,p,axis,f,aim?.15:.36,STONE,SAND,a);
+        chip(b,m,p,axis,f,aim?.15:.37,STONE,SAND,a);
         if(!aim){
+            var edge=p.add(axis.multiply(.12));
+            beam(b,m,edge.subtract(f.multiply(.16)),edge.add(f.multiply(.20)),.041,SAND,a*.86);
             for(int i=1;i<=(low?2:4);i++)chip(b,m,p.subtract(f.multiply(i*.29)).add(axis.multiply(.08*Math.sin(i+age))),
                 side,f,.12/(i*.39+1),OCHRE,SAND,a*(1-i*.17));
         }
@@ -173,77 +177,34 @@ final class TerrainSpellArt {
         for(int i=-1;i<=1;i++){
             var p=at.add(side.multiply(i*g.x*.26)).add(f.multiply(.13*(1-Math.abs(i))));
             var tip=p.add(f.multiply(.18)).add(0,.19+rise*g.y*(i==0?.48:.30),0);
-            kite(b,m,p.subtract(side.multiply(.19)),tip,p.add(side.multiply(.20)),p.subtract(f.multiply(.18)),STONE,a*.70);
-            beam(b,m,p.add(side.multiply(.20)),tip,.038,SAND,a);
-        }
-    }
-    private static void fracture(BufferBuilder b,Matrix4f m,Vec3d at,double r,boolean aim,double t,double a,boolean low){
-        int wedges=low?6:10;
-        for(int i=0;i<wedges;i++){
-            double ang=i*Math.TAU/wedges;var outer=polar(at,ang,r,.07);var fork=polar(at,ang+.12,r*.69,.08);
-            if(aim){beam(b,m,outer,polar(at,ang+.13,r,.11),.025,OCHRE,a);continue;}
-            var core=polar(at,ang-.06,r*(.17+.21*t),.085);
-            beam(b,m,core,fork,.045+.08*t,STONE,a*.71);
-            beam(b,m,fork,outer,.041,SAND,a*(1-t));
-            var plate=polar(at,ang+.29,r*.86,.09+.38*t*(1-t));
-            kite(b,m,core,fork,outer,plate,OCHRE,a*.20*(1-t));
-        }
-    }
-    private static void razor(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d side,double t,double a,boolean aim,boolean impact,boolean low){
-        int n=low?6:12;Vec3d last=null;
-        for(int i=0;i<=n;i++){
-            double u=i/(double)n*2-1,arch=Math.max(0,1-u*u);
-            var p=at.add(side.multiply(u*(aim?.39:impact?.29+.51*t:.89))).add(f.multiply(.41*arch)).add(0,.11*u,0);
-            if(last!=null&&(i<n||!impact)){
-                beam(b,m,last,p,.032+.022*arch,AIR,a);
-                if(!low&&!aim)beam(b,m,last.subtract(f.multiply(.11)),p.subtract(f.multiply(.11)),.018,SKY,a*.59);
-            }
-            last=p;
-        }
-    }
-    private static void wake(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d flat,Vec3d side,double age,double a,boolean aim){
-        for(int j:new int[]{-1,1}){
-            var heel=at.add(side.multiply(j*.31)).add(0,.17,0);
-            var knee=heel.subtract(flat.multiply(aim?.22:.68)).add(0,.24,0);
-            var aft=knee.subtract(flat.multiply(aim?.20:.62+.15*Math.sin(age*.70))).add(side.multiply(j*.25));
-            beam(b,m,heel,knee,.040,AIR,a);beam(b,m,knee,aft,.027,MINT,a*.73);
-        }
-    }
-    private static void typhoon(BufferBuilder b,Matrix4f m,Vec3d pos,double r,double age,double t,double a,boolean aim,boolean low){
-        int arms=low?2:3,steps=low?6:11;
-        for(int arm=0;arm<arms;arm++){
-            Vec3d last=null;double angle=arm*Math.TAU/arms+age*.26;
-            for(int j=0;j<=steps;j++){
-                double u=j/(double)steps;
-                var point=polar(pos,angle+u*3.3,r*(.22+.72*u),-.19+u*(aim?.73:1.53));
-                if(last!=null)beam(b,m,last,point,.023+.015*u,arm%2==0?AIR:MINT,a*(.41+.42*u));
-                last=point;
-            }
-        }
-    }
-    private static void tempest(BufferBuilder b,Matrix4f m,Vec3d pos,double r,boolean pulse,boolean aim,double t,double a,boolean low){
-        var at=pos.add(0,.09,0);
-        for(int i=0;i<6;i++){
-            double angle=i*Math.TAU/6;
-            var from=polar(at,angle,r,.09);var end=polar(at,angle+Math.TAU/6,r,.09);
-            if(pulse){
-                double shrink=.08+.71*(1-t);
-                var in=polar(at,angle+.17,r*shrink,.32+.15*(1-t));
-                beam(b,m,from.lerp(end,.21).lerp(in,t*.55),in,.045,AIR,a*(1-t));
-                if(!low)beam(b,m,from.lerp(end,.63).lerp(in,t*.57),in.add(0,.12,0),.024,MINT,a*(1-t));
-            }else{
-                beam(b,m,from,from.lerp(end,.87),aim?.035:.047,MINT,a*.81);
-                beam(b,m,from,from.add(0,aim?.17:.36,0),.036,AIR,a);
-            }
+            var left=p.subtract(side.multiply(.19));
+            var right=p.add(side.multiply(.20));
+            var back=p.subtract(f.multiply(.18));
+            var ridge=back.lerp(tip,.48).add(side.multiply(i*.04));
+            kite(b,m,left,tip,right,back,STONE,a*.83);
+            kite(b,m,left,tip,ridge,back,OCHRE,a*.74);
+            if(rise>.16)beam(b,m,right.lerp(ridge,.32),tip,.034,SAND,a*.82);
         }
     }
     private static void thorn(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d side,Vec3d g,boolean aim,boolean impact,double t,double a){
         if(!aim&&!impact&&g.z==0){leaf(b,m,at.add(f.multiply(g.y*t)),f,side,.19,LIME,a*(1-t*.42));return;}
-        if(impact){leaf(b,m,at.add(0,.31*t,0),f,side,.11,LEAF,a*(1-t));return;}
+        if(impact){
+            // A torn seed coat stays attached to the real impact packet, not the preview.
+            for(int i:new int[]{-1,1}){
+                var leafAt=at.add(side.multiply(i*(.09+.26*t))).add(0,.10+.34*t*(1-t),0);
+                leaf(b,m,leafAt,f,side,.13,LEAF,a*(1-t));
+            }
+            return;
+        }
         var head=at.add(f.multiply(aim?.18:.39));var tail=at.subtract(f.multiply(.21));
-        var inset=at.add(side.multiply(.12));
-        kite(b,m,head,inset,tail,at.subtract(side.multiply(.10)),MOSS,a);
-        beam(b,m,head,inset,.026,LIME,a);
+        var inset=at.add(side.multiply(.13));
+        kite(b,m,head,inset,tail,at.subtract(side.multiply(.13)),MOSS,a);
+        beam(b,m,head,inset,.032,LIME,a);
+        if(!aim){
+            var keel=at.add(0,.095,0);
+            kite(b,m,head,inset,tail,keel,LEAF,a*.83);
+            beam(b,m,tail,keel,.022,BARK,a*.85);
+        }
         for(int i:new int[]{-1,1})beam(b,m,at,tail.add(side.multiply(i*.14)).add(0,.12,0),.035,BARK,a*.89);
     }
     private static void roots(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d side,Vec3d g,boolean aim,double t,double a,boolean low){
@@ -255,6 +216,10 @@ final class TerrainSpellArt {
             var knot=bound?polar(at,n+.58,radius*.54,Math.min(.62,g.y*.4)) : polar(at,n+.39,radius*.28,.08+.18*t);
             var fork=toe.lerp(knot,.40).add(side.multiply(i%2==0?.13:-.12));
             beam(b,m,toe,fork,.042,BARK,a);beam(b,m,fork,knot,.047,bound?BARK:MOSS,a);
+            if(bound){
+                var wrap=knot.add(side.multiply(i%2==0?.11:-.11)).add(0,.035,0);
+                beam(b,m,fork.add(0,.018,0),wrap,.026,LEAF,a*.74);
+            }
             if(bound&&!low)beam(b,m,knot,knot.add(0,.10,0).add(side.multiply(.12)),.025,LEAF,a);
         }
     }
@@ -274,7 +239,12 @@ final class TerrainSpellArt {
         var elbow=root.add(inward.multiply(aim?.21:.50)).add(offset.multiply(x*.26)).add(0,.18,0);
         var point=elbow.add(inward.multiply(.25)).add(0,aim?.05:.39*(1-.4*t),0);
         beam(b,m,root,elbow,.033,MOSS,a*.80);beam(b,m,elbow,point,.030,BARK,a);
-        if(!aim)beam(b,m,elbow,point.add(offset.multiply(.22)).add(0,-.18,0),.019,LEAF,a*.72);
+        if(!aim){
+            var thorn=point.add(offset.multiply(.22)).add(0,-.18,0);
+            beam(b,m,elbow,thorn,.019,LEAF,a*.72);
+            var edge=elbow.lerp(thorn,.49).add(inward.multiply(.075));
+            kite(b,m,elbow,edge,thorn,elbow,LEAF,a*.58);
+        }
     }
     private static void grove(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d side,Vec3d g,boolean aim,double t,double a,boolean low){
         if(!aim&&g.z==0){leaf(b,m,at.add(f.multiply(t*g.y)),f,side,.31,LIME,a*(1-t*.50));return;}

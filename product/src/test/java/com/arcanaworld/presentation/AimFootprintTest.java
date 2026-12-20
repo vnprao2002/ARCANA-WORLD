@@ -22,6 +22,18 @@ class AimFootprintTest {
         }
     }
 
+    @Test void hexagonMatchesFixedWorldAxisAdmission(){
+        assertTrue(AimFootprint.worldAligned("HEXAGON"));
+        assertFalse(AimFootprint.worldAligned("RECTANGLE_ZONE"));
+        var edges=AimFootprint.outline("HEXAGON",12,0,0);
+        for(var edge:edges)for(var point:new AimFootprint.Point[]{edge.from(),edge.to()}){
+            double angle=Math.atan2(point.right(),point.forward()),sector=Math.PI/3;
+            double theta=((angle+Math.PI/6)%sector+sector)%sector-Math.PI/6;
+            double boundary=12*Math.cos(Math.PI/6)/Math.cos(theta);
+            assertEquals(boundary,Math.hypot(point.forward(),point.right()),1e-9);
+        }
+    }
+
     @Test void sphericalAimHintsShowBoundedHorizontalRimInsteadOfDome(){
         var sphere=AimFootprint.outline("SKYFALL",10,0,0);
         assertTrue(sphere.size()>=24&&sphere.size()<=96);

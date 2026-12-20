@@ -30,7 +30,7 @@ public final class SpellWorldVfx {
         static Art of(Identifier id){for(var art:values())if(id.equals(art.skill))return art;return null;}
         boolean fire(){return this==SPARK||this==VORTEX||this==SERPENT||this==METEOR;}
     }
-    private record Effect(Art art,SpellVisualPayload payload,Vec3d previous,long started,long updated,long expiry){}
+    private record Effect(Art art,SpellVisualPayload payload,Vec3d previous,long started,long updated,long expiry,List<Vec3d> serpentPath){}
     private static final Map<UUID,Effect> ACTIVE=new LinkedHashMap<>();
     private static final Map<UUID,Long> ENDED=new LinkedHashMap<>();
     private static long tick;
@@ -91,7 +91,16 @@ public final class SpellWorldVfx {
         long start=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.started:tick;
         int ttl=art==Art.SPARK?9:p.phase()==SpellVisualPayload.IMPACT?Math.max(6,p.duration()):p.duration();
         var prev=prior!=null&&p.phase()==SpellVisualPayload.UPDATE?prior.payload.origin():p.origin();
-        ACTIVE.put(p.instance(),new Effect(art,p,prev,start,tick,tick+Math.max(1,ttl)));
+        List<Vec3d> trail=List.of();
+        if(art==Art.SERPENT&&p.phase()==SpellVisualPayload.RELEASE)trail=List.of(p.origin());
+        if(art==Art.SERPENT&&p.phase()==SpellVisualPayload.UPDATE){
+            var points=new ArrayList<>(prior.serpentPath);
+            if(points.isEmpty()||points.getLast().squaredDistanceTo(p.origin())>3.4*3.4)points.clear();
+            if(points.isEmpty()||points.getLast().squaredDistanceTo(p.origin())>.0004)points.add(p.origin());
+            if(points.size()>8)points.removeFirst();
+            trail=List.copyOf(points);
+        }
+        ACTIVE.put(p.instance(),new Effect(art,p,prev,start,tick,tick+Math.max(1,ttl),trail));
         if(p.phase()==SpellVisualPayload.RELEASE||p.phase()==SpellVisualPayload.IMPACT)accents(client,art,p);
         if(art==Art.SPARK&&p.phase()==SpellVisualPayload.RELEASE&&client.player!=null
                 &&client.player.getUuid().equals(p.owner())&&Boolean.getBoolean("arcanaworld.integrationProbe"))
@@ -267,16 +276,25 @@ public final class SpellWorldVfx {
                         shards(b,m,at,age,Math.min(1.8,radius),low?5:9,.85);
                         if(age>=2)shock(b,m,at,Math.max(.2,radius),age-2,8,low?12:24,FLAME);
                     }else{
-                        serpentHead(b,m,at,forward,side,up,age);
-                        int steps=low?8:15;
-                        double travel=Math.min(4.4,Math.max(.50,age*.73));
-                        Vec3d last=at;
-                        for(int i=1;i<=steps;i++){
-                            double u=i/(double)steps,theta=age*.62-i*.49;
-                            var point=at.subtract(forward.multiply(travel*u)).add(side.multiply(Math.sin(theta)*u*.64))
-                                .add(up.multiply(Math.cos(theta)*u*.44));
-                            paired(b,m,last,point,.23*(1-u)+.03,FLAME,(int)(236*(1-.70*u)));
-                            last=point;
+                        double near=Math.clamp((at.length()-.82)/1.65,0,1);
+                        if(near>.025)serpentHead(b,m,at,forward,side,up,age,near);
+                        // Follow the last server pose samples; never draw a backward ray through a corner.
+                        var from=at;
+                        int next=(now-e.updated)<2?e.serpentPath.size()-2:e.serpentPath.size()-1;
+                        int visible=0;
+                        for(int j=next;j>=0&&visible<(low?4:7);j--){
+                            var tail=e.serpentPath.get(j).subtract(camera);
+                            double distance=from.distanceTo(tail);
+                            if(distance>.02&&distance<=3.4){
+                                double u=visible/7.0;
+                                double fade=Math.clamp((Math.min(from.length(),tail.length())-.62)/1.5,0,1);
+                                if(fade>.02){
+                                    paired(b,m,from,tail,.155*(1-u)+.025,FLAME,(int)(228*fade*(1-.70*u)));
+                                    if(!low)filament(b,m,from,tail,.033*(1-u)+.013,CORE,(int)(192*fade*(1-u)));
+                                }
+                                visible++;
+                            }
+                            from=tail;
                         }
                     }
                 }
@@ -330,7 +348,7 @@ public final class SpellWorldVfx {
         }
         var mesh=b.endNullable();if(mesh!=null)BufferRenderer.drawWithGlobalProgram(mesh);
     }
-    private static void serpentHead(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d forward,Vec3d side,Vec3d up,double age){
+    private static void serpentHead(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d forward,Vec3d side,Vec3d up,double age,double fade){
         // Mirrored voxel facets form a head with a split snout and two swept horns.
         // All offsets are visual only; the projectile collider keeps its original center.
         double bite=.10+.07*Math.sin(age*.58);
@@ -343,13 +361,13 @@ public final class SpellWorldVfx {
             var snout=at.add(forward.multiply(.55)).add(wing.multiply(.15)).add(up.multiply(bite));
             var jaw=at.add(forward.multiply(.44)).add(wing.multiply(.14)).add(up.multiply(-bite-.15));
             var chin=at.subtract(forward.multiply(.07)).add(wing.multiply(.27)).add(up.multiply(-.20));
-            faceted(b,m,rear,brow,eye,cheek,EMBER,232);
-            faceted(b,m,brow,at.add(up.multiply(.28)),snout,eye,FLAME,245);
-            faceted(b,m,eye,snout,at.add(forward.multiply(.61)),cheek,FLAME,221);
-            faceted(b,m,cheek,chin,jaw,at.add(forward.multiply(.34)).add(up.multiply(-bite-.21)),EMBER,211);
-            paired(b,m,eye.subtract(forward.multiply(.12)),eye.add(forward.multiply(.10)).add(up.multiply(.07)),.038,CORE,248);
+            faceted(b,m,rear,brow,eye,cheek,EMBER,(int)(232*fade));
+            faceted(b,m,brow,at.add(up.multiply(.28)),snout,eye,FLAME,(int)(245*fade));
+            faceted(b,m,eye,snout,at.add(forward.multiply(.61)),cheek,FLAME,(int)(221*fade));
+            faceted(b,m,cheek,chin,jaw,at.add(forward.multiply(.34)).add(up.multiply(-bite-.21)),EMBER,(int)(211*fade));
+            paired(b,m,eye.subtract(forward.multiply(.12)),eye.add(forward.multiply(.10)).add(up.multiply(.07)),.038,CORE,(int)(248*fade));
             var horn=brow.subtract(forward.multiply(.34)).add(wing.multiply(.27)).add(up.multiply(.24));
-            faceted(b,m,rear,brow,horn,horn,FLAME,214);
+            faceted(b,m,rear,brow,horn,horn,FLAME,(int)(214*fade));
         }
     }
     private static void faceted(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d c,Vec3d d,Vec3d z,int color,int alpha){
@@ -384,6 +402,18 @@ public final class SpellWorldVfx {
                 double q=j*.22,a=theta-q*.91;
                 filament(b,m,radial(at,a,radius*(.81-q),.10+q*.38),
                     radial(at,a-.19,radius*(.66-q),.18+q*.55),.037,EMBER,(int)((startup?94:175)*fade));
+            }
+            if(startup)continue;
+            // Tapered, staggered flame crests curl inward, under player eye height and inside the rim.
+            for(int j=0;j<(low?1:3);j++){
+                double p=((age*.12+j*.29+i*.11)%1),angle=theta-p*.57;
+                double r=radius*(.71-.39*p);
+                var rear=radial(at,angle+.14,r+.09,.055);
+                var ridge=radial(at,angle,r,.15+.31*Math.sin(p*Math.PI));
+                var head=radial(at,angle-.21,Math.max(.2,r-.24),.10);
+                double visible=Math.min(1,Math.hypot(ridge.x,ridge.z)/1.7);
+                faceted(b,m,rear,ridge,head,head,EMBER,(int)(175*fade*visible));
+                filament(b,m,ridge,head,.035,FLAME,(int)(207*fade*visible));
             }
         }
     }

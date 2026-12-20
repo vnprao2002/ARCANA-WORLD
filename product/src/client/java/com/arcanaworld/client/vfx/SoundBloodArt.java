@@ -62,7 +62,11 @@ final class SoundBloodArt {
                 var p=fan(at,f,s,reach,u,band);
                 var q=fan(at,f,s,reach,w,band);
                 beam(b,m,p,q,.025+.017*Math.abs(u),band==0?PALE:CYAN,a*(windup?.55:.95-band*.28));
-                if(i%2==0)beam(b,m,p,p.subtract(f.multiply(.17+.18*Math.abs(u))),.014,TEAL,a*.65);
+                if(i%2==0){
+                    var heel=p.subtract(f.multiply(.17+.18*Math.abs(u)));
+                    beam(b,m,p,heel,.017,TEAL,a*.69);
+                    if(!low&&!windup)tri(b,m,heel,p.add(0,.065,0),q,TEAL,a*.37);
+                }
             }
         }
     }
@@ -94,8 +98,16 @@ final class SoundBloodArt {
             for(int i=0;i<segments;i++){
                 if((i+2*tier)%5==4)continue;
                 double q=Math.TAU*i/segments,rq=Math.TAU*(i+.72)/segments;
-                beam(b,m,radial(base,q,row,y),radial(base,rq,row,y),tier==0?.026:.017,tier==0?CYAN:HAZE,
-                    a*(.38+.12*Math.sin(age*.19+i*.53))*(phase==TELEGRAPH?.70:1));
+                var start=radial(base,q,row,y);
+                var end=radial(base,rq,row,y);
+                double pulse=.39+.16*Math.sin(age*.19+i*.53-tier*.73);
+                beam(b,m,start,end,tier==0?.030:.019,tier==0?CYAN:HAZE,a*pulse*(phase==TELEGRAPH?.70:1));
+                // Short upward struts communicate a hollow bell, not a blocking wall.
+                if(i%4==0&&tier<tiers-1){
+                    double next=Math.min(1.34,lat+.17);
+                    var strut=radial(base,rq,r*Math.cos(next),r*Math.sin(next));
+                    beam(b,m,end,strut,.018,TEAL,a*pulse);
+                }
             }
         }
         if(!low)for(int i=0;i<6;i++){
@@ -131,7 +143,9 @@ final class SoundBloodArt {
             beam(b,m,knot,tip,.037,winding?TEAL:CYAN,a*.80);
             if(!low&&!winding){
                 var splinter=radial(base,q+(i%2==0?.19:-.21),r*.71*spread,.12);
-                beam(b,m,knot,splinter,.020,INDIGO,a*.70);
+                var bevel=knot.add(0,.13*(1-t),0);
+                beam(b,m,bevel,splinter,.020,INDIGO,a*.70);
+                tri(b,m,knot,bevel,splinter,TEAL,a*.44);
             }
         }
         for(int i:new int[]{-1,1}){
@@ -155,11 +169,18 @@ final class SoundBloodArt {
             var foot=at.add(s.multiply(sign*r*q*(.27+.66*fold))).add(f.multiply(r*(.12-.25*q))).add(0,-.74,0);
             var elbow=foot.add(s.multiply(sign*(.32+1.26*q))).add(f.multiply(.58+q)).add(0,(.68+2.39*q)*(1-.74*fold),0);
             var edge=elbow.add(s.multiply(sign*(.50+1.04*q))).add(f.multiply(-.75*q)).add(0,.62*(1-fold),0);
-            beam(b,m,foot,elbow,.041,INDIGO,a*(.56+.18*Math.sin(age*.12+j)));
-            beam(b,m,elbow,edge,.059,PALE,a*(.80-.17*fold));
+            // Open negative space between staggered organ pipes; no overhead circle.
+            double pulse=.64+.18*Math.sin(age*.19-j*.74);
+            var mouth=elbow.lerp(edge,.48).add(0,.085*(1-fold),0);
+            beam(b,m,foot,elbow,.043,INDIGO,a*pulse);
+            beam(b,m,elbow,mouth,.050,CYAN,a*(.80-.17*fold));
+            beam(b,m,mouth,edge,.030,PALE,a*(.79-.24*fold));
             for(int k=1;k<=(low?2:3);k++){
                 double h=k*.21;
-                beam(b,m,foot.lerp(elbow,h),foot.lerp(elbow,h+.17).add(s.multiply(sign*.48)),.024,CYAN,a*.68);
+                var rung=foot.lerp(elbow,h);
+                var lip=foot.lerp(elbow,h+.17).add(s.multiply(sign*.48));
+                beam(b,m,rung,lip,.026,CYAN,a*pulse);
+                if(!low)tri(b,m,rung,lip,lip.add(0,.08,0),TEAL,a*.39);
             }
         }
         if(!gather){
@@ -194,7 +215,12 @@ final class SoundBloodArt {
         tri(b,m,nose,q,r,ROSE,a*.70);
         tri(b,m,nose,r,p,RUBY,a*.78);
         tri(b,m,stem,p,q,WINE,a*.75);
-        beam(b,m,nose,stem,.038*scale,ROSE,a*.91);
+        beam(b,m,nose,stem,.037*scale,ROSE,a*.91);
+        if(!low){
+            // A narrow bevel running to the tip keeps the flight readable in profile.
+            var ridge=body.add(u.multiply(.095*scale));
+            beam(b,m,ridge,nose,.025*scale,PALE,a*.60);
+        }
         int trail=low?4:7;
         for(int i=0;i<trail;i++){
             double x=i/(double)trail,y=(i+1.)/trail;
@@ -269,9 +295,14 @@ final class SoundBloodArt {
                 double h=Math.sin(Math.PI*Math.min(1,t*.85))*(.52+.63*(j%3)*.31);
                 var fold=p.add(outward.multiply(.083)).add(0,.16+h,0);
                 var tip=fold.add(tangential.multiply((j%2==0?1:-1)*(.10+.38*t))).add(0,.16,0);
-                tri(b,m,lip,fold,heel,SCARLET,a*.40);
-                beam(b,m,heel,fold,.041,RUBY,a*.85);
-                beam(b,m,fold,tip,.024,ROSE,a*.79);
+                tri(b,m,lip,fold,heel,SCARLET,a*.40*(1-.42*t));
+                beam(b,m,heel,fold,.041,RUBY,a*.85*(1-.42*t));
+                beam(b,m,fold,tip,.024,ROSE,a*.79*(1-.48*t));
+                if(!low&&j%2==0){
+                    // The boiling fold breaks upward into two short strips, not pink cones.
+                    var curl=fold.subtract(tangential.multiply(.16)).add(0,.18+.17*t,0);
+                    beam(b,m,fold,curl,.015,COAL,a*.65*(1-t));
+                }
             }
         }
     }

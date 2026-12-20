@@ -163,7 +163,8 @@ final class SpellTargetingPreview {
         try{
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
             var b=Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS,VertexFormats.POSITION_COLOR);
-            var f=Vec3d.fromPolar(0,mc.player.getYaw());
+            // HEXAGON admission has world +X as a face normal; it does not rotate with the caster.
+            var f=AimFootprint.worldAligned(aiming.shape())?new Vec3d(1,0,0):Vec3d.fromPolar(0,mc.player.getYaw());
             var right=f.crossProduct(UP);
             // One advisory outline rather than a luminous cage. It is not a second hitbox.
             if(Set.of("RAIN","CYLINDER","HORIZON").contains(aiming.shape()))center=center.subtract(UP);

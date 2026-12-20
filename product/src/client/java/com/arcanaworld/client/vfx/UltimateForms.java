@@ -9,7 +9,6 @@ import org.joml.Matrix4f;
 final class UltimateForms {
     static void draw(BufferBuilder b,Matrix4f m,MagicSchool school,Vec3d center,double age,double t,boolean low,boolean child){
         double alpha=220*Math.min(1,(1-t)*4);
-        int count=low?6:10;
         if(school==MagicSchool.FIRE&&child){
             for(int j=-1;j<=1;j++){
                 double base=j*.73;
@@ -18,37 +17,24 @@ final class UltimateForms {
             }
             return;
         }
-        if(school==MagicSchool.WATER||school==MagicSchool.WIND){
-            boolean sea=school==MagicSchool.WATER;
+        if(school==MagicSchool.WATER){
             int steps=low?16:32;
-            for(int k=0;k<(sea?3:2);k++){
+            for(int k=0;k<3;k++){
                 for(int i=0;i<steps;i++){
-                    double a=Math.TAU*i/steps+age*(sea?-.085:.12)+k*.4;
+                    double a=Math.TAU*i/steps+age*-.085+k*.4;
                     double z=a+Math.TAU/steps;
-                    double r=sea?2.4+k*2.9:7-k*2.3;
-                    var p=polar(center,a,r,sea?-.3:.8+k);
-                    var q=polar(center,z,r,sea?-.3:.8+k);
-                    double crest=sea?1.65:.76;
-                    var u=polar(center,a,r+(sea?1.35:-.65),crest*(.69+.57*Math.sin(a*3+age*.37))+k*.62);
-                    var v=polar(center,z,r+(sea?1.35:-.65),crest*(.69+.57*Math.sin(z*3+age*.37))+k*.62);
+                    double r=2.4+k*2.9;
+                    var p=polar(center,a,r,-.3);
+                    var q=polar(center,z,r,-.3);
+                    double crest=1.65;
+                    var u=polar(center,a,r+1.35,crest*(.69+.57*Math.sin(a*3+age*.37))+k*.62);
+                    var v=polar(center,z,r+1.35,crest*(.69+.57*Math.sin(z*3+age*.37))+k*.62);
                     if(p.lengthSquared()<6||q.lengthSquared()<6)continue;
-                    SpellMesh.kite(b,m,p,q,v,u,sea?(i%2==0?0x126293:0x1285ae):0x6de6d3,alpha*(sea?.56:.25));
-                    SpellMesh.kite(b,m,u,v,v.lerp(q,.13),u.lerp(p,.13),sea?0xabfaff:0xb9ffcf,alpha*.78);
+                    SpellMesh.kite(b,m,p,q,v,u,(i%2==0?0x126293:0x1285ae),alpha*.56);
+                    SpellMesh.kite(b,m,u,v,v.lerp(q,.13),u.lerp(p,.13),0xabfaff,alpha*.78);
                 }
             }
             return;
-        }
-        // Grove and Absolute Zero now own their volumes in the school renderers.
-        // A second cone/crystal layer here hid their silhouettes and filled the camera.
-        if(school!=MagicSchool.EARTH)return;
-        for(int i=0;i<count;i++){
-            double a=i*Math.TAU/count;
-            double grow=Math.min(1,Math.max(0,(age-i%3)*.19));
-            var at=polar(center,a,2+8*t,-.84);
-            if(at.lengthSquared()<10||grow==0)continue;
-            double h=(1.22+i%3*.47)*Math.sin(Math.PI*t);
-            frustum(b,m,at,h,1.12,.95,a,.31,0x91664e,alpha);
-            frustum(b,m,at.add(.31,h,0),.12,.95,.87,a,0,0xfdb571,alpha);
         }
     }
     private static Vec3d polar(Vec3d at,double angle,double r,double h){

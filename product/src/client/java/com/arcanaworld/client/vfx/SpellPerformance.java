@@ -145,7 +145,7 @@ public final class SpellPerformance {
                 var school=beat.spec.school();
                 // Poison's native school renderer owns its shapes. Keep the cast pose and verified
                 // particle beats, but don't put a second atlas billboard across its field.
-                if(school==MagicSchool.POISON)continue;
+                if(school==MagicSchool.POISON||school==MagicSchool.WIND||hasOwnAtlasReplacement(p.skill().getPath()))continue;
                 int row=school.ordinal();
                 double age=clock-beat.start,t=Math.clamp(age/(beat.end-beat.start),0,1);
                 int frame=Math.floorMod((int)(age*.85),8);
@@ -255,6 +255,15 @@ public final class SpellPerformance {
             }
             var volume=solids.endNullable();if(volume!=null)BufferRenderer.drawWithGlobalProgram(volume);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
+    }
+    /** Bespoke shapes own these silhouettes. The pose, sound and receipt-backed particles remain. */
+    private static boolean hasOwnAtlasReplacement(String path){
+        return switch(path){
+            case "earth_continental_fracture","fire_serpent_surge","fire_thermal_vortex","lightning_thunder_lance",
+                "light_divine_retribution","shadow_eclipse_annihilation","sound_cacophony_ruin",
+                "gravity_event_horizon","spatial_reality_severance","chrono_absolute_stasis","chaos_genesis_collapse"->true;
+            default->false;
+        };
     }
     private static void face(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d right,Vec3d up,int row,int frame,int alpha){
         double clearance=at.length()-Math.max(right.length(),up.length());
