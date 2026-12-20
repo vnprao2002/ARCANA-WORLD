@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "arcanaworld:ashen_ember_barrens",
+      "required": false
+    }
+  ]
+}

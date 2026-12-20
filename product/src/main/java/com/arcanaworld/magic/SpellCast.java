@@ -1,6 +1,7 @@
 package com.arcanaworld.magic;
 
 import com.arcanaworld.combat.CastHitLedger;
+import com.arcanaworld.equipment.ArcaneFocusRules;
 import java.util.*;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -23,13 +24,15 @@ public final class SpellCast {
     public final Set<UUID> hitVictims=new HashSet<>();
     private final Map<Integer,CastHitLedger> pulses=new HashMap<>();
     public boolean masteryHit,cultivationSettled,passiveProc,chronoSettled,ambushSpent,healed,ended;
-    public SpellCast(ServerPlayerEntity owner,SpellSpec spec,SpellProgram program,Vec3d aim,Vec3d target,int paid,int cooldown,long now){
+    public SpellCast(ServerPlayerEntity owner,SpellSpec spec,SpellProgram program,Vec3d aim,Vec3d target,int paid,int cooldown,long now,
+                     ArcaneFocusRules.CastFocus focus){
         this.owner=owner;world=owner.getServerWorld();this.spec=spec;this.program=program;paidMana=paid;start=now;
         var state=com.arcanaworld.player.ArcanaServer.stateOf(owner);
         schoolEpoch=state.magic().schoolSwitchReadyAt();
         var mastery=state.schools().get(spec.school().id()).mastery().mastery();
         damageScale=1+mastery.damageBonus();
-        projectileSpeed=1+.12*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.CONTROL).count();
+        projectileSpeed=focus.projectileSpeed(1+.12*mastery.choices().values().stream()
+            .filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.CONTROL).count());
         effectScale=1+.08*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.OFFENSIVE).count();
         utilityScale=1+.08*mastery.choices().values().stream().filter(b->b==com.arcanaworld.progression.SchoolMastery.Branch.UTILITY).count();
         origin=owner.getBoundingBox().getCenter();direction=aim.normalize();point=target;

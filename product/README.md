@@ -41,7 +41,7 @@ Select-String -LiteralPath .\product\run-client\logs\latest.log -SimpleMatch 'AR
 ```
 
 Ghi cùng bộ ảnh hoặc kết quả: mã commit, checkout có chỉnh sửa hay
-không, chế độ chạy và cờ đã bật (`-ProgressionTest`, `-YinYangTest` hoặc
+không, chế độ chạy và cờ đã bật (`-ProgressionTest`, `-YinYangTest`, `-EquipmentTest` hoặc
 không có cờ). Nếu dùng bản ZIP không có Git, ghi commit là chưa xác định.
 Dòng bootstrap phân biệt runtime mới với runtime cũ, không tự xác nhận một
 JAR cài sẵn được build từ commit đang checkout. Tên PNG và file báo cáo
@@ -101,5 +101,6 @@ tạo world thử khác đúng cờ; không cần xóa save hoặc sửa file đ
 - [Quặng và nguồn drop](../docs/progression/CULTIVATION_ACQUISITION.md) ·
   [Công thức và thử thiền có nhang](../docs/progression/CULTIVATION_CRAFTING.md)
 - [Âm/Dương](../docs/gameplay/YIN_YANG_SUPPLEMENTAL_KIT.md) chạy bằng fixture riêng: `-YinYangTest` và `/arcana_fixture yin_yang` trong world thử mới; chưa đưa vào thức tỉnh survival.
-- [Mở máy và rèn trang bị](../docs/equipment/INDUSTRIAL_BOOTSTRAP.md) là lộ trình chưa phát hành, không phải công thức có sẵn.
+- [Trang bị thử](../docs/equipment/EQUIPMENT_PLAYTEST.md): Pháp Khí Tập Trung và Trượng Xây Dựng. Trượng chỉ được đặt block trong chế độ `-EquipmentTest` khi chạy một mình ở Overworld, trừ khi server cài bộ kiểm tra quyền phù hợp. Hiện chưa có công thức kiếm hai món trong Survival.
+- [Mở máy và rèn trang bị](../docs/equipment/INDUSTRIAL_BOOTSTRAP.md): đã có quặng Hỏa Tinh; logic giao nguyên liệu và tính phí rèn mới được kiểm riêng, chưa nối với NPC, tiền/phôi hay máy trong game.
 - [GameTest server: đào quặng, craft, đốt nhang](../docs/progression/SURVIVAL_GAMETEST.md) là bộ kiểm tra opt-in, không chạy chung với client thường.

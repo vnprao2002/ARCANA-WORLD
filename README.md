@@ -7,6 +7,8 @@
 - **17 hệ phép, 68 chiêu chủ động và 17 nội tại.** Mỗi hệ có ba chiêu thường và một Ultimate. Nội tại có thể tự hoạt động, phản ứng theo điều kiện, tích điểm hoặc dùng phím riêng, tùy hệ.
 - **Chiến đấu do máy chủ xử lý.** Có Mana, hồi chiêu, thời gian niệm và ngắt chiêu, tiến trình tu luyện, Mastery và tương tác nguyên tố. Các chiêu có VFX và âm thanh được thiết kế riêng theo kỹ năng.
 - **Giao diện giữ bố cục Minecraft.** Tim, thanh đói, XP và hotbar 9 ô giữ nguyên. Mod thêm cụm bốn chiêu, Mana và thanh niệm chỉ hiện khi thi triển. Minimap và la bàn có thể bật/tắt.
+- **Thức tỉnh và vòng tu luyện đầu game** có chế độ chơi thử. [Hướng dẫn](docs/magic/CULTIVATION_PLAYTEST.md) phân biệt các mốc đã có với phần chưa nối.
+- **Trang bị và Magitech.** Có bản thử Pháp Khí Tập Trung, Trượng Xây Dựng và nguồn Hỏa Tinh. Chưa có vòng NPC → luyện phôi → rèn thành phẩm đầy đủ.
 - **Bảng nhân vật, tu luyện, sổ kỹ năng và đối thoại NPC.** Một số màn hình như mua bán, nghề, tổ đội và máy móc mới để xem trước. Chúng không tự thực hiện giao dịch hoặc mở tính năng chưa nối với máy chủ.
 
 ## Chạy nhanh trên Windows
@@ -36,7 +38,7 @@ git pull --ff-only
 
 Ô chiêu 1, 3, 4 và phím mở sổ riêng chưa có phím mặc định. Vào **Options → Controls → Key Binds → Arcana World skills** (Kỹ năng Arcana World) để gán hoặc sửa phím nếu bị trùng.
 
-Với phép chọn điểm có thời gian niệm, giữ phím chiêu để xem vùng dự kiến, chỉnh tâm ngắm rồi thả để thi triển. Màu lam là vị trí dự kiến, vàng báo giới hạn tầm và đỏ cảnh báo vật cản. Server xác nhận kết quả thực tế. Chiêu tức thời vẫn dùng ngay. Ô viền riêng bên phải bốn chiêu cho biết trạng thái nội tại của hệ hiện tại.
+Với phép hỗ trợ ngắm, giữ phím chiêu để xem hướng/vùng dự kiến, chỉnh tâm ngắm rồi thả để thi triển. Server xác nhận tầm, đường nhìn và điểm đặt. Phép tự thân vẫn xoay quanh nhân vật. Ô viền riêng bên phải bốn chiêu cho biết trạng thái nội tại của hệ hiện tại.
 
 ## Build, test và tài liệu
 
@@ -48,6 +50,6 @@ Với phép chọn điểm có thời gian niệm, giữ phím chiêu để xem 
 
 ### Trạng thái kiểm thử
 
-Bản cập nhật phép thuật tại [`3517027`](https://github.com/vnprao2002/ARCANA-WORLD/commit/35170272ade85fe7c80d2daece3b794095ae57cd) đã qua **78 unit test** trước khi merge. Điều đó không thay cho test chiến đấu, động tác và VFX ở góc nhìn thứ nhất/thứ ba, hoặc kiểm bằng hai client. Luồng **Phoenix** chưa nối vào bản product. **Âm/Dương** vẫn là concept riêng, không nằm trong 17 hệ trên.
+Bản cập nhật phép thuật tại [`3517027`](https://github.com/vnprao2002/ARCANA-WORLD/commit/35170272ade85fe7c80d2daece3b794095ae57cd) đã qua **78 unit test** trước khi merge. Điều đó không thay cho test chiến đấu, động tác và VFX ở góc nhìn thứ nhất/thứ ba, hoặc kiểm bằng hai client. Luồng **Phoenix** chưa nối vào bản product. **Âm/Dương** có bộ thử riêng gồm 4 Âm, 4 Dương và phím đổi dạng; chưa nằm trong vòng thức tỉnh Survival. Xem [cờ chạy và world thử riêng](product/README.md#bản-thử-nhắm-chiêu-và-sinh-tồn-đầu-game).
 
 Khi báo lỗi, ghi commit đang chạy, ID hoặc tên hệ/chiêu, ô chiêu, chế độ chơi và các bước tái hiện. Nếu có thể, đính kèm đoạn log liên quan trong `product/run-client/logs/latest.log`.

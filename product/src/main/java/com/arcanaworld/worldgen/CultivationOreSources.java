@@ -39,6 +39,10 @@ public final class CultivationOreSources {
     private static TagKey<Biome> biomes(String path){return TagKey.of(RegistryKeys.BIOME,id(path));}
 
     public static void register(){
+        ore("ember_ore",Blocks.DIAMOND_ORE,ParticleTypes.LAVA,7,2);
+        ore("deepslate_ember_ore",Blocks.DEEPSLATE_DIAMOND_ORE,ParticleTypes.LAVA,7,2);
+        feature("ore_ember_deep");
+        feature("ore_ember_barrens_exposed");
         ore("aquamarine_ore",Blocks.DIAMOND_ORE,ParticleTypes.BUBBLE_POP);
         ore("deepslate_aquamarine_ore",Blocks.DEEPSLATE_DIAMOND_ORE,ParticleTypes.BUBBLE_POP);
         ore("verdant_ore",Blocks.DIAMOND_ORE,ParticleTypes.SPORE_BLOSSOM_AIR);
@@ -59,18 +63,24 @@ public final class CultivationOreSources {
     }
 
     private static void ore(String path,Block base,ParticleEffect trace){
+        ore(path,base,trace,0,7);
+    }
+
+    private static void ore(String path,Block base,ParticleEffect trace,int light,int count){
         var key=id(path);
-        var block=Registry.register(Registries.BLOCK,key,new TraceOre(AbstractBlock.Settings.copy(base).requiresTool(),trace));
+        var settings=AbstractBlock.Settings.copy(base).requiresTool().luminance(state->light);
+        var block=Registry.register(Registries.BLOCK,key,new TraceOre(settings,trace,count));
         Registry.register(Registries.ITEM,key,new BlockItem(block,new Item.Settings()));
     }
 
     private static final class TraceOre extends Block {
         private final ParticleEffect trace;
-        TraceOre(Settings settings,ParticleEffect trace){super(settings);this.trace=trace;}
+        private final int count;
+        TraceOre(Settings settings,ParticleEffect trace,int count){super(settings);this.trace=trace;this.count=count;}
         @Override public void afterBreak(World world,PlayerEntity player,BlockPos pos,BlockState state,BlockEntity entity,ItemStack tool){
             super.afterBreak(world,player,pos,state,entity,tool);
             if(world instanceof ServerWorld server)
-                server.spawnParticles(trace,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,7,.29,.28,.29,.03);
+                server.spawnParticles(trace,pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,count,.29,.28,.29,.03);
         }
     }
 }

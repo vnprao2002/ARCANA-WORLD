@@ -1,7 +1,24 @@
 # Lộ trình mở máy Magitech và rèn trang bị
 
-Tài liệu quyết định thiết kế cho các bước **chưa triển khai**. Không phải danh
-sách công thức có thể sử dụng trong bản survival hiện tại.
+Tài liệu phân biệt nguyên liệu đã có trong bản thử với dịch vụ và máy
+**chưa triển khai**. Không phải danh sách công thức đã dùng được trong Survival.
+
+## Đã nối nguồn Hỏa Tinh trong bản thử
+
+`ember_ore` và `deepslate_ember_ore` cho `raw_ember` với cuốc sắt trở lên.
+Silk Touch giữ khối; Fortune áp dụng công thức quặng vanilla. Quặng phát
+sáng mức 7, có hạt dung nham nhẹ khi đào và có texture pixel riêng.
+Mạch sâu dùng biome Overworld, Y −64…−16 (6 lần thử/chunk, cỡ mạch 7).
+Mạch lộ thiên Y −16…40 (10 lần thử/chunk, cỡ 5) chỉ gắn với
+`arcanaworld:ashen_ember_barrens` nếu biome này được đăng ký; bản thử không
+tự tạo biome và không rải mạch đó vào biome vanilla.
+Các con số là tham số sinh mạch, không phải số mạch tìm được hay tỷ lệ
+đã đo so với kim cương. Chỉ sinh trong chunk mới.
+
+Trong world thử mới, đào hai loại bằng cuốc đá và sắt; so rơi đồ với Silk
+Touch/Fortune. `/place feature arcanaworld:ore_ember_deep` chỉ kiểm cấu hình
+feature, không chứng minh phân bố tự nhiên. Chưa có đường luyện
+`flame_forged_ingot` hoặc rèn thương trong bản này.
 
 ## Vòng phụ thuộc phải tháo trước khi phát hành
 
@@ -61,3 +78,65 @@ bằng cách đưa thành phẩm T3 vào crafting table hoặc loot ngẫu nhiê
   hưởng với một hệ khác; không grant Mastery chỉ vì trang bị được kích hoạt.
 
 Vòng quặng và tu luyện đầu game không phụ thuộc vào dịch vụ/máy nói trên.
+
+## Món nghiệm thu đầu tiên: Thương Dẫn Ma Chiến Thuật
+
+Dùng ID hiện có `arcanaworld:arcana_spear`, đầu vào File 05 #195 là
+**2 `flame_forged_ingot` + 2 gậy**, trên tuyến rèn Magitech; không dùng
+recipe bàn chế tạo hay miễn vật liệu. Công đoạn thợ gia công phôi phải
+tiêu đúng đầu vào của #023, chốt phí và số lượng đầu ra trước khi thử.
+Thương nhận được là đồ sở hữu bình thường, có hao độ bền và không có dấu
+cho mượn. Kết thúc nhiệm vụ không được thu hồi thương đó.
+
+Khi thử Anti-Charge, giữ khoảng 3 block, so đòn thường với cú vồ thật
+nhắm đúng người cầm thương; dùng cùng hồi đòn và loại trừ chí mạng.
+Hệ số trước giáp: **1,00× thường, 1,25× chống lao**. Dưới 1,8 block là
+**0,80× thường, 1,00× chống lao**. So HP sau giáp không đảm bảo ra đúng 25%.
+Kiểm thêm cú vồ nhắm người khác không kích hoạt cộng hưởng.
+
+## Bản thử giao việc làng → trả phí rèn (mới có bộ lập kế hoạch)
+
+Nguồn cân bằng: [File 09 §§5.2–5.3](../integrated_rework/09_PROFESSIONS_AND_SKILL_TREES.md)
+và [File 05 #002, #023, #195](../integrated_rework/05_MATERIALS_AND_ITEM_CATALOG.md).
+Những số lượng File 09 chưa nêu là thông số thử, không phải giá toàn mod.
+
+| Hành động | Đầu vào thử | Đầu ra thử |
+| --- | --- | --- |
+| Giao việc làng | 4 than đá (không phải than củi), 2 thỏi sắt, 8 lúa mì, 2 `raw_ember` | 150 đồng `credit_token_1` và 3 bánh mì, một lần mỗi người chơi mỗi world |
+| Thuê Thợ Rèn Thôn Quê rèn thương T2 | 150 đồng `credit_token_1`, 2 `flame_forged_ingot`, 2 gậy | 1 thương thường, không có dấu đồ mượn |
+
+Chỉ dùng đồng tín chỉ mệnh giá 1 trong pilot; chưa hỗ trợ ví, ATM, trả tiền thừa,
+mệnh giá 100, dùng hết suất để đổi vật phẩm khác hay mua bán ngược. 150 ₳
+là phí **rèn cuối**, không định giá luyện phôi T3. Công thức phôi #023 là
+1 sắt + 2 `raw_ember` mỗi mẻ; không gộp với nguyên liệu giao việc làng,
+không cấp phôi qua giao việc. Một người có thể mang tiền đã kiếm hợp lệ
+từ người chơi khác để rèn mà không phải làm nhiệm vụ trước.
+Nếu dùng phôi cấp sẵn khi kiểm tra đường rèn, ghi là ca thử cô lập,
+không phải vòng Survival từ quặng đến thương.
+
+`WorkshopPilot` chỉ tính một ảnh túi đồ mới từ 36 ô túi chính, không gọi
+NPC, đăng ký tiền/phôi, cấp đồ hay ghi save. Nó giả lập trừ đủ trước rồi
+xếp đủ mọi đầu ra: thiếu một đồng, thiếu phôi hoặc không đủ chỗ cho bánh
+mì đều giữ nguyên ảnh túi ban đầu. Không trừ đồ sửa đổi, vật đặt tên hoặc
+đồ mượn; phần nối Minecraft phải so đúng item và components mặc định,
+giữ nguyên NBT các ô không đổi.
+
+### Cổng nối Minecraft trước khi bật
+
+- NPC Thôn Quê là vai trò riêng, không biến Quan Đăng Ký thành thợ rèn.
+  Dùng một đường xử lý cho NPC triệu hồi khi test và NPC đặt tự nhiên sau này.
+  Server kiểm người sống, cùng chiều, NPC còn tải và thấy được, không quá 8
+  block, cùng phiên và đúng vai trò cho cả nộp việc lẫn rèn; gửi lệnh cũ sau
+  khi rời phiên phải bị từ chối. Không nhận số lượng/giá từ client.
+- Biên nhận giao việc có ID ổn định theo người chơi và nhiệm vụ, duy trì qua
+  restart. Rèn dùng ID giao dịch theo yêu cầu server; replay cùng yêu cầu không
+  rèn thêm thương. Kiểm lần nữa trên server thread, rồi lưu tiền/nguyên liệu,
+  đầu ra và biên nhận cùng lần ghi native inventory. Không đánh dấu trả thưởng
+  ở một file khác trước khi túi đồ xác nhận đã lưu. Tái dùng khả năng kiểm
+  receipt/túi trên đĩa của `NativeInventoryCommit` và kiểm độ bền ghi của
+  snapshot/rename trước khi xác nhận. Khi kết quả lưu chưa rõ, không tự cộng
+  lại đầu ra hay hoàn tiền; đóng giao dịch và đối soát từ bản ghi đã nạp lại.
+- Nghiệm thu với hai người dùng cùng NPC, 149/150 đồng, thiếu phôi/gậy, túi
+  đầy, đổi vật ngay trước khi bấm, bấm lặp, logout, mất chunk và khởi động lại
+  quanh lần ghi. Kiểm 150 đồng xếp tối đa 64/64/22 trong túi trống, không
+  xóa bản thương mượn, và chỉ có một thương mới cho một khoản phí hợp lệ.

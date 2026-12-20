@@ -1,4 +1,4 @@
-param([ValidateSet('default','dsound','null')][string]$AudioBackend='null',[switch]$Probe,[switch]$ProgressionTest,[switch]$YinYangTest)
+param([ValidateSet('default','dsound','null')][string]$AudioBackend='null',[switch]$Probe,[switch]$ProgressionTest,[switch]$YinYangTest,[switch]$EquipmentTest)
 $ErrorActionPreference='Stop'
 $productRoot=Split-Path -Parent $PSScriptRoot
 $savedBackend=[Environment]::GetEnvironmentVariable('ALSOFT_DRIVERS','Process')
@@ -12,6 +12,7 @@ try {
     if($Probe){$clientArguments+= '-ParcanaProbe'}
     if($ProgressionTest){$clientArguments+= '-ParcanaProgressionTest'}
     if($YinYangTest){$clientArguments+= '-ParcanaYinYangTest'}
+    if($EquipmentTest){$clientArguments+= '-ParcanaEquipmentTest'}
     & (Join-Path $productRoot 'gradlew.bat') @clientArguments
     $clientExitCode=$LASTEXITCODE
     if($Probe -and $clientExitCode -eq 0) {

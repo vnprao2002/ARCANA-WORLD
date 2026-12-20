@@ -10,6 +10,8 @@ public final class ArcanaWorld implements ModInitializer {
     @Override public void onInitialize() {
         com.arcanaworld.equipment.ProductComponents.register();
         com.arcanaworld.equipment.ProductItems.register();
+        com.arcanaworld.equipment.ArcaneFocusContent.register();
+        com.arcanaworld.equipment.ConstructionWand.register();
         com.arcanaworld.progression.CultivationContent.register(com.arcanaworld.progression.CultivationRuntime::meditate);
         com.arcanaworld.equipment.SpearCombat.register();
         com.arcanaworld.magic.SkillResources.register();

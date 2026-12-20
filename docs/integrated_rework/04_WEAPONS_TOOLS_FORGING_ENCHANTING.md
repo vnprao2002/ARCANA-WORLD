@@ -118,7 +118,7 @@ Mọi bonus từ Vũ khí, Áo giáp, Enchant (cả Vanilla lẫn Magitech Infus
 | **24** | `arcana_crossbow` | **Nỏ Nặng Dẫn Ma** (`T2` — Item 199) | `Ranged Precision` | `13.0` · `Nạp 1.8s` · `32m` | Nạp từng phát tên; đường đạn căng và xuyên `15%` giáp. Tốc độ bắn chậm, phải đứng chậm lại khi lên dây nỏ. |
 | **25** | `repeater_crossbow` | **Nỏ Liên Thanh Cơ Khí** (`T3` — Item 200) | `Ranged Burst` | `5.5 × 4` · `0.4s/phát` · `20m`| Hộp tên chứa **4 mũi bắn liên tiếp**, sau đó bắt buộc nạp lại hộp tên (`Reload: 2.4s`). Độ lệch tâm tăng nếu vừa chạy vừa bắn. |
 | **26** | `arcane_rifle` | **Súng Trường Tụ Ma** (`T4` — Item 201) | `Ranged Precision` | `16.5` · `0.65/s` · `42m` | Sử dụng năng lượng Mana (`18 Mana/phát`) kết hợp ống ngắm tầm xa; mỗi phát bắn tích `35% Heat` (đạt `100% Heat` phải xả nhiệt `2.5s`). |
-| **27** | `arcane_focus` | **Pháp Khí Tập Trung Tinh Thể** (`T3` — Item 202)| `Spell Catalyst` | `4.0` · `1.4/s` · `2.5m` | Cầm tay chính hoặc tay phụ: tăng `+10%` tốc độ bay của projectile phép và giảm `8%` Mana Cost (chịu trần `40%`), nhưng giảm `10%` sát thương vũ khí cận chiến. |
+| **27** | `arcane_focus` | **Pháp Khí Tập Trung Tinh Thể** (`T3` — Item 202)| `Spell Catalyst` | `4.0` · `1.4/s` · `2.5m` | Cầm tay chính: tăng `+10%` tốc độ bay của projectile phép và giảm `8%` Mana Cost (chịu trần `40%`), nhưng giảm `10%` sát thương cận chiến của pháp khí. Tay phụ không kích hoạt các hiệu ứng này trong bản thử. |
 | **28** | `arcane_scattergun` | **Súng Tán Xạ Áp Suất** (`T4` — Item 203) | `Ranged Burst` / `Crowd Control` | `2.5 × 6 hạt` (`15.0`) · `0.7/s` · `10m`| Bắn chùm 6 mảnh đạn năng lượng hình nón: cực mạnh ở cự ly `<5.0m` kèm đẩy lùi nhẹ, nhưng sát thương giảm mạnh ở `>8.0m`. Băng 4 viên (`Reload: 2.5s`). |
 
 ---
@@ -142,6 +142,9 @@ Mọi bonus từ Vũ khí, Áo giáp, Enchant (cả Vanilla lẫn Magitech Infus
      - Server **hủy ngay lập tức** hành động đang diễn ra ở tick hiện tại; không sinh ra hitbox hay projectile muộn.
      - Nếu đang trong giai đoạn tụ lực của kỹ năng có Cooldown, áp dụng mức phạt **`50% Cooldown`** (và không hoàn trả phần Mana khởi động nếu đã trừ).
      - Đối với `necromantic_bone_staff` (Item 136): nếu người chơi tháo trượng khỏi cả tay chính lẫn tay phụ sau khi đã gọi `2 Cốt Binh Hộ Vệ`, các thực thể triệu hồi này sẽ tự động tan rã sau **`3.0 giây` (`60 ticks`)**.
+
+6. **Nguồn hành động và cộng hưởng trang bị:** Đòn đánh/chiêu vũ khí, hiệu ứng khảm và kỹ năng hệ phép là các nguồn riêng. Vũ khí hoặc khảm chỉ tạo trạng thái mồi đã ghi rõ (ví dụ Tidal Infusion gắn Wet theo ICD riêng). Đòn/hiệu ứng của trang bị không đóng vai kỹ năng hệ phép, không kích hoạt phản ứng của File 03, không cấp EXP Nguyên tố/Mastery và không tính tích tầng nội tại cần cast/hit phép. Kỹ năng hệ hợp lệ có thể tiêu thụ mồi rồi kích hoạt phản ứng theo ICD chung 3 giây trên từng mục tiêu. Điều này không thay đổi EXP Lõi từ tiêu diệt mục tiêu hợp lệ hay hiệu ứng Utility riêng của vũ khí.
+7. **Một pháp khí cho một lần cast:** Server chốt nguồn và mức cộng hưởng khi chấp nhận cast, dùng chung khi tính Mana và khi tạo projectile; thay tay không bổ sung nguồn thứ hai vào lần cast đã chấp nhận. Bản thử `arcane_focus` dùng tay chính, không mở khóa hệ/ô phép, không tăng tốc đạn của vũ khí. Không tự thêm thưởng trùng hệ chỉ vì tên vũ khí hoặc tier. Giữ trần toàn cục và quy tắc chống cộng dồn của File 11.
 
 ---
 
@@ -219,7 +222,7 @@ Toàn bộ các hiệu ứng kháng sát thương của 10 bộ trang bị bảo
 | **09** | `seismic_ore_locator_hammer` | **Búa Gõ Thăm Dò** (`T3` — Item 119) | Gõ vách đá phát hiện quặng nguyên tố gần đó. | Bán kính quét **`12 blocks`**, hiện viền `4.0s`, `Cooldown: 15.0s`, tốn `15 Mana` + `2 Durability`. |
 | **10** | `ore_extractor` *(Mới)* | **Bộ Tách Quặng Tinh Khiết** (`T3` — Item 204)| Tách lấy lõi quặng nguyên tố từ khối đá mà giữ nguyên khối đá nền thành Cobblestone. | Tác động `1 block/lần`; tốn `3 Durability` và `10 Mana`; `Cooldown: 2.0s` (không tự đào cả mạch quặng). |
 | **11** | `resonance_scanner` *(Mới)* | **Máy Quét Cộng Hưởng** (`T3` — Item 205)| Dò tìm mạch tinh thể địa mạch và hòm ẩn trong Dungeon. | Phạm vi hình nón `16 blocks`, `Cooldown: 12.0s`, tiêu hao `20 Mana`. |
-| **12** | `construction_wand` *(Mới)* | **Trượng Xây Dựng** (`T2` — Item 206) | Đặt nối tiếp các khối xây dựng cùng loại theo hàng hoặc mặt phẳng. | Giới hạn cứng tối đa **`16 blocks/lần đặt`**; tiêu thụ đúng 16 blocks trong túi đồ + `1 Durability/4 blocks`; kiểm tra Claim. |
+| **12** | `construction_wand` *(Mới)* | **Trượng Xây Dựng** (`T2` — Item 206) | Đặt nối tiếp các khối xây dựng cùng loại theo hàng hoặc mặt phẳng. | Giới hạn cứng tối đa **`16 blocks/lần đặt`**; tiêu thụ đúng số block đặt thành công trong túi đồ + `1 Durability/4 blocks`; kiểm tra Claim. |
 | **13** | `terrain_shaper` *(Mới)* | **Máy Tạo Địa Hình** (`T3` — Item 207) | San phẳng hoặc tạo bậc thang cầu thang `3×3` trong hầm mỏ. | Tối đa **`9 blocks/lần`**, `Cooldown: 3.0s`, tốn `25 Mana` + độ bền; không phá đá cứng hơn Deepslate hay khối bảo vệ. |
 | **14** | `botanical_harvester` *(Mới)*| **Liềm Thu Hoạch** (`T2` — Item 208) | Thu hoạch và tự gieo lại hạt giống cho cây nông nghiệp đã chín. | Vùng quét **`3×3` (`9 ô cây`)**; **chỉ thu hoạch cây đã đạt `age == maxAge`**; tốn độ bền theo số cây thu hoạch. |
 | **15** | `irrigation_controller` *(Mới)*| **Bộ Điều Khiển Tưới** (`T3` — Item 209) | Liên kết và bật/tắt tối đa 4 `magitech_sprinkler` trong nông trại. | Phạm vi liên kết `24 blocks`; không làm tăng tốc độ lớn vượt giới hạn của một Sprinkler đơn lẻ. |

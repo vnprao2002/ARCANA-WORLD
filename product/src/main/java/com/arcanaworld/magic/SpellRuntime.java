@@ -1,5 +1,9 @@
 package com.arcanaworld.magic;
 
+import com.arcanaworld.equipment.ArcaneFocusContent;
+import com.arcanaworld.equipment.ArcaneFocusRules;
+import com.arcanaworld.progression.SchoolMastery;
+
 import com.arcanaworld.combat.*;
 import com.arcanaworld.network.*;
 import com.arcanaworld.player.*;
@@ -40,7 +44,9 @@ public final class SpellRuntime {
         if((program.shape().equals("DASH")||program.shape().equals("BLINK")||program.shape().equals("SWAP"))&&EntityCombatStatuses.has(player,StatusKey.GROUNDED)){ArcanaServer.castFeedback(player,intent.slot()+1,"GROUNDED");return;}
         if(program.shape().equals("DASH")&&EntityCombatStatuses.has(player,StatusKey.ROOTED)){ArcanaServer.castFeedback(player,intent.slot()+1,"ROOTED");return;}
         if(now<state.cooldowns().getOrDefault(spec.id(),0L)){ArcanaServer.castFeedback(player,intent.slot()+1,"COOLDOWN");return;}
-        int cost=com.arcanaworld.mana.ManaCost.effective(spec.manaCost(),progress.mastery().mastery().manaReduction()+PassiveRules.spatialManaReduction(spec.school(),teleportsCaster(program)));
+        // Hold one server-side item snapshot for the debit and all projectiles in this cast.
+        var focus=ArcaneFocusContent.snapshot(player);
+        int cost=manaCost(spec,program,progress.mastery().mastery(),focus);
         if(state.mana()<cost){ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_FAILED_INSUFFICIENT_MANA");return;}
         var mode=SpellAim.mode(program.shape());
         var nativeAim=player.getRotationVec(1);
@@ -53,7 +59,7 @@ public final class SpellRuntime {
         if(!pick.valid()){
             ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
         }
-        var cast=new SpellCast(player,spec,program,acceptedDirection,pick.point(),cost,spec.cooldownTicks(),now);
+        var cast=new SpellCast(player,spec,program,acceptedDirection,pick.point(),cost,spec.cooldownTicks(),now,focus);
         if(pick.entity()!=null&&!SpellCombat.valid(cast,pick.entity())){
             ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
         }
@@ -99,6 +105,11 @@ public final class SpellRuntime {
     }
     public static void soundBarrierMitigated(LivingEntity target,net.minecraft.entity.damage.DamageSource source){
         AdvancedSpellPresentation.domeMitigated(target,source);
+    }
+    /** Shared by authoritative admission and the advertised HUD cost. */
+    public static int manaCost(SpellSpec spec,SpellProgram program,SchoolMastery mastery,ArcaneFocusRules.CastFocus focus){
+        return focus.manaCost(spec.manaCost(),mastery.manaReduction()
+            +PassiveRules.spatialManaReduction(spec.school(),teleportsCaster(program)));
     }
     public static boolean teleportsCaster(SpellProgram program){
         return program.shape().equals("SWAP")||program.shape().equals("BLINK");

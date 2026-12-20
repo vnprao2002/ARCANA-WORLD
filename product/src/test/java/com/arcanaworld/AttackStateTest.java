@@ -24,6 +24,19 @@ class AttackStateTest {
         }
     }
 
+    @Test void pounceAndPointBlankMultipliersStackRatherThanReplaceEachOther(){
+        UUID wielder=new UUID(5,1), other=new UUID(5,2);
+        var state=new AttackState();
+        state.begin(wielder,AttackIntent.Kind.POUNCE,10,14);
+        var pounce=state.active(11);
+        assertEquals(1.0,SpearDamage.multiplier(3,wielder,null,11),1e-9);
+        assertEquals(1.25,SpearDamage.multiplier(3,wielder,pounce,11),1e-9);
+        assertEquals(.8,SpearDamage.multiplier(1.79,wielder,null,11),1e-9);
+        assertEquals(1.0,SpearDamage.multiplier(1.79,wielder,pounce,11),1e-9);
+        assertEquals(.8,SpearDamage.multiplier(1.79,other,pounce,11),1e-9);
+        assertEquals(1.25,SpearDamage.multiplier(1.8,wielder,pounce,11),1e-9);
+    }
+
     @Test void oldGoalCleanupCannotCancelANewAttack() {
         var state = new AttackState();
         UUID first = UUID.randomUUID(), second = UUID.randomUUID();
