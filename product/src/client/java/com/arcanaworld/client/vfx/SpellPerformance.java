@@ -219,17 +219,14 @@ public final class SpellPerformance {
                             face(b,m,base.add(0,rise,0),new Vec3d(-Math.sin(angle),0,Math.cos(angle)).multiply(.89),UP.multiply(rise),row,(frame+i)%8,alpha);
                         }
                     }
-                    case METAL,SPATIAL,BLOOD -> {
+                    case METAL,BLOOD -> {
+                        // Their actual shield/dragon shapes are already drawn by the school renderers.
+                    }
+                    case SPATIAL -> {
                         double length=Math.min(24,p.dimensions().z);
                         if(length<3)continue;
-                        var tip=school==MagicSchool.BLOOD?at:at.add(f.multiply(length*.5));
-                        if(school==MagicSchool.METAL){
-                            var blade=at.add(f.multiply(3.8)).add(0,2.6-2.1*t,0);
-                            face(b,m,blade,side.multiply(1.02),UP.multiply(2.32),row,frame,alpha);
-                            continue;
-                        }
-                        if(school==MagicSchool.BLOOD)face(b,m,tip,side.multiply(1.65),UP.multiply(1.31),row,frame,alpha);
-                        else face(b,m,tip,f.multiply(length*.48),UP.add(side.multiply(school==MagicSchool.SPATIAL?.75:.1)).multiply(size),row,frame,alpha);
+                        var tip=at.add(f.multiply(length*.5));
+                        face(b,m,tip,f.multiply(length*.48),UP.add(side.multiply(.75)).multiply(size),row,frame,alpha);
                     }
                     case LIGHT,SHADOW,CHRONO -> {
                         var center=at.add(0,school==MagicSchool.LIGHT?4:2.7,0);

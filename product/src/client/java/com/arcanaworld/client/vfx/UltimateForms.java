@@ -38,29 +38,17 @@ final class UltimateForms {
             }
             return;
         }
-        if(school!=MagicSchool.ICE&&school!=MagicSchool.PLANT&&school!=MagicSchool.EARTH)return;
+        // Grove and Absolute Zero now own their volumes in the school renderers.
+        // A second cone/crystal layer here hid their silhouettes and filled the camera.
+        if(school!=MagicSchool.EARTH)return;
         for(int i=0;i<count;i++){
             double a=i*Math.TAU/count;
             double grow=Math.min(1,Math.max(0,(age-i%3)*.19));
-            var at=polar(center,a,school==MagicSchool.EARTH?2+8*t:5.5+i%3,school==MagicSchool.PLANT?0:-.84);
+            var at=polar(center,a,2+8*t,-.84);
             if(at.lengthSquared()<10||grow==0)continue;
-            if(school==MagicSchool.PLANT){
-                double h=(3.4+i%3)*grow;
-                frustum(b,m,at,h,.48,.22,a,0,0x69452c,alpha);
-                for(int j=0;j<3;j++){
-                    var canopy=at.add(0,h-.65+j*.73*grow,0);
-                    frustum(b,m,canopy,.79*grow,(1.75-j*.46)*grow,(1.22-j*.43)*grow,a+j*.38,0,0x368453+j*0x17311a,alpha*.85);
-                }
-            }else if(school==MagicSchool.ICE){
-                double h=(2.2+.66*(i%4))*grow;
-                if(child)at=polar(at,a,t*2,3*Math.sin(t*Math.PI));
-                frustum(b,m,at,h,.69,.38,a,.52,0x39ade7,alpha*.72);
-                frustum(b,m,at.add(.52, h,0),1.21*grow,.38,.02,a,.16,0xc2ffff,alpha);
-            }else{
-                double h=(1.22+i%3*.47)*Math.sin(Math.PI*t);
-                frustum(b,m,at,h,1.12,.95,a,.31,0x91664e,alpha);
-                frustum(b,m,at.add(.31,h,0),.12,.95,.87,a,0,0xfdb571,alpha);
-            }
+            double h=(1.22+i%3*.47)*Math.sin(Math.PI*t);
+            frustum(b,m,at,h,1.12,.95,a,.31,0x91664e,alpha);
+            frustum(b,m,at.add(.31,h,0),.12,.95,.87,a,0,0xfdb571,alpha);
         }
     }
     private static Vec3d polar(Vec3d at,double angle,double r,double h){
