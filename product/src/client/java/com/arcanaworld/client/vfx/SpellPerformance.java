@@ -28,6 +28,7 @@ public final class SpellPerformance {
     private static void burst(SpellVisualPayload p,SpellSpec spec,long now){
         if(spec.school()==MagicSchool.FIRE||allowance==0||bursts.size()>=128||bursts.containsKey(p.cast()))return;
         boolean strike=p.phase()==IMPACT;
+        if(spec.school()==MagicSchool.POISON&&!strike)return;
         if(!strike&&!(spec.ultimate()&&p.phase()==RELEASE&&p.cast().equals(p.instance())
                 &&spec.school()!=MagicSchool.FIRE&&spec.school()!=MagicSchool.LIGHTNING))return;
         var mc=MinecraftClient.getInstance();var at=p.origin();
@@ -141,7 +142,11 @@ public final class SpellPerformance {
             for(var beat:materials.values()){
                 var p=beat.p;var at=p.origin().subtract(camera);
                 if(at.lengthSquared()>48*48)continue;
-                var school=beat.spec.school();int row=school.ordinal();
+                var school=beat.spec.school();
+                // Poison's native school renderer owns its shapes. Keep the cast pose and verified
+                // particle beats, but don't put a second atlas billboard across its field.
+                if(school==MagicSchool.POISON)continue;
+                int row=school.ordinal();
                 double age=clock-beat.start,t=Math.clamp(age/(beat.end-beat.start),0,1);
                 int frame=Math.floorMod((int)(age*.85),8);
                 var f=p.direction().normalize();var side=f.crossProduct(UP).normalize();
@@ -208,17 +213,16 @@ public final class SpellPerformance {
                             face(b,m,fleck,side.multiply(.27),UP.multiply(.31),row,(frame+i)%8,alpha);
                         }
                     }
-                    case POISON,CHAOS -> {
+                    case CHAOS -> {
                         int count=low?4:9;
                         for(int i=0;i<count;i++){
                             double angle=Math.TAU*i/count;
                             double travel=2+i%3;
-                            double y=school==MagicSchool.POISON?5*(1-(t+i*.2)%1):3*t;
-                            var base=at.add(Math.cos(angle)*travel,y,Math.sin(angle)*travel);
-                            double rise=school==MagicSchool.POISON?.87:.58;
-                            face(b,m,base.add(0,rise,0),new Vec3d(-Math.sin(angle),0,Math.cos(angle)).multiply(.89),UP.multiply(rise),row,(frame+i)%8,alpha);
+                            var base=at.add(Math.cos(angle)*travel,3*t,Math.sin(angle)*travel);
+                            face(b,m,base.add(0,.58,0),new Vec3d(-Math.sin(angle),0,Math.cos(angle)).multiply(.89),UP.multiply(.58),row,(frame+i)%8,alpha);
                         }
                     }
+                    case POISON -> { /* Rendered only by MetalPoisonArt. */ }
                     case METAL,BLOOD -> {
                         // Their actual shield/dragon shapes are already drawn by the school renderers.
                     }
@@ -242,6 +246,7 @@ public final class SpellPerformance {
                 var event=beat.p;
                 if(!beat.spec.ultimate()||event.phase()==TELEGRAPH||event.origin().squaredDistanceTo(camera)>48*48)continue;
                 var school=beat.spec.school();
+                if(school==MagicSchool.POISON)continue;
                 boolean child=!event.cast().equals(event.instance());
                 if((child&&school!=MagicSchool.FIRE&&school!=MagicSchool.ICE)||event.phase()==IMPACT)continue;
                 double age=clock-beat.start;
