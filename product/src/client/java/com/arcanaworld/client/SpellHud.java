@@ -1,5 +1,6 @@
 package com.arcanaworld.client;
 
+import com.arcanaworld.presentation.CastFeedbackLabel;
 import com.arcanaworld.presentation.HudLayout;
 import com.arcanaworld.presentation.InnateTimers;
 import java.util.Locale;
@@ -80,7 +81,8 @@ final class SpellHud {
         boolean feedback=denied&&casting==0&&layout.feedback().present()&&!SpellTargetingPreview.targeting();
         if(feedback){
             var box=layout.feedback();
-            String key="hud.arcanaworld.feedback."+result.toLowerCase(Locale.ROOT);
+            String key=CastFeedbackLabel.key(result,state.getInt("cast_feedback_slot"),
+                supplemental.contains("revision")&&state.contains("cast_feedback_slot"));
             if(net.minecraft.client.resource.language.I18n.hasTranslation(key))
                 d.drawText(font,font.trimToWidth(Text.translatable(key).getString(),box.width()),box.x(),box.y(),BAD,true);
         }

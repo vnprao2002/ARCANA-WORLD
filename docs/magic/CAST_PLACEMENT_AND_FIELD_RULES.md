@@ -84,3 +84,16 @@ Lặp lại với Băng và một mob có thể nhận sát thương nằm trong
 tiếp xúc không dựng xuyên mob. Xoay trong lúc niệm và đối chiếu với một
 phép chốt điểm như Thiên Thạch. Dấu ngắm là ước lượng, không thay kiểm tra
 quyền máy chủ hoặc bảo đảm cảnh khi địa hình/thực thể đang di chuyển.
+
+### So phản hồi từ máy chủ trong cùng vòng thử
+
+- Với Hỏa Ngục Thiên Tai, thử một điểm trống trong tầm, rồi lặp lại ở vị trí
+  hợp lệ nhưng dựng mái chắn sau khi bắt đầu niệm. Lần thứ hai không phát
+  va chạm và hoàn khoản đã giữ; HUD báo **Hướng hoặc mục tiêu không hợp lệ**,
+  không khẳng định ngoài tầm. Nếu dấu ngắm đã đỏ từ trước khi thả, đó là
+  cảnh báo cục bộ và client không gửi yêu cầu.
+- So với tia/đạn thi triển hợp lệ nhưng bắn hụt, chưa hồi xong, và thiếu
+  Mana. Các trường hợp này vẫn giữ luật và nhãn riêng.
+- Trong world fixture Âm/Dương riêng, nhấn V lần nữa khi ô nội tại còn hồi:
+  HUD báo **Đổi dạng đang hồi**. Nhấn một trong bốn ô chiêu đang hồi phải
+  vẫn báo **Chiêu đang hồi**, kể cả ngay sau khi đổi dạng.
