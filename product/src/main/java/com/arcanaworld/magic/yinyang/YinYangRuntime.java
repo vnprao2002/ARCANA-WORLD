@@ -27,7 +27,7 @@ import static com.arcanaworld.magic.yinyang.YinYangRules.*;
 
 /** Opt-in supplemental school. All damage, targeting, clocks and form selection are server-owned. */
 public final class YinYangRuntime {
-    private record Cast(UUID id,ServerPlayerEntity player,ServerWorld world,Commitment plan,Vec3d point,Vec3d aim,
+    private record Cast(UUID id,ServerPlayerEntity player,ServerWorld world,Commitment plan,Vec3d point,Vec3d aim,Vec3d flat,
                         long revision,long oldDeadline,long oldRegen){}
     private static final class Zone{
         final Cast cast;
@@ -119,10 +119,12 @@ public final class YinYangRuntime {
         boolean allowed=(placement==null||placement.valid()&&YinYangAim.zoneAvailable(p.getServerWorld(),placement.point(),spec))&&(!mobility(spec)||canMove(p));
         var next=admit(pr.state(),context(p),spec.form(),slot,tick,state.coreRealm(),4,allowed,state.mana(),spec.mana());
         if(!next.accepted()){ArcanaServer.castFeedback(p,slot,denial(next.denial()));return;}
+        // Vertical aim has no horizontal heading; sample the server yaw once for this cast.
+        var flat=SpellAim.horizontal(p,aim);
         com.arcanaworld.progression.CultivationRuntime.cancelMeditation(p);
         if(!ArcanaServer.update(p,s->s.with(s.mana()-spec.mana(),s.cooldowns(),s.schools(),s.lastCombatTick(),
                 Math.max(s.regenBlockedUntil(),tick+40)).withMagic(s.magic().withYinYang(pr.cast(next.state())))))return;
-        var c=new Cast(UUID.randomUUID(),p,p.getServerWorld(),next.commitment(),placement==null?null:placement.point(),aim,pr.revision(),
+        var c=new Cast(UUID.randomUUID(),p,p.getServerWorld(),next.commitment(),placement==null?null:placement.point(),aim,flat,pr.revision(),
                 pr.state().slotReadyAt(slot),state.regenBlockedUntil());
         PENDING.put(p.getUuid(),c);glimmer(c);
         ArcanaServer.castFeedback(p,slot,"CAST_STARTED");ArcanaServer.syncProgression(p);
@@ -141,7 +143,7 @@ public final class YinYangRuntime {
         if((c.point!=null&&(!SpellAim.lockedPointValid(p,YinYangAim.program(s),c.point)||!YinYangAim.zoneAvailable(c.world,c.point,s)))||mobility(s)&&!canMove(p)){
             refund(c);return;
         }
-        var flat=SpellAim.horizontal(p,c.aim);
+        var flat=c.flat;
         switch(s.shape()){
             case RAY,CLEAVE -> lineHit(c,s.shape()==Shape.RAY?c.aim:flat);
             case PATCH,WELL -> {ZONES.add(new Zone(c,tick));outline(c);}
@@ -257,7 +259,7 @@ public final class YinYangRuntime {
         List<LivingEntity> targets;
         if(well)targets=SkillTargets.cylinder(c.world,c.point,wellRadius(s),2.5,s.cap(),allowed);
         else{
-            var f=SpellAim.horizontal(c.player,c.aim);var rear=c.point.subtract(f.multiply(1.5)).add(0,1.25,0);
+            var f=c.flat;var rear=c.point.subtract(f.multiply(1.5)).add(0,1.25,0);
             var shape=new OrientedBox(rear.x,rear.y,rear.z,f.x,f.z,s.width(),2.5,3);
             // Exclude new candidates before the sorted scan cap when every lifetime slot is reserved.
             targets=SkillTargets.oriented(c.world,shape,s.cap(),allowed.and(e->z.veilRecipients.canConsider(e.getUuid())));
@@ -294,7 +296,7 @@ public final class YinYangRuntime {
         return d.lengthSquared()<.02||SpellAim.blockSight(c.player,start,d,d.length()).squaredDistanceTo(target)<.025;
     }
     private static void glimmer(Cast c){
-        var f=SpellAim.horizontal(c.player,c.aim);var side=new Vec3d(-f.z,0,f.x);
+        var f=c.flat;var side=new Vec3d(-f.z,0,f.x);
         var at=c.player.getEyePos().add(f.multiply(.55)).add(side.multiply(.28)).add(0,-.32,0);
         puff(c.world,at,c.plan.spec().form(),2);
         if(c.point!=null)outline(c);
@@ -317,7 +319,7 @@ public final class YinYangRuntime {
                 mark(c,at);
             }
         }else{
-            var f=SpellAim.horizontal(c.player,c.aim);var side=new Vec3d(-f.z,0,f.x).multiply(s.width()/2);
+            var f=c.flat;var side=new Vec3d(-f.z,0,f.x).multiply(s.width()/2);
             for(int i:new int[]{-1,1}){
                 var edge=center.add(side.multiply(i));trail(c,edge.add(f.multiply(-1.5)),edge.add(f.multiply(1.5)),7);
             }

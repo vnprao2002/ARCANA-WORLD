@@ -9,6 +9,21 @@ Không phải Âm Thanh, Ám, Quang hay đổi tên hệ cũ. Không sửa 17 h�
 | 3 | 70 Mana; 12 tick; 15 giây | **Hồi Nguyệt** (yin_yang_hoi_nguyet): lùi tối đa 5m qua các bước hợp lệ, không sát thương, mồi kéo hay miễn đòn. Không qua tường/chunk chưa tải. | **Xuyên Nhật** (yin_yang_xuyen_nhat): lao tối đa 5m, quét rộng 1,4m trên phần đường đã đi; tối đa 3 địch, mỗi địch một hit 17 sát thương. Không choáng/khiên/miễn đòn. |
 | 4 | 165 Mana; 28 tick; 55 giây | **Tàng Nguyệt** (yin_yang_tang_nguyet): vùng bán kính 5,5m đặt trong 12m; tối đa 8 địch; 28 sát thương ở một xung hạ màn duy nhất. Trường kéo nhẹ tối đa 0,09m mỗi tick trong 30 tick và chậm 20% trong vùng. Không kéo boss hoặc đối tượng miễn khống chế, không trói cứng. | **Nhật Môn** (yin_yang_nhat_mon): nón 66° dài 9m, báo hướng từ windup; tối đa 8 địch, một hit 46 sát thương. Không hút, choáng, khiên hoặc hồi máu. |
 
+## Hướng thi triển của Âm/Dương
+
+Server khóa hướng ngang lúc nhận chiêu. Khi ngắm thẳng đứng, lấy hướng
+quay ngang lúc nhận; sau đó quay camera không xoay Màn Khuyết hay quạt
+Nhật Môn đã khóa. Nguyệt Châm vẫn dùng hướng tia 3D ban đầu. Tàng Nguyệt
+vẫn là hình tròn, không đổi tầm, chi phí hay hiệu lực.
+
+Kiểm Màn Khuyết trên đất phẳng: giữ ngắm thẳng xuống khi quay về hướng A
+rồi thả phím. Xoay 90° trong lúc niệm và xoay thêm khi vùng đã hiện.
+Dải 5×3 và hiệu ứng trên mob phải giữ hướng A; đặt một mob tại đầu cạnh
+dài và một mob ngoài cạnh ngắn để phát hiện chiều bị đảo. Với Nhật Môn,
+ngắm dọc ở hướng A rồi quay sang B ngay trong lúc niệm: đường báo và
+quạt phát phải cùng hướng A. Thử thêm Nguyệt Châm bắn xuống từ cao để
+chắc tia không bị ép ngang.
+
 ## Cân bằng
 Âm lấy vị trí/đường lui, không thắng burst; Dương có áp lực trực diện nhưng không tự cấp an toàn. LOS, va chạm, loại đồng đội/thú của mình và PvP theo luật hiện hành. Test tốc độ ra đòn, DPS, trần mục tiêu, khả năng thoát vùng, boss, PvP theo scale chung. Nếu tường cắt đường, chỉ đường đi thật có collision/damage. Màn/Tàng dùng lease theo cast và dọn khi rời/chết/chuyển chiều/hủy. Không đặt block thật; Tàng chỉ hạ màn nếu instance còn hợp lệ. Đây là số khởi điểm, chưa cân trong game.
 
