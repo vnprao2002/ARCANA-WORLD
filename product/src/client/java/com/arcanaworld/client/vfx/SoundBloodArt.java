@@ -276,7 +276,7 @@ final class SoundBloodArt {
         }
     }
 
-    /** Broad rectangular dragon muzzle with paired cheek plates, split jaw and a tapering segmented mane. */
+    /** Flight silhouette only; control and hit cues still require authoritative child events. */
     private static void dragon(BufferBuilder b,Matrix4f m,byte phase,boolean child,Vec3d at,Vec3d f,Vec3d flat,Vec3d s,Vec3d d,double age,double t,double a,boolean low){
         if(child){
             if(phase==RELEASE&&d.y<0){
@@ -292,44 +292,15 @@ final class SoundBloodArt {
             }
             return;
         }
-        if(phase==IMPACT)return;
-        double half=Math.clamp(d.x>0?d.x*.5:2.25,1.1,2.5);
         if(phase==TELEGRAPH){
             for(int sign:new int[]{-1,1}){
-                var wing=at.add(s.multiply(sign*half*(.64+.20*t))).add(0,.18,0);
-                var clasp=at.add(flat.multiply(1+.8*t)).add(s.multiply(sign*.40)).add(0,.37,0);
-                beam(b,m,wing,clasp,.040,RUBY,a*.71);
-                beam(b,m,clasp,clasp.add(flat.multiply(.36)).add(0,.30,0),.036,ROSE,a*.78);
+                var wing=at.add(s.multiply(sign*(.72+.26*t))).add(0,.18,0);
+                var clasp=at.add(flat.multiply(.54+.34*t)).add(s.multiply(sign*.26)).add(0,.26,0);
+                beam(b,m,wing,clasp,.032,RUBY,a*.65);
+                beam(b,m,clasp,clasp.add(flat.multiply(.22)).add(0,.22,0),.030,ROSE,a*.71);
             }
-            return;
-        }
-        var up=normal(f,s);
-        var root=at.add(f.multiply(.22)).add(up.multiply(.06));
-        double mouth=.09+.08*Math.sin(age*.47);
-        var jawFront=root.add(f.multiply(1.02)).subtract(up.multiply(.38+mouth));
-        var jawBack=root.subtract(f.multiply(.62)).subtract(up.multiply(.31));
-        var cap=root.add(f.multiply(.94)).add(up.multiply(.40));
-        var brow=root.subtract(f.multiply(.29)).add(up.multiply(.72));
-        double snout=half*.48,cheek=half*.82;
-        kite(b,m,cap.subtract(s.multiply(snout)),cap.add(s.multiply(snout)),brow.add(s.multiply(cheek)),brow.subtract(s.multiply(cheek)),SCARLET,a*.79);
-        kite(b,m,jawFront.subtract(s.multiply(snout*.87)),jawFront.add(s.multiply(snout*.87)),
-            jawBack.add(s.multiply(cheek*.71)),jawBack.subtract(s.multiply(cheek*.71)),WINE,a*.89);
-        for(int sign:new int[]{-1,1}){
-            var wing=s.multiply(sign);
-            var tip=cap.add(wing.multiply(snout));
-            var face=brow.add(wing.multiply(cheek));
-            var eye=face.add(f.multiply(.22)).add(up.multiply(-.11));
-            kite(b,m,tip,face,jawBack.add(wing.multiply(cheek*.71)),jawFront.add(wing.multiply(snout*.87)),RUBY,a*.81);
-            beam(b,m,eye,eye.add(f.multiply(.36)).subtract(up.multiply(.10)),.068,ROSE,a*.95);
-            var crest=face.subtract(f.multiply(.88)).add(wing.multiply(.19)).add(up.multiply(.56));
-            tri(b,m,face,crest,face.add(wing.multiply(-.20)).subtract(f.multiply(.47)),ROSE,a*.69);
-            for(int i=0;i<(low?3:6);i++){
-                double u=i/(double)(low?3:6);
-                var base=root.subtract(f.multiply(.76+u*3.15)).add(wing.multiply(cheek*(1-.52*u)));
-                var hair=base.subtract(f.multiply(.70+.36*u)).add(wing.multiply((.29+.27*Math.sin(age*.45+u*8))*(1-u))).add(up.multiply(.37*(1-u)));
-                tri(b,m,base,hair,base.subtract(wing.multiply(.36)).add(up.multiply(.18)),u<.49?SCARLET:WINE,a*(.85-.50*u));
-                beam(b,m,base,hair,.030,ROSE,a*(.75-.52*u));
-            }
+        }else if(phase==RELEASE||phase==UPDATE){
+            CrimsonDragonMesh.draw(b,m,at,f,s,d.x,age,a,low);
         }
     }
 
