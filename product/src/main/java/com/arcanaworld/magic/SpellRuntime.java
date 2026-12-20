@@ -34,7 +34,11 @@ public final class SpellRuntime {
         while(!requests.isEmpty()&&requests.peekFirst()<=now-20)requests.removeFirst();
         if(requests.size()>=10){ArcanaServer.castFeedback(player,intent.slot()+1,"RATE_LIMIT");return;}requests.addLast(now);
         var aim=intent.aim();
-        if(!ArcanaServer.storageAvailable(player)||!player.isAlive()||player.isSpectator()||EntityCombatStatuses.hardControlled(player)
+        if(!ArcanaServer.storageAvailable(player)){
+            if(!cancelForUnavailableStorage(player))ArcanaServer.castFeedback(player,intent.slot()+1,"STORAGE_ERROR");
+            return;
+        }
+        if(!player.isAlive()||player.isSpectator()||EntityCombatStatuses.hardControlled(player)
                 ||intent.slot()<0||intent.slot()>3||!SpellAim.validDirection(aim)||intent.target().isPresent()){ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_INTENT");return;}
         var state=ArcanaServer.stateOf(player);if(state.activeSchool().isEmpty()){ArcanaServer.castFeedback(player,intent.slot()+1,"LOCKED_SCHOOL");return;}
         var spec=SkillResources.fullCatalog().slot(MagicSchool.byId(state.activeSchool()),intent.slot()+1);var progress=state.schools().get(spec.school().id());
@@ -70,7 +74,10 @@ public final class SpellRuntime {
             ArcanaServer.castFeedback(player,intent.slot()+1,"INVALID_TARGET");return;
         }
         var cds=new HashMap<>(state.cooldowns());cds.put(spec.id(),cast.lifecycle.readyAt());
-        if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil())))return;
+        if(!ArcanaServer.update(player,s->s.with(s.mana()-cost,cds,s.schools(),s.lastCombatTick(),spec.manaCost()>=30?now+40:s.regenBlockedUntil()))){
+            ArcanaServer.castFeedback(player,spec.slot(),"STORAGE_ERROR");
+            return;
+        }
         LOCKED.put(cast,new LockedAim(mode,pick.entity(),state.regenBlockedUntil()));
         PENDING.put(player.getUuid(),cast);ArcanaServer.castFeedback(player,intent.slot()+1,"CAST_STARTED");
         if(cast.lifecycle.mode()==CastLifecycle.Mode.SKYFALL)SpellVisuals.main(cast,SpellVisualPayload.TELEGRAPH,cast.point,spec.castTicks());
@@ -140,20 +147,22 @@ public final class SpellRuntime {
         if((c.spec.school()==MagicSchool.WATER&&c.spec.slot()==3&&!SpellShapes.canStartWaterWave(c))
             ||(c.spec.school()==MagicSchool.EARTH&&c.spec.slot()==3&&!TerrainSpells.canAnchor(c))){blocked(c,lock);return;}
         if(c.spec.school()==MagicSchool.FIRE&&c.spec.slot()==1)c.owner.swingHand(net.minecraft.util.Hand.MAIN_HAND,true);
-        if(!SpellShapes.execute(c,lock.unit())){blocked(c,lock);return;}
+        boolean executed=SpellShapes.execute(c,lock.unit());
+        if(!ArcanaServer.storageAvailable(c.owner)){cancelForUnavailableStorage(c.owner);return;}
+        if(!executed){blocked(c,lock);return;}
         if(c.lifecycle.mode()!=CastLifecycle.Mode.SEQUENTIAL)c.lifecycle.finishEmission();
         ArcanaServer.castFeedback(c.owner,c.spec.slot(),"CAST_RELEASED");
     }
 
     // No release and no world effect: cancel this cast's reservation, but keep normal interruption/miss policies.
     private static void blocked(SpellCast c,LockedAim lock){
-        c.lifecycle.finishEmission();
-        ArcanaServer.update(c.owner,s->{
+        if(!ArcanaServer.update(c.owner,s->{
             if(s.cooldowns().getOrDefault(c.spec.id(),0L)!=c.lifecycle.readyAt())return s;
             var cds=new HashMap<>(s.cooldowns());cds.remove(c.spec.id());
             long regen=restoreAimRegen(c.spec.manaCost(),c.start,s.regenBlockedUntil(),lock.beforeRegen());
             return s.with(Math.min(PlayerArcana.maximumMana(s.coreRealm()),s.mana()+c.paidMana),cds,s.schools(),s.lastCombatTick(),regen);
-        });
+        })){cancelForUnavailableStorage(c.owner);return;}
+        c.lifecycle.finishEmission();
         SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);
         ArcanaServer.castFeedback(c.owner,c.spec.slot(),"INVALID_TARGET");
     }
@@ -161,13 +170,32 @@ public final class SpellRuntime {
         return catalogCost>=30&&current==started+40?previous:current;
     }
 
+    /** Close a paid reservation's ephemeral lifecycle, without attempting to rewrite durable state. */
+    public static boolean cancelForUnavailableStorage(ServerPlayerEntity player){
+        if(ArcanaServer.storageAvailable(player))return false;
+        var cast=PENDING.remove(player.getUuid());
+        int yinSlot=com.arcanaworld.magic.yinyang.YinYangRuntime.discardForUnavailableStorage(player);
+        if(cast==null&&yinSlot==0)return false;
+        if(cast!=null){
+            LOCKED.remove(cast);
+            cast.lifecycle.interrupt(CastLifecycle.Cause.STORAGE_UNAVAILABLE,now(player));
+            SpellVisuals.main(cast,SpellVisualPayload.END,cast.point,0);
+        }
+        ArcanaServer.castFeedback(player,cast==null?yinSlot:cast.spec.slot(),"STORAGE_ERROR");
+        ArcanaServer.syncProgression(player);
+        return true;
+    }
+
     public static boolean interrupt(LivingEntity actor,CastLifecycle.Cause cause){
-        if(!(actor instanceof ServerPlayerEntity player))return false;var c=PENDING.get(player.getUuid());if(c==null)return com.arcanaworld.magic.yinyang.YinYangRuntime.interrupt(player);
+        if(!(actor instanceof ServerPlayerEntity player))return false;
+        if(!ArcanaServer.storageAvailable(player))return cancelForUnavailableStorage(player);
+        var c=PENDING.get(player.getUuid());if(c==null)return com.arcanaworld.magic.yinyang.YinYangRuntime.interrupt(player);
         var outcome=c.lifecycle.interrupt(cause,now(player));
         if(outcome.cancelled()){
             LOCKED.remove(c);
-            ArcanaServer.update(player,s->{var cds=new HashMap<>(s.cooldowns());cds.put(c.spec.id(),outcome.cooldownEnd());
+            boolean saved=ArcanaServer.update(player,s->{var cds=new HashMap<>(s.cooldowns());cds.put(c.spec.id(),outcome.cooldownEnd());
                 return s.with(Math.min(PlayerArcana.maximumMana(s.coreRealm()),s.mana()+outcome.manaRefund()),cds,s.schools(),s.lastCombatTick(),s.regenBlockedUntil());});
+            if(!saved)return cancelForUnavailableStorage(player);
             SpellVisuals.main(c,SpellVisualPayload.END,c.point,0);PENDING.remove(player.getUuid());ArcanaServer.castFeedback(player,c.spec.slot(),"INTERRUPTED");
         }
         return outcome.cancelled();
@@ -182,8 +210,8 @@ public final class SpellRuntime {
         PayloadTypeRegistry.playS2C().register(SpellVisualPayload.ID,SpellVisualPayload.CODEC);
         ServerTickEvents.END_SERVER_TICK.register(server->{
             long time=server.getOverworld().getTime();for(var c:new ArrayList<>(PENDING.values())){
+                if(!ArcanaServer.storageAvailable(c.owner)){cancelForUnavailableStorage(c.owner);continue;}
                 if(!c.ownerPresent()){interrupt(c.owner,!c.owner.isAlive()?CastLifecycle.Cause.DEATH:CastLifecycle.Cause.DIMENSION);continue;}
-                if(!ArcanaServer.storageAvailable(c.owner)){LOCKED.remove(c);PENDING.remove(c.owner.getUuid());continue;}
                 if(EntityCombatStatuses.hardControlled(c.owner)){interrupt(c.owner,CastLifecycle.Cause.HARD_CC);continue;}
                 if(c.lifecycle.phase()==CastLifecycle.Phase.STARTUP&&time>=c.lifecycle.releaseAt())release(c,time);
                 if(c.lifecycle.phase()==CastLifecycle.Phase.COMPLETE||c.lifecycle.phase()==CastLifecycle.Phase.CANCELLED)PENDING.remove(c.owner.getUuid());

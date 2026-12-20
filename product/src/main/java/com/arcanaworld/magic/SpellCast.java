@@ -21,6 +21,7 @@ public final class SpellCast {
     public final CastLifecycle lifecycle;
     public Vec3d origin,direction,point;
     public final Set<UUID> impactVisuals=new HashSet<>();
+    final Set<UUID> telegraphViewers=new HashSet<>();
     public final Set<UUID> hitVictims=new HashSet<>();
     private final Map<Integer,CastHitLedger> pulses=new HashMap<>();
     public boolean masteryHit,cultivationSettled,passiveProc,chronoSettled,ambushSpent,healed,ended;

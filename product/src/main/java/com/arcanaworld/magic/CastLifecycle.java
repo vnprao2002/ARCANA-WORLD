@@ -5,7 +5,7 @@ import java.util.*;
 /** Archetype lifecycle shared by per-ID executors. Released effects are independently owned. */
 public final class CastLifecycle {
     public enum Mode { INSTANT, SEQUENTIAL, GROUND, SKYFALL, TRANSFORMING, ZONE }
-    public enum Cause { HARD_CC, SOUND_INTERRUPT, DEATH, DIMENSION, DISCONNECT, SCHOOL_SWITCH }
+    public enum Cause { HARD_CC, SOUND_INTERRUPT, DEATH, DIMENSION, DISCONNECT, SCHOOL_SWITCH, STORAGE_UNAVAILABLE }
     public enum Phase { STARTUP, EMITTING, COMPLETE, CANCELLED }
     public record Interrupt(boolean cancelled,double manaRefund,long cooldownEnd,boolean cancelUnfired,boolean discardOwnedEffects){}
     private final UUID id;
@@ -38,6 +38,12 @@ public final class CastLifecycle {
         boolean lifecycle=cause==Cause.DEATH||cause==Cause.DIMENSION||cause==Cause.DISCONNECT;
         boolean cleanup=cause==Cause.DIMENSION||cause==Cause.DISCONNECT||(cause==Cause.DEATH&&mode==Mode.ZONE);
         if(phase==Phase.CANCELLED||phase==Phase.COMPLETE)return new Interrupt(false,0,readyAt,false,cleanup);
+        // The admission save may already be durable. There is no refund or cooldown rewrite
+        // against uncertain storage, and no reason to undo already-released independent effects.
+        if(cause==Cause.STORAGE_UNAVAILABLE){
+            phase=Phase.CANCELLED;
+            return new Interrupt(true,0,readyAt,true,false);
+        }
         boolean startup=phase==Phase.STARTUP;
         if(!lifecycle&&!startup&&mode!=Mode.SEQUENTIAL)return new Interrupt(false,0,readyAt,false,false);
         double refund=0;
