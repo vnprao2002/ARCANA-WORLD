@@ -1,5 +1,6 @@
 package com.arcanaworld.client;
 
+import com.arcanaworld.presentation.SkillDamagePreview;
 import java.util.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
@@ -12,11 +13,14 @@ public final class ClientArcanaState {
         int castTicks, int cooldownTicks, int manaCost, long cooldown,
         String shape, double range, double damage, double baseDamage,
         double width, double height, double length, double radius, double angle,
-        int maxTargets, int duration, double dps
+        int maxTargets, int duration, double dps, double burstDamage, int burstDelay
     ) {
         public Identifier iconTexture() {
             String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
             return Identifier.of("arcanaworld", "textures/gui/skills/" + path + ".png");
+        }
+        public SkillDamagePreview damagePreview(){
+            return new SkillDamagePreview(damage,baseDamage,dps,duration,burstDamage,burstDelay);
         }
         public boolean ready(double currentMana) {
             return unlocked && cooldown <= 0 && currentMana >= manaCost;
@@ -91,7 +95,7 @@ public final class ClientArcanaState {
                     s.getInt("windup"), s.getInt("cooldown_total"), s.getInt("mana_cost"), s.getLong("cooldown"),
                     s.getString("shape"), s.getDouble("range"), s.getDouble("damage"), s.getDouble("base_damage"),
                     s.getDouble("width"), s.getDouble("height"), s.getDouble("length"), s.getDouble("radius"), s.getDouble("angle"),
-                    s.getInt("max_targets"), s.getInt("duration"), s.getDouble("dps")
+                    s.getInt("max_targets"), s.getInt("duration"), s.getDouble("dps"), s.getDouble("burst_damage"), s.getInt("burst_delay")
                 ));
             }
             var view = new SchoolView(

@@ -150,7 +150,7 @@ final class SkillBookScreen extends Screen {
             draw.drawText(textRenderer, textRenderer.trimToWidth("["+ArcanaPresentation.boundKey(i+1)+"] "+Text.translatable("skill." + skill.id().replace(':', '.')).getString(),col1W-36),
                 bodyX + 36, sy + 2, skill.unlocked() ? 0xffe4edf2 : 0xff707c86, true);
             String meta = skill.unlocked()
-                ? label("stats",String.format(Locale.ROOT,"%.1f",skill.damage()),skill.manaCost())+" · "+ArcanaHudOverlay.formatCooldown(skill.cooldownTicks())
+                ? stats(skill)+" · "+ArcanaHudOverlay.formatCooldown(skill.cooldownTicks())
                 : Text.translatable("screen.arcanaworld.skill_locked").getString();
             draw.drawText(textRenderer, textRenderer.trimToWidth(meta,col1W-36), bodyX + 36, sy + 13, 0xff97aab5, false);
             if (mouseX >= bodyX + 8 && mouseX <= bodyX + col1W && mouseY >= sy && mouseY <= sy + 26) {
@@ -194,7 +194,7 @@ final class SkillBookScreen extends Screen {
             draw.drawText(textRenderer, textRenderer.trimToWidth("["+ArcanaPresentation.boundKey(4)+"] "+Text.translatable("skill." + ult.id().replace(':', '.')).getString(),col1W-42),
                 col2X + 40, uy + 6, ult.unlocked() ? 0xffffdf7a : 0xff7b858b, true);
             draw.drawText(textRenderer,
-                textRenderer.trimToWidth(label("stats",String.format(Locale.ROOT,"%.1f",ult.damage()),ult.manaCost()),col1W-42),
+                textRenderer.trimToWidth(stats(ult),col1W-42),
                 col2X + 40, uy + 18, 0xffc8d4dc, false);
             draw.drawText(textRenderer,
                 textRenderer.trimToWidth(label("timing",String.format(Locale.ROOT,"%.2f",ult.castTicks()/20.),ArcanaHudOverlay.formatCooldown(ult.cooldownTicks())),col1W-42),
@@ -229,11 +229,18 @@ final class SkillBookScreen extends Screen {
         };
     }
 
+    private String stats(ClientArcanaState.SkillView skill) {
+        String damage=SkillDamageUi.headline(skill.damagePreview()).getString();
+        String mana=Text.translatable("ui.arcanaworld.skill_damage.mana",skill.manaCost()).getString();
+        return damage.isEmpty()?mana:damage+" · "+mana;
+    }
+
     private List<Text> buildSkillTooltip(ClientArcanaState.SkillView skill, double currentMana) {
         List<Text> lines = new ArrayList<>();
         lines.add(Text.translatable("skill." + skill.id().replace(':', '.')));
         lines.add(Text.literal(String.format(Locale.ROOT, "Shape: %s · Range: %.1fm · Max Targets: %d", skill.shape(), skill.range(), skill.maxTargets())));
-        lines.add(Text.literal(String.format(Locale.ROOT, "Damage: %.2f (Base %.1f) · Cast: %.2fs", skill.damage(), skill.baseDamage(), skill.castTicks() / 20.0)));
+        lines.addAll(SkillDamageUi.details(skill.damagePreview()));
+        lines.add(Text.translatable("ui.arcanaworld.skill_damage.cast",SkillDamageUi.number(skill.castTicks()/20.0)));
         lines.add(Text.literal(String.format(Locale.ROOT, "Mana: %d (You: %.0f) · Cooldown: %.1fs", skill.manaCost(), currentMana, skill.cooldownTicks() / 20.0)));
         if (skill.cooldown() > 0) {
             lines.add(Text.literal("Remaining CD: " + ArcanaHudOverlay.formatCooldown(skill.cooldown())));

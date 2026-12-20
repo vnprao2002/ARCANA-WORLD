@@ -170,7 +170,13 @@ final class CompactSkillBook extends Screen {
                     if(rowHeight>=25)draw.drawText(textRenderer,textRenderer.trimToWidth(details,bodyWidth),tx,row+13,cd>0?0xffeec587:0xffa8c4c7,false);
                     if(rowHeight>=35)ArcanaTheme.meter(draw,tx,row+rowHeight-9,bodyWidth-4,3,
                         unlocked?(cd>0?0:1):0,cd>0?ArcanaTheme.GOLD:ArcanaTheme.schoolColor(active));
-                    if(hover){tip=heading;body=details;}
+                    if(hover){
+                        tip=heading;body=details;
+                        if(unlocked){
+                            var damage=SkillDamageUi.headline(SkillDamageUi.read(skill)).getString();
+                            if(!damage.isEmpty())detail=damage;
+                        }
+                    }
                 }
             }finally{draw.disableScissor();}
             if(visibleRows<ROW_COUNT)draw.drawText(textRenderer,(firstRow+1)+"–"+(firstRow+visibleRows)+"/"+ROW_COUNT,left+11,top+panelHeight-16,0xffa8c4c7,false);

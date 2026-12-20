@@ -436,5 +436,14 @@
   "item.arcanaworld.construction_wand.placed": "Placed %s blocks.",
   "block.arcanaworld.ember_ore": "Ember Ore",
   "block.arcanaworld.deepslate_ember_ore": "Deepslate Ember Ore",
-  "item.arcanaworld.raw_ember": "Raw Ember Shard"
+  "item.arcanaworld.raw_ember": "Raw Ember Shard",
+  "ui.arcanaworld.skill_damage.hit": "Hit %s",
+  "ui.arcanaworld.skill_damage.dps": "Base DPS %s",
+  "ui.arcanaworld.skill_damage.burst_short": "Delayed hit %s",
+  "ui.arcanaworld.skill_damage.hit_detail": "On hit: %s (base %s)",
+  "ui.arcanaworld.skill_damage.dps_long": "Base damage per second: %s",
+  "ui.arcanaworld.skill_damage.field_time": "Effect: %s s",
+  "ui.arcanaworld.skill_damage.burst": "Delayed hit: %s after %s s",
+  "ui.arcanaworld.skill_damage.mana": "Mana %s",
+  "ui.arcanaworld.skill_damage.cast": "Cast time: %s s"
 }

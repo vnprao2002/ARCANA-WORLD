@@ -436,5 +436,14 @@
   "item.arcanaworld.construction_wand.placed": "Đã đặt %s khối.",
   "block.arcanaworld.ember_ore": "Hỏa Tinh Quặng",
   "block.arcanaworld.deepslate_ember_ore": "Hỏa Tinh Quặng Đá Phiến Sâu",
-  "item.arcanaworld.raw_ember": "Mảnh Hỏa Thạch Thô"
+  "item.arcanaworld.raw_ember": "Mảnh Hỏa Thạch Thô",
+  "ui.arcanaworld.skill_damage.hit": "Trúng: %s",
+  "ui.arcanaworld.skill_damage.dps": "ST/giây gốc: %s",
+  "ui.arcanaworld.skill_damage.burst_short": "Đòn trễ: %s",
+  "ui.arcanaworld.skill_damage.hit_detail": "Khi trúng: %s (gốc %s)",
+  "ui.arcanaworld.skill_damage.dps_long": "Sát thương gốc mỗi giây: %s",
+  "ui.arcanaworld.skill_damage.field_time": "Hiệu lực: %s giây",
+  "ui.arcanaworld.skill_damage.burst": "Đòn trễ: %s sau %s giây",
+  "ui.arcanaworld.skill_damage.mana": "Mana %s",
+  "ui.arcanaworld.skill_damage.cast": "Niệm: %s giây"
 }
