@@ -101,19 +101,37 @@ final class WaterSpellArt {
     }
     private static void needle(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d aim,Vec3d side,SpellVisualPayload p,double age,double t,boolean windup,int alpha){
         if(p.phase()==SpellVisualPayload.IMPACT){
-            var lower=at.add(0,-.42*t,0);var tip=lower.add(0,-.18,0);
-            kite(b,m,lower.add(side.multiply(.055)),lower.add(0,.12,0),lower.subtract(side.multiply(.055)),tip,ICE,alpha);
+            // A compact falling splash at the confirmed contact, not a ring around the caster.
+            var lower=at.add(0,-.34*t,0);
+            kite(b,m,lower.add(side.multiply(.065)),lower.add(0,.12,0),lower.subtract(side.multiply(.065)),lower.add(0,-.16,0),ICE,alpha);
+            for(int sign:new int[]{-1,1}){
+                var tip=lower.add(side.multiply((.16+.19*t)*sign)).add(0,.04-.12*t,0);
+                beam(b,m,tip.subtract(side.multiply(.075*sign)).add(0,.055,0),tip,.018,FOAM,alpha*.74);
+            }
             return;
         }
         double length=windup?.24:p.dimensions().z;
         if(length<=.04||aim.lengthSquared()==0)return;
-        var from=at.add(aim.multiply(windup?0:Math.min(.42,length*.17)));
-        var end=at.add(aim.multiply(length));
-        beam(b,m,from,end,windup?.023:.036,DEEP,alpha);
-        beam(b,m,from,end,windup?.010:.012,FOAM,alpha);
-        if(!windup){
-            var head=from.lerp(end,Math.clamp(.58+age*.12,0,1));
-            kite(b,m,head.subtract(side.multiply(.075)),head.add(aim.multiply(.19)),head.add(side.multiply(.075)),head.subtract(aim.multiply(.20)),ICE,alpha);
+        if(windup){
+            beam(b,m,at,at.add(aim.multiply(length)),.022,FOAM,alpha*.78);
+            return;
+        }
+
+        // The server emits one clipped snapshot per pulse. Never manufacture three parallel rays.
+        // Time-staggered bright slugs separate consecutive pulses even on the same exact axis.
+        double front=length*Math.clamp(.22+age*.19,.22,1);
+        double rear=Math.max(0,front-Math.min(1.26,length*.45));
+        var nose=at.add(aim.multiply(front));
+        var tail=at.add(aim.multiply(rear));
+        var shoulder=tail.lerp(nose,.67);
+        double w=Math.min(.086,p.dimensions().x*.28);
+        beam(b,m,at,nose,.032,DEEP,alpha*.42);
+        kite(b,m,tail,shoulder.add(side.multiply(w)),nose,shoulder.subtract(side.multiply(w)),SURF,alpha*.86);
+        beam(b,m,tail,nose,.023,FOAM,alpha*.96);
+        var up=side.crossProduct(aim).normalize();
+        for(int i=0;i<2;i++){
+            var drop=at.add(aim.multiply(Math.max(0,rear-.12*(i+1)))).subtract(up.multiply(.044+.032*i));
+            beam(b,m,drop,drop.add(aim.multiply(Math.min(.08,length-front))),.014,ICE,alpha*(.58-.16*i));
         }
     }
     private static void prison(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d dim,double age,double t,boolean windup,int alpha,boolean low){
@@ -130,42 +148,59 @@ final class WaterSpellArt {
         var belt=suspended?at.add(0,-dim.y*.17,0):at.add(0,-dim.y*.46+.12,0);
         ring(b,m,belt,r*1.16,low?8:12,0,.032,SURF,alpha);
         if(!suspended)return; // A slowed boss gets only the belt, never a false prison.
-        var top=at.add(0,dim.y*.56,0);var bottom=at.add(0,-dim.y*.55,0);
-        int ribs=low?4:8;
+        // Wide shoulders and sparse moving glints read as a shell, not a pointed wire cage.
+        double shellHeight=Math.max(.25,dim.y*.60);
+        int ribs=low?6:10;
         for(int i=0;i<ribs;i++){
-            double a=i*Math.TAU/ribs+.10*Math.sin(age*.12);
-            var shoulder=pt(at,a+.11,r*.89,dim.y*.28);
-            var hip=pt(at,a-.09,r,-dim.y*.16);
-            beam(b,m,top,shoulder,.019,ICE,alpha);
-            beam(b,m,shoulder,hip,.021,SURF,alpha*.76);
-            beam(b,m,hip,bottom,.014,ICE,alpha*.66);
-            if(!low&&i%2==0){
-                var near=pt(at,a+.43,r*.87,-dim.y*.17);
-                kite(b,m,shoulder,pt(at,a+.40,r*.74,dim.y*.27),near,hip,SURF,alpha*.24);
+            double a=i*Math.TAU/ribs+.17;
+            double next=a+Math.TAU/ribs;
+            var cap=pt(at,a,r*.44,shellHeight);
+            var shoulder=pt(at,a,r*.92,shellHeight*.57);
+            var hip=pt(at,a,r,-shellHeight*.23);
+            var foot=pt(at,a,r*.54,-shellHeight*.88);
+            if(i%2==0||low){
+                beam(b,m,cap,shoulder,.018,ICE,alpha*.70);
+                beam(b,m,hip,foot,.017,SURF,alpha*.62);
+            }
+            beam(b,m,cap,pt(at,next,r*.44,shellHeight),.020,FOAM,alpha*.76);
+            double veil=Math.clamp((shoulder.lengthSquared()-.48)/3,.15,1);
+            if(i%2==0)kite(b,m,shoulder,pt(at,next,r*.92,shellHeight*.57),pt(at,next,r,-shellHeight*.23),hip,
+                SURF,alpha*.21*veil);
+            if(!low&&i%3==0){
+                double rise=(age*.075+i*.13)%1;
+                var glint=hip.lerp(shoulder,rise);
+                beam(b,m,glint,glint.add(0,.115,0),.028,FOAM,alpha*.78*veil);
             }
         }
     }
     private static void wave(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d forward,Vec3d side,Vec3d dim,double age,double t,boolean windup,int alpha,boolean low){
         double half=windup?.58:dim.x*.5;
         double height=windup?.30:Math.max(.35,dim.y*.72);
-        int bays=low?5:9;
-        Vec3d previous=null;
+        int bays=low?5:8;
+        Vec3d previous=null, previousFold=null;
         for(int i=0;i<=bays;i++){
             double u=i/(double)bays*2-1,arch=1-u*u;
-            var crest=at.add(side.multiply(u*half)).add(forward.multiply(.32+.30*arch)).add(0,height*(.36+.64*arch)+.07*Math.sin(age*1.3+i),0);
+            var crest=at.add(side.multiply(u*half)).add(forward.multiply(.27+.26*arch))
+                .add(0,height*(.34+.66*arch)+.07*Math.sin(age*1.12+i*.92),0);
+            var fold=at.add(side.multiply(u*half)).add(forward.multiply(-.18-.19*arch))
+                .add(0,.08+height*(.12+.18*arch),0);
             if(previous!=null){
-                beam(b,m,previous,crest,windup?.024:.063,FOAM,alpha);
-                if(!windup&&i%4!=0){
-                    var foot=at.add(side.multiply(u*half)).add(forward.multiply(.07)).add(0,.10,0);
-                    var other=at.add(side.multiply((u-2.0/bays)*half)).add(0,.10,0);
-                    kite(b,m,previous,crest,foot,other,i%2==0?DEEP:SURF,alpha*.48);
+                beam(b,m,previous,crest,windup?.024:.052,FOAM,alpha);
+                if(!windup){
+                    double veil=Math.clamp((crest.lengthSquared()-.5)/3.7,.20,1);
+                    // An arcing face and a low trailing sheet supply depth without a solid screen.
+                    kite(b,m,previous,crest,fold,previousFold,i%3==0?SURF:DEEP,alpha*.42*veil);
+                    var near=previous.lerp(previousFold,.78);
+                    var far=crest.lerp(fold,.78);
+                    if(!low||i%2==0)beam(b,m,near,far,.019,SURF,alpha*.63*veil);
                 }
             }
             if(!windup&&i%2==0){
-                var spill=crest.add(side.multiply(.13*u)).add(forward.multiply(.29)).add(0,-.21,0);
-                beam(b,m,crest,spill,.025,ICE,alpha*.78);
+                double spat=.16+.10*Math.sin(age*.9+i);
+                var spill=crest.add(forward.multiply(spat)).add(0,-.14-Math.abs(u)*.10,0);
+                beam(b,m,crest,spill,.023,ICE,alpha*.76);
             }
-            previous=crest;
+            previous=crest;previousFold=fold;
         }
     }
     private static void leviathan(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d dim,double age,double t,boolean windup,int alpha,boolean low){
@@ -179,7 +214,11 @@ final class WaterSpellArt {
                 double u=j/(double)detail;
                 double r=radius*(.19+.73*u);
                 var point=pt(water,turn+u*(windup?1.63:2.58),r,.32*u*u);
-                if(last!=null)beam(b,m,last,point,.018+.028*u,i%2==0?SURF:ICE,alpha*(.38+.48*u));
+                if(last!=null){
+                    // Alternating excess foam and dark undertow sharpen the existing vortex.
+                    double pulse=.80+.20*Math.cos(age*.36-j*.88+i);
+                    beam(b,m,last,point,.018+.028*u,i%2==0?SURF:ICE,alpha*(.38+.48*u)*pulse);
+                }
                 last=point;
             }
         }
@@ -190,8 +229,13 @@ final class WaterSpellArt {
                 var front=pt(water,a+.13,r,.22);
                 var back=pt(water,a-.084,r-.28,.13);
                 var peak=pt(water,a-.038,r,.38+(i==0?1.42:.79)*(1-i*.11));
-                kite(b,m,front,peak,back,back,DEEP,alpha*.83);
-                beam(b,m,front,peak,.049,ICE,alpha*.82);
+                double veil=Math.clamp((peak.lengthSquared()-.5)/4,.18,1);
+                kite(b,m,front,peak,back,back,i%2==0?DEEP:SURF,alpha*.77*veil);
+                beam(b,m,front,peak,.045,FOAM,alpha*.86);
+                if(!low){
+                    var edge=back.lerp(peak,.28);
+                    beam(b,m,edge,front.lerp(peak,.48),.020,SURF,alpha*.72*veil);
+                }
             }
         }
     }
