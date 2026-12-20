@@ -416,5 +416,7 @@
   "progression.arcanaworld.nature.claim_plant": "Give 25 EXP to Plant",
   "progression.arcanaworld.nature.claim_poison": "Give 25 EXP to Poison",
   "progression.arcanaworld.nature.claimed": "Received 25 Elemental EXP.",
-  "progression.arcanaworld.nature.unavailable": "This reward cannot be claimed."
+  "progression.arcanaworld.nature.unavailable": "This reward cannot be claimed.",
+  "subtitles.arcanaworld.ice_zero.freeze": "Frost closes in",
+  "subtitles.arcanaworld.ice_zero.shatter": "Ice shatters"
 }

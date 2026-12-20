@@ -50,3 +50,18 @@ phát phép 40 tick. Nếu hết cảnh mà chưa chụp, xem cảnh báo trong 
 Công cụ chụp tắt âm thanh, dùng F5 và gửi lệnh cast trực tiếp. Khi nghiệm
 thu, dùng phím thật trên client thường với âm thanh bật: so hai nhịp đóng
 băng/vỡ ở góc nhìn thứ nhất và F5. Công cụ chụp không kiểm tra Âm/Dương.
+
+### Phụ đề âm thanh của Ultimate Băng
+
+Bật phụ đề trong tùy chọn Minecraft, mở client thường với
+`-AudioBackend default` và giữ âm lượng người chơi đủ nghe. Đối chiếu
+hai nhịp ở 1P/F5: **Băng siết chặt** lúc chiêu phát hiệu ứng đóng băng,
+**Băng vỡ vụn** ở nhịp vỡ sau 40 tick. Không có phụ đề mới trong lúc
+giữ ngắm hoặc niệm. Thử cả `vi_vn` và `en_us`, ở GUI scale chuẩn
+và cao, rồi tắt phụ đề để xác nhận không hiện dòng mới. Hai dòng có
+thể cùng hiện một lúc vì dùng thời gian hiển thị của Minecraft.
+
+Đây là [phụ đề âm thanh vanilla](https://docs.fabricmc.net/1.21.1/develop/sounds/custom#loading-the-audio-file)
+của hai sự kiện đang có, không thêm lớp HUD, không đổi âm lượng, tệp OGG
+hay lịch phát. Chế độ âm thanh null và ảnh chụp tự động không dùng để kết
+luận có phụ đề hoặc âm thanh thật.
