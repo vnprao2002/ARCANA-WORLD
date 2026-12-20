@@ -12,6 +12,23 @@ Cả hai nhóm quặng có hai dạng đá thường và đá phiến sâu. Silk
 
 Khi đã có 4 len trắng, 2 Mộc Tinh Thô và 1 Thủy Tinh Thô, dùng công thức Bồ Đoàn Thiền Định của bản tích hợp. Nhang cần 2 ván gỗ, 1 Mộc Tinh Thô, 1 than gỗ. Hai lối kiếm Mộc Tinh là đào quặng và săn Nhện Gai; săn Nhện Gai không cho Thủy Tinh. Chỉ tơ và nguyên liệu xác suất không thay thế biên nhận EXP Độc/Mộc từ luồng phần thưởng đã có.
 
+## Nhận 25 EXP Nguyên Tố từ Nhện Gai hoang dã
+
+Khi lượt hạ Nhện Gai được ghi nhận cho bạn, mỗi biên nhận cho 25 EXP
+Nguyên Tố, không phải EXP Core hay Mastery. Chỉ có Mộc hoặc chỉ có Độc:
+biên nhận tự cộng vào hệ đó. Chưa có cả hai: biên nhận vẫn được lưu.
+Nếu đã thức tỉnh cả Mộc và Độc, nói chuyện với Quan Đăng Ký, đóng cửa sổ NPC
+nếu đang mở, rồi mở chat và bấm **Mộc** hoặc **Độc** trong dòng nhận thưởng.
+Mỗi lần mở hội thoại hiện một biên nhận; gặp lại NPC để nhận biên nhận tiếp theo.
+Phải còn đứng gần và nhìn thấy NPC. Không cần bật huấn luyện thử.
+Trong world test có thể dùng `/summon arcanaworld:arcana_npc ~ ~ ~`
+để gọi đúng NPC; thao tác nhận thưởng không cần quyền quản trị.
+
+Khi kiểm thử, chọn Mộc hoặc Độc rồi đối chiếu chỉ hệ đó tăng 25 EXP.
+Bấm lại nút cũ, thử ngoài tầm hoặc đứng sau tường: không cộng thêm.
+Thử riêng hồ sơ chỉ có một hệ hợp lệ và hồ sơ chưa có hệ hợp lệ để
+kiểm tự cộng và giữ biên nhận. Không bật huấn luyện để đi đường khác.
+
 ## Chạy kiểm thử trong Minecraft
 
 Dùng launcher `product/tools/run_client.ps1` trên Windows hoặc Gradle `-p product runClient`. Tạo thế giới mới thử nghiệm, kiểm tra ở Survival; không dùng world lưu chính.

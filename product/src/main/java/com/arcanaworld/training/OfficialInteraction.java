@@ -29,18 +29,19 @@ public final class OfficialInteraction {
             .then(literal("nature").then(argument("receipt",word()).then(argument("school",word()).executes(context->{
                 var player=context.getSource().getPlayerOrThrow();if(!valid(player))return 0;
                 try{boolean ok=TrainingCoordinator.claimNature(player,UUID.fromString(getString(context,"receipt")),"arcanaworld:"+getString(context,"school"));
-                    player.sendMessage(Text.translatable(ok?"training.arcanaworld.claimed":"training.arcanaworld.unavailable"),false);return ok?1:0;
+                    if(ok)ArcanaServer.syncProgression(player);
+                    player.sendMessage(Text.translatable(ok?"progression.arcanaworld.nature.claimed":"progression.arcanaworld.nature.unavailable"),false);return ok?1:0;
                 }catch(IllegalArgumentException error){return 0;}
             }))))));
     }
     private static boolean valid(ServerPlayerEntity player){
         var dialog=DIALOGS.get(player.getUuid());if(dialog==null||!player.isAlive()||player.isSpectator()||!dialog.world().equals(player.getWorld().getRegistryKey()))return false;
-        var entity=player.getServerWorld().getEntity(dialog.official());if(!(entity instanceof ArcanaNpcEntity)||!player.canSee(entity))return false;
+        var entity=player.getServerWorld().getEntity(dialog.official());if(!(entity instanceof ArcanaNpcEntity official)||!official.isAlive()||!player.canSee(official))return false;
         double range=player.getAttributeValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
         return entity.getBoundingBox().squaredMagnitude(player.getEyePos())<=range*range;
     }
     private static int act(ServerPlayerEntity player,boolean cancel){
-        if(!valid(player))return 0;
+        if(!enabled()||!valid(player))return 0;
         boolean ok=cancel?TrainingCoordinator.fail(player,true):TrainingCoordinator.start(player);
         player.sendMessage(Text.translatable(ok?(cancel?"training.arcanaworld.cancelled":"training.arcanaworld.started"):"training.arcanaworld.unavailable"),false);
         return ok?1:0;
@@ -51,20 +52,18 @@ public final class OfficialInteraction {
         if(com.arcanaworld.progression.CultivationRuntime.ready(player.getServer()))
             ArcanaServer.syncProgression(player);
         boolean training=enabled();
-        if(training)DIALOGS.put(player.getUuid(),new Dialog(official.getUuid(),official.getWorld().getRegistryKey()));
+        DIALOGS.put(player.getUuid(),new Dialog(official.getUuid(),official.getWorld().getRegistryKey()));
         var payload=new com.arcanaworld.network.OpenOfficialPayload(official.getId());
         boolean screen=net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player,payload.getId());
         if(screen)net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,payload);
+        var state=ArcanaServer.stateOf(player);
         if(!training){
             if(!screen){
                 player.sendMessage(Text.translatable("ui.arcanaworld.npc.training_off"),false);
                 if(com.arcanaworld.progression.CultivationRuntime.ready(player.getServer()))
                     player.sendMessage(button("ui.arcanaworld.npc.awakening_action","/arcana_progress awaken"),false);
             }
-            return;
-        }
-        var state=ArcanaServer.stateOf(player);
-        if(!screen){
+        }else if(!screen){
             player.sendMessage(Text.translatable("npc.arcanaworld.registration_official"),false);
             player.sendMessage(Text.translatable("training.arcanaworld.status",state.training().state().name()),false);
             switch(state.training().state()){
@@ -74,11 +73,17 @@ public final class OfficialInteraction {
                 case COMPLETED -> player.sendMessage(Text.translatable("training.arcanaworld.completed"),false);
             }
         }
-        for(var receipt:state.natureReceipts().entrySet())if(receipt.getValue().isEmpty()){
-            player.sendMessage(Text.translatable("training.arcanaworld.pending_nature"),false);
-            for(String school:List.of("poison","plant"))if(state.schools().containsKey("arcanaworld:"+school))
-                player.sendMessage(button("training.arcanaworld.claim_"+school,"/arcana_training nature "+receipt.getKey()+" "+school),false);
-        }
+        // Nature loot is a registrar service, not a training encounter.
+        var choices=List.of("poison","plant").stream()
+            .filter(school->state.schools().containsKey("arcanaworld:"+school)).toList();
+        if(choices.isEmpty())return;
+        state.natureReceipts().entrySet().stream().filter(e->e.getValue().isEmpty())
+            .min(Map.Entry.comparingByKey()).ifPresent(receipt->{
+                player.sendMessage(Text.translatable("progression.arcanaworld.nature.pending"),false);
+                for(String school:choices)
+                    player.sendMessage(button("progression.arcanaworld.nature.claim_"+school,
+                        "/arcana_training nature "+receipt.getKey()+" "+school),false);
+            });
     }
     private static Text button(String label,String command){return Text.translatable(label).formatted(Formatting.AQUA)
         .styled(style->style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,command)));}

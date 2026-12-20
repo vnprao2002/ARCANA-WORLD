@@ -84,6 +84,42 @@ class CultivationLoopTest {
         assertEquals(10_000,ProgressionPlaytest.meditationAward(12_000));
         assertEquals(0,ProgressionPlaytest.meditationAward(12_600));
     }
+    @Test void wildNatureRewardIsChosenOnceAndPersists() throws Exception {
+        var id=new UUID(7,8);
+        String plant=MagicSchool.PLANT.id(), poison=MagicSchool.POISON.id();
+        var original=PlayerArcana.unregistered().awaken(List.of(MagicSchool.PLANT,MagicSchool.POISON));
+        var pending=original.receiveNature(id);
+        assertEquals("",pending.natureReceipts().get(id));
+        assertEquals(original.schools(),pending.schools());
+        assertThrows(IllegalStateException.class,()->pending.redeemNature(id,MagicSchool.FIRE.id()));
+        for(String school:List.of(plant,poison)){
+            var claimed=pending.redeemNature(id,school);
+            assertEquals(25_000,claimed.schools().get(school).elementalExperienceMilli());
+            assertEquals(0,claimed.schools().get(school.equals(plant)?poison:plant).elementalExperienceMilli());
+            assertEquals(original.training(),claimed.training());
+            var store=new PlayerArcanaStore(scratch.resolve("nature-"+school.split(":")[1]+".json"));
+            store.save(claimed);
+            var restored=store.load();
+            assertEquals(claimed,restored);
+            assertThrows(IllegalStateException.class,()->restored.redeemNature(id,school));
+            assertEquals(restored,restored.receiveNature(id));
+        }
+    }
+
+    @Test void wildNatureRewardRetainsUnassignedAndAutoCreditsOnlyEligibleSchool(){
+        var id=new UUID(7,9);
+        var unawakened=PlayerArcana.unregistered().receiveNature(id);
+        assertEquals("",unawakened.natureReceipts().get(id));
+        assertEquals("",unawakened.awaken(List.of(MagicSchool.FIRE)).natureReceipts().get(id));
+        for(var school:List.of(MagicSchool.PLANT,MagicSchool.POISON)){
+            var automatic=PlayerArcana.unregistered().awaken(List.of(MagicSchool.FIRE,school)).receiveNature(id);
+            assertEquals(school.id(),automatic.natureReceipts().get(id));
+            assertEquals(25_000,automatic.schools().get(school.id()).elementalExperienceMilli());
+            assertEquals(0,automatic.schools().get(MagicSchool.FIRE.id()).elementalExperienceMilli());
+            assertEquals(25_000,unawakened.awaken(List.of(school)).schools().get(school.id()).elementalExperienceMilli());
+        }
+    }
+
     private MagicCatalog catalog(){
         var in=getClass().getResourceAsStream("/data/arcanaworld/magic/catalog.json");
         assertNotNull(in);

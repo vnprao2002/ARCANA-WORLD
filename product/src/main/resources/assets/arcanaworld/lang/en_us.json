@@ -411,5 +411,10 @@
   "skill.arcanaworld.yin_yang_xuyen_nhat": "Sunward Charge",
   "skill.arcanaworld.yin_yang_nhat_mon": "Sun Gate",
   "death.attack.arcanaworld.yin_yang_magic": "%1$s was defeated by %2$s with Yin and Yang magic",
-  "ui.arcanaworld.yin_yang.fixture_note": "Yin and Yang is a fixture; it does not grant cultivation progress."
+  "ui.arcanaworld.yin_yang.fixture_note": "Yin and Yang is a fixture; it does not grant cultivation progress.",
+  "progression.arcanaworld.nature.pending": "Caustic Spider reward: choose a school to receive 25 Elemental EXP.",
+  "progression.arcanaworld.nature.claim_plant": "Give 25 EXP to Plant",
+  "progression.arcanaworld.nature.claim_poison": "Give 25 EXP to Poison",
+  "progression.arcanaworld.nature.claimed": "Received 25 Elemental EXP.",
+  "progression.arcanaworld.nature.unavailable": "This reward cannot be claimed."
 }

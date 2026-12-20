@@ -411,5 +411,10 @@
   "skill.arcanaworld.yin_yang_xuyen_nhat": "Xuyên Nhật",
   "skill.arcanaworld.yin_yang_nhat_mon": "Nhật Môn",
   "death.attack.arcanaworld.yin_yang_magic": "%1$s bị %2$s hạ bằng phép Âm Dương",
-  "ui.arcanaworld.yin_yang.fixture_note": "Âm Dương là bộ thử, không cấp tiến độ tu luyện."
+  "ui.arcanaworld.yin_yang.fixture_note": "Âm Dương là bộ thử, không cấp tiến độ tu luyện.",
+  "progression.arcanaworld.nature.pending": "Có biên nhận Nhện Gai: chọn hệ nhận 25 EXP Nguyên Tố.",
+  "progression.arcanaworld.nature.claim_plant": "Nhận 25 EXP cho Mộc",
+  "progression.arcanaworld.nature.claim_poison": "Nhận 25 EXP cho Độc",
+  "progression.arcanaworld.nature.claimed": "Đã nhận 25 EXP Nguyên Tố.",
+  "progression.arcanaworld.nature.unavailable": "Không thể nhận biên nhận này."
 }
