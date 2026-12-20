@@ -68,3 +68,16 @@ Khi test trong world riêng, triệu hồi Quan Đăng Ký bằng
 một mob rồi dùng Nguyệt Châm; mob phải nhận đòn. Chèn tường vào giữa tia
 và mob rồi thử lại: mob không được nhận đòn. Đặt Tàng Nguyệt chồng lên cả
 hai: mob hợp lệ chịu hiệu ứng, NPC giữ nguyên vị trí và vẫn mở được hội thoại.
+
+### Ranh giới xung hạ màn của Tàng Nguyệt
+
+Vành hạt END_ROD giữ bán kính 5,5 block từ lúc niệm đến xung hạ màn,
+cùng bán kính ngang dùng để chọn mục tiêu; chỉ cụm hạt ở tâm báo kết thúc.
+Không đổi sát thương, số mục tiêu, thời lượng hay điều kiện đường nhìn.
+Vành báo tầm ngang, không đảm bảo mọi mục tiêu trong vành sẽ bị trúng.
+
+Trên nền phẳng, dùng hai mob hợp lệ (không quá giới hạn mục tiêu). Kiểm tra
+ở góc nhìn thứ nhất và F5: ngay trước xung cuối, đặt một mob quanh mốc
+4,6–5 block từ tâm, và giữ toàn bộ hộp va chạm của mob còn lại ngoài vành.
+Mob trong vành có đường nhìn rõ nhận sát thương; mob ngoài không nhận.
+Quan sát vị trí ở tick hạ màn, không dùng vị trí lúc bắt đầu vì trường có kéo.

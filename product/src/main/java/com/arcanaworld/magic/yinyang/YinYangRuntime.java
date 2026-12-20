@@ -144,7 +144,7 @@ public final class YinYangRuntime {
         var flat=SpellAim.horizontal(p,c.aim);
         switch(s.shape()){
             case RAY,CLEAVE -> lineHit(c,s.shape()==Shape.RAY?c.aim:flat);
-            case PATCH,WELL -> {ZONES.add(new Zone(c,tick));outline(c,1);}
+            case PATCH,WELL -> {ZONES.add(new Zone(c,tick));outline(c);}
             case RETREAT,ADVANCE -> {if(!dash(c,s.shape()==Shape.RETREAT?flat.negate():flat)){refund(c);return;}}
             case CONE,BURST_CONE -> cone(c,flat);
         }
@@ -255,7 +255,7 @@ public final class YinYangRuntime {
         if(age>lifetime||!YinYangAim.zoneAvailable(c.world,c.point,s))return false;
         Predicate<LivingEntity> allowed=e->eligible(c,e)&&clearFrom(c,e);
         List<LivingEntity> targets;
-        if(well)targets=SkillTargets.cylinder(c.world,c.point,s.width()/2,2.5,s.cap(),allowed);
+        if(well)targets=SkillTargets.cylinder(c.world,c.point,wellRadius(s),2.5,s.cap(),allowed);
         else{
             var f=SpellAim.horizontal(c.player,c.aim);var rear=c.point.subtract(f.multiply(1.5)).add(0,1.25,0);
             var shape=new OrientedBox(rear.x,rear.y,rear.z,f.x,f.z,s.width(),2.5,3);
@@ -263,7 +263,7 @@ public final class YinYangRuntime {
             targets=SkillTargets.oriented(c.world,shape,s.cap(),allowed.and(e->z.veilRecipients.canConsider(e.getUuid())));
         }
         if(age>=lifetime){
-            if(well){targets.forEach(e->hit(c,e));outline(c,.68);puff(c.world,c.point.add(0,.38,0),Form.YIN,12);}
+            if(well){targets.forEach(e->hit(c,e));outline(c);puff(c.world,c.point.add(0,.38,0),Form.YIN,12);}
             return false;
         }
         var inside=new HashMap<UUID,LivingEntity>();
@@ -286,7 +286,7 @@ public final class YinYangRuntime {
         }
         z.leased.forEach((id,e)->{if(!inside.containsKey(id))CombatConditions.removeFromCast(e,c.id,CombatConditions.Kind.SLOW);});
         z.leased=inside;
-        if(age%7==0)outline(c,well?1-.2*age/lifetime:1);
+        if(age%7==0)outline(c);
         return true;
     }
     private static boolean clearFrom(Cast c,LivingEntity e){
@@ -297,7 +297,7 @@ public final class YinYangRuntime {
         var f=SpellAim.horizontal(c.player,c.aim);var side=new Vec3d(-f.z,0,f.x);
         var at=c.player.getEyePos().add(f.multiply(.55)).add(side.multiply(.28)).add(0,-.32,0);
         puff(c.world,at,c.plan.spec().form(),2);
-        if(c.point!=null)outline(c,1);
+        if(c.point!=null)outline(c);
         else if(c.plan.spec().shape()==Shape.BURST_CONE){
             var s=c.plan.spec();var from=c.player.getBoundingBox().getCenter().add(0,-.55,0);
             for(int i:new int[]{-1,1}){
@@ -306,11 +306,14 @@ public final class YinYangRuntime {
             }
         }
     }
-    private static void outline(Cast c,double scale){
+    private static double wellRadius(Skill s){return s.width()/2;}
+    private static void outline(Cast c){
         var s=c.plan.spec();var center=c.point.add(0,.12,0);
         if(s.shape()==Shape.WELL){
+            // Keep the hazard edge at the same radius as target selection through the final pulse.
+            double radius=wellRadius(s);
             for(int i=0;i<20;i++){
-                double a=i*Math.TAU/20;var at=center.add(Math.cos(a)*s.width()*.5*scale,0,Math.sin(a)*s.width()*.5*scale);
+                double a=i*Math.TAU/20;var at=center.add(Math.cos(a)*radius,0,Math.sin(a)*radius);
                 mark(c,at);
             }
         }else{
