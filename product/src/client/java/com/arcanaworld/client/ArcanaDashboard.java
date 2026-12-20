@@ -73,6 +73,7 @@ final class ArcanaDashboard extends ArcanaFrame {
     }
     private void character(DrawContext d,int mx,int my,NbtCompound state){
         if(client.player==null)return;
+        if(innerW()>=358){characterSpread(d,mx,my,state);return;}
         int y=flow,available=innerW(),portrait=available>=181?52:36;
         ArcanaTheme.card(d,innerX(),y,portrait,58,ArcanaTheme.schoolColor(state.getString("active_school")),false);
         InventoryScreen.drawEntity(d,innerX()+1,y+2,innerX()+portrait-1,y+57,Math.min(25,portrait/2),.0625f,mx,my,client.player);
@@ -90,20 +91,81 @@ final class ArcanaDashboard extends ArcanaFrame {
         section(d,ui("equipment"));
         var equipped=java.util.List.of(client.player.getInventory().getArmorStack(3),client.player.getInventory().getArmorStack(2),
             client.player.getInventory().getArmorStack(1),client.player.getInventory().getArmorStack(0),client.player.getMainHandStack(),client.player.getOffHandStack());
-        String[] names={"helmet","chest","legs","boots","mainhand","offhand"};
         int columns=Math.clamp(innerW()/22,1,equipped.size());
         for(int i=0;i<equipped.size();i++){
             int px=innerX()+i%columns*22,py=flow+i/columns*22;
-            ArcanaTheme.sprite(d,"slot_idle",px,py,20,20);
-            var item=equipped.get(i);
-            if(!item.isEmpty()){d.drawItem(item,px+2,py+2);d.drawItemInSlot(textRenderer,item,px+2,py+2);}
-            if(mx>=px&&mx<px+20&&my>=Math.max(bodyTop,py)&&my<Math.min(bodyBottom,py+20)){
-                if(item.isEmpty())setTooltip(ui("equipment."+names[i]));
-                else setTooltip(getTooltipFromItem(client,item).stream().map(Text::asOrderedText).toList());
-            }
+            equipmentSlot(d,equipped.get(i),i,px,py,mx,my);
         }
         gap((equipped.size()+columns-1)/columns*22+3);line(d,ui("equipment_hint"),ArcanaTheme.MUTED);
     }
+    private static final String[] EQUIPMENT_NAMES={"helmet","chest","legs","boots","mainhand","offhand"};
+    // Original 7×7 placeholder sprites. Each is just a slot legend, never a usable item.
+    private static final String[][] EQUIPMENT_GLYPHS={
+        {".#####.","##...##","#.....#","#.###.#","#.#.#.#","..#.#..","......."},
+        {"##...##",".#####.","..###..","..###..","..###..","..###..","..###.."},
+        {".#####.",".#####.",".##.##.",".##.##.",".#...#.",".#...#.","......."},
+        {".......",".#...#.",".#...#.",".#...#.","###.###","###.###","......."},
+        {".....##","....##.","...##..","#.##...","###....",".##....","#......"},
+        {".#####.","##...##","#.....#","#.....#",".#...#.","..#.#..","...#..."}
+    };
+    private void equipmentSlot(DrawContext d,net.minecraft.item.ItemStack item,int slot,int x,int y,int mx,int my){
+        ArcanaTheme.sprite(d,"slot_idle",x,y,20,20);
+        if(item.isEmpty()){
+            String[] glyph=EQUIPMENT_GLYPHS[slot];
+            for(int row=0;row<glyph.length;row++)for(int col=0;col<glyph[row].length();col++)
+                if(glyph[row].charAt(col)=='#')d.fill(x+3+col*2,y+3+row*2,x+5+col*2,y+5+row*2,0x685a5870);
+        }else{
+            d.drawItem(item,x+2,y+2);d.drawItemInSlot(textRenderer,item,x+2,y+2);
+        }
+        if(mx>=x&&mx<x+20&&my>=Math.max(bodyTop,y)&&my<Math.min(bodyBottom,y+20)){
+            if(item.isEmpty())setTooltip(ui("equipment."+EQUIPMENT_NAMES[slot]));
+            else setTooltip(getTooltipFromItem(client,item).stream().map(Text::asOrderedText).toList());
+        }
+    }
+    private void characterSpread(DrawContext d,int mx,int my,NbtCompound state){
+        int x=innerX(),y=flow,portrait=123,gutter=5,stats=104,power=innerW()-portrait-2*gutter-stats;
+        int mid=x+portrait+gutter,right=mid+power+gutter,cardHeight=142;
+        int schoolColor=ArcanaTheme.schoolColor(state.getString("active_school"));
+        ArcanaTheme.card(d,x,y,portrait,cardHeight,schoolColor,false);
+        ArcanaTheme.card(d,mid,y,power,cardHeight,schoolColor,false);
+        ArcanaTheme.card(d,right,y,stats,cardHeight,0xff706781,false);
+        // The inner entity viewport is kept clear of the side sockets.
+        InventoryScreen.drawEntity(d,x+27,y+12,x+portrait-27,y+98,35,.0625f,mx,my,client.player);
+        var p=client.player;
+        var gear=java.util.List.of(p.getInventory().getArmorStack(3),p.getInventory().getArmorStack(2),
+            p.getInventory().getArmorStack(1),p.getInventory().getArmorStack(0),p.getMainHandStack(),p.getOffHandStack());
+        for(int i=0;i<gear.size();i++)equipmentSlot(d,gear.get(i),i,
+            i<3?x+5:x+portrait-25,y+23+(i%3)*24,mx,my);
+        flow=y+6;
+        line(d,p.getName(),ArcanaTheme.GOLD,mid+6,power-12);
+        if(state.getBoolean("fixture"))line(d,ui("fixture"),ArcanaTheme.MUTED,mid+6,power-12);
+        if(!ArcanaPresentation.hasSnapshot())line(d,ui("waiting"),ArcanaTheme.MUTED,mid+6,power-12);
+        else{
+            String school=state.contains("yin_yang")?"arcanaworld:yin_yang":state.getString("active_school");
+            line(d,ui("equipped_school",school.isEmpty()?ui("no_school"):ArcanaPresentation.schoolName(school)),ArcanaTheme.LIGHT,mid+6,power-12);
+            line(d,ui("core",state.getInt("core_realm")),ArcanaTheme.GOLD,mid+6,power-12);
+            long xp=state.getLong("core_xp_milli"),need=state.getLong("core_xp_threshold_milli");
+            if(state.contains("core_xp_milli",NbtElement.NUMBER_TYPE)&&need>0){
+                ArcanaTheme.meter(d,mid+6,flow+1,power-12,4,xp/(double)need,schoolColor);flow+=8;
+                line(d,ui("cultivation.xp",xp(xp),xp(need)),ArcanaTheme.MUTED,mid+6,power-12);
+            }
+            int maxMana=state.getInt("max_mana");double mana=state.getDouble("mana");
+            line(d,ui("mana_value",Math.round(mana),maxMana),ArcanaTheme.BLUE,mid+6,power-12);
+            if(maxMana>0){ArcanaTheme.meter(d,mid+6,flow+1,power-12,4,mana/maxMana,ArcanaTheme.BLUE);flow+=8;}
+        }
+        int midBottom=flow;
+        flow=y+6;
+        attribute(d,"generic.armor",p.getArmor(),right,stats);
+        attribute(d,"generic.attack_damage",p.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE),right,stats);
+        attribute(d,"generic.attack_speed",p.getAttributeValue(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_SPEED),right,stats);
+        flow=Math.max(Math.max(midBottom,flow),y+cardHeight)+7;
+        line(d,ui("equipment_hint"),ArcanaTheme.MUTED);
+    }
+    private void attribute(DrawContext d,String id,double value,int x,int w){
+        line(d,Text.translatable("attribute.name."+id),ArcanaTheme.MUTED,x+6,w-12);
+        line(d,Text.literal(String.format(java.util.Locale.ROOT,"%.1f",value)),ArcanaTheme.LIGHT,x+6,w-12);
+    }
+
     private void cultivation(DrawContext d,NbtCompound state){
         if(!ArcanaPresentation.hasSnapshot()){line(d,ui("waiting"),ArcanaTheme.MUTED);return;}
         section(d,ui("cultivation.core"));

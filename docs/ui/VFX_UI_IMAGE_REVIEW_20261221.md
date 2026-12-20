@@ -80,3 +80,27 @@ thay vì ảnh đơn khi cần kết luận thời điểm, âm thanh và frame 
 
 Đã kiểm tệp/ID, PNG, cú pháp Java 21 và logic hiển thị thuần Java.
 Chưa build Fabric đầy đủ hoặc mở Minecraft trên bản sửa.
+
+## Đợt sửa tiếp theo: đọc màn hình và báo ngắm
+
+- Nhân vật ở cửa sổ rộng có ba khu vực: mô hình và sáu ô trang bị,
+  cảnh giới/hệ/Mana/EXP từ snapshot, và ba thuộc tính vanilla (giáp,
+  sức đánh, tốc độ đánh). Chỉ đọc, không phải chỉ số sát thương sau giáp
+  hoặc màn hình di chuyển vật phẩm. Ô trống có hình gợi đúng loại trang bị.
+  Cửa sổ hẹp giữ bố cục cuộn, không dồn chữ vào ba cột.
+- Pháp điển ở cửa sổ rộng mở hai trang: bên trái chọn thẳng 17 hệ,
+  bên phải mở nội tại và bốn chiêu. Ở cửa sổ hẹp, nút tên hệ có dấu
+  mục lục; chọn chương bằng lưới phân trang. Giữ dữ liệu danh mục chỉ xem;
+  không tự mở khóa, trang bị hay thay số liệu đang dùng trên server.
+- Khi đang ngắm, ưu tiên đặt chữ cạnh thanh kỹ năng thay vì đè mục tiêu.
+  Dự phòng dùng dải an toàn khi bị chat hoặc sidebar chiếm chỗ. Viền đất
+  thêm nét tối mảnh và dấu chéo khi điểm bị từ chối; vùng hợp lệ và
+  điểm bị giới hạn tầm có màu riêng. Không đổi luật ngắm, LOS hay hitbox.
+
+**Ca kiểm:** mở Nhân vật và Pháp điển ở hai GUI Scale, cửa sổ hẹp, với
+tên trang bị và chữ Việt dài. Chọn thẳng hệ đầu/cuối, Tab vào từng nút,
+mở mục lục rồi thoát, cuộn đến Ultimate. So EXP/Mana với dữ liệu sẵn có,
+tháo rồi đeo giáp để đối chiếu số vanilla. Giữ/thả/hủy ngắm trên tuyết
+và đá tối, có chat/sidebar, có vật cản và điểm đặt hết tầm; vị trí HUD
+phải giữ tâm ngắm và hotbar vanilla không bị chồng. Các ca này vẫn cần
+chạy trên client Minecraft.

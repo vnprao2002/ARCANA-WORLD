@@ -67,15 +67,16 @@ final class SpellTargetingPreview {
             var mc=MinecraftClient.getInstance();
             if(aiming==null||!ArcanaPresentation.hudVisible(mc))return;
             String label=Text.translatable("hud.arcanaworld."+status).getString()+"  ["+cancelKey.getBoundKeyLocalizedText().getString()+"] "+Text.translatable("key.arcanaworld.cancel_aim").getString();
-            int width=d.getScaledWindowWidth();
             var layout=HudClearance.sample(mc).fit();
-            var band=layout.cast();
+            // Aim feedback belongs beside the skill strip when possible, not over the target.
+            var band=layout.feedback().present()?layout.feedback():layout.cast();
             if(!band.present())return;
-            label=mc.textRenderer.trimToWidth(label,Math.max(1,band.width()-10));
-            int y=band.y()+2;
+            label=mc.textRenderer.trimToWidth(label,Math.max(1,band.width()-8));
+            int x=band.x()+band.width()/2;
+            int y=band.y()+Math.max(0,(band.height()-mc.textRenderer.fontHeight)/2);
             int labelWidth=mc.textRenderer.getWidth(label);
-            d.fill(width/2-labelWidth/2-4,y-2,width/2+(labelWidth+1)/2+4,y+10,0x9824211c);
-            d.drawCenteredTextWithShadow(mc.textRenderer,label,width/2,y,0xff000000|color());
+            d.fill(x-labelWidth/2-3,band.y(),x+(labelWidth+1)/2+3,band.bottom(),0xb324211c);
+            d.drawCenteredTextWithShadow(mc.textRenderer,label,x,y,0xff000000|color());
         });
     }
     static SpellProgram read(String id){
@@ -177,8 +178,15 @@ final class SpellTargetingPreview {
                 var z=pointOnPlane(center,f,right,mark.to());
                 groundLine(b,m,a,z,142);
             }
-            groundLine(b,m,center.subtract(f.multiply(.22)),center.add(f.multiply(.22)),196);
-            groundLine(b,m,center.subtract(right.multiply(.22)),center.add(right.multiply(.22)),196);
+            var mainAxis=f;
+            var otherAxis=right;
+            if(!selection.valid()){
+                // Rejected previews use a diagonal cross, so the state isn't conveyed by hue alone.
+                mainAxis=f.add(right).normalize();
+                otherAxis=f.subtract(right).normalize();
+            }
+            groundLine(b,m,center.subtract(mainAxis.multiply(.25)),center.add(mainAxis.multiply(.25)),206);
+            groundLine(b,m,center.subtract(otherAxis.multiply(.25)),center.add(otherAxis.multiply(.25)),206);
             var built=b.endNullable();if(built!=null)BufferRenderer.drawWithGlobalProgram(built);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
     }
@@ -186,8 +194,13 @@ final class SpellTargetingPreview {
         return center.add(forward.multiply(point.forward())).add(right.multiply(point.right()));
     }
     private static void groundLine(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,int alpha){
-        var side=z.subtract(a).crossProduct(UP).normalize().multiply(.022);
-        SpellMesh.kite(b,m,a.subtract(side),z.subtract(side),z.add(side),a.add(side),color(),alpha);
+        var perpendicular=z.subtract(a).crossProduct(UP).normalize();
+        var side=perpendicular.multiply(.03);
+        var edge=perpendicular.multiply(.046);
+        // Outline contrast works on pale blocks and open snow without using a glowing fill.
+        SpellMesh.kite(b,m,a.subtract(edge),z.subtract(edge),z.add(edge),a.add(edge),0x181724,Math.min(208,alpha+24));
+        var topA=a.add(0,.003,0);var topZ=z.add(0,.003,0);
+        SpellMesh.kite(b,m,topA.subtract(side),topZ.subtract(side),topZ.add(side),topA.add(side),color(),alpha);
     }
     private static void drawStartup(WorldRenderContext ctx,MinecraftClient mc,SpellProgram p){
         var camera=ctx.camera().getPos();
