@@ -51,3 +51,19 @@ Tham chiếu: [File 02](../integrated_rework/02_CORE_SYSTEMS_AND_GAMEPLAY_LOOP.m
 - Thiền 4 phút 50 giây rồi đứng lên/đổi bồ đoàn: phải chỉ còn 10 giây ở mức đầy. Đến đủ 5 phút, các nhịp EXP sau chỉ còn +10; đủ 10 phút thì tổng tối đa trước trần tiến trình là 300 EXP Lõi và hồi Mana trở về nền, dù nhang còn cháy.
 - Relog hoặc tắt/mở server đúng cách giữa hai mức: không tính thời gian offline, phải tự ngồi lại và giữ đúng số tick đã dùng. Bộ đếm lưu cùng EXP trong hồ sơ schema 221, không thêm file; hồ sơ cũ chưa có bộ đếm bắt đầu từ 0. Khi dừng đột ngột, phần lẻ chưa lưu có thể lùi dưới một giây theo nhịp lưu sẵn; nhịp cộng EXP ghi cùng bộ đếm.
 - Rời bồ đoàn, trực tiếp hạ quái đủ điều kiện, đợi hết giao tranh rồi ngồi lại: lượt mới bắt đầu ở mức đầy. Đánh hụt, chỉ đi vài bước hoặc gọi lại phiên không làm mới.
+
+## Đọc màn hình đột phá
+
+Hai tab **Linh Hải / Nguyên tố** đọc mốc hiện tại, mốc kế tiếp và điều kiện do
+server đồng bộ. Thanh EXP hiển thị lượng còn thiếu. Vật phẩm hiện đúng số
+lượng và trạng thái trong túi chính; ở C1, Quan Đăng Ký đang sẵn sàng cho
+nghi thức là đường thay thế khi không mang đan. Không hiển thị phần thưởng
+giả cho mốc chưa triển khai. Nút Đột phá vẫn cần cờ đủ điều kiện từ server;
+server kiểm lại bằng lệnh khi bấm.
+
+Khi nghiệm thu: vào world thử với C1/B1, xem trước và sau khi đủ EXP, bỏ/lấy
+vật phẩm khỏi túi chính, rồi mở và rời hội thoại Quan Đăng Ký. Lên C2/B2 phải
+thấy mốc tiếp theo **chưa mở**, không hiện “đã đạt trần”. Ở C6/B4 phải thấy
+**cao nhất** và không có mốc tiếp theo. Thử world không bật chế độ tu luyện,
+không có hệ đang chọn, và GUI scale nhỏ: cuộn để đọc đủ các mục, nút Đột phá
+và Xong không bị phần nội dung che.

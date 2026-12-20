@@ -222,27 +222,53 @@ public final class CultivationRuntime {
 
     public static void sync(ServerPlayerEntity p,PlayerArcana state,NbtCompound tag,NbtList schools){
         boolean enabled=ready(p.getServer());
-        long threshold=state.coreRealm()<6?CultivationRules.coreThresholdMilli(state.coreRealm()):0;
+        long threshold=state.coreRealm()<CultivationRules.CORE_MAX_LEVEL?CultivationRules.coreThresholdMilli(state.coreRealm()):0;
         tag.putLong("core_xp_milli",state.coreExperienceMilli());tag.putLong("core_xp_threshold_milli",threshold);
         boolean fresh=!state.fixture()&&state.schools().isEmpty();
         tag.putBoolean("awaken_available",enabled&&fresh&&hasOfficial(p)&&idle(state,now(p)));
         tag.putString("awaken_reason",!enabled?"test_off":!fresh?"already_awakened":!hasOfficial(p)?"need_official":"busy");
-        boolean coreReady=enabled&&state.coreRealm()==1&&!state.schools().isEmpty()
+        boolean coreStep=state.coreRealm()==1;
+        boolean coreReady=enabled&&coreStep&&!state.schools().isEmpty()
             &&state.coreExperienceMilli()>=threshold&&idle(state,now(p));
         boolean atOfficial=enabled&&hasOfficial(p);
-        tag.putBoolean("core_breakthrough_available",coreReady&&(has(p,PILL)||atOfficial));
+        boolean pill=enabled&&coreStep&&has(p,PILL);
+        boolean coreAvailable=coreReady&&(pill||atOfficial);
+        tag.putBoolean("core_breakthrough_available",coreAvailable);
         tag.putBoolean("core_official_ready",coreReady&&atOfficial);
         tag.putBoolean("progression_playtest",enabled);
-        if(enabled&&state.coreRealm()==1)tag.putString("core_breakthrough_item",PILL.toString());
+        if(enabled&&coreStep)tag.putString("core_breakthrough_item",PILL.toString());
+        tag.put("breakthrough_ui",breakthroughUi(BreakthroughSummary.describe(state.coreRealm(),CultivationRules.CORE_MAX_LEVEL,
+            enabled,coreStep,!state.schools().isEmpty(),state.coreExperienceMilli(),threshold,pill,atOfficial,coreAvailable),
+            enabled&&coreStep,pill,atOfficial));
         tag.putBoolean("meditation_active",SEATED.containsKey(p.getUuid()));
+        boolean crystal=enabled&&has(p,TEST_CRYSTAL);
         for(var value:schools){
             var row=(NbtCompound)value;var school=state.schools().get(row.getString("id"));
             if(school==null)continue;
-            long need=school.elementalRealm()<4?ProgressionPlaytest.elementalThreshold(school.elementalRealm(),state.schools().size()):0;
+            long need=school.elementalRealm()<CultivationRules.ELEMENTAL_MAX_STAGE
+                ?ProgressionPlaytest.elementalThreshold(school.elementalRealm(),state.schools().size()):0;
             row.putLong("elem_xp_threshold_milli",need);
-            row.putBoolean("elem_breakthrough_available",enabled&&school.elementalRealm()==1&&school.elementalExperienceMilli()>=need
-                &&idle(state,now(p))&&has(p,TEST_CRYSTAL));
-            if(enabled&&school.elementalRealm()==1)row.putString("elem_breakthrough_item",TEST_CRYSTAL.toString());
+            boolean elementStep=school.elementalRealm()==1;
+            boolean elementAvailable=enabled&&elementStep&&school.elementalExperienceMilli()>=need
+                &&idle(state,now(p))&&crystal;
+            row.putBoolean("elem_breakthrough_available",elementAvailable);
+            if(enabled&&elementStep)row.putString("elem_breakthrough_item",TEST_CRYSTAL.toString());
+            row.put("breakthrough_ui",breakthroughUi(BreakthroughSummary.describe(school.elementalRealm(),CultivationRules.ELEMENTAL_MAX_STAGE,
+                enabled,elementStep,true,school.elementalExperienceMilli(),need,crystal,false,elementAvailable),
+                enabled&&elementStep,crystal,false));
         }
+    }
+
+    private static NbtCompound breakthroughUi(BreakthroughSummary summary,boolean supported,boolean catalyst,boolean official){
+        var ui=new NbtCompound();
+        ui.putInt("current",summary.current());
+        ui.putInt("next",summary.next());
+        ui.putString("state",summary.state().name());
+        if(supported){
+            ui.putInt("catalyst_count",1);
+            ui.putBoolean("has_catalyst",catalyst);
+            ui.putBoolean("official_here",official);
+        }
+        return ui;
     }
 }
