@@ -375,6 +375,7 @@
   "progression.arcanaworld.meditation_exhausted": "Meditation bonus exhausted. Leave the mat and defeat an eligible hostile to refresh it.",
   "progression.arcanaworld.meditation_end": "Meditation stopped.",
   "key.arcanaworld.cancel_aim": "Cancel spell aim",
+  "hud.arcanaworld.wall_direction": "Wall follows facing",
   "hud.arcanaworld.aim": "Aim",
   "hud.arcanaworld.blocked": "Obstructed",
   "hud.arcanaworld.range": "Beyond range",

@@ -2,6 +2,7 @@ package com.arcanaworld.magic;
 
 import com.google.gson.JsonParser;
 import net.minecraft.util.math.Vec3d;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -47,6 +48,30 @@ class SpellAimTest {
         assertEquals(0,SpellAim.loadedFraction(start,new Vec3d(18,64,18),(x,z)->0));
         assertTrue(SpellAim.loadedFraction(start,new Vec3d(18,64,18),(x,z)->x==1&&z==0?0:1)<1.0/3);
         assertTrue(SpellAim.loadedFraction(new Vec3d(-15,64,-15),new Vec3d(-18,64,-18),(x,z)->x==-1&&z==-2?0:1)<1.0/3);
+    }
+    @Test void mixedWallGuideSeparatesPlacementContactAndObstruction(){
+        var open=SpellAim.WallCellStatus.classify(false,false);
+        var earthOccupied=SpellAim.WallCellStatus.classify(true,false);
+        var iceContact=SpellAim.WallCellStatus.classify(true,true);
+        assertEquals(SpellAim.WallCellStatus.PLACEABLE,open);
+        assertEquals(SpellAim.WallCellStatus.BLOCKED,earthOccupied);
+        assertEquals(SpellAim.WallCellStatus.CONTACT_ONLY,iceContact);
+        assertEquals(SpellAim.Status.READY,SpellAim.wallAdmission(Stream.of(earthOccupied,open)));
+        assertEquals(SpellAim.Status.BLOCKED,SpellAim.wallAdmission(Stream.of(earthOccupied)));
+        assertEquals(SpellAim.Status.READY,SpellAim.wallAdmission(Stream.of(iceContact)));
+    }
+    @Test void earthAndIceWallRangesStayFixedAndDifferent() throws Exception {
+        var ids=List.of("earth_bulwark_wall","ice_glacial_wall");
+        for(int i=0;i<ids.size();i++){
+            try(var resource=getClass().getResourceAsStream("/data/arcanaworld/spell_programs/"+ids.get(i)+".json")){
+                assertNotNull(resource);
+                var program=SpellProgram.parse(JsonParser.parseReader(new InputStreamReader(resource,StandardCharsets.UTF_8)).getAsJsonObject());
+                assertEquals(SpellAim.Mode.WALL,SpellAim.mode(program.shape()));
+                assertEquals(3.0+i,program.value("range"));
+                assertEquals(5,program.ticks("width"));
+                assertEquals(3,program.ticks("height"));
+            }
+        }
     }
     @Test void rolledBackReservationDoesNotClobberAnotherRegenUpdate(){
         assertEquals(77,SpellRuntime.restoreAimRegen(48,100,140,77));

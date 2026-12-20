@@ -37,14 +37,18 @@ final class SpellTargetingPreview {
         if(p!=null&&mc.player!=null&&mc.world!=null){start(p,-1,mc.player.getUuid());updateAim(mc);}
     }
     private static void start(SpellProgram program,int key,UUID caster){aiming=program;slot=key;owner=caster;}
-    private static void startup(NbtCompound state,NbtCompound school){
-        windup=null;
+    private static void startup(MinecraftClient mc,NbtCompound state,NbtCompound school){
+        windup=null;windupWall=null;
         if(school==null||school.contains("revision")||state.getLong("startup")<=0)return;
         for(var value:school.getList("skills",NbtElement.COMPOUND_TYPE)){
             var row=(NbtCompound)value;
             if(row.getInt("slot")==state.getInt("casting_slot")){
                 var p=read(row.getString("id"));
-                if(p!=null&&switch(SpellAim.mode(p.shape())){case CASTER,DIRECTION,WALL->true;default->false;})windup=p;
+                if(p!=null&&switch(SpellAim.mode(p.shape())){case CASTER,DIRECTION,WALL->true;default->false;}){
+                    windup=p;
+                    if(mc.player!=null&&p.shape().equals("WALL"))
+                        windupWall=SpellAim.wallGuide(mc.player,p,mc.player.getRotationVec(1));
+                }
                 break;
             }
         }
@@ -53,6 +57,7 @@ final class SpellTargetingPreview {
     private static long formRevision;
     private static UUID owner;
     private static SpellAim.Pick selection;
+    private static SpellAim.WallGuide aimingWall,windupWall;
     private static String status="aim";
     private static final Vec3d UP=new Vec3d(0,1,0);
     static void register(){
@@ -83,7 +88,7 @@ final class SpellTargetingPreview {
             }catch(Exception ex){com.arcanaworld.ArcanaWorld.LOGGER.warn("Invalid aim descriptor {}",key,ex);return null;}
         });
     }
-    static void cancel(){aiming=null;selection=null;owner=null;status="aim";}
+    static void cancel(){aiming=null;selection=null;aimingWall=null;owner=null;status="aim";}
     private static void send(MinecraftClient mc,int index,long revision){
         if(revision>0){
             if(ClientPlayNetworking.canSend(YinYangCastPayload.ID))
@@ -99,7 +104,7 @@ final class SpellTargetingPreview {
         boolean valid=mc.player!=null&&mc.world!=null&&mc.currentScreen==null&&mc.isWindowFocused()
             &&mc.player.isAlive()&&!mc.player.isSpectator()&&ClientPlayNetworking.canSend(CastIntentPayload.ID);
         if(aiming!=null&&(!valid||school==null||!owner.equals(mc.player.getUuid())||!AimFootprint.sameSchool(aiming.id(),school.getString("id"))||formRevision!=revision))abort=true;
-        startup(state,school);
+        startup(mc,state,school);
         if(abort||!valid){
             if(aiming!=null&&slot>=0)ignoreUntilUp=slot;
             cancel();
@@ -129,13 +134,15 @@ final class SpellTargetingPreview {
         }
     }
     private static void updateAim(MinecraftClient mc){
-        selection=SpellAim.select(mc.player,aiming,mc.player.getRotationVec(1));
+        var direction=mc.player.getRotationVec(1);
+        aimingWall=aiming.shape().equals("WALL")?SpellAim.wallGuide(mc.player,aiming,direction):null;
+        selection=aimingWall==null?SpellAim.select(mc.player,aiming,direction):aimingWall.pick();
         if(aiming.id().startsWith(YinYangRules.ID+"_")){
             var skill=YinYangRules.find(aiming.id()).orElseThrow();
             if(!YinYangAim.zoneAvailable(mc.world,selection.point(),skill))
                 selection=new SpellAim.Pick(selection.mode(),selection.point(),selection.entity(),SpellAim.Status.BLOCKED);
         }
-        status=switch(selection.status()){case READY->"aim";case LIMIT->"range";case BLOCKED->"blocked";};
+        status=switch(selection.status()){case READY->aimingWall==null?"aim":"wall_direction";case LIMIT->"range";case BLOCKED->"blocked";};
     }
     private static int color(){if(aiming==null)return 0x80cddd;return switch(status){case "range"->0xe8be72;case "blocked"->0xf2897b;default->0xc4dfb0;};}
     private static void render(WorldRenderContext ctx){
@@ -209,11 +216,14 @@ final class SpellTargetingPreview {
                     }
                 }
                 case "WALL" -> {
-                    var center=SpellAim.wallCenter(mc.player,p,mc.player.getRotationVec(1));
-                    if(center==null)center=mc.player.getPos().add(f.multiply(length));
-                    for(var pos:SpellAim.wallCells(mc.player,p,mc.player.getRotationVec(1),center)){
+                    var guide=aiming==null?windupWall:aimingWall;
+                    if(guide!=null)for(var cell:guide.cells()){
+                        var pos=cell.pos();
+                        if(!mc.world.isChunkLoaded(pos)||!mc.world.getWorldBorder().contains(pos)||!mc.world.isInBuildLimit(pos))continue;
                         var base=Vec3d.ofBottomCenter(pos).subtract(camera);
-                        ring(b,m,base.add(0,.035,0),new Vec3d(1,0,0),new Vec3d(0,0,1),Math.sqrt(.5),4);
+                        // Put blocked marks above solid blocks rather than drawing X-ray through them.
+                        if(!mc.world.getBlockState(pos).isReplaceable())base=base.add(0,1,0);
+                        drawWallMark(b,m,base.add(0,.04,0),cell.status());
                     }
                 }
                 case "BOX","REALITY_CLEAVE","ERUPTION_LINE","RIFT_LINE" -> {
@@ -250,6 +260,26 @@ final class SpellTargetingPreview {
             }
             var built=b.endNullable();if(built!=null)BufferRenderer.drawWithGlobalProgram(built);
         }finally{RenderSystem.depthMask(true);RenderSystem.enableCull();RenderSystem.disableBlend();}
+    }
+    private static void drawWallMark(BufferBuilder b,Matrix4f m,Vec3d at,SpellAim.WallCellStatus status){
+        double pad=.29;
+        if(status==SpellAim.WallCellStatus.BLOCKED){
+            wallStroke(b,m,at.add(-pad,0,-pad),at.add(pad,0,pad),0xf2897b,116);
+            wallStroke(b,m,at.add(-pad,0,pad),at.add(pad,0,-pad),0xf2897b,116);
+            return;
+        }
+        boolean contact=status==SpellAim.WallCellStatus.CONTACT_ONLY;
+        double angle=contact?0:Math.PI/4;
+        var prev=at.add(Math.cos(angle)*pad,0,Math.sin(angle)*pad);
+        for(int i=1;i<=4;i++){
+            double theta=angle+i*Math.PI/2;
+            var next=at.add(Math.cos(theta)*pad,0,Math.sin(theta)*pad);
+            wallStroke(b,m,prev,next,contact?0xe8be72:0xc4dfb0,168);prev=next;
+        }
+    }
+    private static void wallStroke(BufferBuilder b,Matrix4f m,Vec3d a,Vec3d z,int rgb,int alpha){
+        var side=z.subtract(a).crossProduct(UP).normalize().multiply(.018);
+        SpellMesh.kite(b,m,a.subtract(side),z.subtract(side),z.add(side),a.add(side),rgb,alpha);
     }
     private static void ring(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d u,Vec3d v,double r,int n){
         Vec3d prev=null;

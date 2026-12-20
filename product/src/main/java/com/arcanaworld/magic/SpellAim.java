@@ -5,6 +5,7 @@ import com.arcanaworld.combat.NoncombatServiceNpc;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.function.IntBinaryOperator;
+import java.util.stream.Stream;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -19,6 +20,22 @@ public final class SpellAim {
     public enum Status { READY, LIMIT, BLOCKED }
     public record Pick(Mode mode,Vec3d point,LivingEntity entity,Status status){
         public boolean valid(){return status!=Status.BLOCKED;}
+    }
+    public enum WallCellStatus {
+        PLACEABLE, CONTACT_ONLY, BLOCKED;
+        static WallCellStatus classify(boolean occupied,boolean canDamageOccupant){
+            return !occupied?PLACEABLE:canDamageOccupant?CONTACT_ONLY:BLOCKED;
+        }
+    }
+    public record WallCell(BlockPos pos,WallCellStatus status){}
+    public record WallGuide(Vec3d point,java.util.List<WallCell> cells){
+        public WallGuide{cells=java.util.List.copyOf(cells);}
+        public Pick pick(){
+            return new Pick(Mode.WALL,point,null,wallAdmission(cells.stream().map(WallCell::status)));
+        }
+    }
+    static Status wallAdmission(Stream<WallCellStatus> cells){
+        return cells.anyMatch(cell->cell!=WallCellStatus.BLOCKED)?Status.READY:Status.BLOCKED;
     }
     private record Ray(Vec3d from,Vec3d at,boolean block,boolean clipped){}
     private static final double EPS=1e-7;
@@ -65,7 +82,8 @@ public final class SpellAim {
         if(mode==Mode.WALL){
             var center=wallCenter(player,program,direction);
             return new Pick(mode,center==null?player.getPos().add(horizontal(player,direction).multiply(program.value("range"))):center,null,
-                center!=null&&wallCells(player,program,direction,center).stream().anyMatch(pos->wallCellOpen(player,program,pos))?Status.READY:Status.BLOCKED);
+                center==null?Status.BLOCKED:wallAdmission(wallCells(player,program,direction,center).stream()
+                    .map(pos->wallCellStatus(player,program,pos))));
         }
         var ray=ray(player,eye,direction,program.value("range"));
         if(mode==Mode.DIRECTION)return new Pick(mode,ray.at,null,Status.READY); // A directional cast may legitimately miss.
@@ -177,18 +195,31 @@ public final class SpellAim {
         return java.util.List.copyOf(cells);
     }
 
+    /** Client-facing structural estimate. Claim hooks and the actual final write remain server-only. */
+    public static WallGuide wallGuide(PlayerEntity player,SpellProgram program,Vec3d direction){
+        var grounded=wallCenter(player,program,direction);
+        var point=grounded==null?player.getPos().add(horizontal(player,direction).multiply(program.value("range"))):grounded;
+        return new WallGuide(point,wallCells(player,program,direction,point).stream()
+            .map(pos->new WallCell(pos,grounded==null?WallCellStatus.BLOCKED:wallCellStatus(player,program,pos))).toList());
+    }
+
     static boolean wallCellOpen(PlayerEntity player,SpellProgram program,BlockPos pos){
+        return wallCellStatus(player,program,pos)!=WallCellStatus.BLOCKED;
+    }
+
+    private static WallCellStatus wallCellStatus(PlayerEntity player,SpellProgram program,BlockPos pos){
         var world=player.getWorld();
         if(!loaded(world,pos)||!world.canPlayerModifyAt(player,pos)||!world.getBlockState(pos).isReplaceable()
-            ||world.getBlockEntity(pos)!=null)return false;
+            ||world.getBlockEntity(pos)!=null)return WallCellStatus.BLOCKED;
         var eye=player.getEyePos();
         var toward=Vec3d.ofCenter(pos).subtract(eye);
         if(toward.lengthSquared()>EPS){
             var trace=ray(player,eye,toward,toward.length());
-            if(trace.block||trace.clipped)return false;
+            if(trace.block||trace.clipped)return WallCellStatus.BLOCKED;
         }
         var occupied=world.getEntitiesByClass(LivingEntity.class,new Box(pos),LivingEntity::isAlive);
-        return occupied.isEmpty()||program.value("damage")>0&&occupied.stream().anyMatch(e->eligible(player,program,e));
+        return WallCellStatus.classify(!occupied.isEmpty(),program.value("damage")>0
+            &&occupied.stream().anyMatch(e->eligible(player,program,e)));
     }
 
     private static Vec3d ground(World world,Vec3d point){

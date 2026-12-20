@@ -11,6 +11,13 @@ cách người chơi điều khiển từng kiểu chiêu và cách nghiệm thu
   Hiển thị báo chắn theo loại phép, không ép mọi phép vào cùng một mặt phẳng.
 - **Hướng:** tia, đạn và lưỡi chém dùng hướng phù hợp lúc thi triển. Vùng nổ
   của vật phóng phát sinh từ va chạm thực tế, không phải điểm nhìn tĩnh.
+- **Tường theo hướng:** Địa Chấn Thiết Tường cách 3 block, Tường Băng
+  Vĩnh Cửu cách 4 block; cả hai có khung danh nghĩa 5 × 3 × 1. Không chốt
+  điểm tự do như Thiên Thạch: lúc phát phép, tường dùng lại hướng lúc đó.
+  Ô vuông xanh chỉ chỗ **có thể dựng theo dữ liệu client**; dấu × đỏ là
+  ô bị chắn. Hình thoi vàng của tường Băng là ô có thể gây tiếp xúc, không
+  đặt khối và không hứa gây sát thương. Server vẫn quyết định quyền dựng,
+  va chạm và từng khối thực sự xuất hiện.
 - **Mục tiêu:** Hoán Đổi Tọa Độ, Huyết Chú và các dấu theo dõi cần thực thể
   hợp lệ. Điểm đánh dấu không phải là quyền dịch chuyển vào khối hoặc gắn dấu
   lên mục tiêu đứng sau vật cản.
@@ -66,3 +73,14 @@ bức tường. Thử X trước khi thả, thả ở rìa tầm, bị ngắt gi
 thi triển lại sau hồi chiêu. Kiểm tra trường Thời Gian/Trọng Lực lúc vào,
 ra, rồi vào lại; Ultimate hỗ trợ phải vẫn ở bên người dùng. So sánh góc nhìn
 thứ nhất và F5. Test Java tách biệt với chấp nhận hình ảnh và thực chiến.
+
+
+### So dấu ngắm tường với khối thật
+
+Ở chỗ phẳng, giữ tâm trống và chặn một cột bên bằng đá hoặc rương. Giữ
+chiêu Đất: cột bị chắn không được tô như ô dựng được. Thả và so khối xuất
+hiện ở 1P/F5; rương không bị thay, viền phát phép chỉ có ở khối được dựng.
+Lặp lại với Băng và một mob có thể nhận sát thương nằm trong ô trống: ô
+tiếp xúc không dựng xuyên mob. Xoay trong lúc niệm và đối chiếu với một
+phép chốt điểm như Thiên Thạch. Dấu ngắm là ước lượng, không thay kiểm tra
+quyền máy chủ hoặc bảo đảm cảnh khi địa hình/thực thể đang di chuyển.
