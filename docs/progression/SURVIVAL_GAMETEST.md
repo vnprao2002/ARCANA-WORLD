@@ -31,3 +31,20 @@ báo cáo runtime. Bộ này không đánh giá mật độ mạch, spawn Nhện
 thức tỉnh/đột phá cả vòng, VFX, âm thanh hoặc multiplayer. Xem
 [vòng survival](../magic/CULTIVATION_PLAYTEST.md) và
 [cấu hình Fabric GameTest 1.21.1](https://github.com/FabricMC/fabric-api/blob/83c07162d88a703d15c8dae50cbbc12f4e9e63c3/fabric-gametest-api-v1/src/main/java/net/fabricmc/fabric/api/gametest/v1/package-info.java).
+
+## Chạy một lần trên runner riêng khi máy local không chạy Loom
+
+[Mẫu workflow bất hoạt](ci/native-gametest.yml.example) không tự chạy.
+Trước khi dùng, kiểm tra Actions được phép chạy và repo riêng tư còn
+hạn mức runner phù hợp. Tạo nhánh `codex/qa-native-230c7e7` từ commit
+`230c7e7`, sau đó đưa **chỉ** mẫu đó vào
+`.github/workflows/native-gametest.yml` trong một commit trên nhánh QA.
+Không cần gộp `main`, không thay cài đặt Actions và không dùng world cá nhân.
+Tên nhánh, commit gốc và đường dẫn file được kiểm tại runner; với bản khác
+đổi cả tên nhánh lẫn SHA trước khi chạy. Workflow chỉ chạy khi push file
+workflow lên đúng nhánh QA, không lên lịch, không phát hành mod.
+
+Nếu chạy được, tải báo cáo kiểm thử và log gắn với SHA; chỉ công nhận ca
+native khi bước GameTest trả thành công và có đúng ba dòng test đạt trong
+XML. Nhánh QA này không kiểm hình ảnh, spawn tự nhiên, multiplayer hay
+nhánh Magitech. Hiện mẫu chưa chạy trên GitHub; không có kết quả CI.

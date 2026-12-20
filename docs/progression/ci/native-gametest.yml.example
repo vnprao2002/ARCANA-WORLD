@@ -1,0 +1,57 @@
+# Inert until copied to .github/workflows/native-gametest.yml on the single QA branch.
+# Confirm the repository's Actions policy and available private-runner allowance first.
+name: ARCANA native GameTest QA
+on:
+  push:
+    branches:
+      - codex/qa-native-230c7e7
+    paths:
+      - .github/workflows/native-gametest.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TEST_BASE: 230c7e7e12a24550c10f07f08085703a3ccbfe8b
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout pinned QA revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify input and select Java 21
+        run: |
+          mkdir -p qa-output
+          printf 'tested_commit=%s\nworkflow_commit=%s\n' "$TEST_BASE" "$GITHUB_SHA" | tee qa-output/revision.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$TEST_BASE"
+          test "$(git diff --name-only "$TEST_BASE" HEAD)" = ".github/workflows/native-gametest.yml"
+          export JAVA_HOME="${JAVA_HOME_21_X64:?Expected GitHub Ubuntu Java 21}"
+          "$JAVA_HOME/bin/java" -version 2>&1 | tee qa-output/java.txt
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME" >> "$GITHUB_ENV"
+          printf '%s/bin\n' "$JAVA_HOME" >> "$GITHUB_PATH"
+      - name: Build and run unit tests
+        run: |
+          set -o pipefail
+          sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product --no-daemon --stacktrace build 2>&1 | tee qa-output/build.log
+      - name: Run three native survival cases
+        run: |
+          set -o pipefail
+          sh ./product/gradlew "-Dorg.gradle.java.home=$JAVA_HOME" -p product --no-daemon --stacktrace -ParcanaSurvivalGameTest runSurvivalGameTest 2>&1 | tee qa-output/gametest.log
+      - name: Retain test evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-gametest-evidence
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            qa-output/*.txt
+            qa-output/*.log
+            product/build/test-results/test/TEST-*.xml
+            product/build/gametest-survival/junit.xml
