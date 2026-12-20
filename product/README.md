@@ -24,6 +24,29 @@ Từ thư mục gốc của repository, trên Windows:
 
 Launcher kiểm soát âm thanh riêng của phiên Minecraft và khôi phục biến môi trường khi thoát. Dùng `-AudioBackend default` để nghe âm thanh hoặc `-AudioBackend null` để tắt tiếng (mặc định). Tuỳ chọn `-Probe` chạy phép kiểm tích hợp dành cho Hỏa, ép tắt tiếng và kiểm kết quả ở `product/build/runtime/client-integration.json`. Nó không thay cho test cả 17 hệ hoặc nghiệm thu hình ảnh.
 
+### Xác nhận đang chạy đúng bản product
+
+Bản ở gốc repo và product có thể cùng hiện tên mod và phiên bản `0.1.0`.
+Trước một lượt chụp hoặc chơi thử, chạy từ gốc repo:
+
+```powershell
+git rev-parse --short HEAD
+git status --short
+```
+
+Sau khi Minecraft đã mở bằng launcher product, kiểm tra log của **lượt vừa chạy**:
+
+```powershell
+Select-String -LiteralPath .\product\run-client\logs\latest.log -SimpleMatch 'ARCANA WORLD product bootstrap'
+```
+
+Ghi cùng bộ ảnh hoặc kết quả: mã commit, checkout có chỉnh sửa hay
+không, chế độ chạy và cờ đã bật (`-ProgressionTest`, `-YinYangTest` hoặc
+không có cờ). Nếu dùng bản ZIP không có Git, ghi commit là chưa xác định.
+Dòng bootstrap phân biệt runtime mới với runtime cũ, không tự xác nhận một
+JAR cài sẵn được build từ commit đang checkout. Tên PNG và file báo cáo
+cũng không chứa commit. Không cần gửi toàn bộ log hoặc đường dẫn máy.
+
 ### Nếu đường dẫn JDK không khớp
 
 [`gradle.properties`](gradle.properties) đang trỏ tới một đường dẫn JDK trên Windows. Nếu máy bạn cài JDK ở chỗ khác, tạo hoặc chỉnh **`product/.gradle-user/gradle.properties`** và thêm dòng sau, thay giá trị bằng thư mục JDK 21 thật. Dùng dấu `/` cho đường dẫn Windows, không thêm dấu ngoặc kép trong tệp:
