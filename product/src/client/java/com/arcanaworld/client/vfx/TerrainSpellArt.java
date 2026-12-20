@@ -285,15 +285,45 @@ final class TerrainSpellArt {
             var root=polar(at,angle+.17,r,.10);
             var joint=foot.lerp(root,.46).add(0,.22,0);
             beam(b,m,root,joint,.071,BARK,a*.82);beam(b,m,joint,foot,.085,MOSS,a*.87);
-            if(!aim){
-                double tall=(1.3+.60*(i%3))*Math.min(1,t*7)*Math.min(1,(1-t)*6);
-                var branch=foot.add(0,tall*.78,0).add(f.multiply(.24));
-                beam(b,m,foot,branch,.15,BARK,a*.77);
-                var crown=branch.add(0,tall*.33,0).add(side.multiply(.46));
-                beam(b,m,branch,crown,.088,MOSS,a*.90);
-                for(int k=0;k<(low?1:3);k++)leaf(b,m,crown.add(f.multiply(.21*k)),f,side,.39+.11*k,LEAF,a*.70);
-            }
+            if(aim)continue;
+            double grow=Math.min(1,t*7)*Math.min(1,(1-t)*6);
+            // Camera-relative XZ only: a trunk by the caster should not blot out the target.
+            double cameraFade=Math.clamp((Math.hypot(foot.x,foot.z)-1.6)/2.4,0,1);
+            if(grow<=.02||cameraFade<=.01)continue;
+            double scale=(i%3)*.13+.77;
+            var left=polar(Vec3d.ZERO,angle+Math.PI/2,1,0);
+            var forward=polar(Vec3d.ZERO,angle,1,0);
+            groveTree(b,m,foot,left,forward,grow,scale,i%2==0?1:-1,a*cameraFade,low);
         }
+    }
+    private static void groveTree(BufferBuilder b,Matrix4f m,Vec3d foot,Vec3d side,Vec3d f,double grow,double scale,int sign,double a,boolean low){
+        // Stair-step volumes are authored in tree-local units. Branches fork rather than stack cones.
+        var bend=foot.add(side.multiply(.21*sign*scale));
+        voxelBox(b,m,foot,side,f,.22*scale,0,1.22*grow,.20*scale,0x634332,a*.83);
+        voxelBox(b,m,bend,side,f,.20*scale,.95*grow,2.18*grow,.18*scale,0x76523a,a*.88);
+        var fork=bend.subtract(side.multiply(.39*sign*scale)).add(f.multiply(.22*scale));
+        voxelBox(b,m,fork,side,f,.43*scale,1.45*grow,1.65*grow,.17*scale,0x685438,a*.84);
+        voxelBox(b,m,fork,side,f,.55*scale,1.65*grow,2.22*grow,.46*scale,0x35604b,a*.72);
+        voxelBox(b,m,bend.add(f.multiply(-.27*scale)),side,f,.64*scale,2.04*grow,2.69*grow,.52*scale,0x518346,a*.74);
+        if(!low){
+            voxelBox(b,m,bend.add(side.multiply(.31*sign*scale)).add(f.multiply(-.34*scale)),
+                side,f,.40*scale,2.55*grow,2.91*grow,.36*scale,0x78aa60,a*.71);
+            // A thin colored grain line, not a second translucent shell.
+            var grain=bend.add(f.multiply(.184*scale));
+            beam(b,m,grain.add(0,1.03*grow,0),grain.add(0,1.91*grow,0),.026,0xc9a76b,a*.67);
+        }
+    }
+    private static void voxelBox(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d side,Vec3d f,double w,double bottom,double top,double d,int color,double a){
+        var p=at.add(0,bottom,0);var l=p.subtract(side.multiply(w));var r=p.add(side.multiply(w));
+        var a0=l.subtract(f.multiply(d));var a1=r.subtract(f.multiply(d));
+        var a2=r.add(f.multiply(d));var a3=l.add(f.multiply(d));
+        double h=top-bottom;
+        var c0=a0.add(0,h,0);var c1=a1.add(0,h,0);var c2=a2.add(0,h,0);var c3=a3.add(0,h,0);
+        kite(b,m,a0,a1,c1,c0,color,a);
+        kite(b,m,a1,a2,c2,c1,SpellMesh.tint(color,.12),a);
+        kite(b,m,a2,a3,c3,c2,color,a);
+        kite(b,m,a3,a0,c0,c3,SpellMesh.tint(color,.12),a);
+        kite(b,m,c0,c1,c2,c3,SpellMesh.tint(color,.23),a);
     }
     private static Vec3d polar(Vec3d center,double angle,double r,double y){return center.add(Math.cos(angle)*r,y,Math.sin(angle)*r);}
     private static void leaf(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d side,double size,int color,double a){

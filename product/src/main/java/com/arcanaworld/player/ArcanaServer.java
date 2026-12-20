@@ -447,6 +447,12 @@ public final class ArcanaServer {
                 skillRow.putInt("max_targets",prog.targets());
                 skillRow.putInt("duration",(int)prog.optional("duration",0));
                 skillRow.putDouble("dps",prog.optional("dps",0));
+                var burst=com.arcanaworld.presentation.SkillDamagePreview.followup(prog.shape(),prog.optional("secondary",0),
+                    (int)prog.optional("secondary_delay",0),(int)prog.optional("duration",0));
+                if(burst.delayTicks()>0){
+                    skillRow.putDouble("burst_damage",burst.baseDamage()*(1+progress.mastery().mastery().damageBonus()));
+                    skillRow.putInt("burst_delay",burst.delayTicks());
+                }
                 skillRow.putInt("windup",spec.castTicks());
                 skillRow.putLong("cooldown_total",spec.cooldownTicks());
                 skillRow.putInt("mana_cost",SpellRuntime.manaCost(spec,SkillResources.program(spec.id()),progress.mastery().mastery(),focus));

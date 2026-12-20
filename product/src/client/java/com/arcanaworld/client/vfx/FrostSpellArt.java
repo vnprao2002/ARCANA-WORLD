@@ -133,11 +133,25 @@ final class FrostSpellArt {
         int n=low?12:23;
         for(int i=0;i<n;i++){
             double angle=i*Math.TAU/n;
-            if(aim){beam(b,m,polar(pos,angle,radius,.05),polar(pos,angle+.044,radius,.13),.031,FACET,a);continue;}
-            var rim=polar(pos,angle,radius*(hit?.72+.28*t:1),.10);
-            var seam=polar(pos,angle+.079,radius*(hit?.25+.64*t:.42+.21*(i%3)),.10+(hit?.58*t:0));
-            beam(b,m,rim,seam,hit?.048:.025,ICE_COLOR(i),a*(hit?1-t:.60));
-            if(!low)beam(b,m,seam,polar(pos,angle-.10,radius*(.37+.24*t),.11),.023,FACET,a*.61);
+            var rim=polar(pos,angle,radius,.08);
+            if(aim){beam(b,m,rim,polar(pos,angle+.044,radius,.13),.031,FACET,a);continue;}
+            // The rim stays fixed through the second pulse. Only fracture fragments move.
+            var seam=polar(pos,angle+.079,radius*(.42+.21*(i%3)),.12);
+            beam(b,m,rim,seam,hit?.037:.025,ICE_COLOR(i),a*(hit?.81*(1-t):.60));
+            if(!hit){
+                if(!low)beam(b,m,seam,polar(pos,angle-.10,radius*(.37+.24*t),.11),.023,FACET,a*.61);
+                continue;
+            }
+            if(i%(low?3:2)!=0)continue;
+            double wave=.33+.57*t;
+            double jump=(.26+.16*(i%4))*Math.sin(Math.PI*t);
+            var at=polar(pos,angle+.10,radius*wave,.14+jump);
+            // Do not draw large flakes against the camera; hazard seams remain visible.
+            double visible=Math.clamp((Math.hypot(at.x,at.z)-1.1)/2.0,0,1);
+            if(visible<=.01)continue;
+            var out=new Vec3d(Math.cos(angle),0,Math.sin(angle));
+            var across=new Vec3d(-out.z,0,out.x);
+            crystal(b,m,at,out,across,.12+.045*(i%4),.066,i%3+1,a*visible*(1-t)*.88);
         }
     }
     private static Vec3d polar(Vec3d pos,double angle,double radius,double y){
