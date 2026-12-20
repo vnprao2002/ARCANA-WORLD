@@ -175,45 +175,84 @@ final class MetalPoisonArt {
     private static void acid(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d f, Vec3d side, Vec3d d, byte phase,
                              boolean child, double age, double t, double a, boolean low) {
         if(phase==IMPACT){
-            // The main impact is the projectile's physical burst. Target impacts remain small, local spatters.
-            double r=child?.39:Math.max(.4,d.x*.5);
-            for(int i=0;i<(low?5:9);i++){
-                double ang=i*2.399963;
-                var tip=ring(p,ang,r*(.12+.87*t),Math.sin(Math.PI*t)*.27);
-                var tail=ring(p,ang+.07,r*(.12+.64*t),.045);
-                var l=tip.add(side.multiply(.045));var rgt=tip.subtract(side.multiply(.045));
-                kite(b,m,tail,l,tip.add(0,.052,0),rgt,ACID,a*(1-t));
-                if(!low&&i%2==0)beam(b,m,tip,tip.add(0,.065,0),.029,CITRINE,a*(1-t));
-            }
+            // The primary event is the physical projectile burst; child events are confirmed target contacts.
+            double radius=child?.38:d.x*.5;
+            if(radius>0)acidSplash(b,m,p,radius,t,a,low,child);
             return;
         }
         if(!child&&phase!=TELEGRAPH)return;
         var mid=phase==TELEGRAPH?p.add(f.multiply(.39)).add(0,-.22,0):p;
-        double jiggle=Math.sin(age*.54),w=.14+jiggle*.025;
-        glob(b,m,mid,side,f,w,.20,.35,ACID,CITRINE,a*.97);
-        var residue=mid.subtract(f.multiply(.36+jiggle*.09)).add(0,-.085,0);
-        beam(b,m,mid.subtract(f.multiply(.12)),residue,.034,MOSS,a*.56);
-        if(!low)glob(b,m,residue.subtract(f.multiply(.09)),side,f,.053,.066,.095,RIND,ACID,a*.55);
+        double wobble=Math.sin(age*.54), width=.115+wobble*.026;
+        var up=f.crossProduct(side).normalize();
+        if(up.lengthSquared()==0)up=UP;
+        var nose=mid.add(f.multiply(.245));var shoulder=mid.add(f.multiply(.09));
+        var tail=mid.subtract(f.multiply(.36));
+        var down=shoulder.subtract(up.multiply(width*.91));
+        var crest=shoulder.add(up.multiply(width*.96));
+        var left=shoulder.subtract(side.multiply(width));var right=shoulder.add(side.multiply(width));
+        kite(b,m,nose,crest,tail,left,CITRINE,a*.89);
+        kite(b,m,nose,right,tail,crest,ACID,a*.95);
+        kite(b,m,nose,down,tail,right,RIND,a*.90);
+        kite(b,m,nose,left,tail,down,MOSS,a*.78);
+        if(!low)beam(b,m,crest.lerp(nose,.20),nose,.018,0xf0ef9b,a*.81);
+        if(child){
+            var end=tail.subtract(f.multiply(.26)).subtract(up.multiply(.055));
+            beam(b,m,tail,end,.021,MOSS,a*.65);
+            if(!low)glob(b,m,end,side,f,.043,.053,.081,RIND,CITRINE,a*.64);
+        }
+    }
+
+    private static void acidSplash(BufferBuilder b,Matrix4f m,Vec3d p,double radius,double t,double a,boolean low,boolean local){
+        int count=local?6:12;
+        double expand=1-(1-t)*(1-t), fade=(1-t)*(1-t);
+        for(int i=0;i<count;i+=low?2:1){
+            double angle=i*Math.TAU/count;
+            double reach=radius*(.16+expand*(.53+.21*(i%3)/2));
+            double height=(local?.12:.30)*Math.sin(Math.PI*expand)*(1+i%3*.13);
+            var base=ring(p,angle,reach*.67,.013);
+            var tip=ring(p,angle,reach,height);
+            var l=ring(p,angle-.14,reach*.82,height*.63);
+            var r=ring(p,angle+.14,reach*.83,height*.57);
+            kite(b,m,base,l,tip,r,i%3==0?CITRINE:ACID,a*fade*.88);
+            if(!low&&i%2==0)beam(b,m,tip,ring(p,angle,reach*1.07,height+.058),.013,CITRINE,a*fade*.57);
+        }
     }
 
     private static void veil(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d d, byte phase,
                              boolean child, double age, double t, double a, boolean low) {
-        if(child||phase==IMPACT)return;
-        double r=Math.max(.6,d.x*.5);
-        int n=low?11:18;
-        for(int i=0;i<n;i++){
-            double theta=i*TAU/n;
-            double edge=r*(.92+.022*Math.sin(theta*5+age*.08));
-            // Split, low outline instead of a screen-filling or occlusion-free fog wall.
-            beam(b,m,ring(p,theta,edge,-.25),ring(p,theta+.19,edge,-.24),.037,MOSS,a*(phase==TELEGRAPH?.34:.61));
-            if(phase==TELEGRAPH)continue;
-            var mid=ring(p,theta+age*.018,r*(.64+.15*Math.sin(i*1.72)),.41+.20*Math.sin(age*.11+i));
-            var l=ring(p,theta-.16,r*.74,.57);
-            var rgt=ring(p,theta+.14,r*.86,.40);
-            kite(b,m,l,mid.add(0,.34,0),rgt,mid.subtract(0,.17,0),i%2==0?MOSS:PURPLE,a*.18);
-            if(!low&&i%3==0) {
-                var dot=ring(p,theta+age*.023,r*.72,1.13+.27*Math.sin(i+age*.21));
-                beam(b,m,dot,dot.add(.012,.065,0),.034,CITRINE,a*.36);
+        if(child||phase==IMPACT||d.x<=0)return;
+        double radius=d.x*.5;
+        int spokes=20;
+        for(int i=0;i<spokes;i+=low?2:1){
+            double angle=i*Math.TAU/spokes;
+            double edge=radius*.966;
+            beam(b,m,ring(p,angle-.06,edge,-.36),ring(p,angle+.08,edge,-.36),.024,MOSS,
+                a*(phase==TELEGRAPH?.46:.53));
+        }
+        if(phase==TELEGRAPH)return;
+        // Broken low baffles show the silhouette without hiding players or painting a solid fog wall.
+        double fade=Math.min(1,(1-t)*5);
+        for(int i=0;i<16;i+=low?2:1){
+            double angle=i*2.399963+age*.014;
+            double r=radius*(.27+.56*Math.sqrt((.54+i*.6180339)%1));
+            double drift=Math.sin(age*.079+i*1.13);
+            var c=ring(p,angle,r,.13+.24*drift);
+            // Don't put translucent geometry directly in front of a camera already inside the veil.
+            if(c.lengthSquared()<2.6)continue;
+            double length=Math.min(.64,radius*.105), width=Math.min(.39,radius*.075);
+            var across=new Vec3d(-Math.sin(angle),0,Math.cos(angle));
+            var along=new Vec3d(Math.cos(angle),0,Math.sin(angle));
+            var lowEdge=c.subtract(across.multiply(length)).subtract(0,.13,0);
+            var fold=c.add(along.multiply(width)).add(0,.24+drift*.07,0);
+            var hi=c.add(across.multiply(length*.86)).add(0,.18,0);
+            var inner=c.subtract(along.multiply(width*.83));
+            kite(b,m,lowEdge,fold,hi,inner,i%2==0?MOSS:PURPLE,a*fade*.19);
+            if(!low){
+                beam(b,m,fold,hi,.017,CITRINE,a*fade*.28);
+                if(i%3==0){
+                    var dot=c.add(0,.31+.21*(.5+.5*drift),0);
+                    glob(b,m,dot,across,along,.022,.037,.027,MOSS,CITRINE,a*.48);
+                }
             }
         }
     }
@@ -252,37 +291,74 @@ final class MetalPoisonArt {
 
     private static void deluge(BufferBuilder b, Matrix4f m, Vec3d p, Vec3d d, byte phase,
                                boolean child, double age, double t, double a, boolean low) {
-        if(child||phase==IMPACT)return;
-        double r=Math.max(.8,d.x*.5), height=Math.max(1,d.y), base=-1, roof=base+height;
-        int sectors=low?9:15;
-        for(int i=0;i<sectors;i++){
-            double theta=i*TAU/sectors;
-            var l=ring(p,theta,r,base+.10);var rgt=ring(p,theta+.28,r,base+.10);
-            beam(b,m,l,rgt,.044,ACID,a*(phase==TELEGRAPH?.45:.66));
-            if(phase==TELEGRAPH){
-                if(i%3==0)beam(b,m,l,ring(p,theta,r,base+.65),.037,CITRINE,a*.59);
-                continue;
-            }
-            var awning=ring(p,theta,r*.91,roof);
-            var notch=ring(p,theta+.12,r*.78,roof+.09);
-            var lip=ring(p,theta+.30,r*.92,roof);
-            var tile=ring(p,theta+.19,r*.68,roof+.15);
-            kite(b,m,awning,notch,lip,tile,i%2==0?MOSS:PURPLE,a*.23);
-            beam(b,m,awning,notch,.046,RIND,a*.75);beam(b,m,notch,lip,.049,MOSS,a*.78);
+        if(phase==IMPACT){
+            // SpellCombat/SpellVisuals provide real target contacts. Falling decorative streaks never splash.
+            if(child)rainContact(b,m,p,t,a,low);
+            return;
+        }
+        if(child||d.x<=0||d.y<=0)return;
+        // Matches SpellShapes.targets: c.point+(0,-1,0), packet-defined radius and height.
+        double radius=d.x*.5,base=-1,roof=base+d.y;
+        int spokes=20;
+        for(int i=0;i<spokes;i+=low?2:1){
+            double angle=i*Math.TAU/spokes,r=radius*.992;
+            var start=ring(p,angle,r,base+.036);
+            beam(b,m,start,ring(p,angle+.115,r,base+.036),.026,MOSS,a*(phase==TELEGRAPH?.51:.54));
+            if(i%5==0)beam(b,m,start,ring(p,angle,r,base+(phase==TELEGRAPH?.36:.23)),.021,CITRINE,a*.73);
         }
         if(phase==TELEGRAPH)return;
-        for(int i=0;i<(low?13:29);i++){
-            double cycle=(age*.202+i*.631)%1;
-            double theta=i*2.399963;
-            double u=(i*.6180339+.34)%1;
-            double radial=r*Math.sqrt(u)*.93;
-            var tip=ring(p,theta,radial,roof-cycle*(height-.04));
-            var tail=tip.add(-.15,Math.min(.86,cycle*height),.04);
-            beam(b,m,tip,tail,.029,i%3==0?CITRINE:ACID,a*.62*Math.min(1,(1-cycle)*7));
-            if(!low&&cycle>.84){
-                var stain=ring(p,theta,radial,base+.08);
-                beam(b,m,stain,stain.add(.14,.018,.12),.029,CITRINE,a*.42*(1-cycle)*6);
+
+        double swell=Math.min(1,age/9)*Math.min(1,(1-t)*5);
+        // A suspended cluster of offset spore caps. Each cap has crossed facets and a narrow rib;
+        // no camera-facing atlas plane, no opaque roof, no geometry outside the resolved cylinder.
+        for(int i=0;i<10;i+=low?2:1){
+            double angle=i*2.399963 + age*.008;
+            double radial=radius*(.17+.58*Math.sqrt((.39+i*.6180339)%1));
+            double bob=.5+.5*Math.sin(age*.072+i*1.06);
+            var center=ring(p,angle,radial,roof-Math.min(.30+d.y*.12,d.y*.36)*(.55+.37*bob));
+            if(center.lengthSquared()<3.6)continue;
+            double span=Math.min(.86,radius*.12)*(.72+.28*bob);
+            double rise=Math.min(.34,d.y*.095),deep=Math.min(.21,d.y*.067);
+            var across=new Vec3d(-Math.sin(angle),0,Math.cos(angle));
+            var along=new Vec3d(Math.cos(angle),0,Math.sin(angle));
+            var left=center.subtract(across.multiply(span)).subtract(0,deep,0);
+            var right=center.add(across.multiply(span)).subtract(0,deep*.78,0);
+            var crest=center.add(0,rise,0);
+            var rib=center.add(along.multiply(span*.56)).add(0,-deep*.36,0);
+            kite(b,m,left,crest,right,rib,MOSS,a*swell*.36);
+            kite(b,m,left,center.subtract(along.multiply(span*.67)),right,crest,PURPLE,a*swell*.27);
+            beam(b,m,rib,crest,.024,CITRINE,a*swell*.68);
+            if(!low){
+                var husk=center.subtract(along.multiply(span*.54)).subtract(0,deep*1.29,0);
+                beam(b,m,crest,husk,.023,RIND,a*swell*.66);
+                var seed=center.add(across.multiply(span*.28)).subtract(0,deep*1.7,0);
+                glob(b,m,seed,across,along,.037,.056,.050,RIND,CITRINE,a*swell*.72);
             }
+        }
+
+        // Narrow individual drops fall inside the same 3D volume. They fade at its base, never leaving
+        // a false floor-impact mark or tagging a mob that did not receive a server hit.
+        for(int i=0;i<26;i+=low?2:1){
+            double cycle=(age*(.144+(i%4)*.012)+i*.6180339)%1;
+            double angle=i*2.399963;
+            double radial=radius*Math.sqrt((i*.6180339+.21)%1)*.925;
+            double y=roof-cycle*d.y;
+            var tip=ring(p,angle,radial,y);
+            var tail=tip.add((i%2==0?.055:-.038),Math.min(roof-y,.29+d.y*.04),.026);
+            if(Math.min(tip.lengthSquared(),tail.lengthSquared())<1.5)continue;
+            double clarity=Math.min(1,cycle*9)*Math.min(1,(1-cycle)*8);
+            beam(b,m,tail,tip,low?.022:.017,i%4==0?CITRINE:ACID,a*swell*clarity*.86);
+        }
+    }
+
+    private static void rainContact(BufferBuilder b,Matrix4f m,Vec3d point,double t,double a,boolean low){
+        if(point.lengthSquared()<1)return;
+        double lift=Math.sin(Math.PI*t), fade=(1-t)*(1-t);
+        for(int i=0;i<8;i+=low?2:1){
+            double angle=i*Math.TAU/8;
+            var source=ring(point,angle,.073,-.18);
+            var edge=ring(point,angle,.15+.47*t,-.18+.26*lift);
+            beam(b,m,source,edge,.019,i%2==0?CITRINE:ACID,a*fade);
         }
     }
 

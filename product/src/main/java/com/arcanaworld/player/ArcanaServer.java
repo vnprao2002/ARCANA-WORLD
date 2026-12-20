@@ -372,7 +372,7 @@ public final class ArcanaServer {
     private static void tick(MinecraftServer server) {
         long now=clock(server);
         for(var player:server.getPlayerManager().getPlayerList()) {
-            var s=session(player);if(s.locked) {sync(player,now);continue;}
+            var s=session(player);if(s.locked) {SpellRuntime.cancelForUnavailableStorage(player);sync(player,now);continue;}
             if(s.pending!=null) {
                 if(!player.isAlive() || !s.pending.dimension.equals(player.getWorld().getRegistryKey()))s.pending=null;
                 else if(EntityCombatStatuses.hardControlled(player)) {
@@ -389,6 +389,7 @@ public final class ArcanaServer {
                 if((now%20==0||current.coreExperienceMilli()!=s.committed.coreExperienceMilli())
                         && !s.state.equals(s.committed))s.commit(s.state);
             }
+            if(s.locked)SpellRuntime.cancelForUnavailableStorage(player);
             sync(player,now);
         }
         var iterator=BURNS.entrySet().iterator();

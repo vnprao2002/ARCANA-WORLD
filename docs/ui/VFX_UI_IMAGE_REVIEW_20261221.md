@@ -104,3 +104,26 @@ tháo rồi đeo giáp để đối chiếu số vanilla. Giữ/thả/hủy ng�
 và đá tối, có chat/sidebar, có vật cản và điểm đặt hết tầm; vị trí HUD
 phải giữ tâm ngắm và hotbar vanilla không bị chồng. Các ca này vẫn cần
 chạy trên client Minecraft.
+
+### Dịch vụ đột phá, Độc và vòng đời cast
+
+- **Đột phá:** hiển thị bậc hiện tại → bậc kế tiếp, EXP thiếu, vật phẩm
+  đang có/cần có. Phân biệt bậc tối đa với bậc chưa mở trong pilot, và
+  chỉ nêu đường qua Quan Đăng Ký cho Linh Hải nếu snapshot cho phép.
+  Không đổi lệnh hoặc điều kiện đột phá; không mở tab mua/bán thật.
+- **Độc:** Mưa Axit bỏ bảng xanh lớn; mây bào tử và vệt giọt nằm trong
+  kích thước vùng truyền từ server. Vệt bắn tóe chỉ dùng điểm va đã xác
+  nhận. Tia Axit có đầu giọt rõ hơn; Màn Khói là dải thấp có khoảng
+  hở, giữ vùng cảnh báo. Không tăng sát thương, tầm hay thời lượng.
+- **Lỗi lưu giữa lúc niệm:** dọn lượt cast chưa phát, gửi kết thúc dấu
+  phép đã báo và phản hồi lỗi lưu; chuỗi ngừng phát thêm nhịp. Không tự
+  hoàn Mana/xóa hồi chiêu khi bản lưu chưa xác minh. Cần test trong world
+  bỏ đi với lỗi ghi thử có kiểm soát ở nhịp niệm và giữa chuỗi, kiểm cả
+  người quan sát đã rời phạm vi hiển thị và fixture Âm/Dương.
+- **Bộ chụp thử:** mỗi cảnh phép tạo lại mục tiêu ở vị trí chuẩn để
+  tránh zombie bị kéo/hất từ cảnh trước. Log ảnh ghi phản hồi cast vừa
+  quan sát hoặc chưa có phản hồi mới; phản hồi chấp nhận không phải
+  bằng chứng đã trúng. Chụp lại 7 ca ngắm từng bị từ chối (Tia Chớp,
+  Lây Nhiễm, Mưa Axit, Phán Quyết, Ám Nhẫn, Cộng Hưởng, Huyết Chú) ở
+  cả trường hợp có mục tiêu/hợp lệ lẫn bị chắn. So log server trước khi
+  gắn nhãn lỗi aim hoặc lỗi renderer.

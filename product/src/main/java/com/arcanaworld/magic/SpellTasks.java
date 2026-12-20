@@ -1,6 +1,7 @@
 package com.arcanaworld.magic;
 
 import com.arcanaworld.network.SpellVisualPayload;
+import com.arcanaworld.player.ArcanaServer;
 import java.util.*;
 import java.util.function.*;
 import net.minecraft.entity.LivingEntity;
@@ -29,7 +30,18 @@ public final class SpellTasks {
     public static void sequence(SpellCast c,int count,int spacing,IntConsumer emission){
         final int[] next={0};add(c,Kind.SEQUENCE,age->{
             if(c.lifecycle.phase()==CastLifecycle.Phase.CANCELLED)return false;
-            while(next[0]<count&&age>=next[0]*spacing)emission.accept(next[0]++);
+            while(next[0]<count&&age>=next[0]*spacing){
+                if(!ArcanaServer.storageAvailable(c.owner)){
+                    SpellRuntime.cancelForUnavailableStorage(c.owner);
+                    return false;
+                }
+                emission.accept(next[0]++);
+                // An authoritative hit can lock storage during the emission callback.
+                if(!ArcanaServer.storageAvailable(c.owner)){
+                    SpellRuntime.cancelForUnavailableStorage(c.owner);
+                    return false;
+                }
+            }
             if(next[0]>=count){c.lifecycle.finishEmission();return false;}return true;
         },natural->{});
     }

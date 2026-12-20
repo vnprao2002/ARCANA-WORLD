@@ -67,6 +67,10 @@ public final class YinYangRuntime {
             if(!enabled())return;
             long tick=server.getOverworld().getTime();
             for(var c:List.copyOf(PENDING.values())){
+                if(!ArcanaServer.storageAvailable(c.player)){
+                    SpellRuntime.cancelForUnavailableStorage(c.player);
+                    continue;
+                }
                 if(!present(c)){clear(c.player);continue;}
                 if(EntityCombatStatuses.hardControlled(c.player)){interrupt(c.player);continue;}
                 if(tick>=c.plan.releaseAt()){PENDING.remove(c.player.getUuid());release(c,tick);}
@@ -82,7 +86,15 @@ public final class YinYangRuntime {
     }
     public static void clear(ServerPlayerEntity p){
         PENDING.remove(p.getUuid());
-        ZONES.removeIf(z->{if(!z.cast.player.getUuid().equals(p.getUuid()))return false;z.remove();return true;});
+        clearZones(p.getUuid());
+    }
+    public static int discardForUnavailableStorage(ServerPlayerEntity p){
+        var cast=PENDING.remove(p.getUuid());
+        clearZones(p.getUuid());
+        return cast==null?0:cast.plan.spec().slot();
+    }
+    private static void clearZones(UUID owner){
+        ZONES.removeIf(z->{if(!z.cast.player.getUuid().equals(owner))return false;z.remove();return true;});
     }
     public static boolean interrupt(ServerPlayerEntity p){
         if(PENDING.remove(p.getUuid())==null)return false;
@@ -150,20 +162,25 @@ public final class YinYangRuntime {
             case RETREAT,ADVANCE -> {if(!dash(c,s.shape()==Shape.RETREAT?flat.negate():flat)){refund(c);return;}}
             case CONE,BURST_CONE -> cone(c,flat);
         }
+        if(!ArcanaServer.storageAvailable(p)){
+            discardForUnavailableStorage(p);
+            ArcanaServer.castFeedback(p,s.slot(),"STORAGE_ERROR");ArcanaServer.syncProgression(p);
+            return;
+        }
         c.world.playSound(null,p.getBlockPos(),s.form()==Form.YIN?SoundEvents.BLOCK_AMETHYST_CLUSTER_BREAK:SoundEvents.ENTITY_BLAZE_SHOOT,
             SoundCategory.PLAYERS,.7f,s.ultimate()?.75f:1.13f);
         ArcanaServer.castFeedback(p,s.slot(),"CAST_RELEASED");ArcanaServer.syncProgression(p);
     }
     private static void refund(Cast c){
         var p=c.player;
-        ArcanaServer.update(p,state->{
+        boolean saved=ArcanaServer.update(p,state->{
             var q=profile(state);
             if(q==null||!q.accepts(c.revision)||q.state().slotReadyAt(c.plan.spec().slot())!=c.plan.readyAt())return state;
             long regen=state.regenBlockedUntil()==c.plan.startedAt()+40?c.oldRegen:state.regenBlockedUntil();
             return state.with(Math.min(PlayerArcana.maximumMana(state.coreRealm()),state.mana()+c.plan.manaCost()),state.cooldowns(),
                 state.schools(),state.lastCombatTick(),regen).withMagic(state.magic().withYinYang(q.restoreSlot(c.plan.spec().slot(),c.plan.readyAt(),c.oldDeadline)));
         });
-        ArcanaServer.castFeedback(p,c.plan.spec().slot(),"INVALID_TARGET");ArcanaServer.syncProgression(p);
+        ArcanaServer.castFeedback(p,c.plan.spec().slot(),saved?"INVALID_TARGET":"STORAGE_ERROR");ArcanaServer.syncProgression(p);
     }
     private static boolean eligible(Cast c,LivingEntity e){
         var p=c.player;

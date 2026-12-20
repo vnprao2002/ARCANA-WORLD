@@ -34,6 +34,9 @@ final class PresentationCapture {
     private static boolean waitingForIceShatter,iceShatterSeen,iceShatterCaptured;
     private static int iceFrames;
     private static UUID iceOwner;
+    private static long castRequestFeedback;
+    // Read and written exclusively on the integrated server thread in the generated test world.
+    private static final List<UUID> SCENE_TARGETS=new ArrayList<>();
     private PresentationCapture(){}
     static void register(){
         ClientTickEvents.END_CLIENT_TICK.register(PresentationCapture::tick);
@@ -68,11 +71,7 @@ final class PresentationCapture {
                 var server=client.getServer();var world=server.getOverworld();world.setTimeOfDay(13000);
                 var player=server.getPlayerManager().getPlayerList().getFirst();player.teleport(world,.5,-60,.5,0,9);
                 for(int x=-14;x<=14;x++)for(int z=-8;z<=28;z++)world.setBlockState(new BlockPos(x,-61,z),net.minecraft.block.Blocks.POLISHED_DEEPSLATE.getDefaultState());
-                for(int i=0;i<3;i++){
-                    var mob=EntityType.ZOMBIE.create(world);if(mob==null)continue;
-                    mob.refreshPositionAndAngles(.5+(i%2)*1.1,-60,3.5+i*5,180,0);mob.setAiDisabled(true);mob.setPersistent();
-                    mob.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).setBaseValue(2048);mob.setHealth(2048);world.spawnEntity(mob);
-                }
+                resetTargets(world);
                 ArcanaServer.update(player,s->PlayerArcana.fullSkillFixture(MagicSchool.FIRE));
                 ArcanaServer.syncProgression(player);sceneReady=true;
             });
@@ -105,6 +104,7 @@ final class PresentationCapture {
             client.getServer().execute(()->{
                 var player=client.getServer().getPlayerManager().getPlayerList().getFirst();
                 SpellTasks.cleanup(player.getUuid());TemporaryConstructs.restoreOwner(player.getUuid());
+                resetTargets(player.getServerWorld());
                 player.teleport(player.getServerWorld(),.5,-60,.5,0,9);
                 ArcanaServer.update(player,s->PlayerArcana.fullSkillFixture(school));ArcanaServer.syncProgression(player);
                 sceneReady=true;
@@ -128,6 +128,7 @@ final class PresentationCapture {
                 waitingForIceShatter=true;iceShatterSeen=false;iceShatterCaptured=false;iceFrames=0;
                 iceOwner=client.player.getUuid();
             }
+            castRequestFeedback=ArcanaPresentation.stateSnapshot().getLong("cast_feedback_seq");
             client.setScreen(null);ClientPlayNetworking.send(new CastIntentPayload(slot,client.player.getRotationVec(1),Optional.empty()));
         }
         if(age==12+spec.castTicks()+6)capture(client,school.name().toLowerCase(Locale.ROOT)+"-"+(slot+1)+"-release");
@@ -145,7 +146,27 @@ final class PresentationCapture {
             age=0;scene++;
         }
     }
+    private static void resetTargets(net.minecraft.server.world.ServerWorld world){
+        for(var id:SCENE_TARGETS){
+            var target=world.getEntity(id);
+            if(target!=null)target.discard();
+        }
+        SCENE_TARGETS.clear();
+        for(int i=0;i<3;i++){
+            var mob=EntityType.ZOMBIE.create(world);if(mob==null)continue;
+            mob.refreshPositionAndAngles(.5+(i%2)*1.1,-60,3.5+i*5,180,0);
+            mob.setAiDisabled(true);mob.setPersistent();
+            mob.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).setBaseValue(2048);mob.setHealth(2048);
+            if(world.spawnEntity(mob))SCENE_TARGETS.add(mob.getUuid());
+        }
+    }
     private static void capture(MinecraftClient client,String name){
+        if(scene>=6&&age>=12){
+            var state=ArcanaPresentation.stateSnapshot();
+            String feedback=state.getLong("cast_feedback_seq")>castRequestFeedback
+                ?state.getString("cast_feedback"):"NO_NEW_FEEDBACK";
+            ArcanaWorld.LOGGER.info("Presentation frame {}: observed cast feedback [{}]; not a hit result",name,feedback);
+        }
         ScreenshotRecorder.saveScreenshot(client.runDirectory,(UI_ONLY?"interface-":MOTION?"magitech-":"presentation-")+name+".png",client.getFramebuffer(),
             text->ArcanaWorld.LOGGER.info("Presentation framebuffer {}: {}",name,text.getString()));
     }
