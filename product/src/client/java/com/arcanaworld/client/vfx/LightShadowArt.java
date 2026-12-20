@@ -56,7 +56,11 @@ final class LightShadowArt {
         beam(b,m,p,q,.018,IVORY,a*.85);
         beam(b,m,q,r,.012,GLASS,a*.7);
         beam(b,m,r,p,.018,GOLD,a*.85);
-        if(!low)kite(b,m,p,q,tip,r,GLASS,a*.20);
+        // Small lit prism, not a flat reticle over the player’s view.
+        if(!low){
+            kite(b,m,p,q,tip,tip,GLASS,a*.30);
+            kite(b,m,p,tip,r,r,GOLD,a*.23);
+        }
         if(!release||d.z<=0)return;
         var end=at.add(f.multiply(d.z));
         double half=Math.clamp(d.x*.23,.036,.14)*(1-.47*t);
@@ -89,7 +93,10 @@ final class LightShadowArt {
             var end=center.add(dir.multiply(open)).add(0,.29*(1-t),0);
             var wing=across.multiply(.13+.10*open);
             kite(b,m,foot,hip.subtract(wing),end,hip.add(wing),i%2==0?IVORY:GOLD,a*.38);
-            beam(b,m,foot,end,.017,IVORY,a*.8);
+            var crest=hip.add(0,.075,0);
+            beam(b,m,foot,crest,.018,GOLD,a*.70);
+            beam(b,m,crest,end,.021,IVORY,a*.85);
+            if(!low&&!aim)kite(b,m,crest,hip.add(wing),end,end,GLASS,a*.30);
         }
     }
 
@@ -112,6 +119,12 @@ final class LightShadowArt {
                 .add(0,aim?.10:.15+.26*(1-t),0);
             beam(b,m,p,q,.024+.012*(1-t),i%3==0?IVORY:GOLD,a*.82);
             if(!aim||i%3==0)kite(b,m,p,tooth,q,q,PEACH,a*(aim?.18:.40));
+            if(!aim&&i%3==0){
+                // Folded crown teeth tell the pulse from a thin UI-style ring.
+                var ridge=p.lerp(q,.48).lerp(tooth,.52).add(0,.07,0);
+                beam(b,m,ridge,tooth,.022,IVORY,a*.82);
+                if(!low)kite(b,m,p,ridge,tooth,tooth,GOLD,a*.46);
+            }
         }
     }
 
@@ -138,9 +151,15 @@ final class LightShadowArt {
             double descend=Math.clamp(1-6*t,0,1);
             var foot=bottom.add(0,h*descend,0);
             var top=bottom.add(0,h,0).add(dir.multiply(-.24-.18*t));
-            // Individual shafts leave the core unfilled, including in first person.
-            beam(b,m,foot,top,.065,i%2==0?IVORY:GOLD,a*.69);
-            if(!low)kite(b,m,foot.subtract(s),foot.add(s),top.add(s.multiply(.36)),top.subtract(s.multiply(.36)),GLASS,a*.16);
+            // Narrow descending crystal bevels instead of a contiguous canopy.
+            var ridge=foot.lerp(top,.26).add(dir.multiply(-.12));
+            beam(b,m,foot,ridge,.082,IVORY,a*.82);
+            beam(b,m,ridge,top,.049,GOLD,a*.65);
+            if(!low){
+                var wing=s.multiply(.54);
+                kite(b,m,foot.subtract(wing),foot,ridge,top.subtract(s.multiply(.20)),GOLD,a*.31);
+                kite(b,m,foot,foot.add(wing),top.add(s.multiply(.20)),ridge,GLASS,a*.20);
+            }
         }
     }
 
@@ -161,7 +180,10 @@ final class LightShadowArt {
         var shoulder=base.add(f.multiply(length*(aim?.32:.68)));
         var wing=s.multiply((aim?.12:Math.clamp(d.x*.18,.10,.29))*(1-.54*t));
         kite(b,m,base,shoulder.add(wing),edge,shoulder.subtract(wing),INK,a*.69);
-        beam(b,m,base.add(0,.04,0),edge,.022,EDGE,a*.80);
+        var bevel=shoulder.add(UP.multiply(.075));
+        beam(b,m,base.add(0,.04,0),bevel,.026,EDGE,a*.86);
+        beam(b,m,bevel,edge,.026,VIOLET,a*.84);
+        if(!low)kite(b,m,base,shoulder.add(wing),edge,bevel,DUSK,a*.50);
     }
 
     private static void grasp(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d d,double t,double a,
@@ -181,7 +203,10 @@ final class LightShadowArt {
             var bend=ring(at.add(0,.09,0),f,s,ang+.22,r*.70);
             var middle=ring(at.add(0,.11,0),f,s,ang+.38,r*(aim?.56:.43));
             beam(b,m,outer,bend,.035,DUSK,a*.76);
-            beam(b,m,bend,middle,.023,VIOLET,a*.71);
+            var raised=bend.add(0,aim?.05:.13+.09*(1-t),0);
+            beam(b,m,bend,raised,.023,DUSK,a*.71);
+            beam(b,m,raised,middle,.023,VIOLET,a*.76);
+            if(!low&&!aim)kite(b,m,outer,raised,middle,middle,INK,a*.43);
         }
     }
 
@@ -212,7 +237,14 @@ final class LightShadowArt {
         var bend=shoulder.add(f.multiply(l*.55)).add(s.multiply(.33)).add(0,.19,0);
         beam(b,m,shoulder.subtract(s.multiply(.20)),bend,.046,VIOLET,a*.84);
         beam(b,m,bend,cut,.027,EDGE,a*.77);
-        if(!low)kite(b,m,shoulder,bend,cut,cut.subtract(s.multiply(.21)).add(0,-.03,0),INK,a*.39);
+        if(!low){
+            kite(b,m,shoulder,bend,cut,cut.subtract(s.multiply(.21)).add(0,-.03,0),INK,a*.39);
+            // Eyes belong to the anchored mirage silhouette, not to a generic impact.
+            var brow=head.add(0,.10,0).add(f.multiply(.024));
+            for(int sign:new int[]{-1,1}){
+                beam(b,m,brow.add(s.multiply(sign*.033)),brow.add(s.multiply(sign*.096)),.012,EDGE,a*.74);
+            }
+        }
     }
 
     private static void eclipse(BufferBuilder b,Matrix4f m,Vec3d at,Vec3d f,Vec3d s,Vec3d d,double t,double a,
@@ -229,7 +261,11 @@ final class LightShadowArt {
             var to=base.add(f.multiply(r*.94)).add(s.multiply(.75)).add(0,.14,0);
             beam(b,m,from,knee,.073,INK,a*.72);
             beam(b,m,knee,to,.054,VIOLET,a*.81);
-            if(!low)beam(b,m,knee.add(0,.15,0),to,.022,EDGE,a*.73);
+            if(!low){
+                var bevel=knee.add(0,.18,0);
+                kite(b,m,from,bevel,to,knee,DUSK,a*.48);
+                beam(b,m,bevel,to,.022,EDGE,a*.73);
+            }
             return;
         }
         if(child||!aim&&!release)return;
@@ -240,8 +276,13 @@ final class LightShadowArt {
             double q=i*TAU/count,w=TAU/count;
             var p=ring(base,f,s,q,r);
             var end=ring(base,f,s,q+w*.85,r);
+            // Keep the true perimeter; the facets only occupy the inside lip.
             beam(b,m,p,end,.036,i%3==0?EDGE:VIOLET,a*(aim?.51:.74));
-            if(!low&&i%3==0)beam(b,m,p,ring(base,f,s,q-.039,r*.93),.019,INK,a*.65);
+            if(i%3==0){
+                var lip=ring(base,f,s,q+w*.35,r*.954).add(0,aim?.12:.24,0);
+                beam(b,m,p,lip,.025,DUSK,a*.72);
+                if(!low)kite(b,m,p,lip,end,end,INK,a*(aim?.30:.57));
+            }
         }
     }
 
