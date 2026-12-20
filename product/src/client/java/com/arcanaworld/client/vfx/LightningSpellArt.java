@@ -167,8 +167,9 @@ final class LightningSpellArt {
         if(across.lengthSquared()<.1)across=new Vec3d(1,0,0);
         var cross=back.crossProduct(across).normalize();
         var points=new Vec3d[7];
-        points[0]=tip;points[6]=tip.add(back.multiply(length));
-        for(int i=1;i<6;i++){
+        points[0]=tip;points[1]=tip.add(back.multiply(length/6.0));points[6]=tip.add(back.multiply(length));
+        // Keep the end facet perpendicular to travel, so even its visible thickness stops at contact.
+        for(int i=2;i<6;i++){
             double u=i/6.0;
             points[i]=tip.add(back.multiply(length*u))
                 .add(across.multiply((sample(seed,10+i)-.5)*(.40+u*.88)))
