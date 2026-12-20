@@ -30,8 +30,7 @@ không cần phím. Âm/Dương là ý tưởng hệ riêng, không đưa vào b
 ICD của nhân vật và mặt Hỗn Mang giữ theo trạng thái lưu; dấu Độc cặp mục tiêu
 ngắn hạn là state phiên server. Giữ luồng cứu mạng và khóa cứu liên tiếp hiện hành
 của product (Quang trước Totem); bản này không cài thêm tích hợp Phoenix thuộc
-luồng khác. Cần kiểm riêng chuỗi Quang–Phoenix–Totem khi Phoenix có mặt ở bản
-test. Tiêu chí chung: test lại khi chết, relog, đổi hệ, chống khống chế, PvP cấm,
+luồng khác. Khi tích hợp Phoenix, kiểm cả [chuỗi cứu mạng và phục hồi dữ liệu](LIFESAVING_CHAIN_ACCEPTANCE.md) trong cùng một lượt thử. Tiêu chí chung: test lại khi chết, relog, đổi hệ, chống khống chế, PvP cấm,
 đồng đội, dummy, hai đòn cùng tick, ping cao và các mode 1P/3P. Qua kiểm thử tự động
 không có nghĩa đã nghiệm thu các tình huống này trong game.
 
