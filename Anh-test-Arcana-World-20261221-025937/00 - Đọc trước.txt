@@ -1,0 +1,124 @@
+﻿ARCANA WORLD • ẢNH THỬ TRONG MINECRAFT JAVA 1.21.1
+21/12/2026 • Fabric • eb5f9bb • PNG gốc 1600 × 900
+
+01 - Giao diện UI
+7 ảnh gồm nhân vật, kỹ năng, ma pháp thư, dịch vụ, đột phá tu luyện, HUD và ngắm chiêu.
+
+02 - Kỹ năng theo hệ
+216 ảnh trong 17 hệ, mỗi hệ có 4 thư mục. Chiêu cuối nằm ở mục 04.
+Ảnh đánh số 01–06 trong cùng bộ chiêu cuối ghi lại mốc niệm và các mốc dự kiến
+2, 6, 10, 17, 30 tick sau lúc phát động. 20 tick tương đương khoảng 1 giây.
+Đây là mốc của công cụ chụp, không khẳng định đòn đánh đã trúng.
+Ảnh “Lượt đầu” thuộc một lần thi triển khác. Ảnh “Góc thứ nhất” chụp bằng F2
+theo thứ tự thời gian. Một số ảnh đã ẩn HUD ngay trong game.
+Các ảnh Băng, Phong và Kim ghi “Sau lần nhấn thứ hai” phản ánh thao tác thực tế,
+không xác nhận sát thương hay pha phá băng riêng biệt.
+Một số chiêu nhanh, dấu nhỏ hoặc hiệu ứng ở xa có thể khó thấy ở góc thứ ba.
+
+03 - Lần thử báo lỗi ngắm
+21 ảnh ở 7 chiêu mà lần thử tự động không khóa được mục tiêu.
+Ảnh chụp bù với mục tiêu hợp lệ nằm trong mục 02 của từng chiêu.
+
+MỤC LỤC • Số ảnh trong từng thư mục kỹ năng
+
+01 - Hỏa (fire)
+    01 - Hỏa Thiểm Kiếm  (3 ảnh)
+    02 - Vòng Xoáy Hỏa Tụ  (1 ảnh)
+    03 - Hỏa Xà Trùng Kích  (4 ảnh)
+    04 - Chiêu cuối - Hỏa Ngục Thiên Tai  (8 ảnh)
+
+02 - Thủy (water)
+    01 - Tiễn Thủy Áp  (3 ảnh)
+    02 - Thủy Ngục Trọng Áp  (3 ảnh)
+    03 - Sóng Thần Xuyên Phá  (1 ảnh)
+    04 - Chiêu cuối - Vực Sâu Thôn Tính  (8 ảnh)
+
+03 - Thổ (earth)
+    01 - Nham Thạch Đạn  (1 ảnh)
+    02 - Địa Chấn Thiết Tường  (1 ảnh)
+    03 - Địa Long Thần Tốc  (1 ảnh)
+    04 - Chiêu cuối - Thiên Địa Sụp Đổ  (8 ảnh)
+
+04 - Phong (wind)
+    01 - Phong Nhận Cắt Gió  (3 ảnh)
+    02 - Vòng Xoáy Gia Tốc  (1 ảnh)
+    03 - Cuồng Phong Loạn Trảm  (1 ảnh)
+    04 - Chiêu cuối - Bão Tố Chân Không  (11 ảnh)
+
+05 - Mộc (plant)
+    01 - Gai Bào Tử Độc  (1 ảnh)
+    02 - Dây Leo Trói Buộc  (1 ảnh)
+    03 - Bụi Gai Cuồng Bạo  (1 ảnh)
+    04 - Chiêu cuối - Rừng Cây Thần Cổ Đại  (8 ảnh)
+
+06 - Lôi (lightning)
+    01 - Tia Chớp Xung Kích  (3 ảnh)
+    02 - Lôi Bộ Thần Tốc  (1 ảnh)
+    03 - Thập Nhị Lôi Trụ  (1 ảnh)
+    04 - Chiêu cuối - Thiên Lôi Tru Diệt  (11 ảnh)
+
+07 - Băng (ice)
+    01 - Mảnh Băng Sắc Lạnh  (2 ảnh)
+    02 - Tường Băng Vĩnh Cửu  (1 ảnh)
+    03 - Bão Tuyết Gầm Thét  (3 ảnh)
+    04 - Chiêu cuối - Kỷ Băng Hà Tận Diệt  (12 ảnh)
+
+08 - Kim (metal)
+    01 - Phi Kiếm Thép  (2 ảnh)
+    02 - Từ Tính Bắt Giữ  (1 ảnh)
+    03 - Vạn Kiếm Quy Tông  (1 ảnh)
+    04 - Chiêu cuối - Pháo Đài Sắt Colossus  (11 ảnh)
+
+09 - Độc (poison)
+    01 - Tia Axit Ăn Mòn  (1 ảnh)
+    02 - Màn Khói Độc Bào Tử  (1 ảnh)
+    03 - Lây Nhiễm Độc Tố  (2 ảnh)
+    04 - Chiêu cuối - Mưa Axit Tận Diệt  (5 ảnh)
+
+10 - Quang (light)
+    01 - Tia Sáng Thánh Khiết  (1 ảnh)
+    02 - Hào Quang Hồi Phục  (1 ảnh)
+    03 - Vầng Thái Dương Thiêu Rụi  (1 ảnh)
+    04 - Chiêu cuối - Phán Quyết Thánh Thần  (5 ảnh)
+
+11 - Ám (shadow)
+    01 - Ám Nhẫn Thọc Sâu  (2 ảnh)
+    02 - Vực Sâu Kéo Xuống  (1 ảnh)
+    03 - Ảnh Phân Thân Trảm  (1 ảnh)
+    04 - Chiêu cuối - Màn Đêm Vĩnh Cửu  (8 ảnh)
+
+12 - Âm Thanh (sound)
+    01 - Sóng Xung Kích Siêu Tần  (1 ảnh)
+    02 - Tường Âm Tiêu Chấn  (1 ảnh)
+    03 - Cộng Hưởng Phá Hủy  (2 ảnh)
+    04 - Chiêu cuối - Bản Giao Hưởng Hủy Diệt  (8 ảnh)
+
+13 - Huyết (blood)
+    01 - Huyết Nhận Phóng Lao  (1 ảnh)
+    02 - Huyết Chú Trói Buộc  (3 ảnh)
+    03 - Biển Máu Sôi Trào  (1 ảnh)
+    04 - Chiêu cuối - Huyết Long Bộc Phát  (8 ảnh)
+
+14 - Trọng Lực (gravity)
+    01 - Xung Lực Đẩy Lùi  (1 ảnh)
+    02 - Vùng Vô Trọng Lực  (1 ảnh)
+    03 - Điểm Kỳ Dị Hút Ép  (1 ảnh)
+    04 - Chiêu cuối - Chân Trời Sự Kiện Sụp Đổ  (8 ảnh)
+
+15 - Không Gian (spatial)
+    01 - Vết Rách Không Gian  (1 ảnh)
+    02 - Hoán Đổi Tọa Độ  (1 ảnh)
+    03 - Cổng Đa Chiều Khai Hỏa  (1 ảnh)
+    04 - Chiêu cuối - Xé Toạc Thực Tại  (8 ảnh)
+
+16 - Thời Gian (chrono)
+    01 - Mũi Tên Gia Tốc  (1 ảnh)
+    02 - Vùng Trì Hoãn Thời Gian  (1 ảnh)
+    03 - Đảo Nghược Nhân Quả  (1 ảnh)
+    04 - Chiêu cuối - Ngưng Đọng Thời Không  (8 ảnh)
+
+17 - Hỗn Mang (chaos)
+    01 - Hỗn Mang Trùng Kích  (1 ảnh)
+    02 - Dị Điểm Hỗn Loạn  (1 ảnh)
+    03 - Bão Tố Phân Rã  (1 ảnh)
+    04 - Chiêu cuối - Khởi Nguyên Diệt Thế  (8 ảnh)
